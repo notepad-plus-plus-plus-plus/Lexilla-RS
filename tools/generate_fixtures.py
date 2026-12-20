@@ -70,6 +70,22 @@ INNO_PASCAL = ("and begin break case const continue div do downto else end exit 
                "shl shr string then to true try until uses var while with")
 INNO_USER = "initializewizard curstepchanged setupclose nextbuttonclick cancelbuttonclick shouldskippage deactivateprevpage activatepage"
 
+# Erlang host keywords (bundled Notepad++ langs.model.xml "erlang" language).
+ERL_KW = ("after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if "
+          "let not of or orelse query receive rem try when xor")
+ERL_BIFS = ("abs apply atom_to_binary atom_to_list binary_to_atom byte_size check_process_code "
+            "date delete_module demonitor disconnect_node element erase exit float "
+            "float_to_list get_keys group_leader integer_to_list is_alive is_atom is_boolean "
+            "length link list_to_atom list_to_pid list_to_tuple load_module localtime "
+            "make_ref monitor node nodes now open_port pid_to_list ports preloaded put round "
+            "self setelement size spawn spawn_link spawn_monitor split_binary stats "
+            "term_to_binary time throw tl trunc tuple_to_list unlink unregister whereis")
+ERL_PREPROC = "-define -else -endif -ifdef -ifndef -include -include_lib -undef"
+ERL_MODATT = "-behavior -behaviour -compile -export -file -import -module -record -spec -type -vsn"
+ERL_DOC = ("@author @clear @copyright @deprecated @doc @docfile @end @equiv @headerfile "
+           "@hidden @private @reference @see @since @spec @throws @title @todo @type @version")
+ERL_DOCMACRO = "@date @docRoot @link @module @package @section @time @type @version"
+
 # NSIS host keywords (bundled Notepad++ langs.model.xml "nsis" language).
 NSIS_INSTRE1 = (
         "Abort AddBrandingImage AddSize AllowRootDirInstall AllowSkipFiles AutoCloseWindow BGFont "
@@ -3209,6 +3225,104 @@ FIXTURES = [
      b"Name: x\n"
      b"[Run]\n"
      b"Filename: y\n"),
+    ("erlang", "basic",
+     [ERL_KW, ERL_BIFS, ERL_PREPROC, ERL_MODATT], "-",
+     b"-module(sample).\n"
+     b"-export([start/0, run/1]).\n"
+     b"-import(lists, [map/2]).\n"
+     b"\n"
+     b"start() ->\n"
+     b"    Pid = spawn(fun() -> loop() end),\n"
+     b"    register(worker, Pid),\n"
+     b"    case is_atom(worker) of\n"
+     b"        true -> ok;\n"
+     b"        false -> exit(bad_registration)\n"
+     b"    end.\n"
+     b"\n"
+     b"loop() ->\n"
+     b"    receive\n"
+     b"        {From, Message} ->\n"
+     b"            Reply = list_to_atom(Message),\n"
+     b"            From ! {self(), Reply},\n"
+     b"            loop();\n"
+     b"        stop ->\n"
+     b"            ok\n"
+     b"    end.\n"
+     b"\n"
+     b"-ifdef(DEBUG).\n"
+     b"-define(LOG(X), io:format(\"~p~n\", [X])).\n"
+     b"-endif.\n"),
+
+    ("erlang", "atoms_nodes_records_macros",
+     [ERL_KW, "-", "-", "-"], "-",
+     b"plain_atom and 'quoted atom' here\n"
+     b"node1@host and 'quoted node'@host.com\n"
+     b"#record.field and #rec{a = 1}\n"
+     b"#'quoted record'.x\n"
+     b"?MACRO and ?'quoted macro' and ?UNDEFINED\n"
+     b"module:function(1, 2)\n"
+     b"erlang:abs(-5)\n"
+     b"plainfn(1) / div_fn(2)\n"
+     b"AVariable = lowercase_atom\n"
+     b"_Underscore = 3\n"),
+
+    ("erlang", "numbers",
+     [ERL_KW, "-", "-", "-"], "-",
+     b"A = 42.\n"
+     b"B = -17.\n"
+     b"C = 16#FF.\n"
+     b"D = 2#1010.\n"
+     b"E = 36#ZZ.\n"
+     b"F = 3.14.\n"
+     b"G = -0.5.\n"
+     b"H = 1.0e-3.\n"
+     b"I = 10E+2.\n"
+     b"J = 1.5e3.\n"
+     b"K = 8#777.\n"
+     b"L = 1.\n"
+     b"M = 1..\n"),
+
+    ("erlang", "comments",
+     [ERL_KW, ERL_DOC, ERL_DOCMACRO, "-"], "-",
+     b"% plain comment\n"
+     b"%% function level comment\n"
+     b"%%% module level comment\n"
+     b"%%%% four level stays module\n"
+     b"%% @doc This is the documentation.\n"
+     b"%% @spec run(list()) -> atom()\n"
+     b"%%% @doc{module level doc}\n"
+     b"late % this has text before it\n"
+     b"% trailing @doc stays plain\n"),
+
+    ("erlang", "strings_chars_operators",
+     [ERL_KW, "-", "-", "-"], "-",
+     b"S = \"a string with \\\"escape\\\" inside\",\n"
+     b"C = $a,\n"
+     b"N = $\\n,\n"
+     b"T = \"unterminated...\n"
+     b"Op = 1 + 2 / 3 * 4.\n"
+     b"End = a.\n"
+     b"Dot = b.\n"),
+
+    ("erlang", "folding",
+     [ERL_KW, "-", "-", "-"], "fold=1",
+     b"case X of\n"
+     b"    1 ->\n"
+     b"        receive\n"
+     b"            A ->\n"
+     b"                if\n"
+     b"                    A > 0 ->\n"
+     b"                        fun() -> ok end();\n"
+     b"                    true ->\n"
+     b"                        fun Big() -> ok end()\n"
+     b"                end\n"
+     b"        end;\n"
+     b"    2 ->\n"
+     b"        query\n"
+     b"            ok\n"
+     b"        end\n"
+     b"end.\n"),
+
 
 
 

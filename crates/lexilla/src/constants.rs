@@ -1693,3 +1693,58 @@ pub const SCE_INNO_STRING_DOUBLE: i32 = 10;
 pub const SCE_INNO_STRING_SINGLE: i32 = 11;
 /// Identifier.
 pub const SCE_INNO_IDENTIFIER: i32 = 12;
+
+/// `SCLEX_ERLANG` — Erlang.
+pub const SCLEX_ERLANG: i32 = 53;
+/// Default.
+pub const SCE_ERLANG_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ERLANG_COMMENT: i32 = 1;
+/// Variable.
+pub const SCE_ERLANG_VARIABLE: i32 = 2;
+/// Number.
+pub const SCE_ERLANG_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_ERLANG_KEYWORD: i32 = 4;
+/// String.
+pub const SCE_ERLANG_STRING: i32 = 5;
+/// Operator.
+pub const SCE_ERLANG_OPERATOR: i32 = 6;
+/// Atom.
+pub const SCE_ERLANG_ATOM: i32 = 7;
+/// Function name.
+pub const SCE_ERLANG_FUNCTION_NAME: i32 = 8;
+/// Character.
+pub const SCE_ERLANG_CHARACTER: i32 = 9;
+/// Macro.
+pub const SCE_ERLANG_MACRO: i32 = 10;
+/// Record.
+pub const SCE_ERLANG_RECORD: i32 = 11;
+/// Preprocessor.
+pub const SCE_ERLANG_PREPROC: i32 = 12;
+/// Node name.
+pub const SCE_ERLANG_NODE_NAME: i32 = 13;
+/// Comment (function).
+pub const SCE_ERLANG_COMMENT_FUNCTION: i32 = 14;
+/// Comment (module).
+pub const SCE_ERLANG_COMMENT_MODULE: i32 = 15;
+/// Comment (documentation).
+pub const SCE_ERLANG_COMMENT_DOC: i32 = 16;
+/// Comment (macro documentation).
+pub const SCE_ERLANG_COMMENT_DOC_MACRO: i32 = 17;
+/// Atom (quoted).
+pub const SCE_ERLANG_ATOM_QUOTED: i32 = 18;
+/// Macro (quoted).
+pub const SCE_ERLANG_MACRO_QUOTED: i32 = 19;
+/// Record (quoted).
+pub const SCE_ERLANG_RECORD_QUOTED: i32 = 20;
+/// Node name (quoted).
+pub const SCE_ERLANG_NODE_NAME_QUOTED: i32 = 21;
+/// BIFs.
+pub const SCE_ERLANG_BIFS: i32 = 22;
+/// Modules.
+pub const SCE_ERLANG_MODULES: i32 = 23;
+/// Modules attributes.
+pub const SCE_ERLANG_MODULES_ATT: i32 = 24;
+/// Unknown.
+pub const SCE_ERLANG_UNKNOWN: i32 = 31;

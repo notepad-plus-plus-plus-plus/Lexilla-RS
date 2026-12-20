@@ -3797,6 +3797,84 @@
   "expected_file": "inno_folding.expected"
  },
  {
+  "lexer": "erlang",
+  "name": "basic",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "abs apply atom_to_binary atom_to_list binary_to_atom byte_size check_process_code date delete_module demonitor disconnect_node element erase exit float float_to_list get_keys group_leader integer_to_list is_alive is_atom is_boolean length link list_to_atom list_to_pid list_to_tuple load_module localtime make_ref monitor node nodes now open_port pid_to_list ports preloaded put round self setelement size spawn spawn_link spawn_monitor split_binary stats term_to_binary time throw tl trunc tuple_to_list unlink unregister whereis",
+   "-define -else -endif -ifdef -ifndef -include -include_lib -undef",
+   "-behavior -behaviour -compile -export -file -import -module -record -spec -type -vsn"
+  ],
+  "props": "-",
+  "text_file": "erlang_basic.txt",
+  "expected_file": "erlang_basic.expected"
+ },
+ {
+  "lexer": "erlang",
+  "name": "atoms_nodes_records_macros",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "erlang_atoms_nodes_records_macros.txt",
+  "expected_file": "erlang_atoms_nodes_records_macros.expected"
+ },
+ {
+  "lexer": "erlang",
+  "name": "numbers",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "erlang_numbers.txt",
+  "expected_file": "erlang_numbers.expected"
+ },
+ {
+  "lexer": "erlang",
+  "name": "comments",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "@author @clear @copyright @deprecated @doc @docfile @end @equiv @headerfile @hidden @private @reference @see @since @spec @throws @title @todo @type @version",
+   "@date @docRoot @link @module @package @section @time @type @version",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "erlang_comments.txt",
+  "expected_file": "erlang_comments.expected"
+ },
+ {
+  "lexer": "erlang",
+  "name": "strings_chars_operators",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "erlang_strings_chars_operators.txt",
+  "expected_file": "erlang_strings_chars_operators.expected"
+ },
+ {
+  "lexer": "erlang",
+  "name": "folding",
+  "keywords": [
+   "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "erlang_folding.txt",
+  "expected_file": "erlang_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [
