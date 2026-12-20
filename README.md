@@ -59,7 +59,8 @@ verified; the remaining upstream lexers are ported incrementally.
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
 | `r` (`SCLEX_R`) | Implemented, differentially verified against the C++ reference (hex/exponent numbers with `L`/`i` qualifiers, `...`/`..N` objects, Unicode XID identifiers, backtick identifiers, `%..%` infix with EOL error style, `r"(...)"`-style raw strings with line-state delimiter/dash carry, escape-sequence option, identifier sub-styles, `{`/`}` folding with `fold.at.else`) |
 | `ps` (`SCLEX_PS`) | Implemented, differentially verified against the C++ reference (`%` comments and the full DSC machinery (`%%Header:` values, `%%+` continuations), radix numbers `16#FF` with name-fallback on malformed forms, `/literal` and `//immeval`, `(text)` strings with nested parens and line-state carry, `<hex>` and `<~Base85~>` strings with bad-character styling, `ps.level` keyword gating, `{ }` procedure folding with `fold.at.else`) |
-| Remaining upstream lexers (~73 languages: Verilog, TeX, ...) | Not yet ported |
+| `tex` (`SCLEX_TEX`) | Implemented, differentially verified against the C++ reference (Hans Hagen's context-conformant scheme: `%` comments, specials/groups/symbols, `\commands` classified per interface with the `auto.if`/`newif` machinery, `\^^xx` tokens, `% interface=...` first-line detection across all ConTeXt interfaces incl. the empty `latex` slot, folding from paired/unpaired commands, `%%--{{`/`%%}}--` markers, `\[`/`\]` and comment runs) |
+| Remaining upstream lexers (~72 languages: Verilog, Smalltalk, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

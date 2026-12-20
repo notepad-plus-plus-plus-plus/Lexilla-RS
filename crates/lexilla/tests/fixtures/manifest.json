@@ -3524,6 +3524,110 @@
   "expected_file": "ps_level0_prop.expected"
  },
  {
+  "lexer": "tex",
+  "name": "basic",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tex_basic.txt",
+  "expected_file": "tex_basic.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "interface_nl",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "hoofdstuk inwerp onderwerp plaats def",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tex_interface_nl.txt",
+  "expected_file": "tex_interface_nl.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "interface_en",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "chapter section subsection def",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tex_interface_en.txt",
+  "expected_file": "tex_interface_en.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "interface_all",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tex_interface_all.txt",
+  "expected_file": "tex_interface_all.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "interface_latex",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tex_interface_latex.txt",
+  "expected_file": "tex_interface_latex.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "auto_if_off",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.tex.auto.if=0",
+  "text_file": "tex_auto_if_off.txt",
+  "expected_file": "tex_auto_if_off.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "comment_process",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.tex.comment.process=1",
+  "text_file": "tex_comment_process.txt",
+  "expected_file": "tex_comment_process.expected"
+ },
+ {
+  "lexer": "tex",
+  "name": "folding",
+  "keywords": [
+   "false inf nan true begin end section chapter documentclass newif input def frac item em type subject chapter",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.comment=1",
+  "text_file": "tex_folding.txt",
+  "expected_file": "tex_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [

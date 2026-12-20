@@ -36,6 +36,15 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# TeX keywords: slot 0 carries the bundled Notepad++ "tex" words plus the
+# plain TeX control words; slots 1-6 are the ConTeXt interface lists
+# (marker words per interface) used by the % interface=... detection.
+TEX_KW1 = ("false inf nan true begin end section chapter documentclass "
+           "newif input def frac item em type subject chapter")
+TEX_KW2 = "hoofdstuk inwerp onderwerp plaats def"
+TEX_KW3 = "chapter section subsection def"
+TEX_KW4 = "kapitel abschnitt def"
+
 # PostScript host keywords (bundled Notepad++ langs.model.xml "postscript" language).
 PS_KW1 = ("$error = == FontDirectory StandardEncoding UserObjects abs add aload anchorsearch and arc "
           "arcn arcto array ashow astore atan awidthshow begin bind bitshift bytesavailable cachestatus "
@@ -2844,6 +2853,79 @@ FIXTURES = [
     ("ps", "level0_prop",
      [PS_KW1, PS_KW2, PS_KW3, PS_KW4], "ps.level=0",
      b"begin setsmoothness currentcolortransfer .stringbreak plainname\n"),
+    ("tex", "basic",
+     [TEX_KW1, "-", "-", "-"], "-",
+     b"\\documentclass{article}\n"
+     b"\\begin{document}\n"
+     b"Hello \\em world, math $x^2$ and \\frac{1}{2}.\n"
+     b"\\section{One}\\label{sec:one}\n"
+     b"% a comment line stays here\n"
+     b"text [optional] (#1) <ang> \"quoted\"\n"
+     b"\\newif\\iffoo\n"
+     b"\\iffoo bar \\fi\n"
+     b"\\ifnum 1<2 x\\fi\n"
+     b"\\unknowncmd falls back\n"
+     b"\\, \\: \\; \\% special tokens\n"
+     b"\\^^^L caret notation\n"
+     b"\\end{document}\n"),
+
+    ("tex", "interface_nl",
+     [TEX_KW1, TEX_KW2, "-", "-"], "-",
+     b"% interface=nl\n"
+     b"\\hoofdstuk{Titel}\n"
+     b"\\inwerp tekst\n"
+     b"\\chapter stays text\n"
+     b"\\def{zelfde}\n"),
+
+    ("tex", "interface_en",
+     [TEX_KW1, "-", TEX_KW3, "-"], "-",
+     b"% interface=en\n"
+     b"\\chapter{Title}\n"
+     b"\\section{Sub}\n"
+     b"\\hoofdstuk stays text\n"),
+
+    ("tex", "interface_all",
+     [TEX_KW1, "-", "-", "-"], "-",
+     b"% interface=all\n"
+     b"\\anythingatall {goes}\n"
+     b"\\section{ok}\n"),
+
+    ("tex", "interface_latex",
+     [TEX_KW1, "-", "-", "-"], "-",
+     b"% interface=latex\n"
+     b"\\anythingatall {goes}\n"
+     b"\\section{ok}\n"),
+
+    ("tex", "auto_if_off",
+     [TEX_KW1, "-", "-", "-"], "lexer.tex.auto.if=0",
+     b"\\newif\\iffoo\n"
+     b"\\iffoo bar \\fi\n"
+     b"\\ifnum 1<2 x\\fi\n"),
+
+    ("tex", "comment_process",
+     [TEX_KW1, "-", "-", "-"], "lexer.tex.comment.process=1",
+     b"\\section{A} % trailing \\em comment\n"
+     b"% whole line \\section comment\n"
+     b"text\n"),
+
+    ("tex", "folding",
+     [TEX_KW1, "-", "-", "-"], "fold=1;fold.compact=1;fold.comment=1",
+     b"\\documentclass{article}\n"
+     b"\\begin{document}\n"
+     b"\\chapter{One}\n"
+     b"text here\n"
+     b"\\section{Sub}\n"
+     b"more text\n"
+     b"% a comment run\n"
+     b"% more comment\n"
+     b"\\end{document}\n"
+     b"%%--{{\n"
+     b"\\input{something}\n"
+     b"%%}}--\n"
+     b"\\[\n"
+     b"display math\n"
+     b"\\]\n"),
+
 
 
 

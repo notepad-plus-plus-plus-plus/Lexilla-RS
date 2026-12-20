@@ -1571,3 +1571,18 @@ pub const SCE_PS_HEXSTRING: i32 = 13;
 pub const SCE_PS_BASE85STRING: i32 = 14;
 /// Bad string character.
 pub const SCE_PS_BADSTRINGCHAR: i32 = 15;
+
+/// `SCLEX_TEX` — TeX / ConTeXt.
+pub const SCLEX_TEX: i32 = 49;
+/// Default.
+pub const SCE_TEX_DEFAULT: i32 = 0;
+/// Special.
+pub const SCE_TEX_SPECIAL: i32 = 1;
+/// Group.
+pub const SCE_TEX_GROUP: i32 = 2;
+/// Symbol.
+pub const SCE_TEX_SYMBOL: i32 = 3;
+/// Command.
+pub const SCE_TEX_COMMAND: i32 = 4;
+/// Text.
+pub const SCE_TEX_TEXT: i32 = 5;
