@@ -3290,6 +3290,58 @@
   "expected_file": "ruby_folding.expected"
  },
  {
+  "lexer": "ada",
+  "name": "basic",
+  "keywords": [
+   "abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ada_basic.txt",
+  "expected_file": "ada_basic.expected"
+ },
+ {
+  "lexer": "ada",
+  "name": "numbers_and_literals",
+  "keywords": [
+   "abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ada_numbers_and_literals.txt",
+  "expected_file": "ada_numbers_and_literals.expected"
+ },
+ {
+  "lexer": "ada",
+  "name": "illegal_identifiers",
+  "keywords": [
+   "abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ada_illegal_identifiers.txt",
+  "expected_file": "ada_illegal_identifiers.expected"
+ },
+ {
+  "lexer": "ada",
+  "name": "apostrophe_states",
+  "keywords": [
+   "abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ada_apostrophe_states.txt",
+  "expected_file": "ada_apostrophe_states.expected"
+ },
+ {
   "lexer": "cmake",
   "name": "basic",
   "keywords": [

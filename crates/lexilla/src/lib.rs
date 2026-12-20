@@ -59,6 +59,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
     static CATALOGUE: std::sync::OnceLock<lexer_module::Catalogue> = std::sync::OnceLock::new();
     CATALOGUE.get_or_init(|| {
         let mut catalogue = lexer_module::Catalogue::default();
+        catalogue.add(&lexers::ada::LM_ADA);
         catalogue.add(&lexers::bash::LM_BASH);
         catalogue.add(&lexers::batch::LM_BATCH);
         catalogue.add(&lexers::cmake::LM_CMAKE);
@@ -118,33 +119,34 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 26);
-        assert_eq!(cat.name(0), "bash");
-        assert_eq!(cat.name(1), "batch");
-        assert_eq!(cat.name(2), "cmake");
-        assert_eq!(cat.name(3), "cpp");
-        assert_eq!(cat.name(4), "cppnocase");
-        assert_eq!(cat.name(5), "css");
-        assert_eq!(cat.name(6), "diff");
-        assert_eq!(cat.name(7), "hypertext");
-        assert_eq!(cat.name(8), "json");
-        assert_eq!(cat.name(9), "lua");
-        assert_eq!(cat.name(10), "makefile");
-        assert_eq!(cat.name(11), "markdown");
-        assert_eq!(cat.name(12), "pascal");
-        assert_eq!(cat.name(13), "perl");
-        assert_eq!(cat.name(14), "phpscript");
-        assert_eq!(cat.name(15), "powershell");
-        assert_eq!(cat.name(16), "props");
-        assert_eq!(cat.name(17), "python");
-        assert_eq!(cat.name(18), "ruby");
-        assert_eq!(cat.name(19), "rust");
-        assert_eq!(cat.name(20), "sql");
-        assert_eq!(cat.name(21), "toml");
-        assert_eq!(cat.name(22), "vb");
-        assert_eq!(cat.name(23), "vbscript");
-        assert_eq!(cat.name(24), "xml");
-        assert_eq!(cat.name(25), "yaml");
+        assert_eq!(cat.count(), 27);
+        assert_eq!(cat.name(0), "ada");
+        assert_eq!(cat.name(1), "bash");
+        assert_eq!(cat.name(2), "batch");
+        assert_eq!(cat.name(3), "cmake");
+        assert_eq!(cat.name(4), "cpp");
+        assert_eq!(cat.name(5), "cppnocase");
+        assert_eq!(cat.name(6), "css");
+        assert_eq!(cat.name(7), "diff");
+        assert_eq!(cat.name(8), "hypertext");
+        assert_eq!(cat.name(9), "json");
+        assert_eq!(cat.name(10), "lua");
+        assert_eq!(cat.name(11), "makefile");
+        assert_eq!(cat.name(12), "markdown");
+        assert_eq!(cat.name(13), "pascal");
+        assert_eq!(cat.name(14), "perl");
+        assert_eq!(cat.name(15), "phpscript");
+        assert_eq!(cat.name(16), "powershell");
+        assert_eq!(cat.name(17), "props");
+        assert_eq!(cat.name(18), "python");
+        assert_eq!(cat.name(19), "ruby");
+        assert_eq!(cat.name(20), "rust");
+        assert_eq!(cat.name(21), "sql");
+        assert_eq!(cat.name(22), "toml");
+        assert_eq!(cat.name(23), "vb");
+        assert_eq!(cat.name(24), "vbscript");
+        assert_eq!(cat.name(25), "xml");
+        assert_eq!(cat.name(26), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

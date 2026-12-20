@@ -1,5 +1,6 @@
 //! Language lexers.
 
+pub mod ada;
 pub mod bash;
 pub mod batch;
 pub mod cmake;

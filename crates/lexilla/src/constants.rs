@@ -1286,3 +1286,34 @@ pub const SCE_RB_UPPER_BOUND: i32 = 45;
 
 /// `SCLEX_RUBY` — Ruby.
 pub const SCLEX_RUBY: i32 = 22;
+/// `SCLEX_ADA` — Ada.
+pub const SCLEX_ADA: i32 = 20;
+
+// ---------------------------------------------------------------------------
+// ada lexer styles (`SCE_ADA_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_ADA_DEFAULT: i32 = 0;
+/// Keyword.
+pub const SCE_ADA_WORD: i32 = 1;
+/// Identifiers.
+pub const SCE_ADA_IDENTIFIER: i32 = 2;
+/// Numbers.
+pub const SCE_ADA_NUMBER: i32 = 3;
+/// Delimiters.
+pub const SCE_ADA_DELIMITER: i32 = 4;
+/// Character literal.
+pub const SCE_ADA_CHARACTER: i32 = 5;
+/// Character literal unterminated at end of line.
+pub const SCE_ADA_CHARACTEREOL: i32 = 6;
+/// String literal.
+pub const SCE_ADA_STRING: i32 = 7;
+/// String literal unterminated at end of line.
+pub const SCE_ADA_STRINGEOL: i32 = 8;
+/// Label.
+pub const SCE_ADA_LABEL: i32 = 9;
+/// Comment.
+pub const SCE_ADA_COMMENTLINE: i32 = 10;
+/// Illegal token.
+pub const SCE_ADA_ILLEGAL: i32 = 11;

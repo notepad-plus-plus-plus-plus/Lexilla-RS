@@ -36,6 +36,14 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# Ada host keywords (bundled Notepad++ langs.model.xml "ada" language).
+ADA_KW = ("abort abs abstract accept access aliased all and array at begin body case constant "
+          "declare delay delta digits do else elsif end entry exception exit for function generic "
+          "goto if in interface is limited loop mod new not null of or others out overriding "
+          "package pragma private procedure protected raise range record rem renames requeue "
+          "return reverse select separate some subtype synchronized tagged task terminate then "
+          "type until use when while with xor")
+
 CMAKE_KW1 = "add_custom_target add_definitions add_executable add_library add_subdirectory aux_source_directory build_command cmake_minimum_required cmake_policy configure_file create_test_sourcelist define_property else elseif enable_language enable_testing endforeach endfunction endif endmacro endwhile exec_program execute_process export function file find_file find_library find_package find_path find_program fltk_wrap_ui get_cmake_property get_directory_property get_filename_component get_property get_source_file_property get_target_property get_test_property include include_directories include_external_mspython include_regular_expression install link_directories list load_cache load_command macro mark_as_advanced math message option output_required_files project qt_wrap_cpp qt_wrap_ui remove_definitions return separate_arguments set set_directory_properties set_property set_source_files_properties set_target_properties set_tests_properties site_name source_group string target_link_libraries try_compile try_run variable_watch while build_name exec foreach it endsw"
 CMAKE_KW2 = "CMAKE_CACHE_ARGS CMAKE_CURRENT_BINARY_DIR CMAKE_CURRENT_LIST_DIR CMAKE_CURRENT_SOURCE_DIR BOOL CACHE DIRECTORY FILES PATTERN EXCLUDE REGEX PROPERTIES VERSION SOVERSION RPATH DESTINATION COMPONENT FILES_MATCHING USE_SOURCE_PERMISSIONS OPTIONAL"
 
@@ -2362,6 +2370,81 @@ FIXTURES = [
      b"DATA\n"
      b"  end\n"
      b"end\n"),
+    ("ada", "basic",
+     [ADA_KW, "-", "-", "-"], "-",
+     b"-- A package body example\n"
+     b"package body Geometry is\n"
+     b"\n"
+     b"   type Point is record\n"
+     b"      X : Float := 0.0;\n"
+     b"      Y : Float := 0.0;\n"
+     b"   end record;\n"
+     b"\n"
+     b"   procedure Move (P : in out Point; Dx, Dy : Float) is\n"
+     b"   begin\n"
+     b"      P.X := P.X + Dx;\n"
+     b"      P.Y := P.Y + Dy;\n"
+     b"   exception\n"
+     b"      when Constraint_Error =>\n"
+     b"         null;\n"
+     b"   end Move;\n"
+     b"\n"
+     b"   function Distance (A, B : Point) return Float is\n"
+     b"   begin\n"
+     b"      return Sqrt ((A.X - B.X) ** 2 + (A.Y - B.Y) ** 2);\n"
+     b"   end Distance;\n"
+     b"\n"
+     b"<<Origin_Check>>\n"
+     b"   declare\n"
+     b"      Origin : constant Point := (0.0, 0.0);\n"
+     b"   begin\n"
+     b"      if Distance (Origin, Origin) > 0.0 then\n"
+     b"         goto Origin_Check;\n"
+     b"      end if;\n"
+     b"   end;\n"
+     b"end Geometry;\n"),
+    ("ada", "numbers_and_literals",
+     [ADA_KW, "-", "-", "-"], "-",
+     b"   A : constant Integer := 16#1F_E0#;\n"
+     b"   B : constant Float := 2.5E+10;\n"
+     b"   C : constant Float := 1_000.5e-2;\n"
+     b"   D : constant Integer := 10;\n"
+     b"   E : constant Float := 2#1010.11#E4;\n"
+     b"   F : constant Integer := 1_2_3;\n"
+     b"   G : constant Float := 1..2;\n"
+     b"   H : constant Float := 1..0.5;\n"
+     b"   I : constant Integer := 16#FF#;\n"
+     b"   J : constant Integer := 2#1_0#;\n"
+     b"   K : Character := 'x';\n"
+     b"   L : Character := 'a' & 'b';\n"
+     b"   M : String := \"Hello, Ada!\";\n"
+     b"   N : String := \"unterminated...\n"
+     b"   O : String := \"esc\"aped\";\n"
+     b"   Attr : Integer := P'Length;\n"
+     b"   T : Character := ' ';\n"),
+    ("ada", "illegal_identifiers",
+     [ADA_KW, "-", "-", "-"], "-",
+     b"   Valid_Name : Integer;\n"
+     b"   Invalid__Name : Integer;\n"
+     b"   _Leading_Underscore : Integer;\n"
+     b"   Trailing_Underscore_ : Integer;\n"
+     b"   Mixed2_Case : Integer;\n"
+     b"   If : Integer;\n"
+     b"   <<bad label>>\n"
+     b"   <<ok_label>>\n"
+     b"   -- comment\n"),
+    ("ada", "apostrophe_states",
+     [ADA_KW, "-", "-", "-"], "-",
+     b"procedure Demo is\n"
+     b"begin\n"
+     b"   if X > 0 then\n"
+     b"      null;\n"
+     b"   end if;\n"
+     b"   -- 'if after apostrophe starts attribute again\n"
+     b"   C := 'if';\n"
+     b"   A := V'Access;\n"
+     b"end Demo;\n"),
+
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",
      b"# A comment\n"

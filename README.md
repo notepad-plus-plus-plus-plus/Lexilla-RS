@@ -26,6 +26,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | Component | Status |
 | --- | --- |
 | Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
+| `ada` (`SCLEX_ADA`) | Implemented, differentially verified against the C++ reference (comments, string/character contexts with EOL error styles, `<<label>>` validity checks, based literals and Ada number validation, identifier validity rules, apostrophe/attribute line state) |
 | `bash` (`SCLEX_BASH`) | Implemented, differentially verified against the C++ reference |
 | `batch` (`SCLEX_BATCH`) | Implemented, differentially verified against the C++ reference |
 | `cmake` (`SCLEX_CMAKE`) | Implemented, differentially verified against the C++ reference |
@@ -65,7 +66,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
-   reference checkout), lexes a battery of 258 documents with configured
+   reference checkout), lexes a battery of 262 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
    `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs
