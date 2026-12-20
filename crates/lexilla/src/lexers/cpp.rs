@@ -2505,7 +2505,7 @@ fn highlight_task_marker(
 pub static LM_CPP: LexerModule = LexerModule {
     language: SCLEX_CPP,
     language_name: "cpp",
-    word_list_descriptions: &CPP_WORD_LISTS,
+    word_list_descriptions: Some(&CPP_WORD_LISTS),
     lex_classes: LEXICAL_CLASSES,
     factory: || Box::new(LexerCPP::new(true)),
 };
@@ -2514,7 +2514,7 @@ pub static LM_CPP: LexerModule = LexerModule {
 pub static LM_CPP_NOCASE: LexerModule = LexerModule {
     language: SCLEX_CPPNOCASE,
     language_name: "cppnocase",
-    word_list_descriptions: &CPP_WORD_LISTS,
+    word_list_descriptions: Some(&CPP_WORD_LISTS),
     lex_classes: LEXICAL_CLASSES,
     factory: || Box::new(LexerCPP::new(false)),
 };

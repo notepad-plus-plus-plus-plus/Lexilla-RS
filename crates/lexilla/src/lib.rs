@@ -48,7 +48,8 @@ pub mod test_support;
 pub mod word_list;
 
 /// The catalogue of lexers implemented by this crate, in upstream
-/// registration order (`cpp`, `cppnocase`, `json`, `python`).
+/// registration order (`cpp`, `cppnocase`, `diff`, `json`, `makefile`,
+/// `markdown`, `props`, `python`, `yaml`).
 ///
 /// As further lexers are ported they are added here so `LexerNameFromID`,
 /// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
@@ -59,8 +60,13 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         let mut catalogue = lexer_module::Catalogue::default();
         catalogue.add(&lexers::cpp::LM_CPP);
         catalogue.add(&lexers::cpp::LM_CPP_NOCASE);
+        catalogue.add(&lexers::diff::LM_DIFF);
         catalogue.add(&lexers::json::LM_JSON);
+        catalogue.add(&lexers::makefile::LM_MAKE);
+        catalogue.add(&lexers::markdown::LM_MARKDOWN);
+        catalogue.add(&lexers::props::LM_PROPS);
         catalogue.add(&lexers::python::LM_PYTHON);
+        catalogue.add(&lexers::yaml::LM_YAML);
         catalogue
     })
 }
@@ -94,11 +100,16 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 4);
+        assert_eq!(cat.count(), 9);
         assert_eq!(cat.name(0), "cpp");
         assert_eq!(cat.name(1), "cppnocase");
-        assert_eq!(cat.name(2), "json");
-        assert_eq!(cat.name(3), "python");
+        assert_eq!(cat.name(2), "diff");
+        assert_eq!(cat.name(3), "json");
+        assert_eq!(cat.name(4), "makefile");
+        assert_eq!(cat.name(5), "markdown");
+        assert_eq!(cat.name(6), "props");
+        assert_eq!(cat.name(7), "python");
+        assert_eq!(cat.name(8), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_CPP)
                 .map(|lm| lm.language_name),

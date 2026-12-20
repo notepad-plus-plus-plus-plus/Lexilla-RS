@@ -632,19 +632,30 @@ unsafe extern "system" fn create_by_index(index: u32) -> *mut c_void {
     }
 }
 
-/// Zero-argument factory thunks, one per catalogue entry.
-unsafe extern "system" fn factory_0() -> *mut c_void {
-    unsafe { create_by_index(0) }
+/// Zero-argument factory thunks, one per catalogue entry. The catalogue is
+/// compile time known; the macro table below keeps the thunk list in sync.
+macro_rules! factory_thunks {
+    ($($name:ident = $index:literal),* $(,)?) => {
+        $(unsafe extern "system" fn $name() -> *mut c_void {
+            unsafe { create_by_index($index) }
+        })*
+    };
 }
-unsafe extern "system" fn factory_1() -> *mut c_void {
-    unsafe { create_by_index(1) }
-}
-unsafe extern "system" fn factory_2() -> *mut c_void {
-    unsafe { create_by_index(2) }
-}
-unsafe extern "system" fn factory_3() -> *mut c_void {
-    unsafe { create_by_index(3) }
-}
+
+factory_thunks!(
+    factory_0 = 0,
+    factory_1 = 1,
+    factory_2 = 2,
+    factory_3 = 3,
+    factory_4 = 4,
+    factory_5 = 5,
+    factory_6 = 6,
+    factory_7 = 7,
+    factory_8 = 8,
+    factory_9 = 9,
+    factory_10 = 10,
+    factory_11 = 11,
+);
 
 /// Create a factory function for the lexer at `index` (`GetLexerFactory`).
 ///
@@ -654,7 +665,10 @@ unsafe extern "system" fn factory_3() -> *mut c_void {
 /// difference.
 #[unsafe(no_mangle)]
 pub extern "system" fn GetLexerFactory(index: c_uint) -> Option<LexerFactoryFunction> {
-    const THUNKS: [LexerFactoryFunction; 4] = [factory_0, factory_1, factory_2, factory_3];
+    const THUNKS: [LexerFactoryFunction; 12] = [
+        factory_0, factory_1, factory_2, factory_3, factory_4, factory_5, factory_6, factory_7,
+        factory_8, factory_9, factory_10, factory_11,
+    ];
     if (index as usize) < lexilla::catalogue().count() {
         THUNKS.get(index as usize).copied()
     } else {

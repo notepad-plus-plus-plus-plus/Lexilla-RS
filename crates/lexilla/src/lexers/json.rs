@@ -525,7 +525,7 @@ impl Lexer5 for LexerJSON {
 pub static LM_JSON: LexerModule = LexerModule {
     language: SCLEX_JSON,
     language_name: "json",
-    word_list_descriptions: &WORD_LIST_DESC,
+    word_list_descriptions: Some(&WORD_LIST_DESC),
     lex_classes: &[],
     factory: || Box::new(LexerJSON::new()),
 };

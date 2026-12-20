@@ -199,8 +199,226 @@ FIXTURES = [
      b'{\n  "a": {\n    "b": 1\n  }\n}\n'),
     ("json", "numbers", ["-", "-", "-", "-"], "-",
      b'{"ints": [0, 42, -17, +3], "floats": [1.5, -0.5e2, 1E+3, 2.5e-4], "others": [1., .5, 1e, 1e+]}\n'),
-]
+    ("diff", "unified", ["-", "-", "-", "-"], "-",
+     b"diff --git a/src/main.rs b/src/main.rs\n"
+     b"index 1234567..89abcde 100644\n"
+     b"--- a/src/main.rs\n"
+     b"+++ b/src/main.rs\n"
+     b"@@ -1,4 +1,5 @@\n"
+     b" fn main() {\n"
+     b"-    let x = 1;\n"
+     b"+    let x = 2;\n"
+     b"+    let y = 3;\n"
+     b"     println!(\"{}\", x);\n"
+     b" }\n"),
+    ("diff", "context", ["-", "-", "-", "-"], "-",
+     b"*** main.c.orig\t2002-02-14 12:00:00\n"
+     b"--- main.c\t2002-02-15 12:00:00\n"
+     b"***************\n"
+     b"*** 1,4 ****\n"
+     b"  int a;\n"
+     b"! int changed;\n"
+     b"--- 1,5 ----\n"
+     b"  int a;\n"
+     b"! int changed2;\n"
+     b"+ int added;\n"),
+    ("diff", "comments_and_mixed", ["-", "-", "-", "-"], "-",
+     b"Only in new_dir: file.txt\n"
+     b"Binary files old/a.png and new/a.png differ\n"
+     b"1,2c1,2\n"
+     b"< old line\n"
+     b"---\n"
+     b"> new line\n"
+     b"\n"
+     b"random comment text\n"
+     b"+- mixed patch marker\n"
+     b"-+ removed patch add\n"
+     b"-- removed patch delete\n"
+     b"++ patch add\n"
+     b"+- patch delete\n"),
+    ("diff", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"diff --git a/a.txt b/a.txt\n"
+     b"--- a/a.txt\n"
+     b"+++ b/a.txt\n"
+     b"@@ -1,2 +1,2 @@\n"
+     b"-old\n"
+     b"+new\n"
+     b"diff --git a/b.txt b/b.txt\n"
+     b"--- a/b.txt\n"
+     b"+++ b/b.txt\n"
+     b"@@ -1 +1 @@\n"
+     b"-x\n"
+     b"+y\n"),
 
+    ("props", "basic", ["-", "-", "-", "-"], "-",
+     b"# comment line\n"
+     b"! another comment\n"
+     b"; ini style comment\n"
+     b"key=value\n"
+     b"key2 : value2\n"
+     b"[section]\n"
+     b"@default.key=default.value\n"
+     b"  indented.key = value\n"),
+    ("props", "no_initial_spaces", ["-", "-", "-", "-"], "lexer.props.allow.initial.spaces=0",
+     b"# comment\n"
+     b"  indented = continuation\n"
+     b"top = level\n"),
+    ("props", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"[section1]\n"
+     b"a=1\n"
+     b"b=2\n"
+     b"[section2]\n"
+     b"c=3\n"
+     b"\n"
+     b"d=4\n"),
+
+    ("makefile", "basic", ["include", "-", "-", "-"], "-",
+     b"# comment\n"
+     b"CC = gcc\n"
+     b"CFLAGS := -Wall\n"
+     b"TARGET = app\n"
+     b"\n"
+     b"$(TARGET): main.c\n"
+     b"\t$(CC) $(CFLAGS) -o $(TARGET) main.c\n"
+     b"\n"
+     b"!special directive\n"
+     b"include other.mk\n"
+     b".PHONY: clean\n"),
+    ("makefile", "ideol", ["-", "-", "-", "-"], "-",
+     b"VAR = $(UNCLOSED\n"
+     b"X = $(A) and $(B) ok\n"
+     b"Y = $ works\n"),
+    ("makefile", "targets_vs_assignments", ["-", "-", "-", "-"], "-",
+     b"all: dep1 dep2\n"
+     b"VAR := immediate\n"
+     b"VAR2 = lazy\n"
+     b"target2: \n"
+     b"\techo done\n"),
+
+    ("markdown", "headers_and_lists", ["-", "-", "-", "-"], "-",
+     b"# Header 1\n"
+     b"## Header 2\n"
+     b"### Header 3\n"
+     b"\n"
+     b"- item one\n"
+     b"* item two\n"
+     b"+ item three\n"
+     b"1. first\n"
+     b"12. twelfth\n"
+     b"7. not a list\n"
+     b"\n"
+     b"#. pandoc ordered\n"),
+    ("markdown", "emphasis_and_code", ["-", "-", "-", "-"], "-",
+     b"This is *emphasized* and **strong** and _em2_ and __strong2__.\n"
+     b"\n"
+     b"Inline `code` and ``double tick ` with tick`` here.\n"
+     b"\n"
+     b"~~strikeout~~ text\n"
+     b"\n"
+     b"A [link](http://example.com) and an ![image](img.png)\n"
+     b"\n"
+     b"Reference [link][ref] and [ref]: http://x.org\n"),
+    ("markdown", "hrule_and_quote", ["-", "-", "-", "-"], "-",
+     b"Text above.\n"
+     b"\n"
+     b"---\n"
+     b"\n"
+     b"> quoted text\n"
+     b"> more quote\n"
+     b"\n"
+     b"***\n"
+     b"\n"
+     b"___\n"),
+    ("markdown", "codeblocks", ["-", "-", "-", "-"], "-",
+     b"Intro text.\n"
+     b"\n"
+     b"~~~\n"
+     b"code line 1\n"
+     b"code line 2\n"
+     b"~~~\n"
+     b"\n"
+     b"more text *not emphasized*\n"),
+    ("markdown", "front_matter", ["-", "-", "-", "-"], "-",
+     b"---\n"
+     b"title: My Post\n"
+     b"author: jane\n"
+     b"---\n"
+     b"\n"
+     b"# Title\n"
+     b"Body text.\n"),
+    ("markdown", "setext_headers", ["-", "-", "-", "-"], "-",
+     b"Title text\n"
+     b"===\n"
+     b"\n"
+     b"Subtitle\n"
+     b"---\n"
+     b"\n"
+     b"Not header\n"
+     b"\n"
+     b"---\n"
+     b"\n"
+     b"after\n"),
+    ("markdown", "header_eolfill", ["-", "-", "-", "-"], "lexer.markdown.header.eolfill=1",
+     b"# Header with eol fill\n"
+     b"## Second level\n"
+     b"text\n"),
+
+    ("yaml", "basic", ["true false null yes no on off", "-", "-", "-"], "-",
+     b"# top comment\n"
+     b"name: value\n"
+     b"number: 42\n"
+     b"float: 3.14\n"
+     b"enabled: true\n"
+     b"nothing: null\n"
+     b"nested:\n"
+     b"  child: deep value\n"
+     b"  list:\n"
+     b"    - one\n"
+     b"    - two\n"),
+    ("yaml", "text_blocks", ["-", "-", "-", "-"], "-",
+     b"literal: |\n"
+     b"  line one\n"
+     b"  line two\n"
+     b"\n"
+     b"folded: >\n"
+     b"  folded text\n"
+     b"  continues\n"
+     b"after: done\n"),
+    ("yaml", "quotes_and_refs", ["-", "-", "-", "-"], "-",
+     b"quoted: \"has # not comment\"\n"
+     b"single: 'also quoted'\n"
+     b"anchored: &anchor value\n"
+     b"referenced: *anchor\n"
+     b"trailing: value # trailing comment\n"
+     b"key with spaces: v # comment here\n"),
+    ("yaml", "documents_and_errors", ["-", "-", "-", "-"], "-",
+     b"---\n"
+     b"doc1: value\n"
+     b"...\n"
+     b"---\n"
+     b"doc2: start\n"
+     b"\tbad: tab error\n"
+     b"ok: fine\n"
+     b"text: | keep\n"
+     b"  body\n"),
+    ("yaml", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"root:\n"
+     b"  a: 1\n"
+     b"  b: 2\n"
+     b"  c:\n"
+     b"    d: 3\n"
+     b"# comment block start\n"
+     b"# more comment\n"
+     b"tail: end\n"),
+    ("yaml", "folding_comments", ["-", "-", "-", "-"], "fold=1;fold.comment.yaml=1",
+     b"# block one\n"
+     b"# block one more\n"
+     b"key: value\n"
+     b"# block two\n"
+     b"# two more\n"
+     b"# three\n"
+     b"end: 1\n"),
+]
 
 def main():
     if len(sys.argv) != 4:
@@ -233,6 +451,11 @@ def main():
          os.path.join(lexilla_dir, "lexers", "LexCPP.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexPython.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexJSON.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexDiff.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexProps.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexMake.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexMarkdown.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexYAML.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

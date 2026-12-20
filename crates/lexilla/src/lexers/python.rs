@@ -1626,7 +1626,7 @@ fn is_quote_line(line: SciPosition, styler: &mut LexAccessor<'_>) -> bool {
 pub static LM_PYTHON: LexerModule = LexerModule {
     language: SCLEX_PYTHON,
     language_name: "python",
-    word_list_descriptions: &PYTHON_WORD_LIST_DESC,
+    word_list_descriptions: Some(&PYTHON_WORD_LIST_DESC),
     lex_classes: LEXICAL_CLASSES,
     factory: || Box::new(LexerPython::new()),
 };

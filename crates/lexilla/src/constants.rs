@@ -206,3 +206,163 @@ pub const SCE_JSON_KEYWORD: i32 = 11;
 pub const SCE_JSON_LDKEYWORD: i32 = 12;
 /// Error.
 pub const SCE_JSON_ERROR: i32 = 13;
+
+// ---------------------------------------------------------------------------
+// diff lexer styles (`SCE_DIFF_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_DIFF_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_DIFF_COMMENT: i32 = 1;
+/// Command (`diff`, `Index:`).
+pub const SCE_DIFF_COMMAND: i32 = 2;
+/// Source and destination file.
+pub const SCE_DIFF_HEADER: i32 = 3;
+/// Position setting (`@@`).
+pub const SCE_DIFF_POSITION: i32 = 4;
+/// Line removal.
+pub const SCE_DIFF_DELETED: i32 = 5;
+/// Line addition.
+pub const SCE_DIFF_ADDED: i32 = 6;
+/// Line changed.
+pub const SCE_DIFF_CHANGED: i32 = 7;
+/// Patch add.
+pub const SCE_DIFF_PATCH_ADD: i32 = 8;
+/// Patch delete.
+pub const SCE_DIFF_PATCH_DELETE: i32 = 9;
+/// Removed patch add.
+pub const SCE_DIFF_REMOVED_PATCH_ADD: i32 = 10;
+/// Removed patch delete.
+pub const SCE_DIFF_REMOVED_PATCH_DELETE: i32 = 11;
+
+/// `SCLEX_DIFF` — diff and patch output.
+pub const SCLEX_DIFF: i32 = 16;
+
+// ---------------------------------------------------------------------------
+// properties lexer styles (`SCE_PROPS_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_PROPS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_PROPS_COMMENT: i32 = 1;
+/// Section.
+pub const SCE_PROPS_SECTION: i32 = 2;
+/// Assignment operator.
+pub const SCE_PROPS_ASSIGNMENT: i32 = 3;
+/// Default value (`@`).
+pub const SCE_PROPS_DEFVAL: i32 = 4;
+/// Key.
+pub const SCE_PROPS_KEY: i32 = 5;
+
+/// `SCLEX_PROPERTIES` — properties and INI files.
+pub const SCLEX_PROPERTIES: i32 = 9;
+
+// ---------------------------------------------------------------------------
+// makefile lexer styles (`SCE_MAKE_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_MAKE_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MAKE_COMMENT: i32 = 1;
+/// Preprocessor.
+pub const SCE_MAKE_PREPROCESSOR: i32 = 2;
+/// Identifiers (variable references).
+pub const SCE_MAKE_IDENTIFIER: i32 = 3;
+/// Operator.
+pub const SCE_MAKE_OPERATOR: i32 = 4;
+/// Identifiers (targets).
+pub const SCE_MAKE_TARGET: i32 = 5;
+/// Incomplete identifier reference.
+pub const SCE_MAKE_IDEOL: i32 = 9;
+
+/// `SCLEX_MAKEFILE` — make files.
+pub const SCLEX_MAKEFILE: i32 = 11;
+
+// ---------------------------------------------------------------------------
+// yaml lexer styles (`SCE_YAML_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_YAML_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_YAML_COMMENT: i32 = 1;
+/// Identifier.
+pub const SCE_YAML_IDENTIFIER: i32 = 2;
+/// Keyword.
+pub const SCE_YAML_KEYWORD: i32 = 3;
+/// Number.
+pub const SCE_YAML_NUMBER: i32 = 4;
+/// Reference/repeating value.
+pub const SCE_YAML_REFERENCE: i32 = 5;
+/// Document delimiting line.
+pub const SCE_YAML_DOCUMENT: i32 = 6;
+/// Text.
+pub const SCE_YAML_TEXT: i32 = 7;
+/// Error.
+pub const SCE_YAML_ERROR: i32 = 8;
+/// Operator.
+pub const SCE_YAML_OPERATOR: i32 = 9;
+
+/// `SCLEX_YAML` — YAML.
+pub const SCLEX_YAML: i32 = 48;
+
+// ---------------------------------------------------------------------------
+// markdown lexer styles (`SCE_MARKDOWN_*`)
+// ---------------------------------------------------------------------------
+
+/// Regular text.
+pub const SCE_MARKDOWN_DEFAULT: i32 = 0;
+/// Special.
+pub const SCE_MARKDOWN_LINE_BEGIN: i32 = 1;
+/// Strong emphasis (bold).
+pub const SCE_MARKDOWN_STRONG1: i32 = 2;
+/// Strong emphasis (bold).
+pub const SCE_MARKDOWN_STRONG2: i32 = 3;
+/// Emphasis (italic).
+pub const SCE_MARKDOWN_EM1: i32 = 4;
+/// Emphasis (italic).
+pub const SCE_MARKDOWN_EM2: i32 = 5;
+/// Level-one header.
+pub const SCE_MARKDOWN_HEADER1: i32 = 6;
+/// Level-two header.
+pub const SCE_MARKDOWN_HEADER2: i32 = 7;
+/// Level-three header.
+pub const SCE_MARKDOWN_HEADER3: i32 = 8;
+/// Level-four header.
+pub const SCE_MARKDOWN_HEADER4: i32 = 9;
+/// Level-five header.
+pub const SCE_MARKDOWN_HEADER5: i32 = 10;
+/// Level-six header.
+pub const SCE_MARKDOWN_HEADER6: i32 = 11;
+/// Prechar (up to three indent spaces).
+pub const SCE_MARKDOWN_PRECHAR: i32 = 12;
+/// Unordered list item.
+pub const SCE_MARKDOWN_ULIST_ITEM: i32 = 13;
+/// Ordered list item.
+pub const SCE_MARKDOWN_OLIST_ITEM: i32 = 14;
+/// Block quote.
+pub const SCE_MARKDOWN_BLOCKQUOTE: i32 = 15;
+/// Strikeout.
+pub const SCE_MARKDOWN_STRIKEOUT: i32 = 16;
+/// Horizontal rule.
+pub const SCE_MARKDOWN_HRULE: i32 = 17;
+/// Link or image.
+pub const SCE_MARKDOWN_LINK: i32 = 18;
+/// Inline code.
+pub const SCE_MARKDOWN_CODE: i32 = 19;
+/// Inline code (quotes code containing a single backtick).
+pub const SCE_MARKDOWN_CODE2: i32 = 20;
+/// Code block.
+pub const SCE_MARKDOWN_CODEBK: i32 = 21;
+/// Front matter marker.
+pub const SCE_MARKDOWN_FRONT_MARK: i32 = 22;
+/// Front matter.
+pub const SCE_MARKDOWN_FRONT: i32 = 23;
+/// Front matter key.
+pub const SCE_MARKDOWN_FRONT_KEY: i32 = 24;
+
+/// `SCLEX_MARKDOWN` — Markdown.
+pub const SCLEX_MARKDOWN: i32 = 98;

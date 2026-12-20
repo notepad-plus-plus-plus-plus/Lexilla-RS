@@ -856,5 +856,304 @@
   "props": "-",
   "text_file": "json_numbers.txt",
   "expected_file": "json_numbers.expected"
+ },
+ {
+  "lexer": "diff",
+  "name": "unified",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "diff_unified.txt",
+  "expected_file": "diff_unified.expected"
+ },
+ {
+  "lexer": "diff",
+  "name": "context",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "diff_context.txt",
+  "expected_file": "diff_context.expected"
+ },
+ {
+  "lexer": "diff",
+  "name": "comments_and_mixed",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "diff_comments_and_mixed.txt",
+  "expected_file": "diff_comments_and_mixed.expected"
+ },
+ {
+  "lexer": "diff",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "diff_folding.txt",
+  "expected_file": "diff_folding.expected"
+ },
+ {
+  "lexer": "props",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "props_basic.txt",
+  "expected_file": "props_basic.expected"
+ },
+ {
+  "lexer": "props",
+  "name": "no_initial_spaces",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.props.allow.initial.spaces=0",
+  "text_file": "props_no_initial_spaces.txt",
+  "expected_file": "props_no_initial_spaces.expected"
+ },
+ {
+  "lexer": "props",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "props_folding.txt",
+  "expected_file": "props_folding.expected"
+ },
+ {
+  "lexer": "makefile",
+  "name": "basic",
+  "keywords": [
+   "include",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "makefile_basic.txt",
+  "expected_file": "makefile_basic.expected"
+ },
+ {
+  "lexer": "makefile",
+  "name": "ideol",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "makefile_ideol.txt",
+  "expected_file": "makefile_ideol.expected"
+ },
+ {
+  "lexer": "makefile",
+  "name": "targets_vs_assignments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "makefile_targets_vs_assignments.txt",
+  "expected_file": "makefile_targets_vs_assignments.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "headers_and_lists",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_headers_and_lists.txt",
+  "expected_file": "markdown_headers_and_lists.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "emphasis_and_code",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_emphasis_and_code.txt",
+  "expected_file": "markdown_emphasis_and_code.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "hrule_and_quote",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_hrule_and_quote.txt",
+  "expected_file": "markdown_hrule_and_quote.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "codeblocks",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_codeblocks.txt",
+  "expected_file": "markdown_codeblocks.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "front_matter",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_front_matter.txt",
+  "expected_file": "markdown_front_matter.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "setext_headers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "markdown_setext_headers.txt",
+  "expected_file": "markdown_setext_headers.expected"
+ },
+ {
+  "lexer": "markdown",
+  "name": "header_eolfill",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.markdown.header.eolfill=1",
+  "text_file": "markdown_header_eolfill.txt",
+  "expected_file": "markdown_header_eolfill.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "basic",
+  "keywords": [
+   "true false null yes no on off",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "yaml_basic.txt",
+  "expected_file": "yaml_basic.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "text_blocks",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "yaml_text_blocks.txt",
+  "expected_file": "yaml_text_blocks.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "quotes_and_refs",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "yaml_quotes_and_refs.txt",
+  "expected_file": "yaml_quotes_and_refs.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "documents_and_errors",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "yaml_documents_and_errors.txt",
+  "expected_file": "yaml_documents_and_errors.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "yaml_folding.txt",
+  "expected_file": "yaml_folding.expected"
+ },
+ {
+  "lexer": "yaml",
+  "name": "folding_comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment.yaml=1",
+  "text_file": "yaml_folding_comments.txt",
+  "expected_file": "yaml_folding_comments.expected"
  }
 ]

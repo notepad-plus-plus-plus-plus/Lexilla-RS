@@ -148,8 +148,11 @@ pub struct LexerModule {
     pub language: i32,
     /// Lexer name as used by `CreateLexer` (lower case, as in upstream).
     pub language_name: &'static str,
-    /// Word list descriptions, one per keyword list slot.
-    pub word_list_descriptions: &'static [&'static str],
+    /// Word list descriptions, one per keyword list slot. `None` mirrors the
+    /// upstream `nullptr` array (no word lists at all, `GetNumWordLists`
+    /// returns -1) while `Some(&[])` mirrors an empty descriptor array
+    /// (zero word lists).
+    pub word_list_descriptions: Option<&'static [&'static str]>,
     /// Style metadata when the lexer defines it.
     pub lex_classes: &'static [LexicalClass],
     /// Factory creating a new lexer instance (`fnFactory`).
@@ -163,14 +166,13 @@ impl LexerModule {
         (self.factory)()
     }
 
-    /// Number of word lists, or -1 when no descriptions exist
+    /// Number of word lists, or -1 when the module declares none at all
     /// (`GetNumWordLists`).
     #[must_use]
     pub fn num_word_lists(&self) -> i32 {
-        if self.word_list_descriptions.is_empty() {
-            -1
-        } else {
-            self.word_list_descriptions.len() as i32
+        match self.word_list_descriptions {
+            None => -1,
+            Some(descriptions) => descriptions.len() as i32,
         }
     }
 
@@ -178,7 +180,7 @@ impl LexerModule {
     #[must_use]
     pub fn word_list_description(&self, index: usize) -> &'static str {
         self.word_list_descriptions
-            .get(index)
+            .and_then(|descriptions| descriptions.get(index))
             .copied()
             .unwrap_or("")
     }
