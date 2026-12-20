@@ -7,6 +7,7 @@ pub mod cmake;
 pub mod cpp;
 pub mod css;
 pub mod diff;
+pub mod forth;
 pub mod html;
 pub mod json;
 pub mod lua;

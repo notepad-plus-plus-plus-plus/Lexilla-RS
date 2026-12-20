@@ -1385,3 +1385,35 @@ pub const SCE_MATLAB_DOUBLEQUOTESTRING: i32 = 8;
 pub const SCLEX_MATLAB: i32 = 32;
 /// `SCLEX_OCTAVE` — Octave.
 pub const SCLEX_OCTAVE: i32 = 54;
+
+// ---------------------------------------------------------------------------
+// forth lexer styles (`SCE_FORTH_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_FORTH_DEFAULT: i32 = 0;
+/// Line comment.
+pub const SCE_FORTH_COMMENT: i32 = 1;
+/// Multiline comment.
+pub const SCE_FORTH_COMMENT_ML: i32 = 2;
+/// Identifier.
+pub const SCE_FORTH_IDENTIFIER: i32 = 3;
+/// Control keyword.
+pub const SCE_FORTH_CONTROL: i32 = 4;
+/// Keyword.
+pub const SCE_FORTH_KEYWORD: i32 = 5;
+/// Definition word.
+pub const SCE_FORTH_DEFWORD: i32 = 6;
+/// Preword with one argument.
+pub const SCE_FORTH_PREWORD1: i32 = 7;
+/// Preword with two arguments.
+pub const SCE_FORTH_PREWORD2: i32 = 8;
+/// Number.
+pub const SCE_FORTH_NUMBER: i32 = 9;
+/// String.
+pub const SCE_FORTH_STRING: i32 = 10;
+/// Locale block.
+pub const SCE_FORTH_LOCALE: i32 = 11;
+
+/// `SCLEX_FORTH` — Forth.
+pub const SCLEX_FORTH: i32 = 52;

@@ -49,6 +49,15 @@ MATLAB_KW = ("break case catch classdef continue else elseif end for function gl
              "otherwise parfor persistent return switch try while")
 OCTAVE_KW = MATLAB_KW
 
+# Forth host keywords (bundled Notepad++ langs.model.xml "forth" language,
+# trimmed to a representative subset per slot).
+FORTH_CONTROL = "AGAIN BEGIN CASE DO ELSE ENDCASE ENDOF IF LOOP OF REPEAT THEN UNTIL WHILE [IF] [ELSE] [THEN] ?DO"
+FORTH_KEYWORD = "DUP DROP ROT SWAP OVER @ ! 2DUP 2DROP 2SWAP NIP >R R> 2R@ 2R> 0= 0< SPACES KEY THROW CATCH ABORT */ 2* /MOD CELL+ CELLS MOVE HEX DECIMAL HOLD SIGN . U. IMMEDIATE EXIT RECURSE UNLOOP LEAVE ALLOT HERE MIN MAX TRUE FALSE AND OR SPACE CR EMIT TYPE DEPTH"
+FORTH_DEFWORD = "VARIABLE CREATE : VALUE CONSTANT POINTER VOCABULARY"
+FORTH_PREWORD1 = "CHAR [CHAR] POSTPONE TO ASCII"
+FORTH_PREWORD2 = "REQUIRE"
+FORTH_STRING = 'S\" ABORT\" Z\" .\" C\"'
+
 # VHDL host keywords (bundled Notepad++ langs.model.xml "vhdl" language).
 VHDL_KW1 = (
 "access after alias all architecture array assert attribute begin "
@@ -2640,6 +2649,25 @@ FIXTURES = [
      b"if x\n"
      b"  disp(y);\n"
      b"endif\n"),
+
+    ("forth", "basic",
+     [FORTH_CONTROL, FORTH_KEYWORD, FORTH_DEFWORD, FORTH_PREWORD1, FORTH_PREWORD2, FORTH_STRING, "-"], "-",
+     b"\\ line comment\n"
+     b"( multiline comment\n"
+     b"  continues ) 2DUP 2DROP\n"
+     b": GCD ( n n -- n )\n"
+     b"  BEGIN OVER MOD DUP 0=\n"
+     b"  IF DROP SWAP DROP\n"
+     b"  ELSE SWAP ROT THEN ;\n"
+     b"VARIABLE counter\n"
+     b"10 counter !\n"
+     b".( hello ) CR\n"
+     b"S\" text\" TYPE\n"
+     b"$1F %1010 3.14 -5 .\n"
+     b"CHAR A POSTPONE DUP\n"
+     b"{ locale words }\n"
+     b"REQUIRE filename\n"
+     b":NONAME .\" ;\n"),
 
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",
