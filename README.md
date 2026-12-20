@@ -31,6 +31,9 @@ verified; the remaining upstream lexers are ported incrementally.
 | `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
 | `css` (`SCLEX_CSS`, incl. SCSS/LESS/HSS modes) | Implemented, differentially verified against the C++ reference |
 | `diff` (`SCLEX_DIFF`) | Implemented, differentially verified against the C++ reference |
+| `hypertext` (`SCLEX_HTML`) | Implemented, differentially verified against the C++ reference (tags, attributes, entities, comments, CDATA, SGML/DTD, embedded JS/VBScript/Python, PHP and ASP pre-processors, heredocs, Mako/Django, folding) |
+| `xml` (`SCLEX_XML`) | Implemented, differentially verified against the C++ reference (XML declaration, processing instructions, CDATA, DTD blocks, folding) |
+| `phpscript` (`SCLEX_PHPSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `json` (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
@@ -44,7 +47,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~80 languages: HTML/XML, Perl, Ruby, Fortran, ...) | Not yet ported |
+| Remaining upstream lexers (~78 languages: Perl, Ruby, Fortran, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

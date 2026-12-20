@@ -245,11 +245,12 @@ impl SubStyles {
         last
     }
 
-    /// Bind `identifiers` to `style` (`SetIdentifiers`).
-    pub fn set_identifiers(&mut self, style: i32, identifiers: &str) {
+    /// Bind `identifiers` to `style`, optionally lower-casing them
+    /// (`SetIdentifiers`).
+    pub fn set_identifiers(&mut self, style: i32, identifiers: &str, lower_case: bool) {
         let block = self.block_from_style(style);
         if block >= 0 {
-            self.classifiers[block as usize].set_identifiers(style, identifiers, false);
+            self.classifiers[block as usize].set_identifiers(style, identifiers, lower_case);
         }
     }
 
@@ -338,7 +339,7 @@ mod tests {
 
         assert_eq!(sub_styles.first_allocated(), STYLE_FIRST);
         assert_eq!(sub_styles.last_allocated(), STYLE_FIRST + 3 - 1);
-        sub_styles.set_identifiers(STYLE_FIRST, "int long size_t");
+        sub_styles.set_identifiers(STYLE_FIRST, "int long size_t", false);
         let wc = sub_styles.classifier(BASE);
         assert_eq!(wc.value_for("int"), STYLE_FIRST);
         assert!(wc.value_for("double") < 0);

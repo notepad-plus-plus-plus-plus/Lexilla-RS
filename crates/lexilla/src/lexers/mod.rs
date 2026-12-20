@@ -5,6 +5,7 @@ pub mod batch;
 pub mod cpp;
 pub mod css;
 pub mod diff;
+pub mod html;
 pub mod json;
 pub mod lua;
 pub mod makefile;

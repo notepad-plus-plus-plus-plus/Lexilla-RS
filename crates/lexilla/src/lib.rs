@@ -49,8 +49,8 @@ pub mod word_list;
 
 /// The catalogue of lexers implemented by this crate, in upstream
 /// registration order (`bash`, `batch`, `cpp`, `cppnocase`, `css`, `diff`,
-/// `json`, `lua`, `makefile`, `markdown`, `pascal`, `powershell`, `props`,
-/// `python`, `sql`, `toml`, `vb`, `vbscript`, `yaml`).
+/// `hypertext`, `json`, `lua`, `makefile`, `markdown`, `pascal`, `phpscript`,
+/// `powershell`, `props`, `python`, `sql`, `toml`, `vb`, `vbscript`, `xml`, `yaml`).
 ///
 /// As further lexers are ported they are added here so `LexerNameFromID`,
 /// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
@@ -65,11 +65,13 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::cpp::LM_CPP_NOCASE);
         catalogue.add(&lexers::css::LM_CSS);
         catalogue.add(&lexers::diff::LM_DIFF);
+        catalogue.add(&lexers::html::LM_HYPERTEXT);
         catalogue.add(&lexers::json::LM_JSON);
         catalogue.add(&lexers::lua::LM_LUA);
         catalogue.add(&lexers::makefile::LM_MAKE);
         catalogue.add(&lexers::markdown::LM_MARKDOWN);
         catalogue.add(&lexers::pascal::LM_PASCAL);
+        catalogue.add(&lexers::html::LM_PHPSCRIPT);
         catalogue.add(&lexers::powershell::LM_POWERSHELL);
         catalogue.add(&lexers::props::LM_PROPS);
         catalogue.add(&lexers::python::LM_PYTHON);
@@ -77,6 +79,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::toml::LM_TOML);
         catalogue.add(&lexers::vb::LM_VB);
         catalogue.add(&lexers::vb::LM_VBSCRIPT);
+        catalogue.add(&lexers::html::LM_XML);
         catalogue.add(&lexers::yaml::LM_YAML);
         catalogue
     })
@@ -111,26 +114,29 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 19);
+        assert_eq!(cat.count(), 22);
         assert_eq!(cat.name(0), "bash");
         assert_eq!(cat.name(1), "batch");
         assert_eq!(cat.name(2), "cpp");
         assert_eq!(cat.name(3), "cppnocase");
         assert_eq!(cat.name(4), "css");
         assert_eq!(cat.name(5), "diff");
-        assert_eq!(cat.name(6), "json");
-        assert_eq!(cat.name(7), "lua");
-        assert_eq!(cat.name(8), "makefile");
-        assert_eq!(cat.name(9), "markdown");
-        assert_eq!(cat.name(10), "pascal");
-        assert_eq!(cat.name(11), "powershell");
-        assert_eq!(cat.name(12), "props");
-        assert_eq!(cat.name(13), "python");
-        assert_eq!(cat.name(14), "sql");
-        assert_eq!(cat.name(15), "toml");
-        assert_eq!(cat.name(16), "vb");
-        assert_eq!(cat.name(17), "vbscript");
-        assert_eq!(cat.name(18), "yaml");
+        assert_eq!(cat.name(6), "hypertext");
+        assert_eq!(cat.name(7), "json");
+        assert_eq!(cat.name(8), "lua");
+        assert_eq!(cat.name(9), "makefile");
+        assert_eq!(cat.name(10), "markdown");
+        assert_eq!(cat.name(11), "pascal");
+        assert_eq!(cat.name(12), "phpscript");
+        assert_eq!(cat.name(13), "powershell");
+        assert_eq!(cat.name(14), "props");
+        assert_eq!(cat.name(15), "python");
+        assert_eq!(cat.name(16), "sql");
+        assert_eq!(cat.name(17), "toml");
+        assert_eq!(cat.name(18), "vb");
+        assert_eq!(cat.name(19), "vbscript");
+        assert_eq!(cat.name(20), "xml");
+        assert_eq!(cat.name(21), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

@@ -2259,5 +2259,449 @@
   "props": "fold=1",
   "text_file": "toml_folding_nested.txt",
   "expected_file": "toml_folding_nested.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "basic",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "-",
+  "text_file": "hypertext_basic.txt",
+  "expected_file": "hypertext_basic.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "no_keywords",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_no_keywords.txt",
+  "expected_file": "hypertext_no_keywords.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_comments.txt",
+  "expected_file": "hypertext_comments.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "entities",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_entities.txt",
+  "expected_file": "hypertext_entities.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "script_javascript",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "-",
+  "text_file": "hypertext_script_javascript.txt",
+  "expected_file": "hypertext_script_javascript.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "script_template_literal",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "-",
+  "text_file": "hypertext_script_template_literal.txt",
+  "expected_file": "hypertext_script_template_literal.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "script_vbscript",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "-",
+  "text_file": "hypertext_script_vbscript.txt",
+  "expected_file": "hypertext_script_vbscript.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "script_type_switch",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "-",
+  "text_file": "hypertext_script_type_switch.txt",
+  "expected_file": "hypertext_script_type_switch.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "php",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_php.txt",
+  "expected_file": "hypertext_php.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "php_heredoc",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_php_heredoc.txt",
+  "expected_file": "hypertext_php_heredoc.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "php_numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_php_numbers.txt",
+  "expected_file": "hypertext_php_numbers.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "asp",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_asp.txt",
+  "expected_file": "hypertext_asp.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "asp_python",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield",
+   "-"
+  ],
+  "props": "asp.default.language=3",
+  "text_file": "hypertext_asp_python.txt",
+  "expected_file": "hypertext_asp_python.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "sgml",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "doctype element entity attlist notation include ignore cdata ndata system public idref idrefs name names nmtoken nmtokens number numbers nutoken nutokens entity ententities"
+  ],
+  "props": "-",
+  "text_file": "hypertext_sgml.txt",
+  "expected_file": "hypertext_sgml.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "sgml_block",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "doctype element entity attlist notation include ignore cdata ndata system public idref idrefs name names nmtoken nmtokens number numbers nutoken nutokens entity ententities"
+  ],
+  "props": "-",
+  "text_file": "hypertext_sgml_block.txt",
+  "expected_file": "hypertext_sgml_block.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "cdata",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_cdata.txt",
+  "expected_file": "hypertext_cdata.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "custom_elements",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_custom_elements.txt",
+  "expected_file": "hypertext_custom_elements.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "tagend_and_other",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_tagend_and_other.txt",
+  "expected_file": "hypertext_tagend_and_other.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "case_sensitive_tags",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "html.tags.case.sensitive=1",
+  "text_file": "hypertext_case_sensitive_tags.txt",
+  "expected_file": "hypertext_case_sensitive_tags.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "mako",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "lexer.html.mako=1",
+  "text_file": "hypertext_mako.txt",
+  "expected_file": "hypertext_mako.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "django",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "lexer.html.django=1",
+  "text_file": "hypertext_django.txt",
+  "expected_file": "hypertext_django.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "xml_instruction_html",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "hypertext_xml_instruction_html.txt",
+  "expected_file": "hypertext_xml_instruction_html.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "folding",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with",
+   "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+  ],
+  "props": "fold=1;fold.html=1",
+  "text_file": "hypertext_folding.txt",
+  "expected_file": "hypertext_folding.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "folding_compact",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.html=1;fold.compact=1",
+  "text_file": "hypertext_folding_compact.txt",
+  "expected_file": "hypertext_folding_compact.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "folding_script",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.html=1;fold.hypertext.comment=1",
+  "text_file": "hypertext_folding_script.txt",
+  "expected_file": "hypertext_folding_script.expected"
+ },
+ {
+  "lexer": "hypertext",
+  "name": "folding_heredoc",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "fold=1;fold.html=1;fold.hypertext.heredoc=1",
+  "text_file": "hypertext_folding_heredoc.txt",
+  "expected_file": "hypertext_folding_heredoc.expected"
+ },
+ {
+  "lexer": "xml",
+  "name": "basic",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "xml_basic.txt",
+  "expected_file": "xml_basic.expected"
+ },
+ {
+  "lexer": "xml",
+  "name": "processing_instruction",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "xml_processing_instruction.txt",
+  "expected_file": "xml_processing_instruction.expected"
+ },
+ {
+  "lexer": "xml",
+  "name": "cdata",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "xml_cdata.txt",
+  "expected_file": "xml_cdata.expected"
+ },
+ {
+  "lexer": "xml",
+  "name": "sgml_dtd",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "doctype element entity attlist notation include ignore cdata ndata system public idref idrefs name names nmtoken nmtokens number numbers nutoken nutokens entity ententities"
+  ],
+  "props": "-",
+  "text_file": "xml_sgml_dtd.txt",
+  "expected_file": "xml_sgml_dtd.expected"
+ },
+ {
+  "lexer": "xml",
+  "name": "folding",
+  "keywords": [
+   "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.html=1",
+  "text_file": "xml_folding.txt",
+  "expected_file": "xml_folding.expected"
+ },
+ {
+  "lexer": "phpscript",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "phpscript_basic.txt",
+  "expected_file": "phpscript_basic.expected"
+ },
+ {
+  "lexer": "phpscript",
+  "name": "continue_default",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "phpscript_continue_default.txt",
+  "expected_file": "phpscript_continue_default.expected"
  }
 ]

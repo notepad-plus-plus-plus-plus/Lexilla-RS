@@ -767,3 +767,242 @@ pub const SCE_TOML_ESCAPECHAR: i32 = 13;
 pub const SCE_TOML_DATETIME: i32 = 14;
 /// Unterminated single-line string.
 pub const SCE_TOML_STRINGEOL: i32 = 15;
+
+// ---------------------------------------------------------------------------
+// hypertext (HTML/XML/PHP) lexer styles (`SCE_H_*`, `SCE_HJ_*`, `SCE_HJA_*`,
+// `SCE_HB_*`, `SCE_HBA_*`, `SCE_HP_*`, `SCE_HPA_*`, `SCE_HPHP_*`)
+// ---------------------------------------------------------------------------
+
+/// Text.
+pub const SCE_H_DEFAULT: i32 = 0;
+/// Tags.
+pub const SCE_H_TAG: i32 = 1;
+/// Unknown Tags.
+pub const SCE_H_TAGUNKNOWN: i32 = 2;
+/// Attributes.
+pub const SCE_H_ATTRIBUTE: i32 = 3;
+/// Unknown Attributes.
+pub const SCE_H_ATTRIBUTEUNKNOWN: i32 = 4;
+/// Numbers.
+pub const SCE_H_NUMBER: i32 = 5;
+/// Double quoted strings.
+pub const SCE_H_DOUBLESTRING: i32 = 6;
+/// Single quoted strings.
+pub const SCE_H_SINGLESTRING: i32 = 7;
+/// Other inside tag, including space and '='.
+pub const SCE_H_OTHER: i32 = 8;
+/// Comment.
+pub const SCE_H_COMMENT: i32 = 9;
+/// Entities.
+pub const SCE_H_ENTITY: i32 = 10;
+/// XML style tag ends '/>'.
+pub const SCE_H_TAGEND: i32 = 11;
+/// XML identifier start '<?'.
+pub const SCE_H_XMLSTART: i32 = 12;
+/// XML identifier end '?>'.
+pub const SCE_H_XMLEND: i32 = 13;
+/// Internal state which should never be visible.
+pub const SCE_H_SCRIPT: i32 = 14;
+/// ASP `<% ... %>`.
+pub const SCE_H_ASP: i32 = 15;
+/// ASP `<%@ ... %>`.
+pub const SCE_H_ASPAT: i32 = 16;
+/// CDATA.
+pub const SCE_H_CDATA: i32 = 17;
+/// PHP.
+pub const SCE_H_QUESTION: i32 = 18;
+/// Unquoted values.
+pub const SCE_H_VALUE: i32 = 19;
+/// ASP.NET, JSP Comment `<%-- ... --%>`.
+pub const SCE_H_XCCOMMENT: i32 = 20;
+/// SGML tags `<! ... >`.
+pub const SCE_H_SGML_DEFAULT: i32 = 21;
+/// SGML command.
+pub const SCE_H_SGML_COMMAND: i32 = 22;
+/// SGML 1st param.
+pub const SCE_H_SGML_1ST_PARAM: i32 = 23;
+/// SGML double string.
+pub const SCE_H_SGML_DOUBLESTRING: i32 = 24;
+/// SGML single string.
+pub const SCE_H_SGML_SIMPLESTRING: i32 = 25;
+/// SGML error.
+pub const SCE_H_SGML_ERROR: i32 = 26;
+/// SGML special (#XXXX type).
+pub const SCE_H_SGML_SPECIAL: i32 = 27;
+/// SGML entity.
+pub const SCE_H_SGML_ENTITY: i32 = 28;
+/// SGML comment.
+pub const SCE_H_SGML_COMMENT: i32 = 29;
+/// SGML first parameter - lexer internal. It is an error if any text is in this style.
+pub const SCE_H_SGML_1ST_PARAM_COMMENT: i32 = 30;
+/// SGML block.
+pub const SCE_H_SGML_BLOCK_DEFAULT: i32 = 31;
+/// JS Start - allows eol filled background to not start on same line as SCRIPT tag.
+pub const SCE_HJ_START: i32 = 40;
+/// JS Default.
+pub const SCE_HJ_DEFAULT: i32 = 41;
+/// JS Comment.
+pub const SCE_HJ_COMMENT: i32 = 42;
+/// JS Line Comment.
+pub const SCE_HJ_COMMENTLINE: i32 = 43;
+/// JS Doc comment.
+pub const SCE_HJ_COMMENTDOC: i32 = 44;
+/// JS Number.
+pub const SCE_HJ_NUMBER: i32 = 45;
+/// JS Word.
+pub const SCE_HJ_WORD: i32 = 46;
+/// JS Keyword.
+pub const SCE_HJ_KEYWORD: i32 = 47;
+/// JS Double quoted string.
+pub const SCE_HJ_DOUBLESTRING: i32 = 48;
+/// JS Single quoted string.
+pub const SCE_HJ_SINGLESTRING: i32 = 49;
+/// JS Symbols.
+pub const SCE_HJ_SYMBOLS: i32 = 50;
+/// JavaScript EOL.
+pub const SCE_HJ_STRINGEOL: i32 = 51;
+/// JavaScript RegEx.
+pub const SCE_HJ_REGEX: i32 = 52;
+/// JS Template Literal.
+pub const SCE_HJ_TEMPLATELITERAL: i32 = 53;
+/// JS Start (ASP).
+pub const SCE_HJA_START: i32 = 55;
+/// JS Default (ASP).
+pub const SCE_HJA_DEFAULT: i32 = 56;
+/// JS Comment (ASP).
+pub const SCE_HJA_COMMENT: i32 = 57;
+/// JS Line Comment (ASP).
+pub const SCE_HJA_COMMENTLINE: i32 = 58;
+/// JS Doc comment (ASP).
+pub const SCE_HJA_COMMENTDOC: i32 = 59;
+/// JS Number (ASP).
+pub const SCE_HJA_NUMBER: i32 = 60;
+/// JS Word (ASP).
+pub const SCE_HJA_WORD: i32 = 61;
+/// JS Keyword (ASP).
+pub const SCE_HJA_KEYWORD: i32 = 62;
+/// JS Double quoted string (ASP).
+pub const SCE_HJA_DOUBLESTRING: i32 = 63;
+/// JS Single quoted string (ASP).
+pub const SCE_HJA_SINGLESTRING: i32 = 64;
+/// JS Symbols (ASP).
+pub const SCE_HJA_SYMBOLS: i32 = 65;
+/// JavaScript EOL (ASP).
+pub const SCE_HJA_STRINGEOL: i32 = 66;
+/// JavaScript RegEx (ASP).
+pub const SCE_HJA_REGEX: i32 = 67;
+/// JS Template Literal (ASP).
+pub const SCE_HJA_TEMPLATELITERAL: i32 = 68;
+/// Start (VB).
+pub const SCE_HB_START: i32 = 70;
+/// Default (VB).
+pub const SCE_HB_DEFAULT: i32 = 71;
+/// Comment (VB).
+pub const SCE_HB_COMMENTLINE: i32 = 72;
+/// Number (VB).
+pub const SCE_HB_NUMBER: i32 = 73;
+/// KeyWord (VB).
+pub const SCE_HB_WORD: i32 = 74;
+/// String (VB).
+pub const SCE_HB_STRING: i32 = 75;
+/// Identifier (VB).
+pub const SCE_HB_IDENTIFIER: i32 = 76;
+/// Unterminated string (VB).
+pub const SCE_HB_STRINGEOL: i32 = 77;
+/// Start (ASP VB).
+pub const SCE_HBA_START: i32 = 80;
+/// Default (ASP VB).
+pub const SCE_HBA_DEFAULT: i32 = 81;
+/// Comment (ASP VB).
+pub const SCE_HBA_COMMENTLINE: i32 = 82;
+/// Number (ASP VB).
+pub const SCE_HBA_NUMBER: i32 = 83;
+/// KeyWord (ASP VB).
+pub const SCE_HBA_WORD: i32 = 84;
+/// String (ASP VB).
+pub const SCE_HBA_STRING: i32 = 85;
+/// Identifier (ASP VB).
+pub const SCE_HBA_IDENTIFIER: i32 = 86;
+/// Unterminated string (ASP VB).
+pub const SCE_HBA_STRINGEOL: i32 = 87;
+/// Embedded Python start.
+pub const SCE_HP_START: i32 = 90;
+/// Embedded Python default.
+pub const SCE_HP_DEFAULT: i32 = 91;
+/// Comment (embedded Python).
+pub const SCE_HP_COMMENTLINE: i32 = 92;
+/// Number (embedded Python).
+pub const SCE_HP_NUMBER: i32 = 93;
+/// String (embedded Python).
+pub const SCE_HP_STRING: i32 = 94;
+/// Single quoted string (embedded Python).
+pub const SCE_HP_CHARACTER: i32 = 95;
+/// Keyword (embedded Python).
+pub const SCE_HP_WORD: i32 = 96;
+/// Triple quotes (embedded Python).
+pub const SCE_HP_TRIPLE: i32 = 97;
+/// Triple double quotes (embedded Python).
+pub const SCE_HP_TRIPLEDOUBLE: i32 = 98;
+/// Class name definition (embedded Python).
+pub const SCE_HP_CLASSNAME: i32 = 99;
+/// Function or method name definition (embedded Python).
+pub const SCE_HP_DEFNAME: i32 = 100;
+/// Operators (embedded Python).
+pub const SCE_HP_OPERATOR: i32 = 101;
+/// Identifiers (embedded Python).
+pub const SCE_HP_IDENTIFIER: i32 = 102;
+/// PHP complex variable.
+pub const SCE_HPHP_COMPLEX_VARIABLE: i32 = 104;
+/// ASP Python start.
+pub const SCE_HPA_START: i32 = 105;
+/// ASP Python default.
+pub const SCE_HPA_DEFAULT: i32 = 106;
+/// Comment (ASP Python).
+pub const SCE_HPA_COMMENTLINE: i32 = 107;
+/// Number (ASP Python).
+pub const SCE_HPA_NUMBER: i32 = 108;
+/// String (ASP Python).
+pub const SCE_HPA_STRING: i32 = 109;
+/// Single quoted string (ASP Python).
+pub const SCE_HPA_CHARACTER: i32 = 110;
+/// Keyword (ASP Python).
+pub const SCE_HPA_WORD: i32 = 111;
+/// Triple quotes (ASP Python).
+pub const SCE_HPA_TRIPLE: i32 = 112;
+/// Triple double quotes (ASP Python).
+pub const SCE_HPA_TRIPLEDOUBLE: i32 = 113;
+/// Class name definition (ASP Python).
+pub const SCE_HPA_CLASSNAME: i32 = 114;
+/// Function or method name definition (ASP Python).
+pub const SCE_HPA_DEFNAME: i32 = 115;
+/// Operators (ASP Python).
+pub const SCE_HPA_OPERATOR: i32 = 116;
+/// Identifiers (ASP Python).
+pub const SCE_HPA_IDENTIFIER: i32 = 117;
+/// PHP default.
+pub const SCE_HPHP_DEFAULT: i32 = 118;
+/// PHP double quoted String.
+pub const SCE_HPHP_HSTRING: i32 = 119;
+/// PHP single quoted string.
+pub const SCE_HPHP_SIMPLESTRING: i32 = 120;
+/// PHP keyword.
+pub const SCE_HPHP_WORD: i32 = 121;
+/// PHP number.
+pub const SCE_HPHP_NUMBER: i32 = 122;
+/// PHP variable.
+pub const SCE_HPHP_VARIABLE: i32 = 123;
+/// PHP comment.
+pub const SCE_HPHP_COMMENT: i32 = 124;
+/// PHP one line comment.
+pub const SCE_HPHP_COMMENTLINE: i32 = 125;
+/// PHP variable in double quoted string.
+pub const SCE_HPHP_HSTRING_VARIABLE: i32 = 126;
+/// PHP operator.
+pub const SCE_HPHP_OPERATOR: i32 = 127;
+
+/// `SCLEX_HTML` — HTML.
+pub const SCLEX_HTML: i32 = 4;
+/// `SCLEX_XML` — XML.
+pub const SCLEX_XML: i32 = 5;
+/// `SCLEX_PHPSCRIPT` — plain PHP file.
+pub const SCLEX_PHPSCRIPT: i32 = 69;

@@ -1554,7 +1554,7 @@ impl Lexer5 for LexerPython {
     }
 
     fn set_identifiers(&mut self, style: i32, identifiers: &str) {
-        self.sub_styles.set_identifiers(style, identifiers);
+        self.sub_styles.set_identifiers(style, identifiers, false);
     }
 
     fn distance_to_secondary_styles(&mut self) -> i32 {

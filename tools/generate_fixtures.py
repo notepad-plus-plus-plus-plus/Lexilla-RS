@@ -15,6 +15,15 @@ import subprocess
 import sys
 import tempfile
 
+
+
+HTML_KW = "a abbr acronym address applet area b base basefont bdo big blockquote body br button caption center cite code col colgroup dd del dfn dir div dl dt em fieldset font form frame frameset h1 h2 h3 h4 h5 h6 head hr html i iframe img input ins kbd label legend li link map menu meta noframes noscript object ol optgroup option p param pre q s samp script select small span strike strong style sub sup table tbody td textarea tfoot th thead title tr tt u ul var xml"
+JS_KW = "abstract boolean break byte case catch char class const continue debugger default delete do double else enum export extends false final finally float for function goto if implements import in instanceof int interface long native new null private protected public return short static super switch synchronized this throw throws transient true try typeof var void volatile while with"
+VB_KW = "and as boolean byref byte byval call case class const dim do double each else elseif empty end error execute exit explicit false for function get global goto if impl in integer is let loop me mod new next not nothing null object on option optional or private property public randomize redim rem resume select set share single static step stop string sub this to true type until variant wend while with"
+PY_KW = "and assert break class continue def del elif else except exec finally for from global if import in is lambda not or pass print raise return try while yield"
+PHP_KW = "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor"
+SGML_KW = "doctype element entity attlist notation include ignore cdata ndata system public idref idrefs name names nmtoken nmtokens number numbers nutoken nutokens entity ententities"
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -1228,7 +1237,285 @@ FIXTURES = [
      b"z = 3\n"
      b"[a]\n"
      b"w = 4\n"),
+
+    ("hypertext", "basic",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "-",
+     b"<html>\n"
+     b"<body bgcolor=\"#ffffff\">\n"
+     b"<p class=intro>Hello <b>world</b> &amp; friends &#65;</p>\n"
+     b"<br/>\n"
+     b"</body>\n"
+     b"</html>\n"),
+    ("hypertext", "no_keywords",
+     ["-", "-", "-", "-"], "-",
+     b"<html>\n"
+     b"<body custom=3 x=1>\n"
+     b"<div id=main>text</div>\n"
+     b"</body>\n"
+     b"</html>\n"),
+    ("hypertext", "comments",
+     ["-", "-", "-", "-"], "-",
+     b"<html>\n"
+     b"<!-- a normal comment -->\n"
+     b"<!-- unterminated comment\n"
+     b"<!---> abrupt empty\n"
+     b"<!--> empty\n"
+     b"<!-- --!> incorrectly closed\n"
+     b"</html>\n"),
+    ("hypertext", "entities",
+     ["-", "-", "-", "-"], "-",
+     b"<p>&amp; &lt; &gt; &#x41; &name</p>\n"
+     b"<p>&bad&thing; &amp</p>\n"
+     b"<p>plain & text</p>\n"),
+    ("hypertext", "script_javascript",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "-",
+     b"<html><head>\n"
+     b"<script type=\"text/javascript\">\n"
+     b"function hello(name) {\n"
+     b"  // a comment\n"
+     b"  var greeting = \"hello \" + name;\n"
+     b"  /* block\n"
+     b"     comment */\n"
+     b"  if (x == 42 && y != 3) { return /ab+c/i; }\n"
+     b"  var re = /a[/]b/g;\n"
+     b"}\n"
+     b"</script>\n"
+     b"</head></html>\n"),
+    ("hypertext", "script_template_literal",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "-",
+     b"<script>\n"
+     b"let s = `count ${value + 1} times ${a{b}c} end`;\n"
+     b"let t = `plain`;\n"
+     b"let u = `esc \\` and \\${x}`;\n"
+     b"</script>\n"),
+    ("hypertext", "script_vbscript",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "-",
+     b"<script language=\"VBScript\">\n"
+     b"Sub Hello()\n"
+     b"  rem a comment\n"
+     b"  Dim msg\n"
+     b"  msg = \"hi\"\n"
+     b"End Sub\n"
+     b"</script>\n"),
+    ("hypertext", "script_type_switch",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "-",
+     b"<script type=\"text/vbscript\">q = \"vb string\"</script>\n"
+     b"<script type=\"application/x-python\">s = 'py'</script>\n"
+     b"<script src=\"x.js\" />\n"
+     b"<script>alert(1)</script>\n"),
+    ("hypertext", "php",
+     ["-", "-", "-", PHP_KW, "-"], "-",
+     b"<html>\n"
+     b"<?php\n"
+     b"function add($a, $b = 3) {\n"
+     b"  // comment\n"
+     b"  # hash comment\n"
+     b"  $x = $a + $b;\n"
+     b"  echo \"value: $x and {$arr['k']}\";\n"
+     b"  return $x;\n"
+     b"}\n"
+     b"?>\n"
+     b"<p><?= htmlspecialchars($title) ?></p>\n"
+     b"</html>\n"),
+    ("hypertext", "php_heredoc",
+     ["-", "-", "-", PHP_KW, "-"], "-",
+     b"<?php\n"
+     b"$s = <<<EOT\n"
+     b"line one $var\n"
+     b"line two\n"
+     b"EOT;\n"
+     b"$t = <<<'RAW'\n"
+     b"literal $no\n"
+     b"RAW;\n"
+     b"?>\n"),
+    ("hypertext", "php_numbers",
+     ["-", "-", "-", PHP_KW, "-"], "-",
+     b"<?php\n"
+     b"$a = 42; $b = 0x1F; $c = 0b1010; $d = 0o17;\n"
+     b"$e = 1.5e-3; $f = 1_000_000; $g = 010;\n"
+     b"$h = 1.; $i = .5; $j = 1e+3; $k = 0xzz;\n"
+     b"?>\n"),
+    ("hypertext", "asp",
+     ["-", "-", "-", "-", "-"], "-",
+     b"<html>\n"
+     b"<%\n"
+     b"Dim x\n"
+     b"x = 1\n"
+     b"%>\n"
+     b"<p><%= name %></p>\n"
+     b"<%-- a server side comment --%>\n"
+     b"<%@ Language=VBScript %>\n"
+     b"</html>\n"),
+    ("hypertext", "asp_python",
+     ["-", "-", "-", PY_KW, "-"], "asp.default.language=3",
+     b"<%\n"
+     b"def f(x):\n"
+     b"    return x + 1\n"
+     b"print(f(2))\n"
+     b"%>\n"),
+    ("hypertext", "sgml",
+     ["-", "-", "-", "-", SGML_KW], "-",
+     b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0//EN\" \"x.dtd\">\n"
+     b"<!ELEMENT p - O (#PCDATA) >\n"
+     b"<!ENTITY % special \"cd\">\n"
+     b"<!ENTITY #x41 bad>\n"
+     b"<!ATTLIST table\n"
+     b"  -- a comment inside\n"
+     b"  width NUMBER -- another --\n"
+     b">\n"
+     b"<!BADWORD bad>\n"),
+    ("hypertext", "sgml_block",
+     ["-", "-", "-", "-", SGML_KW], "-",
+     b"<!DOCTYPE doc [\n"
+     b"<!ELEMENT doc (p+)>\n"
+     b"<!ELEMENT p (#PCDATA)>\n"
+     b"]>\n"
+     b"<doc><p>x</p></doc>\n"),
+    ("hypertext", "cdata",
+     ["-", "-", "-", "-", "-"], "-",
+     b"<xml>\n"
+     b"<![CDATA[\n"
+     b"if (a < b && c > d) { \"not markup\"; }\n"
+     b"]]>\n"
+     b"</xml>\n"),
+    ("hypertext", "custom_elements",
+     [HTML_KW, "-", "-", "-"], "-",
+     b"<my-element attr=1></my-element>\n"
+     b"<uppercase>nope</uppercase>\n"
+     b"<a-b-c>dashes</a-b-c>\n"
+     b"<x>x</x>\n"),
+    ("hypertext", "tagend_and_other",
+     [HTML_KW, "-", "-", "-"], "-",
+     b"<img src = 'a.png' width=100/>\n"
+     b"<input type=checkbox checked>\n"
+     b"<a href=\"/x?y=1&z=2\">link</a>\n"),
+    ("hypertext", "case_sensitive_tags",
+     [HTML_KW, "-", "-", "-"], "html.tags.case.sensitive=1",
+     b"<DIV class=x>Mixed</DIV>\n"
+     b"<div>lower</div>\n"
+     b"<Div>capital</Div>\n"),
+    ("hypertext", "mako",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "lexer.html.mako=1",
+     b"<html>\n"
+     b"<%page args=\"x\"/>\n"
+     b"% if x:\n"
+     b"<p>${x}</p>\n"
+     b"% endif\n"
+     b"<%block>\n"
+     b"  body\n"
+     b"</%block>\n"
+     b"</html>\n"),
+    ("hypertext", "django",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "lexer.html.django=1",
+     b"<html>\n"
+     b"{% if items %}\n"
+     b"<li>{{ item.name }}</li>\n"
+     b"{% else %}\n"
+     b"{# a comment #}\n"
+     b"{% endif %}\n"
+     b"</html>\n"),
+    ("hypertext", "xml_instruction_html",
+     ["-", "-", "-", "-", "-"], "-",
+     b"<?xml version=\"1.0\"?>\n"
+     b"<html><body>x</body></html>\n"
+     b"<?php echo 1; ?>\n"
+     b"<? bad ?>\n"),
+    ("hypertext", "folding",
+     [HTML_KW, JS_KW, VB_KW, PY_KW], "fold=1;fold.html=1",
+     b"<html>\n"
+     b"<head>\n"
+     b"<title>t</title>\n"
+     b"</head>\n"
+     b"<body>\n"
+     b"<div>\n"
+     b"<span>s</span>\n"
+     b"</div>\n"
+     b"<br/>\n"
+     b"<input type=text>\n"
+     b"</body>\n"
+     b"</html>\n"),
+    ("hypertext", "folding_compact",
+     [HTML_KW, "-", "-", "-"], "fold=1;fold.html=1;fold.compact=1",
+     b"<div>\n"
+     b"</div>\n"
+     b"\n"
+     b"<p>\n"
+     b"text\n"
+     b"</p>\n"),
+    ("hypertext", "folding_script",
+     [HTML_KW, JS_KW, "-", "-"], "fold=1;fold.html=1;fold.hypertext.comment=1",
+     b"<html><body>\n"
+     b"<script>\n"
+     b"function f() {\n"
+     b"  if (a) {\n"
+     b"    b();\n"
+     b"  }\n"
+     b"  /* a folded\n"
+     b"     comment */\n"
+     b"}\n"
+     b"</script>\n"
+     b"</body></html>\n"),
+    ("hypertext", "folding_heredoc",
+     ["-", "-", "-", PHP_KW, "-"], "fold=1;fold.html=1;fold.hypertext.heredoc=1",
+     b"<div>\n"
+     b"<?php\n"
+     b"$s = <<<EOT\n"
+     b"text\n"
+     b"more text\n"
+     b"EOT;\n"
+     b"?>\n"
+     b"</div>\n"),
+    ("xml", "basic",
+     [HTML_KW, "-", "-", "-"], "-",
+     b"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+     b"<root xmlns=\"urn:x\">\n"
+     b"  <child attr=\"1\">text</child>\n"
+     b"  <!-- comment -->\n"
+     b"  <empty/>\n"
+     b"</root>\n"),
+    ("xml", "processing_instruction",
+     ["-", "-", "-", "-", "-"], "-",
+     b"<?xml-stylesheet type=\"text/xsl\" href=\"s.xsl\"?>\n"
+     b"<doc>\n"
+     b"<?php echo 'x'; ?>\n"
+     b"<?whatever attr?>\n"
+     b"</doc>\n"),
+    ("xml", "cdata",
+     ["-", "-", "-", "-", "-"], "-",
+     b"<doc>\n"
+     b"<![CDATA[x < y & z]]>\n"
+     b"</doc>\n"),
+    ("xml", "sgml_dtd",
+     ["-", "-", "-", "-", SGML_KW], "-",
+     b"<!DOCTYPE root [\n"
+     b"<!ELEMENT root (a|b)*>\n"
+     b"]>\n"
+     b"<root/>\n"),
+    ("xml", "folding",
+     [HTML_KW, "-", "-", "-"], "fold=1;fold.html=1",
+     b"<root>\n"
+     b"<a>\n"
+     b"<b>x</b>\n"
+     b"</a>\n"
+     b"<c/>\n"
+     b"</root>\n"),
+    ("phpscript", "basic",
+     ["-", "-", "-", PHP_KW, "-"], "-",
+     b"<?php\n"
+     b"$x = 1;\n"
+     b"function f($a) {\n"
+     b"  return $a * 2;\n"
+     b"}\n"
+     b"echo f($x);\n"),
+    ("phpscript", "continue_default",
+     ["-", "-", "-", PHP_KW, "-"], "-",
+     b"$a = 3;\n"
+     b"$b = \"str\";\n"
+     b"if ($a) {\n"
+     b"  echo $b;\n"
+     b"}\n"),
 ]
+
 
 def main():
     if len(sys.argv) != 4:
