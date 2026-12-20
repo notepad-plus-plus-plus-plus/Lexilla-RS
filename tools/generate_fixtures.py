@@ -36,6 +36,24 @@ RUST_KW3 = "box extern internal override union"
 CMAKE_KW1 = "add_custom_target add_definitions add_executable add_library add_subdirectory aux_source_directory build_command cmake_minimum_required cmake_policy configure_file create_test_sourcelist define_property else elseif enable_language enable_testing endforeach endfunction endif endmacro endwhile exec_program execute_process export function file find_file find_library find_package find_path find_program fltk_wrap_ui get_cmake_property get_directory_property get_filename_component get_property get_source_file_property get_target_property get_test_property include include_directories include_external_mspython include_regular_expression install link_directories list load_cache load_command macro mark_as_advanced math message option output_required_files project qt_wrap_cpp qt_wrap_ui remove_definitions return separate_arguments set set_directory_properties set_property set_source_files_properties set_target_properties set_tests_properties site_name source_group string target_link_libraries try_compile try_run variable_watch while build_name exec foreach it endsw"
 CMAKE_KW2 = "CMAKE_CACHE_ARGS CMAKE_CURRENT_BINARY_DIR CMAKE_CURRENT_LIST_DIR CMAKE_CURRENT_SOURCE_DIR BOOL CACHE DIRECTORY FILES PATTERN EXCLUDE REGEX PROPERTIES VERSION SOVERSION RPATH DESTINATION COMPONENT FILES_MATCHING USE_SOURCE_PERMISSIONS OPTIONAL"
 
+# Host keyword configuration for JavaScript/TypeScript, mirrored verbatim from
+# the bundled Notepad++ reference (PowerEditor/src/langs.model.xml). Both
+# languages are served by the cpp lexer (SCLEX_CPP) exactly as upstream
+# Lexilla does: there is no dedicated JavaScript lexer module.
+JS_HOST_KW = ("abstract async await boolean break byte case catch char class const continue "
+              "debugger default delete do double else enum export extends final finally float "
+              "for function goto if implements import in instanceof int interface let long "
+              "native new null of package private protected public return short static super "
+              "switch synchronized this throw throws transient try typeof var void volatile "
+              "while with true false prototype yield")
+TS_HOST_KW = ("abstract package symbol get module require set as declare type null NaN "
+              "undefined from async await break case catch class const continue debugger "
+              "default delete do else enum export extends finally for function if implements "
+              "import in instanceof interface let new of private protected public return "
+              "static super switch synchronized this throw try typeof var while with true "
+              "false prototype yield")
+TS_HOST_TYPE = "number string boolean void any bigint"
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -121,6 +139,158 @@ FIXTURES = [
      b"int main() { INT x; RETURN 0; }\nint y = void_z;\n"),
     ("cpp", "no_case_keywords", ["int RETURN void", "-", "-", "-"], "-",
      b"int Foo() { RETURN 1; }\nRETURN 2;\n"),
+
+    # --- JavaScript and TypeScript (served by the cpp lexer, keyword sets
+    # from the bundled Notepad++ langs.model.xml host configuration) ---
+
+    ("cpp", "js_basic", [JS_HOST_KW, "-", "-", "-"], "-",
+     b"'use strict';\n"
+     b"const PI = Math.PI;\n"
+     b"let counter = 0;\n"
+     b"\n"
+     b"// compute a greeting\n"
+     b"function greet(name = 'world') {\n"
+     b"\tvar msg = 'Hello, ' + name + '!';\n"
+     b"\treturn msg;\n"
+     b"}\n"
+     b"\n"
+     b"const add = (a, b) => a + b;\n"
+     b"\n"
+     b"class Shape {\n"
+     b"\tconstructor(name) {\n"
+     b"\t\tthis.name = name;\n"
+     b"\t\tthis.$area = 0;\n"
+     b"\t}\n"
+     b"\tdescribe() {\n"
+     b"\t\treturn `Shape: ${this.name}`;\n"
+     b"\t}\n"
+     b"}\n"
+     b"\n"
+     b"let items = [1, 2, 3].map(function (n) { return n * 2; });\n"
+     b"if (counter === 0 && items.length > 0) {\n"
+     b"\tcounter += items[0];\n"
+     b"} else {\n"
+     b"\tcounter--;\n"
+     b"}\n"
+     b"switch (counter) {\n"
+     b"\tcase 0: break;\n"
+     b"\tdefault: counter = null;\n"
+     b"}\n"
+     b"try {\n"
+     b"\tthrow new Error('oops');\n"
+     b"} catch (e) {\n"
+     b"\tconsole.error(e.message);\n"
+     b"}\n"
+     b"export default greet;\n"),
+    ("cpp", "js_regex_literals", [JS_HOST_KW, "-", "-", "-"], "-",
+     b"let re1 = /ab+c/gi;\n"
+     b"let re2 = /^colou?r$/;\n"
+     b"let re3 = /a\\/b[0-9/x]*/;\n"
+     b"let re4 = /[\\d]+/;\n"
+     b"let flags = /x/gimsuy;\n"
+     b"let upper = /x/Gi;\n"
+     b"let split = 'a,b'.split(/,/);\n"
+     b"function find(s) { return /xyz/.test(s); }\n"
+     b"let quotient = 10 / 2 / 5;\n"
+     b"let afterIdent = quotient / 3;\n"
+     b"let afterParen = Math.round(3.7) / 2;\n"
+     b"let afterBracket = arr[1] / 4;\n"
+     b"let postInc = i++ / 2;\n"
+     b"let plusRe = x + /re/;\n"
+     b"let broken = / ;\n"
+     b"let keep = x / y;\n"),
+    ("cpp", "js_template_literals", [JS_HOST_KW, "-", "-", "-"],
+     "lexer.cpp.backquoted.strings=2;lexer.cpp.escape.sequence=1",
+     b"let name = 'world';\n"
+     b"let t1 = `plain`;\n"
+     b"let t2 = `hello ${name}!`;\n"
+     b"let t3 = `sum: ${a + b} nested: ${ {key: 'v'}.key }`;\n"
+     b"let t4 = `line1\n"
+     b"line2 ${`inner ${x}`} end`;\n"
+     b"let t5 = `escaped \\` and \\${not}`;\n"
+     b"function tag(strings, value) {\n"
+     b"\treturn strings[0] + value;\n"
+     b"}\n"
+     b"let t6 = tag`tagged ${42}`;\n"),
+    ("cpp", "js_continuation", [JS_HOST_KW, "-", "-", "-"],
+     "lexer.cpp.continuation.only.in.strings=1",
+     b"let s = 'one \\\n"
+     b"two';\n"
+     b"let code = x + \\\n"
+     b"y;\n"
+     b"let t = 'a\\n\tb';\n"),
+    ("cpp", "js_folding", [JS_HOST_KW, "-", "-", "-"],
+     "fold=1;fold.compact=1;fold.comment=1",
+     b"class Widget {\n"
+     b"\tconstructor(id) {\n"
+     b"\t\tthis.id = id;\n"
+     b"\t}\n"
+     b"\t// render method\n"
+     b"\trender() {\n"
+     b"\t\tif (this.id) {\n"
+     b"\t\t\tshow(this.id);\n"
+     b"\t\t}\n"
+     b"\t}\n"
+     b"}\n"
+     b"/* block comment\n"
+     b"   spanning lines */\n"
+     b"function standalone(a, b) {\n"
+     b"\treturn a ? b : a;\n"
+     b"}\n"
+     b"let arrow = (x) => {\n"
+     b"\treturn x * 2;\n"
+     b"};\n"),
+    ("cpp", "ts_basic", [TS_HOST_KW, TS_HOST_TYPE, "-", "-"], "-",
+     b"interface User {\n"
+     b"\treadonly id: number;\n"
+     b"\tname: string;\n"
+     b"\temail?: string;\n"
+     b"}\n"
+     b"\n"
+     b"type Result<T> = { ok: true; value: T } | { ok: false; error: string };\n"
+     b"\n"
+     b"enum Color { Red, Green, Blue = 2 }\n"
+     b"\n"
+     b"abstract class Animal<T extends object> {\n"
+     b"\tprotected name: string;\n"
+     b"\tconstructor(name: string) {\n"
+     b"\t\tthis.name = name;\n"
+     b"\t}\n"
+     b"\tabstract speak(): string;\n"
+     b"}\n"
+     b"\n"
+     b"class Dog extends Animal<Record<string, never>> {\n"
+     b"\tspeak(): string {\n"
+     b"\t\treturn `Woof`;\n"
+     b"\t}\n"
+     b"}\n"
+     b"\n"
+     b"function identity<T>(arg: T): T {\n"
+     b"\treturn arg;\n"
+     b"}\n"
+     b"\n"
+     b"let value: unknown = identity<string>('hi');\n"
+     b"let cast = value as string;\n"
+     b"const tuple: [number, string] = [1, 'one'];\n"
+     b"export default Dog;\n"),
+    ("cpp", "ts_folding", [TS_HOST_KW, TS_HOST_TYPE, "-", "-"],
+     "fold=1;fold.compact=1;fold.preprocessor=1",
+     b"interface Config {\n"
+     b"\tretries: number;\n"
+     b"\theaders: Record<string, string>;\n"
+     b"}\n"
+     b"\n"
+     b"function load(cfg: Config): void {\n"
+     b"\tif (cfg.retries > 0) {\n"
+     b"\t\tfor (let i = 0; i < cfg.retries; i++) {\n"
+     b"\t\t\tretry(i);\n"
+     b"\t\t}\n"
+     b"\t} else {\n"
+     b"\t\tfail();\n"
+     b"\t}\n"
+     b"}\n"
+     b"// TODO: cache results\n"
+     b"let done = false;\n"),
 
     ("python", "basic",
      ["def return class import from as if else elif while for in not and or None True False pass with try except finally raise yield lambda global is", "-", "-", "-"],

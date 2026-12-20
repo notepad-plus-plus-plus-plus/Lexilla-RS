@@ -29,7 +29,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `bash` (`SCLEX_BASH`) | Implemented, differentially verified against the C++ reference |
 | `batch` (`SCLEX_BATCH`) | Implemented, differentially verified against the C++ reference |
 | `cmake` (`SCLEX_CMAKE`) | Implemented, differentially verified against the C++ reference |
-| `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
+| `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`), also serving JavaScript and TypeScript as upstream does (no dedicated JavaScript module exists) | Implemented, differentially verified against the C++ reference (preprocessor, raw/triple/backquoted strings incl. `${}` template interpolation, regex-literal disambiguation, inactive blocks, sub-styles, folding; JavaScript and TypeScript host keyword sets from the reference `langs.model.xml` covered by dedicated fixtures) |
 | `css` (`SCLEX_CSS`, incl. SCSS/LESS/HSS modes) | Implemented, differentially verified against the C++ reference |
 | `diff` (`SCLEX_DIFF`) | Implemented, differentially verified against the C++ reference |
 | `hypertext` (`SCLEX_HTML`) | Implemented, differentially verified against the C++ reference (tags, attributes, entities, comments, CDATA, SGML/DTD, embedded JS/VBScript/Python, PHP and ASP pre-processors, heredocs, Mako/Django, folding) |
@@ -64,7 +64,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
-   reference checkout), lexes a battery of 158 documents with configured
+   reference checkout), lexes a battery of 247 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
    `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs

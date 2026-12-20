@@ -390,6 +390,97 @@
   "expected_file": "cpp_no_case_keywords.expected"
  },
  {
+  "lexer": "cpp",
+  "name": "js_basic",
+  "keywords": [
+   "abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_js_basic.txt",
+  "expected_file": "cpp_js_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "js_regex_literals",
+  "keywords": [
+   "abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_js_regex_literals.txt",
+  "expected_file": "cpp_js_regex_literals.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "js_template_literals",
+  "keywords": [
+   "abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.backquoted.strings=2;lexer.cpp.escape.sequence=1",
+  "text_file": "cpp_js_template_literals.txt",
+  "expected_file": "cpp_js_template_literals.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "js_continuation",
+  "keywords": [
+   "abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.continuation.only.in.strings=1",
+  "text_file": "cpp_js_continuation.txt",
+  "expected_file": "cpp_js_continuation.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "js_folding",
+  "keywords": [
+   "abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.comment=1",
+  "text_file": "cpp_js_folding.txt",
+  "expected_file": "cpp_js_folding.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "ts_basic",
+  "keywords": [
+   "abstract package symbol get module require set as declare type null NaN undefined from async await break case catch class const continue debugger default delete do else enum export extends finally for function if implements import in instanceof interface let new of private protected public return static super switch synchronized this throw try typeof var while with true false prototype yield",
+   "number string boolean void any bigint",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_ts_basic.txt",
+  "expected_file": "cpp_ts_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "ts_folding",
+  "keywords": [
+   "abstract package symbol get module require set as declare type null NaN undefined from async await break case catch class const continue debugger default delete do else enum export extends finally for function if implements import in instanceof interface let new of private protected public return static super switch synchronized this throw try typeof var while with true false prototype yield",
+   "number string boolean void any bigint",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.preprocessor=1",
+  "text_file": "cpp_ts_folding.txt",
+  "expected_file": "cpp_ts_folding.expected"
+ },
+ {
   "lexer": "python",
   "name": "basic",
   "keywords": [
