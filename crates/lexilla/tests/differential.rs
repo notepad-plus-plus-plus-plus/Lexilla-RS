@@ -155,4 +155,7 @@ fn fixture_constants_alignment() {
     assert_eq!(SCE_C_STRINGRAW, 20);
     assert_eq!(SCE_P_FSTRING, 16);
     assert_eq!(SCE_JSON_PROPERTYNAME, 4);
+    assert_eq!(SCLEX_TOML, 136);
+    assert_eq!(SCE_TOML_DATETIME, 14);
+    assert_eq!(SCE_TOML_STRINGEOL, 15);
 }

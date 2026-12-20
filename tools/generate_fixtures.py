@@ -1109,6 +1109,125 @@ FIXTURES = [
      b"If x > 0 Then\n"
      b"  MsgBox \"pos\"\n"
      b"End If\n"),
+
+    ("toml", "basic",
+     ["true false", "-", "-", "-"], "-",
+     b"# top comment\n"
+     b"title = \"TOML\"\n"
+     b"enabled = true\n"
+     b"count = 42\n"
+     b"pi = 3.14\n"
+     b"ratio = 1e6\n"
+     b"flag = false\n"
+     b"arr = [1, 2, 3]\n"),
+    ("toml", "tables",
+     ["-", "-", "-", "-"], "-",
+     b"[owner]\n"
+     b"name = \"Tom\"\n"
+     b"[owner.details]\n"
+     b"birth = 1979-05-27\n"
+     b"[a.b.c]\n"
+     b"deep = 1\n"
+     b"[[fruit]]\n"
+     b"name = \"apple\"\n"
+     b"[[fruit]]\n"
+     b"name = \"banana\"\n"),
+    ("toml", "dotted_keys",
+     ["-", "-", "-", "-"], "-",
+     b"name = \"Orange\"\n"
+     b"physical.color = \"orange\"\n"
+     b"physical.shape = \"round\"\n"
+     b"site.google.com = \"https://google.com\"\n"),
+    ("toml", "quoted_keys",
+     ["key with spaces", "-", "-", "-"], "-",
+     b"\"key with spaces\" = 1\n"
+     b"'literal key' = 2\n"
+     b"\"quoted\".bare = 3\n"
+     b"bare.\"quoted\" = 4\n"),
+    ("toml", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"a = \"basic\"\n"
+     b"b = \"esc \\t \\n \\u00e9 \\U0001F600 \\x41\"\n"
+     b"c = 'literal \\n no escape'\n"
+     b"d = \"\"\"multi\nline\nbasic\"\"\"\n"
+     b"e = '''multi\nline\nliteral'''\n"),
+    ("toml", "string_quote_end",
+     ["-", "-", "-", "-"], "-",
+     b"\"quoted key\" = \"value\"\n"
+     b"table = { inner = \"v\" }\n"),
+    ("toml", "numbers",
+     ["-", "-", "-", "-"], "-",
+     b"int1 = +99\n"
+     b"int2 = 42\n"
+     b"int3 = 0\n"
+     b"int4 = -17\n"
+     b"hex1 = 0xDEADBEEF\n"
+     b"oct1 = 0o755\n"
+     b"bin1 = 0b11010110\n"
+     b"flt1 = 1.0\n"
+     b"flt2 = 6.626e-34\n"
+     b"flt3 = 224_617.445_991_228\n"
+     b"sep = 1'000\n"),
+    ("toml", "datetimes",
+     ["-", "-", "-", "-"], "-",
+     b"odt1 = 1979-05-27T07:32:00Z\n"
+     b"odt2 = 1979-05-27T00:32:00-07:00\n"
+     b"odt3 = 1979-05-27T00:32:00.999999-07:00\n"
+     b"ldt1 = 1979-05-27T07:32:00\n"
+     b"ld1 = 1979-05-27\n"
+     b"lt1 = 07:32:00\n"
+     b"lt2 = 00:32:00.999999\n"),
+    ("toml", "inline_tables",
+     ["-", "-", "-", "-"], "-",
+     b"name = { first = \"Tom\", last = \"P\" }\n"
+     b"point = { x = 1, y = 2 }\n"
+     b"nested = { a = { b = { c = 3 } } }\n"),
+    ("toml", "keywords",
+     ["true false inf nan", "-", "-", "-"], "-",
+     b"t = true\n"
+     b"f = false\n"
+     b"i = inf\n"
+     b"n = nan\n"
+     b"notakey = 1\n"),
+    ("toml", "errors",
+     ["-", "-", "-", "-"], "-",
+     b"key = value\n"
+     b"*bad = line\n"
+     b"garbage line\n"
+     b"# still a comment\n"
+     b"ok = 2\n"),
+    ("toml", "stringeol",
+     ["-", "-", "-", "-"], "-",
+     b"a = \"unterminated\n"
+     b"b = 2\n"
+     b"c = 'also unterminated\n"
+     b"d = 3\n"),
+    ("toml", "comment_after_table",
+     ["-", "-", "-", "-"], "-",
+     b"[table]  # trailing comment\n"
+     b"a = 1  # on value\n"
+     b"   # indented comment\n"
+     b"b = 2\n"),
+    ("toml", "folding",
+     ["-", "-", "-", "-"], "fold=1",
+     b"# comment block\n"
+     b"# for owner\n"
+     b"[owner]\n"
+     b"name = \"Tom\"\n"
+     b"[owner.details]\n"
+     b"birth = 1979-05-27\n"
+     b"[other]\n"
+     b"x = 1\n"),
+    ("toml", "folding_nested",
+     ["-", "-", "-", "-"], "fold=1",
+     b"[a]\n"
+     b"x = 1\n"
+     b"[a.b]\n"
+     b"y = 2\n"
+     b"[a.b.c]\n"
+     b"z = 3\n"
+     b"[a]\n"
+     b"w = 4\n"),
 ]
 
 def main():
@@ -1155,6 +1274,7 @@ def main():
          os.path.join(lexilla_dir, "lexers", "LexPascal.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexPowerShell.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexVB.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexTOML.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

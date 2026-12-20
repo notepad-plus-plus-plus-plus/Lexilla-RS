@@ -15,5 +15,6 @@ pub mod props;
 pub mod python;
 pub(crate) mod shared;
 pub mod sql;
+pub mod toml;
 pub mod vb;
 pub mod yaml;

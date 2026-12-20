@@ -50,7 +50,7 @@ pub mod word_list;
 /// The catalogue of lexers implemented by this crate, in upstream
 /// registration order (`bash`, `batch`, `cpp`, `cppnocase`, `css`, `diff`,
 /// `json`, `lua`, `makefile`, `markdown`, `pascal`, `powershell`, `props`,
-/// `python`, `sql`, `vb`, `vbscript`, `yaml`).
+/// `python`, `sql`, `toml`, `vb`, `vbscript`, `yaml`).
 ///
 /// As further lexers are ported they are added here so `LexerNameFromID`,
 /// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
@@ -74,6 +74,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::props::LM_PROPS);
         catalogue.add(&lexers::python::LM_PYTHON);
         catalogue.add(&lexers::sql::LM_SQL);
+        catalogue.add(&lexers::toml::LM_TOML);
         catalogue.add(&lexers::vb::LM_VB);
         catalogue.add(&lexers::vb::LM_VBSCRIPT);
         catalogue.add(&lexers::yaml::LM_YAML);
@@ -110,7 +111,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 18);
+        assert_eq!(cat.count(), 19);
         assert_eq!(cat.name(0), "bash");
         assert_eq!(cat.name(1), "batch");
         assert_eq!(cat.name(2), "cpp");
@@ -126,9 +127,10 @@ mod tests {
         assert_eq!(cat.name(12), "props");
         assert_eq!(cat.name(13), "python");
         assert_eq!(cat.name(14), "sql");
-        assert_eq!(cat.name(15), "vb");
-        assert_eq!(cat.name(16), "vbscript");
-        assert_eq!(cat.name(17), "yaml");
+        assert_eq!(cat.name(15), "toml");
+        assert_eq!(cat.name(16), "vb");
+        assert_eq!(cat.name(17), "vbscript");
+        assert_eq!(cat.name(18), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),
@@ -179,6 +181,7 @@ mod tests {
         assert!(create_lexer("vb").is_some());
         assert!(create_lexer("vbscript").is_some());
         assert!(create_lexer("sql").is_some());
+        assert!(create_lexer("toml").is_some());
         assert!(create_lexer("nosuchlexer").is_none());
         assert_eq!(lexer_name_from_id(constants::SCLEX_PYTHON), Some("python"));
         assert_eq!(lexer_name_from_id(5555), None);

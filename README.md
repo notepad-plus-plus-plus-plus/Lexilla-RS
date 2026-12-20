@@ -39,6 +39,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `powershell` (`SCLEX_POWERSHELL`, incl. here-strings and doc comments) | Implemented, differentially verified against the C++ reference |
 | `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
 | `sql` (`SCLEX_SQL`, incl. PL/SQL folding and SQL*Plus) | Implemented, differentially verified against the C++ reference |
+| `toml` (`SCLEX_TOML`, incl. tables, dotted/quoted keys, date-times and folding) | Implemented, differentially verified against the C++ reference |
 | `python` (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |

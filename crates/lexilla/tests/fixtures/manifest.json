@@ -2064,5 +2064,200 @@
   "props": "-",
   "text_file": "vbscript_basic.txt",
   "expected_file": "vbscript_basic.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "basic",
+  "keywords": [
+   "true false",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_basic.txt",
+  "expected_file": "toml_basic.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "tables",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_tables.txt",
+  "expected_file": "toml_tables.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "dotted_keys",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_dotted_keys.txt",
+  "expected_file": "toml_dotted_keys.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "quoted_keys",
+  "keywords": [
+   "key with spaces",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_quoted_keys.txt",
+  "expected_file": "toml_quoted_keys.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_strings.txt",
+  "expected_file": "toml_strings.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "string_quote_end",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_string_quote_end.txt",
+  "expected_file": "toml_string_quote_end.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_numbers.txt",
+  "expected_file": "toml_numbers.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "datetimes",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_datetimes.txt",
+  "expected_file": "toml_datetimes.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "inline_tables",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_inline_tables.txt",
+  "expected_file": "toml_inline_tables.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "keywords",
+  "keywords": [
+   "true false inf nan",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_keywords.txt",
+  "expected_file": "toml_keywords.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "errors",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_errors.txt",
+  "expected_file": "toml_errors.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "stringeol",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_stringeol.txt",
+  "expected_file": "toml_stringeol.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "comment_after_table",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "toml_comment_after_table.txt",
+  "expected_file": "toml_comment_after_table.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "toml_folding.txt",
+  "expected_file": "toml_folding.expected"
+ },
+ {
+  "lexer": "toml",
+  "name": "folding_nested",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "toml_folding_nested.txt",
+  "expected_file": "toml_folding_nested.expected"
  }
 ]

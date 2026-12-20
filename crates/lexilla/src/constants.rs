@@ -729,3 +729,41 @@ pub const SCE_POWERSHELL_COMMENTDOCKEYWORD: i32 = 16;
 
 /// `SCLEX_POWERSHELL` — PowerShell.
 pub const SCLEX_POWERSHELL: i32 = 88;
+
+/// `SCLEX_TOML` — TOML configuration files.
+pub const SCLEX_TOML: i32 = 136;
+
+// toml lexer styles (`SCE_TOML_*`)
+
+/// Default.
+pub const SCE_TOML_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_TOML_COMMENT: i32 = 1;
+/// Bare identifier that is not a keyword or key (inside inline tables etc.).
+pub const SCE_TOML_IDENTIFIER: i32 = 2;
+/// Keyword from the keyword list.
+pub const SCE_TOML_KEYWORD: i32 = 3;
+/// Number.
+pub const SCE_TOML_NUMBER: i32 = 4;
+/// Table header `[table]` / array-of-tables `[[table]]`.
+pub const SCE_TOML_TABLE: i32 = 5;
+/// Key.
+pub const SCE_TOML_KEY: i32 = 6;
+/// Text that cannot be part of a valid `key = value` line.
+pub const SCE_TOML_ERROR: i32 = 7;
+/// Operator.
+pub const SCE_TOML_OPERATOR: i32 = 8;
+/// Literal (single-quoted) string.
+pub const SCE_TOML_STRING_SQ: i32 = 9;
+/// Basic (double-quoted) string.
+pub const SCE_TOML_STRING_DQ: i32 = 10;
+/// Multi-line literal string.
+pub const SCE_TOML_TRIPLE_STRING_SQ: i32 = 11;
+/// Multi-line basic string.
+pub const SCE_TOML_TRIPLE_STRING_DQ: i32 = 12;
+/// Escape sequence.
+pub const SCE_TOML_ESCAPECHAR: i32 = 13;
+/// Date/time value.
+pub const SCE_TOML_DATETIME: i32 = 14;
+/// Unterminated single-line string.
+pub const SCE_TOML_STRINGEOL: i32 = 15;
