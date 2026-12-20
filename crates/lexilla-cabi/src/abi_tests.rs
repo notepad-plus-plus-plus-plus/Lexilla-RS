@@ -376,7 +376,7 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 28);
+    assert_eq!(count, 30);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "ada");
@@ -396,29 +396,35 @@ fn catalogue_exports() {
     assert_eq!(cstr(buffer.as_ptr()), "makefile");
     unsafe { GetLexerName(12, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "markdown");
-    unsafe { GetLexerName(13, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(15, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "pascal");
-    unsafe { GetLexerName(14, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(16, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "perl");
+    unsafe { GetLexerName(17, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "phpscript");
     unsafe { GetLexerName(18, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "python");
+    assert_eq!(cstr(buffer.as_ptr()), "powershell");
     unsafe { GetLexerName(19, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "ruby");
+    assert_eq!(cstr(buffer.as_ptr()), "props");
     unsafe { GetLexerName(20, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "rust");
+    assert_eq!(cstr(buffer.as_ptr()), "python");
     unsafe { GetLexerName(21, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "sql");
+    assert_eq!(cstr(buffer.as_ptr()), "ruby");
     unsafe { GetLexerName(22, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "toml");
+    assert_eq!(cstr(buffer.as_ptr()), "rust");
     unsafe { GetLexerName(23, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vb");
+    assert_eq!(cstr(buffer.as_ptr()), "sql");
     unsafe { GetLexerName(24, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
+    assert_eq!(cstr(buffer.as_ptr()), "toml");
     unsafe { GetLexerName(25, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
+    assert_eq!(cstr(buffer.as_ptr()), "vb");
     unsafe { GetLexerName(26, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
     unsafe { GetLexerName(27, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
+    unsafe { GetLexerName(28, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    unsafe { GetLexerName(29, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };

@@ -44,6 +44,11 @@ ADA_KW = ("abort abs abstract accept access aliased all and array at begin body 
           "return reverse select separate some subtype synchronized tagged task terminate then "
           "type until use when while with xor")
 
+# Matlab/Octave host keywords (bundled Notepad++ langs.model.xml).
+MATLAB_KW = ("break case catch classdef continue else elseif end for function global if "
+             "otherwise parfor persistent return switch try while")
+OCTAVE_KW = MATLAB_KW
+
 # VHDL host keywords (bundled Notepad++ langs.model.xml "vhdl" language).
 VHDL_KW1 = (
 "access after alias all architecture array assert attribute begin "
@@ -2558,6 +2563,83 @@ FIXTURES = [
      b"  -- comment block\n"
      b"  -- more comment\n"
      b"end architecture;\n"),
+
+    ("matlab", "basic",
+     [MATLAB_KW, "-", "-", "-"], "-",
+     b"% Script demonstrating Matlab constructs\n"
+     b"function result = compute(x, y)\n"
+     b"% inline comment\n"
+     b"result = x + y * 2;\n"
+     b"str = 'single quoted';\n"
+     b"str2 = 'it''s escaped';\n"
+     b"dbl = \"double quoted\";\n"
+     b"t = x';\n"
+     b"m = [1 2 3; 4 5 6];\n"
+     b"if x > 0\n"
+     b"    disp('positive')\n"
+     b"elseif x < 0\n"
+     b"    disp('negative')\n"
+     b"else\n"
+     b"    disp('zero')\n"
+     b"end\n"
+     b"for i = 1:10\n"
+     b"    s = s + i;\n"
+     b"end\n"
+     b"while s < 100\n"
+     b"    s = s + 1;\n"
+     b"end\n"
+     b"cmd = ['a' num2str(3.14e-5)];\n"
+     b"!echo hello\n"
+     b"x = 0x1A + 2i;\n"),
+    ("matlab", "block_comments_and_arguments",
+     [MATLAB_KW, "-", "-", "-"], "-",
+     b"%{\n"
+     b"Block comment start\n"
+     b"%{ nested block %}\n"
+     b"still in outer\n"
+     b"%}\n"
+     b"function f(x)\n"
+     b"    arguments\n"
+     b"        x (1,1) double {mustBePositive} = 1\n"
+     b"    end\n"
+     b"    disp(x)\n"
+     b"end\n"
+     b"classdef MyClass\n"
+     b"    properties\n"
+     b"        value\n"
+     b"    end\n"
+     b"    methods\n"
+     b"        function obj = MyClass(v)\n"
+     b"            obj.value = v;\n"
+     b"        end\n"
+     b"    end\n"
+     b"end\n"),
+    ("matlab", "folding",
+     [MATLAB_KW, "-", "-", "-"], "fold=1;fold.compact=1",
+     b"function main()\n"
+     b"%{\n"
+     b"block comment\n"
+     b"%}\n"
+     b"for i = 1:3\n"
+     b"    if i > 1\n"
+     b"        disp(i)\n"
+     b"    end\n"
+     b"end\n"
+     b"try\n"
+     b"    risky();\n"
+     b"catch\n"
+     b"    disp('caught');\n"
+     b"end\n"),
+    ("octave", "basic",
+     [OCTAVE_KW, "-", "-", "-"], "-",
+     b"# Octave comment\n"
+     b"% also a comment\n"
+     b"x = \"double with \\n escape\";\n"
+     b"y = 'single';\n"
+     b"!ls -la\n"
+     b"if x\n"
+     b"  disp(y);\n"
+     b"endif\n"),
 
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",

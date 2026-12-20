@@ -3390,6 +3390,58 @@
   "expected_file": "vhdl_folding.expected"
  },
  {
+  "lexer": "matlab",
+  "name": "basic",
+  "keywords": [
+   "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "matlab_basic.txt",
+  "expected_file": "matlab_basic.expected"
+ },
+ {
+  "lexer": "matlab",
+  "name": "block_comments_and_arguments",
+  "keywords": [
+   "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "matlab_block_comments_and_arguments.txt",
+  "expected_file": "matlab_block_comments_and_arguments.expected"
+ },
+ {
+  "lexer": "matlab",
+  "name": "folding",
+  "keywords": [
+   "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "matlab_folding.txt",
+  "expected_file": "matlab_folding.expected"
+ },
+ {
+  "lexer": "octave",
+  "name": "basic",
+  "keywords": [
+   "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "octave_basic.txt",
+  "expected_file": "octave_basic.expected"
+ },
+ {
   "lexer": "cmake",
   "name": "basic",
   "keywords": [

@@ -1357,3 +1357,31 @@ pub const SCE_VHDL_BLOCK_COMMENT: i32 = 15;
 
 /// `SCLEX_VHDL` — VHDL.
 pub const SCLEX_VHDL: i32 = 64;
+
+// ---------------------------------------------------------------------------
+// matlab lexer styles (`SCE_MATLAB_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_MATLAB_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MATLAB_COMMENT: i32 = 1;
+/// Shell command.
+pub const SCE_MATLAB_COMMAND: i32 = 2;
+/// Number.
+pub const SCE_MATLAB_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_MATLAB_KEYWORD: i32 = 4;
+/// Single quoted string.
+pub const SCE_MATLAB_STRING: i32 = 5;
+/// Operator.
+pub const SCE_MATLAB_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_MATLAB_IDENTIFIER: i32 = 7;
+/// Double quoted string.
+pub const SCE_MATLAB_DOUBLEQUOTESTRING: i32 = 8;
+
+/// `SCLEX_MATLAB` — Matlab.
+pub const SCLEX_MATLAB: i32 = 32;
+/// `SCLEX_OCTAVE` — Octave.
+pub const SCLEX_OCTAVE: i32 = 54;
