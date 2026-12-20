@@ -1,0 +1,10 @@
+# Normalize line endings in the repository: everything is stored with LF and
+# checked out with LF on all platforms.
+* text=auto eol=lf
+
+# Differential fixtures are byte-exact test inputs and expected outputs;
+# line-ending conversion would change document lengths and break the
+# byte-for-byte comparison against the C++ reference.
+crates/lexilla/tests/fixtures/*.txt binary
+crates/lexilla/tests/fixtures/*.expected binary
+crates/lexilla/tests/fixtures/manifest.json text eol=lf
