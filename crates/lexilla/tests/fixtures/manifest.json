@@ -3745,6 +3745,58 @@
   "expected_file": "nsis_folding_no_util.expected"
  },
  {
+  "lexer": "inno",
+  "name": "basic",
+  "keywords": [
+   "setup types tasks files dirs icons runs uninstallrun code custommessages messages components ini registry installdelete uninstalldelete langoptions languages",
+   "name appname appvername appversion defaultdirname defaultgroupname uncompressed compression solidcompression output outputbasefilename outputdir setupiconfile setupsourcedir setupoutputdir appid appcopyright appmutex defaultuserename defaultusername defaultuserorg org userpage license licensepage infobeforepage infopage passwordpage password donotuseprivileges useprivileges requiredprivileges privilegesrequired overridesrequired allownocancel allowrootdirectory allowrootinstall allowuncpath appenddefaultdirname appenddefaultgroupname appcomments appcontact appsupportphone appupdatesurl appreadmefile disabledirpage enabledirpage disableprogramgrouppage disablefinishedpage disablestartmenuwait enablestartupmenupage uninstallable createappdir createuninstallregkey updateuninstalllogappname installmode defaultdirnamelabel defaultgroupnamelabel direxistswarning allownetworkdrive allowrootdirectory nomaindircheck dia_spins minversion onlybelowversion minwincdver onlybelowversion langoptions readonly defaultislanguagename dialogfont dialogfontsize dialogfontstandardheight titlefont titlefontsize titlefontcolor welcomefont welcomefontsize welcomefontcolor copyrightfont copyrightfontsize copyrightfontcolor merge duplicate overwrite compare timestampstring",
+   "components description extradicomments extensions types flags filename external size fontinstall charset",
+   "define dim elif else endif error include includetextexpr if ifdefined insert macro pragma subprocess undef"
+  ],
+  "props": "-",
+  "text_file": "inno_basic.txt",
+  "expected_file": "inno_basic.expected"
+ },
+ {
+  "lexer": "inno",
+  "name": "code_section",
+  "keywords": [
+   "setup types tasks files dirs icons runs uninstallrun code custommessages messages components ini registry installdelete uninstalldelete langoptions languages",
+   "-",
+   "-",
+   "and begin break case const continue div do downto else end exit false for function goto if label mod nil not of or procedure repeat set shl shr string then to true try until uses var while with"
+  ],
+  "props": "-",
+  "text_file": "inno_code_section.txt",
+  "expected_file": "inno_code_section.expected"
+ },
+ {
+  "lexer": "inno",
+  "name": "strings_and_expansions",
+  "keywords": [
+   "setup types tasks files dirs icons runs uninstallrun code custommessages messages components ini registry installdelete uninstalldelete langoptions languages",
+   "name appname appvername appversion defaultdirname defaultgroupname uncompressed compression solidcompression output outputbasefilename outputdir setupiconfile setupsourcedir setupoutputdir appid appcopyright appmutex defaultuserename defaultusername defaultuserorg org userpage license licensepage infobeforepage infopage passwordpage password donotuseprivileges useprivileges requiredprivileges privilegesrequired overridesrequired allownocancel allowrootdirectory allowrootinstall allowuncpath appenddefaultdirname appenddefaultgroupname appcomments appcontact appsupportphone appupdatesurl appreadmefile disabledirpage enabledirpage disableprogramgrouppage disablefinishedpage disablestartmenuwait enablestartupmenupage uninstallable createappdir createuninstallregkey updateuninstalllogappname installmode defaultdirnamelabel defaultgroupnamelabel direxistswarning allownetworkdrive allowrootdirectory nomaindircheck dia_spins minversion onlybelowversion minwincdver onlybelowversion langoptions readonly defaultislanguagename dialogfont dialogfontsize dialogfontstandardheight titlefont titlefontsize titlefontcolor welcomefont welcomefontsize welcomefontcolor copyrightfont copyrightfontsize copyrightfontcolor merge duplicate overwrite compare timestampstring",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "inno_strings_and_expansions.txt",
+  "expected_file": "inno_strings_and_expansions.expected"
+ },
+ {
+  "lexer": "inno",
+  "name": "folding",
+  "keywords": [
+   "setup types tasks files dirs icons runs uninstallrun code custommessages messages components ini registry installdelete uninstalldelete langoptions languages",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "inno_folding.txt",
+  "expected_file": "inno_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [

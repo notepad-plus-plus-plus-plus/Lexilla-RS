@@ -9,6 +9,7 @@ pub mod css;
 pub mod diff;
 pub mod forth;
 pub mod html;
+pub mod inno;
 pub mod json;
 pub mod lisp;
 pub mod lua;

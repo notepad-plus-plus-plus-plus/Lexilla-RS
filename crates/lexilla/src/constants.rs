@@ -1664,3 +1664,32 @@ pub const SCE_NSIS_PAGEEX: i32 = 16;
 pub const SCE_NSIS_FUNCTIONDEF: i32 = 17;
 /// Comment box.
 pub const SCE_NSIS_COMMENTBOX: i32 = 18;
+
+/// `SCLEX_INNOSETUP` — Inno Setup scripts.
+pub const SCLEX_INNOSETUP: i32 = 76;
+/// Default.
+pub const SCE_INNO_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_INNO_COMMENT: i32 = 1;
+/// Keyword.
+pub const SCE_INNO_KEYWORD: i32 = 2;
+/// Parameter.
+pub const SCE_INNO_PARAMETER: i32 = 3;
+/// Section.
+pub const SCE_INNO_SECTION: i32 = 4;
+/// Preprocessor.
+pub const SCE_INNO_PREPROC: i32 = 5;
+/// Inline expansion.
+pub const SCE_INNO_INLINE_EXPANSION: i32 = 6;
+/// Comment (Pascal).
+pub const SCE_INNO_COMMENT_PASCAL: i32 = 7;
+/// Keyword (Pascal).
+pub const SCE_INNO_KEYWORD_PASCAL: i32 = 8;
+/// Keyword (user).
+pub const SCE_INNO_KEYWORD_USER: i32 = 9;
+/// Double quoted string.
+pub const SCE_INNO_STRING_DOUBLE: i32 = 10;
+/// Single quoted string.
+pub const SCE_INNO_STRING_SINGLE: i32 = 11;
+/// Identifier.
+pub const SCE_INNO_IDENTIFIER: i32 = 12;
