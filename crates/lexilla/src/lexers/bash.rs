@@ -547,13 +547,15 @@ impl<'a> QuoteStackCls<'a> {
                 count += 1;
                 escaped = (count & (mask - 1)) == 0;
                 if !escaped {
-                    let mut remain: u32 = count - (mask >> 1);
+                    // The reference computes these differences on unsigned int and relies on
+                    // wraparound: a wrapped value is detected by the `as i32 >= 0` guard below.
+                    let mut remain: u32 = count.wrapping_sub(mask >> 1);
                     if remain as i32 >= 0 && (remain & (mask - 1)) == 0 {
                         escaped = true;
                         self.backtick_level += 1;
                     } else if self.backtick_level > 1 {
                         mask >>= 1;
-                        remain = count - (mask >> 1);
+                        remain = count.wrapping_sub(mask >> 1);
                         if remain as i32 >= 0 && (remain & (mask - 1)) == 0 {
                             escaped = true;
                             self.backtick_level -= 1;
