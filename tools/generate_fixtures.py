@@ -44,6 +44,50 @@ ADA_KW = ("abort abs abstract accept access aliased all and array at begin body 
           "return reverse select separate some subtype synchronized tagged task terminate then "
           "type until use when while with xor")
 
+# VHDL host keywords (bundled Notepad++ langs.model.xml "vhdl" language).
+VHDL_KW1 = (
+"access after alias all architecture array assert attribute begin "
+"block body buffer bus case case? converse component configuration "
+"constant designated_subtype disconnect downto else elsif end "
+"entity exit file for force function generate generic group "
+"guarded if impure in index inertial inout is label library "
+"linkage literal loop map new next null of on open others out "
+"package port postponed procedure process pure range record "
+"register reject report return select severity shared signal "
+"subtype then to transport type unaffected units until use "
+"variable wait when while with assume assume_guarantee context "
+"cover default fairness force parameter privat property protect "
+"protected record reflect release restrict restrict_guarantee "
+"sequence strong value view vmode vprop vunit ")
+VHDL_KW2 = (
+"abs and mod nand nor not or rem rol ror sla sll sra srl xnor xor ")
+VHDL_KW3 = (
+"left right low high ascending image value pos val succ pred "
+"leftof rightof base range reverse_range length delayed stable "
+"quiet transaction event active last_event last_active last_value "
+"driving driving_value simple_name path_name instance_name minimum "
+"maximum ")
+VHDL_KW4 = (
+"now readline read writeline write endfile resolved to_bit "
+"to_bitvector to_stdulogic to_stdlogicvector to_stdulogicvector "
+"to_x01 to_x01z to_UX01 rising_edge falling_edge is_x shift_left "
+"shift_right rotate_left rotate_right resize to_integer "
+"to_unsigned to_signed to_string to_bstring to_binarystring "
+"to_ostring to_octalstring to_hstring to_hexstring std_match to_01 ")
+VHDL_KW5 = (
+"std ieee work standard textio std_logic_1164 std_logic_arith "
+"std_logic_misc std_logic_signed std_logic_textio "
+"std_logic_unsigned numeric_bit numeric_std math_complex math_real "
+"vital_primitives vital_timing ")
+VHDL_KW6 = (
+"boolean boolean_vector bit character severity_level integer "
+"integer_vector real real_vector time time_vector delay_length "
+"natural positive string bit_vector file_open_kind "
+"file_open_status line text side width std_ulogic "
+"std_ulogic_vector std_logic std_logic_vector X01 X01Z UX01 UX01Z "
+"unsigned signed unresolved_unsigned unresolved_signed u_unsigned "
+"u_signed ")
+
 CMAKE_KW1 = "add_custom_target add_definitions add_executable add_library add_subdirectory aux_source_directory build_command cmake_minimum_required cmake_policy configure_file create_test_sourcelist define_property else elseif enable_language enable_testing endforeach endfunction endif endmacro endwhile exec_program execute_process export function file find_file find_library find_package find_path find_program fltk_wrap_ui get_cmake_property get_directory_property get_filename_component get_property get_source_file_property get_target_property get_test_property include include_directories include_external_mspython include_regular_expression install link_directories list load_cache load_command macro mark_as_advanced math message option output_required_files project qt_wrap_cpp qt_wrap_ui remove_definitions return separate_arguments set set_directory_properties set_property set_source_files_properties set_target_properties set_tests_properties site_name source_group string target_link_libraries try_compile try_run variable_watch while build_name exec foreach it endsw"
 CMAKE_KW2 = "CMAKE_CACHE_ARGS CMAKE_CURRENT_BINARY_DIR CMAKE_CURRENT_LIST_DIR CMAKE_CURRENT_SOURCE_DIR BOOL CACHE DIRECTORY FILES PATTERN EXCLUDE REGEX PROPERTIES VERSION SOVERSION RPATH DESTINATION COMPONENT FILES_MATCHING USE_SOURCE_PERMISSIONS OPTIONAL"
 
@@ -2444,6 +2488,76 @@ FIXTURES = [
      b"   C := 'if';\n"
      b"   A := V'Access;\n"
      b"end Demo;\n"),
+
+    ("vhdl", "basic",
+     [VHDL_KW1, VHDL_KW2, VHDL_KW3, VHDL_KW4, VHDL_KW5, VHDL_KW6, "-"], "-",
+     b"-- Standard entity with architecture\n"
+     b"library ieee;\n"
+     b"use ieee.std_logic_1164.all;\n"
+     b"\n"
+     b"entity Counter is\n"
+     b"  generic (WIDTH : integer := 8);\n"
+     b"  port (clk : in std_logic;\n"
+     b"        rst : in std_logic;\n"
+     b"        count : out integer);\n"
+     b"end Counter;\n"
+     b"\n"
+     b"architecture rtl of Counter is\n"
+     b"  signal internal : integer range 0 to 255 := 0;\n"
+     b"\n"
+     b"  function increment (value : integer) return integer is\n"
+     b"  begin\n"
+     b"    return (value + 1) mod 256;\n"
+     b"  end function;\n"
+     b"\n"
+     b"begin  -- rtl\n"
+     b"\n"
+     b"  process (clk, rst)\n"
+     b"  begin\n"
+     b"    if rst = '1' then\n"
+     b"      internal <= 0;\n"
+     b"    elsif rising_edge(clk) then\n"
+     b"      internal <= increment(internal);\n"
+     b"    end if;\n"
+     b"  end process;\n"
+     b"\n"
+     b"  count <= internal'High downto 0;\n"
+     b"end architecture rtl;\n"),
+    ("vhdl", "strings_and_comments",
+     [VHDL_KW1, VHDL_KW2, VHDL_KW3, VHDL_KW4, VHDL_KW5, VHDL_KW6, "-"], "-",
+     b"-- normal comment\n"
+     b"--! bang comment\n"
+     b"a <= \"double \" inside\";\n"
+     b"b <= \"unterminated...\n"
+     b"c <= 'x';\n"
+     b"d <= identifier'('y');\n"
+     b"e <= v'High;\n"
+     b"f <= \\extended_id\\ + 1;\n"
+     b"/* block comment\n"
+     b"   spanning lines */\n"
+     b"g <= 16#FF#;\n"
+     b"h <= 2#1010#;\n"
+     b"i <= 1.5e-9;\n"),
+    ("vhdl", "folding",
+     [VHDL_KW1, VHDL_KW2, VHDL_KW3, VHDL_KW4, VHDL_KW5, VHDL_KW6, "-"], "fold=1;fold.compact=1",
+     b"entity Top is\n"
+     b"end Top;\n"
+     b"\n"
+     b"architecture a of Top is\n"
+     b"  component Sub\n"
+     b"  end component;\n"
+     b"begin\n"
+     b"  process (a)\n"
+     b"  begin\n"
+     b"    if a = '0' then\n"
+     b"      b <= c;\n"
+     b"    else\n"
+     b"      b <= d;\n"
+     b"    end if;\n"
+     b"  end process;\n"
+     b"  -- comment block\n"
+     b"  -- more comment\n"
+     b"end architecture;\n"),
 
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",

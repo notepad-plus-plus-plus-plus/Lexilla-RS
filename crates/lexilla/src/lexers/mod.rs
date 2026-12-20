@@ -23,4 +23,5 @@ pub(crate) mod shared;
 pub mod sql;
 pub mod toml;
 pub mod vb;
+pub mod vhdl;
 pub mod yaml;

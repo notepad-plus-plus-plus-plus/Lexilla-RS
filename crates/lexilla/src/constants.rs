@@ -1317,3 +1317,43 @@ pub const SCE_ADA_LABEL: i32 = 9;
 pub const SCE_ADA_COMMENTLINE: i32 = 10;
 /// Illegal token.
 pub const SCE_ADA_ILLEGAL: i32 = 11;
+
+// ---------------------------------------------------------------------------
+// vhdl lexer styles (`SCE_VHDL_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_VHDL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_VHDL_COMMENT: i32 = 1;
+/// Bang comment (`--!`).
+pub const SCE_VHDL_COMMENTLINEBANG: i32 = 2;
+/// Number.
+pub const SCE_VHDL_NUMBER: i32 = 3;
+/// String.
+pub const SCE_VHDL_STRING: i32 = 4;
+/// Operator.
+pub const SCE_VHDL_OPERATOR: i32 = 5;
+/// Identifier.
+pub const SCE_VHDL_IDENTIFIER: i32 = 6;
+/// String unterminated at end of line.
+pub const SCE_VHDL_STRINGEOL: i32 = 7;
+/// Keyword.
+pub const SCE_VHDL_KEYWORD: i32 = 8;
+/// Standard operator.
+pub const SCE_VHDL_STDOPERATOR: i32 = 9;
+/// Attribute.
+pub const SCE_VHDL_ATTRIBUTE: i32 = 10;
+/// Standard function.
+pub const SCE_VHDL_STDFUNCTION: i32 = 11;
+/// Standard package.
+pub const SCE_VHDL_STDPACKAGE: i32 = 12;
+/// Standard type.
+pub const SCE_VHDL_STDTYPE: i32 = 13;
+/// User-defined word.
+pub const SCE_VHDL_USERWORD: i32 = 14;
+/// Block comment.
+pub const SCE_VHDL_BLOCK_COMMENT: i32 = 15;
+
+/// `SCLEX_VHDL` — VHDL.
+pub const SCLEX_VHDL: i32 = 64;
