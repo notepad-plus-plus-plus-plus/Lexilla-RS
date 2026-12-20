@@ -36,6 +36,69 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# NSIS host keywords (bundled Notepad++ langs.model.xml "nsis" language).
+NSIS_INSTRE1 = (
+        "Abort AddBrandingImage AddSize AllowRootDirInstall AllowSkipFiles AutoCloseWindow BGFont "
+        "BGGradient BrandingText BringToFront Call CallInstDLL Caption ChangeUI CheckBitmap ClearErrors "
+        "CompletedText ComponentText CopyFiles CPU CRCCheck CreateDirectory CreateFont CreateShortcut "
+        "Delete DeleteINISec DeleteINIStr DeleteRegKey DeleteRegValue DetailPrint DetailsButtonText "
+        "DirText DirVar DirVerify EnableWindow EnumRegKey EnumRegValue Exch Exec ExecShell "
+        "ExecShellWait ExecWait ExpandEnvStrings File FileBufSize FileClose FileErrorText FileOpen "
+        "FileRead FileReadByte FileReadUTF16LE FileReadWord FileSeek FileWrite FileWriteByte "
+        "FileWriteUTF16LE FileWriteWord FindClose FindFirst FindNext FindWindow FlushINI Function "
+        "FunctionEnd GetCurInstType GetCurrentAddress GetDlgItem GetDLLVersion GetDLLVersionLocal "
+        "GetErrorLevel GetFileTime GetFileTimeLocal GetFullPathName GetFunctionAddress GetInstDirError "
+        "GetKnownFolderPath GetLabelAddress GetRegView GetShellVarContext GetTempFileName GetWinVer "
+        "Goto HideWindow Icon IfAbort IfAltRegView IfErrors IfFileExists IfRebootFlag IfRtlLanguage "
+        "IfShellVarContextAll IfSilent InitPluginsDir InstallButtonText InstallColors InstallDir "
+        "InstallDirRegKey InstProgressFlags InstType InstTypeGetText InstTypeSetText Int64Cmp Int64CmpU "
+        "Int64Fmt IntCmp IntCmpU IntFmt IntOp IntPtrCmp IntPtrCmpU IntPtrOp IsWindow LangString "
+        "LangStringUP LicenseBkColor LicenseData LicenseForceSelection LicenseLangString LicenseText "
+        "LoadAndSetImage LoadLanguageFile LockWindow LogSet LogText ManifestAppendCustomString "
+        "ManifestDisableWindowFiltering ManifestDPIAware ManifestDPIAwareness ManifestGdiScaling "
+        "ManifestLongPathAware ManifestMaxVersionTested ManifestSupportedOS MessageBox MiscButtonText "
+        "Name Nop OutFile Page PageCallbacks PageEx PageExEnd PEAddResource PEDllCharacteristics "
+        "PERemoveResource PESubsysVer Pop Push Quit ReadEnvStr ReadINIStr ReadMemory ReadRegDWORD "
+        "ReadRegStr Reboot RegDLL Rename RequestExecutionLevel ReserveFile Return RMDir SearchPath "
+        "Section SectionEnd SectionGetFlags SectionGetInstTypes SectionGetSize SectionGetText "
+        "SectionGroup SectionGroupEnd SectionIn SectionInstType SectionSetFlags SectionSetInstTypes "
+        "SectionSetSize SectionSetText SendMessage SetAutoClose SetBrandingImage SetCompress "
+        "SetCompressionLevel SetCompressor SetCompressorDictSize SetCtlColors SetCurInstType "
+        "SetDatablockOptimize SetDateSave SetDetailsPrint SetDetailsView SetErrorLevel SetErrors "
+        "SetFileAttributes SetFont SetOutPath SetOverwrite SetPluginUnload SetRebootFlag SetRegView "
+        "SetShellVarContext SetSilent ShowInstDetails ShowUninstDetails ShowWindow SilentInstall "
+        "SilentUnInstall Sleep SpaceTexts StrCmp StrCmpS StrCpy StrLen SubCaption SubSection "
+        "SubSectionEnd Target Unicode UninstallButtonText UninstallCaption UninstallExeName "
+        "UninstallIcon UninstallSubCaption UninstallText UninstPage UnRegDLL UnsafeStrCpy Var "
+        "VIAddVersionKey VIFileVersion VIProductVersion WindowIcon WriteINIStr WriteRegBin "
+        "WriteRegDWORD WriteRegExpandStr WriteRegMultiStr WriteRegNone WriteRegStr WriteUninstaller "
+        "XPStyle !addincludedir !addplugindir !appendfile !assert !cd !define !delfile !echo !else "
+        "!endif !error !execute !finalize !getdllversion !gettlbversion !if !ifdef !ifmacrodef "
+        "!ifmacrondef !ifndef !include !insertmacro !macro !macroend !macroundef !makensis !packhdr "
+        "!pragma !searchparse !searchreplace !system !tempfile !undef !uninstfinalize !verbose !warning")
+NSIS_INSTRE2 = (
+        "$0 $1 $2 $3 $4 $5 $6 $7 $8 $9 $R0 $R1 $R2 $R3 $R4 $R5 $R6 $R7 $R8 $R9 $ADMINTOOLS $APPDATA "
+        "$CDBURN_AREA $CMDLINE $COMMONDESKTOP $COMMONFILES $COMMONFILES32 $COMMONFILES64 "
+        "$COMMONLOCALAPPDATA $COMMONPROGRAMDATA $COMMONSMPROGRAMS $COMMONSTARTMENU $COMMONTEMPLATES "
+        "$COOKIES $DESKTOP $DOCUMENTS $EXEDIR $EXEFILE $EXEPATH $FAVORITES $FONTS $HISTORY $HWNDPARENT "
+        "$INSTDIR $INTERNET_CACHE $LANGUAGE $LOCALAPPDATA $MUSIC $NETHOOD $OUTDIR $PICTURES $PLUGINSDIR "
+        "$PRINTHOOD $PROFILE $PROGRAMFILES $PROGRAMFILES32 $PROGRAMFILES64 $QUICKLAUNCH $RECENT "
+        "$RESOURCES $RESOURCES_LOCALIZED $SENDTO $SMPROGRAMS $SMSTARTUP $STARTMENU $SYSDIR $TEMP "
+        "$TEMPLATES $USERAPPDATA $USERDESKTOP $USERLOCALAPPDATA $USERSMPROGRAMS $USERSTARTMENU "
+        "$USERTEMPLATES $VIDEOS $WINDIR $$ $\\n $\\r $\\t")
+NSIS_TYPE1 = (
+        "ARCHIVE CUR END FILE_ATTRIBUTE_ARCHIVE FILE_ATTRIBUTE_HIDDEN FILE_ATTRIBUTE_NORMAL "
+        "FILE_ATTRIBUTE_OFFLINE FILE_ATTRIBUTE_READONLY FILE_ATTRIBUTE_SYSTEM FILE_ATTRIBUTE_TEMPORARY "
+        "HIDDEN HKCC HKCR HKCU HKDD HKEY_CLASSES_ROOT HKEY_CURRENT_CONFIG HKEY_CURRENT_USER "
+        "HKEY_DYN_DATA HKEY_LOCAL_MACHINE HKEY_PERFORMANCE_DATA HKEY_USERS HKLM HKPD HKU IDABORT "
+        "IDCANCEL IDIGNORE IDNO IDOK IDRETRY IDYES MB_ABORTRETRYIGNORE MB_DEFBUTTON1 MB_DEFBUTTON2 "
+        "MB_DEFBUTTON3 MB_DEFBUTTON4 MB_ICONEXCLAMATION MB_ICONINFORMATION MB_ICONQUESTION MB_ICONSTOP "
+        "MB_OK MB_OKCANCEL MB_RETRYCANCEL MB_RIGHT MB_SETFOREGROUND MB_TOPMOST MB_USERICON MB_YESNO "
+        "MB_YESNOCANCEL NORMAL OFFLINE READONLY SET SHCTX SW_HIDE SW_SHOWMAXIMIZED SW_SHOWMINIMIZED "
+        "SW_SHOWNORMAL SYSTEM TEMPORARY all auto both bottom bzip2 checkbox colored current false force "
+        "hide ifdiff ifnewer lastused leave left listonly lzma nevershow none normal off on pop push "
+        "radiobuttons right show silent silentlog smooth textonly top true try zlib")
+
 # Smalltalk host keywords (bundled Notepad++ langs.model.xml "smalltalk" language).
 ST_KW = ("ifTrue: ifFalse: whileTrue: whileFalse: ifNil: ifNotNil: "
          "whileTrue whileFalse repeat isNil notNil")
@@ -2963,6 +3026,88 @@ FIXTURES = [
      [ST_KW, "-", "-", "-"], "-",
      b"before := 1.\n"
      b"resume inside \"comment\" after\n"),
+    ("nsis", "basic",
+     [NSIS_INSTRE1, NSIS_INSTRE2, NSIS_TYPE1, "-"], "-",
+     b"; A basic installer script\n"
+     b"Name \"My Application\"\n"
+     b"OutFile \"installer.exe\"\n"
+     b"InstallDir $PROGRAMFILES\\MyApp\n\n"
+     b"Section \"Main\" SEC01\n"
+     b"  SetOutPath $INSTDIR\n"
+     b"  File /oname=app.exe bin\\app.exe\n"
+     b"  WriteRegStr HKLM \"Software\\MyApp\" \"Version\" \"1.0\"\n"
+     b"SectionEnd\n\n"
+     b"Function CustomPage\n"
+     b"  MessageBox MB_OK|MB_ICONINFORMATION \"Done\" IDOK\n"
+     b"FunctionEnd\n\n"
+     b"!macro MyMacro param\n"
+     b"  DetailPrint \"${param}\"\n"
+     b"!macroend\n\n"
+     b"!insertmacro MyMacro \"value\"\n"
+     b"Var MYVAR\n"
+     b"ReadRegStr $0 HKCU Software\\MyApp Path\n"
+     b"# number check\n"
+     b"IntOp $1 $0 + 42\n"),
+
+    ("nsis", "strings_and_vars",
+     [NSIS_INSTRE1, NSIS_INSTRE2, "-", "-"], "-",
+     b"DetailPrint \"$INSTDIR and $WINDIR\"\n"
+     b"DetailPrint \"user $MYVAR here\"\n"
+     b"DetailPrint \"${MYMACROARG} tail\"\n"
+     b"DetailPrint \"escaped $\\\" quote and $\\n newline\"\n"
+     b"CreateFont $Font \"Segoe UI\" 9\n"
+     b"`back quoted $INSTDIR string`\n"
+     b"'right quoted $0 string'\n"
+     b"DetailPrint \"unterminated $INSTDIR\n"
+     b"DetailPrint \"line continues \\\n"
+     b"  next line $1\"\n"),
+
+    ("nsis", "comments",
+     [NSIS_INSTRE1, "-", "-", "-"], "-",
+     b"; line comment with Section word inside\n"
+     b"# another comment\n"
+     b"DetailPrint \"x\" ; trailing comment\n"
+     b"DetailPrint \"y\" # trailing hash\n"
+     b"/* block comment\n"
+     b"   spanning lines\n"
+     b"*/\n"
+     b"DetailPrint \"after\" ; comment with \\ continuation\n"
+     b"  continued plain\n"),
+
+    ("nsis", "props_ignorecase_uservars",
+     [NSIS_INSTRE1, "-", "-", "-"], "nsis.ignorecase=1;nsis.uservars=1",
+     b"section \"lower case section\"\n"
+     b"  detailprint $mycustomvar\n"
+     b"sectionEnd\n"),
+
+    ("nsis", "folding",
+     [NSIS_INSTRE1, "-", "-", "-"], "fold=1;fold.at.else=1;nsis.foldutilcmd=1",
+     b"Section \"One\"\n"
+     b"  DetailPrint \"a\"\n"
+     b"SectionEnd\n\n"
+     b"!if ${FLAG}\n"
+     b"  !ifdef INNER\n"
+     b"    DetailPrint \"b\"\n"
+     b"  !endif\n"
+     b"!else\n"
+     b"  DetailPrint \"c\"\n"
+     b"!endif\n\n"
+     b"Function Foo\n"
+     b"  DetailPrint \"d\"\n"
+     b"FunctionEnd\n\n"
+     b"PageEx components\n"
+     b"  PageCallbacks \"\"\n"
+     b"PageExEnd\n"),
+
+    ("nsis", "folding_no_util",
+     [NSIS_INSTRE1, "-", "-", "-"], "fold=1;nsis.foldutilcmd=0",
+     b"!if ${FLAG}\n"
+     b"  DetailPrint \"x\"\n"
+     b"!endif\n"
+     b"Section \"S\"\n"
+     b"  DetailPrint \"y\"\n"
+     b"SectionEnd\n"),
+
 
 
 

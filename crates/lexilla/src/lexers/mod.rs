@@ -15,6 +15,7 @@ pub mod lua;
 pub mod makefile;
 pub mod markdown;
 pub mod matlab;
+pub mod nsis;
 pub mod pascal;
 pub mod perl;
 pub mod powershell;

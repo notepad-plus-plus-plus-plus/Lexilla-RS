@@ -1623,3 +1623,44 @@ pub const SCE_ST_ASSIGN: i32 = 14;
 pub const SCE_ST_CHARACTER: i32 = 15;
 /// Special selector.
 pub const SCE_ST_SPEC_SEL: i32 = 16;
+
+/// `SCLEX_NSIS` — NSIS.
+pub const SCLEX_NSIS: i32 = 43;
+/// Default.
+pub const SCE_NSIS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_NSIS_COMMENT: i32 = 1;
+/// String double quoted.
+pub const SCE_NSIS_STRINGDQ: i32 = 2;
+/// String left quoted.
+pub const SCE_NSIS_STRINGLQ: i32 = 3;
+/// String right quoted.
+pub const SCE_NSIS_STRINGRQ: i32 = 4;
+/// Function.
+pub const SCE_NSIS_FUNCTION: i32 = 5;
+/// Variable.
+pub const SCE_NSIS_VARIABLE: i32 = 6;
+/// Label.
+pub const SCE_NSIS_LABEL: i32 = 7;
+/// User defined.
+pub const SCE_NSIS_USERDEFINED: i32 = 8;
+/// Section.
+pub const SCE_NSIS_SECTIONDEF: i32 = 9;
+/// Sub section.
+pub const SCE_NSIS_SUBSECTIONDEF: i32 = 10;
+/// If define.
+pub const SCE_NSIS_IFDEFINEDEF: i32 = 11;
+/// Macro.
+pub const SCE_NSIS_MACRODEF: i32 = 12;
+/// String variable.
+pub const SCE_NSIS_STRINGVAR: i32 = 13;
+/// Number.
+pub const SCE_NSIS_NUMBER: i32 = 14;
+/// Section group.
+pub const SCE_NSIS_SECTIONGROUP: i32 = 15;
+/// PageEx.
+pub const SCE_NSIS_PAGEEX: i32 = 16;
+/// Function definition.
+pub const SCE_NSIS_FUNCTIONDEF: i32 = 17;
+/// Comment box.
+pub const SCE_NSIS_COMMENTBOX: i32 = 18;
