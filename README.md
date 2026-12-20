@@ -28,6 +28,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
 | `bash` (`SCLEX_BASH`) | Implemented, differentially verified against the C++ reference |
 | `batch` (`SCLEX_BATCH`) | Implemented, differentially verified against the C++ reference |
+| `cmake` (`SCLEX_CMAKE`) | Implemented, differentially verified against the C++ reference |
 | `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
 | `css` (`SCLEX_CSS`, incl. SCSS/LESS/HSS modes) | Implemented, differentially verified against the C++ reference |
 | `diff` (`SCLEX_DIFF`) | Implemented, differentially verified against the C++ reference |
@@ -49,7 +50,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~76 languages: Ruby, Fortran, ...) | Not yet ported |
+| Remaining upstream lexers (~75 languages: Ruby, Fortran, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

@@ -1164,3 +1164,41 @@ pub const SCE_RUST_CSTRINGR: i32 = 25;
 
 /// `SCLEX_RUST` — Rust.
 pub const SCLEX_RUST: i32 = 111;
+
+// ---------------------------------------------------------------------------
+// cmake lexer styles (`SCE_CMAKE_*`)
+// ---------------------------------------------------------------------------
+
+/// Default.
+pub const SCE_CMAKE_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_CMAKE_COMMENT: i32 = 1;
+/// Double quoted string.
+pub const SCE_CMAKE_STRINGDQ: i32 = 2;
+/// Backtick quoted string.
+pub const SCE_CMAKE_STRINGLQ: i32 = 3;
+/// Single quoted string.
+pub const SCE_CMAKE_STRINGRQ: i32 = 4;
+/// Command.
+pub const SCE_CMAKE_COMMANDS: i32 = 5;
+/// Parameter.
+pub const SCE_CMAKE_PARAMETERS: i32 = 6;
+/// Variable.
+pub const SCE_CMAKE_VARIABLE: i32 = 7;
+/// User defined.
+pub const SCE_CMAKE_USERDEFINED: i32 = 8;
+/// while definition.
+pub const SCE_CMAKE_WHILEDEF: i32 = 9;
+/// foreach definition.
+pub const SCE_CMAKE_FOREACHDEF: i32 = 10;
+/// if/define definition.
+pub const SCE_CMAKE_IFDEFINEDEF: i32 = 11;
+/// macro definition.
+pub const SCE_CMAKE_MACRODEF: i32 = 12;
+/// String variable.
+pub const SCE_CMAKE_STRINGVAR: i32 = 13;
+/// Number.
+pub const SCE_CMAKE_NUMBER: i32 = 14;
+
+/// `SCLEX_CMAKE` — CMake.
+pub const SCLEX_CMAKE: i32 = 80;

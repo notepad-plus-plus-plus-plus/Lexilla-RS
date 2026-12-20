@@ -33,6 +33,9 @@ RUST_KW1 = "as break const continue crate else enum extern false fn impl in let 
 RUST_KW2 = "bool char f32 f64 i8 i16 i32 i64 isize str u8 u16 u32 u64 usize"
 RUST_KW3 = "box extern internal override union"
 
+CMAKE_KW1 = "add_custom_target add_definitions add_executable add_library add_subdirectory aux_source_directory build_command cmake_minimum_required cmake_policy configure_file create_test_sourcelist define_property else elseif enable_language enable_testing endforeach endfunction endif endmacro endwhile exec_program execute_process export function file find_file find_library find_package find_path find_program fltk_wrap_ui get_cmake_property get_directory_property get_filename_component get_property get_source_file_property get_target_property get_test_property include include_directories include_external_mspython include_regular_expression install link_directories list load_cache load_command macro mark_as_advanced math message option output_required_files project qt_wrap_cpp qt_wrap_ui remove_definitions return separate_arguments set set_directory_properties set_property set_source_files_properties set_target_properties set_tests_properties site_name source_group string target_link_libraries try_compile try_run variable_watch while build_name exec foreach it endsw"
+CMAKE_KW2 = "CMAKE_CACHE_ARGS CMAKE_CURRENT_BINARY_DIR CMAKE_CURRENT_LIST_DIR CMAKE_CURRENT_SOURCE_DIR BOOL CACHE DIRECTORY FILES PATTERN EXCLUDE REGEX PROPERTIES VERSION SOVERSION RPATH DESTINATION COMPONENT FILES_MATCHING USE_SOURCE_PERMISSIONS OPTIONAL"
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -1901,6 +1904,84 @@ FIXTURES = [
      ["-", "-", "-", "-"], "-",
      b"#!/usr/bin/env rust-script\n"
      b"fn main() {}\n"),
+    ("cmake", "basic",
+     [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",
+     b"# A comment\n"
+     b"cmake_minimum_required(VERSION 3.10)\n"
+     b"project(MyProject)\n"
+     b"set(SOURCES a.cpp b.cpp)\n"
+     b"add_executable(app ${SOURCES})\n"
+     b"target_link_libraries(app PRIVATE ${CMAKE_THREAD_LIBS_INIT})\n"
+     b"set_property(TARGET app PROPERTY OUTPUT_NAME \"my app\")\n"
+     b"42\n"
+     b"if(WIN32)\n"
+     b"  message(STATUS \"Windows\")\n"
+     b"endif()\n"),
+    ("cmake", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"set(A \"double ${VAR} quoted\")\n"
+     b"set(B 'single ${VAR} quoted')\n"
+     b"set(C `back ${VAR} tick`)\n"
+     b"set(D \"line1 \\\n"
+     b"  line2\")\n"
+     b"set(E \"escape \\\" inside\")\n"
+     b"set(F \"${CMAKE_CURRENT_SOURCE_DIR}/x\")\n"
+     b"set(G \"unterminated\n"
+     b"set(H \"escaped \\${VAR} stays\")\n"),
+    ("cmake", "keywords",
+     [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",
+     b"macro(MY_MACRO arg)\n"
+     b"endmacro()\n"
+     b"foreach(f ${SOURCES})\n"
+     b"endforeach()\n"
+     b"while(CONDITION)\n"
+     b"endwhile()\n"
+     b"function(FN)\n"
+     b"endfunction()\n"
+     b"if(A AND B)\n"
+     b"elseif(C)\n"
+     b"else()\n"
+     b"endif()\n"
+     b"unknown_command()\n"
+     b"VERSION\n"),
+    ("cmake", "variables",
+     ["-", "-", "-", "-"], "-",
+     b"set(${VAR_NAME} 1)\n"
+     b"set(${X})\n"
+     b"$CACHE{VAR}\n"
+     b"set(x $ENV{PATH})\n"
+     b"set(y ${LONG_VARIABLE_NAME_THAT_EXISTS})\n"
+     b"plain_word\n"
+     b"a.b.c\n"),
+    ("cmake", "comments",
+     ["-", "-", "-", "-"], "-",
+     b"# simple comment\n"
+     b"set(A 1) # trailing comment\n"
+     b"# multiline \\\n"
+     b"continued comment\n"
+     b"#\"quoted\" inside\n"
+     b"set(B 2)\n"),
+    ("cmake", "folding",
+     [CMAKE_KW1, "-", "-", "-"], "fold=1",
+     b"if(A)\n"
+     b"  message(\"a\")\n"
+     b"else()\n"
+     b"  message(\"b\")\n"
+     b"endif()\n"
+     b"foreach(x LIST)\n"
+     b"  macro(M)\n"
+     b"  endmacro()\n"
+     b"endforeach()\n"
+     b"while(C)\n"
+     b"endwhile()\n"),
+    ("cmake", "fold_at_else",
+     [CMAKE_KW1, "-", "-", "-"], "fold=1;fold.at.else=1",
+     b"if(A)\n"
+     b"  a()\n"
+     b"else()\n"
+     b"  b()\n"
+     b"endif()\n"),
+
 ]
 
 
