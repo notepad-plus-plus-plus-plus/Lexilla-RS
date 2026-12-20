@@ -24,6 +24,7 @@ pub mod ruby;
 pub mod rust;
 pub(crate) mod shared;
 pub mod sql;
+pub mod tcl;
 pub mod toml;
 pub mod vb;
 pub mod vhdl;

@@ -68,6 +68,75 @@ LISP_KW1 = ("not defun princ eval apply funcall quote identity function compleme
             "random logand logior logxor lognot integer nil")
 LISP_KW2 = "t"
 
+# Tcl host keywords (bundled Notepad++ langs.model.xml "tcl" language).
+TCL_KW1 = (
+          "after append apply array auto_execok auto_import auto_load "
+          " auto_load_index auto_qualify auto_reset bgerror binary break "
+          " catch cd chan clock close concat continue coroutine dde dict "
+          " default else elseif encoding env eof error eval exec exit expr "
+          " fblocked fconfigure fcopy file fileevent filename flush for "
+          " foreach format gets glob global history http if incr info interp "
+          " join lappend lassign lindex linsert list llength lmap load "
+          " lrange lrepeat lreplace lreverse lsearch lset lsort memory my "
+          " namespace next nextto oo::class oo::copy oo::define "
+          " oo::objdefine oo::object open package parray pid pkg_mkIndex "
+          " platform proc puts pwd read regexp registry regsub rename return "
+          " scan seek self set socket source split string subst switch "
+          " tailcall tclLog tclMacPkgSearch tclPkgSetup tclPkgUnknown tell "
+          " then throw time trace try unknown unload unset update uplevel "
+          " upvar variable vwait while yield yeildto zlib ")
+TCL_KW2 = (
+          "bell bind bindtags button canvas checkbutton console destroy "
+          " entry event focus font frame grab grid image label labelframe "
+          " listbox lower menu menubutton message option pack panedwindow "
+          " place radiobutton raise scale scrollbar selection send spinbox "
+          " text tk tkerror tkwait toplevel ttk::button ttk::checkbutton "
+          " ttk::combobox ttk::entry ttk::frame ttk::intro ttk::label "
+          " ttk::labeframe ttk::menubutton ttk::notebook ttk::panedwindow "
+          " ttk::progressbar ttk::radiobutton ttk::scale ttk::scrollbar "
+          " ttk::sizegrip ttk::spinbox ttk::style winfo wm ")
+TCL_KW3 = (
+          "@scope body class code common component configbody constructor "
+          " define destructor hull import inherit itcl itk itk_component "
+          " itk_initialize itk_interior itk_option iwidgets keep method "
+          " private protected public ")
+TCL_KW4 = (
+          "tkButtonDown tkButtonEnter tkButtonInvoke tkButtonLeave "
+          " tkButtonUp tkCancelRepeat tkCheckRadioInvoke tkDarken "
+          " tkEntryAutoScan tkEntryBackspace tkEntryButton1 "
+          " tkEntryClosestGap tkEntryInsert tkEntryKeySelect "
+          " tkEntryMouseSelect tkEntryNextWord tkEntryPaste "
+          " tkEntryPreviousWord tkEntrySeeInsert tkEntrySetCursor "
+          " tkEntryTranspose tkEventMotifBindings tkFDGetFileTypes "
+          " tkFirstMenu tkFocusGroup_Destroy tkFocusGroup_In "
+          " tkFocusGroup_Out tkFocusOK tkListboxAutoScan "
+          " tkListboxBeginExtend tkListboxBeginSelect tkListboxBeginToggle "
+          " tkListboxCancel tkListboxDataExtend tkListboxExtendUpDown "
+          " tkListboxMotion tkListboxSelectAll tkListboxUpDown tkMbButtonUp "
+          " tkMbEnter tkMbLeave tkMbMotion tkMbPost tkMenuButtonDown "
+          " tkMenuDownArrow tkMenuDup tkMenuEscape tkMenuFind tkMenuFindName "
+          " tkMenuFirstEntry tkMenuInvoke tkMenuLeave tkMenuLeftArrow "
+          " tkMenuMotion tkMenuNextEntry tkMenuNextMenu tkMenuRightArrow "
+          " tkMenuUnpost tkMenuUpArrow tkMessageBox tkPostOverPoint "
+          " tkRecolorTree tkRestoreOldGrab tkSaveGrabInfo tkScaleActivate "
+          " tkScaleButton2Down tkScaleButtonDown tkScaleControlPress "
+          " tkScaleDrag tkScaleEndDrag tkScaleIncrement tkScreenChanged "
+          " tkScrollButton2Down tkScrollButtonDown tkScrollButtonUp "
+          " tkScrollByPages tkScrollByUnits tkScrollDrag tkScrollEndDrag "
+          " tkScrollSelect tkScrollStartDrag tkScrollToPos "
+          " tkScrollTopBottom tkTabToWindow tkTearOffMenu tkTextAutoScan "
+          " tkTextButton1 tkTextClosestGap tkTextInsert tkTextKeyExtend "
+          " tkTextKeySelect tkTextNextPara tkTextNextPos tkTextNextWord "
+          " tkTextPaste tkTextPrevPara tkTextPrevPos tkTextResetAnchor "
+          " tkTextScrollPages tkTextSelectTo tkTextSetCursor tkTextTranspose "
+          " tkTextUpDownLine tkTraverseToMenu tkTraverseWithinMenu tk_bisque "
+          " tk_chooseColor tk_dialog tk_focusFollowsMouse tk_focusNext "
+          " tk_focusPrev tk_getOpenFile tk_getSaveFile tk_messageBox "
+          " tk_optionMenu tk_popup tk_setPalette tk_textCopy tk_textCut "
+          " tk_textPaste ")
+TCL_KW5 = (
+          "expand ")
+
 LISP_TEXT = (
     b"; Lisp demo\n"
     b"(defun factorial (n)\n"
@@ -2717,6 +2786,45 @@ FIXTURES = [
      b"  nil)\n"
      b"; tail comment\n"
      b"[1 2 {3}]\n"),
+
+    ("tcl", "basic",
+     [TCL_KW1, TCL_KW2, TCL_KW3, TCL_KW4, TCL_KW5, "-", "-"], "-",
+     b"# demo script\n"
+     b"set x 10\n"
+     b"puts \"value is $x\"\n"
+     b"set name [format %s item]\n"
+     b"foreach i {a b c} {\n"
+     b"    puts $i\n"
+     b"}\n"
+     b"if {$x > 5} {\n"
+     b"    incr x -1\n"
+     b"} else {\n"
+     b"    set x 0\n"
+     b"}\n"
+     b"proc add {a b} {\n"
+     b"    return [expr {$a + $b}]\n"
+     b"}\n"
+     b"set ${scoped}brace\n"
+     b"set v($key) value\n"
+     b"set cmd -flag\n"
+     b"#~ block comment start\n"
+     b"still comment\n"
+     b"# comment box continuation\n"
+     b"# more box\n"
+     b"set h 0x1F\n"
+     b"puts [list $x $name $h]\n"),
+    ("tcl", "folding",
+     [TCL_KW1, TCL_KW2, TCL_KW3, TCL_KW4, TCL_KW5, "-", "-"], "fold=1;fold.compact=1",
+     b"proc outer {a} {\n"
+     b"    if {$a > 0} {\n"
+     b"        while {$a > 0} {\n"
+     b"            incr a -1\n"
+     b"        }\n"
+     b"    }\n"
+     b"    # box comment\n"
+     b"    # continued\n"
+     b"    return $a\n"
+     b"}\n"),
 
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",

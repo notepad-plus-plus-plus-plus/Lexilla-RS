@@ -48,6 +48,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `powershell` (`SCLEX_POWERSHELL`, incl. here-strings and doc comments) | Implemented, differentially verified against the C++ reference |
 | `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
 | `sql` (`SCLEX_SQL`, incl. PL/SQL folding and SQL*Plus) | Implemented, differentially verified against the C++ reference |
+| `tcl` (`SCLEX_TCL`) | Implemented, differentially verified against the C++ reference (nine keyword slots, `${}` brace substitution, `$var(...)` substitution, quoted words with `[` sub-command tracking, comment boxes and `#~` block comments, command-expected tracking, `{keyword}` expansion words, folding performed inside the colouriser with line-state carry) |
 | `toml` (`SCLEX_TOML`, incl. tables, dotted/quoted keys, date-times and folding) | Implemented, differentially verified against the C++ reference |
 | `python` (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
 | `ruby` (`SCLEX_RUBY`) | Implemented, differentially verified against the C++ reference (keyword demotion of modifier forms, class/module/def name classification, `?`-character literals with control/escape sequences, symbols incl. operator symbols, globals, percent literals `%q %Q %r %w %W %x %i %I %s`, regexes with option tails, `#{}` interpolation with nested expression tracking, here-docs (indentable, quoted delimiters), `=begin/=end` POD, `__END__` data sections, indentation-echoing folding with endless-method fix-up) |
@@ -70,7 +71,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
-   reference checkout), lexes a battery of 272 documents with configured
+   reference checkout), lexes a battery of 274 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
    `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs

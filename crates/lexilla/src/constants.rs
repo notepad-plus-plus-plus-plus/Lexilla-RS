@@ -1449,3 +1449,55 @@ pub const SCE_LISP_MULTI_COMMENT: i32 = 12;
 
 /// `SCLEX_LISP` — Lisp.
 pub const SCLEX_LISP: i32 = 21;
+
+// ---------------------------------------------------------------------------
+// tcl lexer styles (`SCE_TCL_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_TCL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_TCL_COMMENT: i32 = 1;
+/// Comment line.
+pub const SCE_TCL_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_TCL_NUMBER: i32 = 3;
+/// Word in quote.
+pub const SCE_TCL_WORD_IN_QUOTE: i32 = 4;
+/// In quote.
+pub const SCE_TCL_IN_QUOTE: i32 = 5;
+/// Operator.
+pub const SCE_TCL_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_TCL_IDENTIFIER: i32 = 7;
+/// Substitution.
+pub const SCE_TCL_SUBSTITUTION: i32 = 8;
+/// Substitution brace (`${...}`).
+pub const SCE_TCL_SUB_BRACE: i32 = 9;
+/// Modifier.
+pub const SCE_TCL_MODIFIER: i32 = 10;
+/// `{keyword}` expand word.
+pub const SCE_TCL_EXPAND: i32 = 11;
+/// Keyword set 1.
+pub const SCE_TCL_WORD: i32 = 12;
+/// Keyword set 2.
+pub const SCE_TCL_WORD2: i32 = 13;
+/// Keyword set 3.
+pub const SCE_TCL_WORD3: i32 = 14;
+/// Keyword set 4.
+pub const SCE_TCL_WORD4: i32 = 15;
+/// Keyword set 5.
+pub const SCE_TCL_WORD5: i32 = 16;
+/// Keyword set 6.
+pub const SCE_TCL_WORD6: i32 = 17;
+/// Keyword set 7.
+pub const SCE_TCL_WORD7: i32 = 18;
+/// Keyword set 8.
+pub const SCE_TCL_WORD8: i32 = 19;
+/// Comment box.
+pub const SCE_TCL_COMMENT_BOX: i32 = 20;
+/// Block comment (`#~`).
+pub const SCE_TCL_BLOCK_COMMENT: i32 = 21;
+
+/// `SCLEX_TCL` — Tcl.
+pub const SCLEX_TCL: i32 = 25;
