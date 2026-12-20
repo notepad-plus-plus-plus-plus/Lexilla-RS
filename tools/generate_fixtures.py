@@ -54,6 +54,39 @@ TS_HOST_KW = ("abstract package symbol get module require set as declare type nu
               "false prototype yield")
 TS_HOST_TYPE = "number string boolean void any bigint"
 
+# C# host keywords (langs.model.xml "cs" language).
+CS_HOST_KW = ("abstract add alias as ascending async await base break case catch checked "
+              "continue default delegate descending do dynamic else event explicit extern "
+              "false finally fixed for foreach from get global goto group if implicit in "
+              "interface internal into is join let lock nameof namespace new null object "
+              "operator orderby out override params partial private protected public readonly "
+              "ref remove return sealed select set sizeof stackalloc switch this throw true "
+              "try typeof unchecked unsafe using value virtual when where while yield")
+CS_HOST_TYPE = ("bool byte char class const decimal double enum float int long nint nuint "
+                "sbyte short static string struct uint ulong ushort var void")
+# Java host keywords (langs.model.xml "java" language).
+JAVA_HOST_KW = ("instanceof assert if else switch case default break goto return for while do "
+                "continue new throw throws try catch finally this super extends implements "
+                "permits import true false null")
+JAVA_HOST_TYPE = ("abstract boolean byte char class const double enum final float int "
+                  "interface long native non-sealed package private protected public sealed "
+                  "short static strictfp synchronized transient var void volatile")
+# Go host keywords (langs.model.xml "go" language).
+GO_HOST_KW = ("break case chan const continue default defer else fallthrough for func go "
+              "goto if import interface map package range return select struct switch type var")
+GO_HOST_TYPE = ("ComplexType FloatType IntegerType Type Type1 any bool byte comparable "
+                "complex128 complex64 float32 float64 int int16 int32 int64 int8 rune string "
+                "uint uint16 uint32 uint64 uint8 uintptr")
+GO_HOST_FUNC = ("_ false iota nil true append cap clear close complex copy delete imag len "
+                "make max min new panic print println real recover")
+# Objective-C host keywords (langs.model.xml "objc" language).
+OBJC_HOST_KW = ("if else switch case default break goto return for while do continue typedef "
+                "sizeof NULL self super nil NIL")
+OBJC_HOST_KW2 = "interface implementation protocol end private protected public class selector encode defs"
+OBJC_HOST_TYPE = ("void struct union enum char short int long double float signed unsigned "
+                  "const static extern auto register volatile id Class SEL IMP BOOL")
+OBJC_HOST_TYPE2 = "oneway in out inout bycopy byref"
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -291,6 +324,114 @@ FIXTURES = [
      b"}\n"
      b"// TODO: cache results\n"
      b"let done = false;\n"),
+
+    # --- C#, Java, Go and Objective-C (also served by the cpp lexer, keyword
+    # sets from the bundled Notepad++ langs.model.xml host configuration) ---
+
+    ("cpp", "cs_basic", [CS_HOST_KW, CS_HOST_TYPE, "-", "-"], "-",
+     b'using System;\n'
+     b'using System.Collections.Generic;\n'
+     b'\n'
+     b'namespace App.Core\n'
+     b'{\n'
+     b'\tpublic sealed class Service : IDisposable\n'
+     b'\t{\n'
+     b'\t\tprivate readonly Dictionary<string, int> counts = new();\n'
+     b'\n'
+     b'\t\tpublic int Total { get; private set; }\n'
+     b'\n'
+     b'\t\tpublic async Task<int> RunAsync(string input)\n'
+     b'\t\t{\n'
+     b'\t\t\tvar query = from item in counts\n'
+     b'\t\t\t            where item.Value > 0\n'
+     b'\t\t\t            orderby item.Key\n'
+     b'\t\t\t            select item;\n'
+     b'\t\t\t$"processed {input} at {DateTime.Now:O}";\n'
+     b'\t\t\t@"verbatim ""quoted"" path";\n'
+     b'\t\t\tint? maybe = null;\n'
+     b'\t\t\treturn await Task.FromResult(Total);\n'
+     b'\t\t}\n'
+     b'\n'
+     b'\t\tpublic void Dispose() { }\n'
+     b'\t}\n'
+     b'}\n'),
+    ("cpp", "java_basic", [JAVA_HOST_KW, JAVA_HOST_TYPE, "-", "-"], "-",
+     b'import java.util.List;\n'
+     b'import java.util.Map;\n'
+     b'\n'
+     b'public final class Registry<T extends Comparable<T>> {\n'
+     b'\tprivate final Map<String, List<T>> items = new java.util.HashMap<>();\n'
+     b'\n'
+     b'\t@Override\n'
+     b'\tpublic synchronized void add(String key, T value) {\n'
+     b'\t\tassert key != null : "key required";\n'
+     b'\t\titems.computeIfAbsent(key, k -> new java.util.ArrayList<>()).add(value);\n'
+     b'\t}\n'
+     b'\n'
+     b'\tinterface Visitor<R> {\n'
+     b'\t\tR visit(T item);\n'
+     b'\t}\n'
+     b'\n'
+     b'\tenum Mode { READ, WRITE, APPEND }\n'
+     b'\n'
+     b'\tstatic <R> R fold(List<T> list, R seed, Visitor<R> v) {\n'
+     b'\t\tfor (T item : list) {\n'
+     b'\t\t\tseed = v.visit(item);\n'
+     b'\t\t}\n'
+     b'\t\treturn seed;\n'
+     b'\t}\n'
+     b'}\n'),
+    ("cpp", "go_basic", [GO_HOST_KW, GO_HOST_TYPE, GO_HOST_FUNC, "-"],
+     "lexer.cpp.backquoted.strings=1",
+     b'package main\n'
+     b'\n'
+     b'import "fmt"\n'
+     b'\n'
+     b'type Server struct {\n'
+     b'\tHost    string\n'
+     b'\tPort    uint16\n'
+     b'\tOptions map[string]string `json:"host"`\n'
+     b'}\n'
+     b'\n'
+     b'func (s *Server) Listen(ch <-chan int, done chan<- bool) {\n'
+     b'\tgo func() {\n'
+     b'\t\tfor v := range ch {\n'
+     b'\t\t\tif v == 0 {\n'
+     b'\t\t\t\tcontinue\n'
+     b'\t\t\t}\n'
+     b'\t\t\tdefer fmt.Println("value", v)\n'
+     b'\t\t}\n'
+     b'\t\tdone <- true\n'
+     b'\t}()\n'
+     b'}\n'
+     b'\n'
+     b'func main() {\n'
+     b'\tvar s = Server{Host: "localhost", Port: 8080}\n'
+     b'\tch := make(chan int, 10)\n'
+     b'\ts.Listen(ch, make(chan bool))\n'
+     b'}\n'),
+    ("cpp", "objc_basic", [OBJC_HOST_KW, OBJC_HOST_KW2, OBJC_HOST_TYPE, OBJC_HOST_TYPE2], "-",
+     b'#import <Foundation/Foundation.h>\n'
+     b'\n'
+     b'@interface Shape : NSObject\n'
+     b'@property (nonatomic, copy) NSString *name;\n'
+     b'@property (readonly) double area;\n'
+     b'- (id)initWithName:(NSString *)name;\n'
+     b'- (void)scaleBy:(double)factor inOut:(BOOL *)flag;\n'
+     b'@end\n'
+     b'\n'
+     b'@implementation Shape\n'
+     b'- (id)initWithName:(NSString *)name {\n'
+     b'\tself = [super init];\n'
+     b'\tif (self != nil) {\n'
+     b'\t\t_name = [name copy];\n'
+     b'\t}\n'
+     b'\treturn self;\n'
+     b'}\n'
+     b'- (double)area {\n'
+     b'\treturn 0.0;\n'
+     b'}\n'
+     b'@end\n'),
 
     ("python", "basic",
      ["def return class import from as if else elif while for in not and or None True False pass with try except finally raise yield lambda global is", "-", "-", "-"],

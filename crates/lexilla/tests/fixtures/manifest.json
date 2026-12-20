@@ -481,6 +481,58 @@
   "expected_file": "cpp_ts_folding.expected"
  },
  {
+  "lexer": "cpp",
+  "name": "cs_basic",
+  "keywords": [
+   "abstract add alias as ascending async await base break case catch checked continue default delegate descending do dynamic else event explicit extern false finally fixed for foreach from get global goto group if implicit in interface internal into is join let lock nameof namespace new null object operator orderby out override params partial private protected public readonly ref remove return sealed select set sizeof stackalloc switch this throw true try typeof unchecked unsafe using value virtual when where while yield",
+   "bool byte char class const decimal double enum float int long nint nuint sbyte short static string struct uint ulong ushort var void",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_cs_basic.txt",
+  "expected_file": "cpp_cs_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "java_basic",
+  "keywords": [
+   "instanceof assert if else switch case default break goto return for while do continue new throw throws try catch finally this super extends implements permits import true false null",
+   "abstract boolean byte char class const double enum final float int interface long native non-sealed package private protected public sealed short static strictfp synchronized transient var void volatile",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_java_basic.txt",
+  "expected_file": "cpp_java_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "go_basic",
+  "keywords": [
+   "break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var",
+   "ComplexType FloatType IntegerType Type Type1 any bool byte comparable complex128 complex64 float32 float64 int int16 int32 int64 int8 rune string uint uint16 uint32 uint64 uint8 uintptr",
+   "_ false iota nil true append cap clear close complex copy delete imag len make max min new panic print println real recover",
+   "-"
+  ],
+  "props": "lexer.cpp.backquoted.strings=1",
+  "text_file": "cpp_go_basic.txt",
+  "expected_file": "cpp_go_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "objc_basic",
+  "keywords": [
+   "if else switch case default break goto return for while do continue typedef sizeof NULL self super nil NIL",
+   "interface implementation protocol end private protected public class selector encode defs",
+   "void struct union enum char short int long double float signed unsigned const static extern auto register volatile id Class SEL IMP BOOL",
+   "oneway in out inout bycopy byref"
+  ],
+  "props": "-",
+  "text_file": "cpp_objc_basic.txt",
+  "expected_file": "cpp_objc_basic.expected"
+ },
+ {
   "lexer": "python",
   "name": "basic",
   "keywords": [
