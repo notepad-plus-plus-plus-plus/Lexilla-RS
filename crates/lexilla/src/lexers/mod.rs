@@ -10,6 +10,7 @@ pub mod diff;
 pub mod forth;
 pub mod html;
 pub mod json;
+pub mod lisp;
 pub mod lua;
 pub mod makefile;
 pub mod markdown;

@@ -58,6 +58,42 @@ FORTH_PREWORD1 = "CHAR [CHAR] POSTPONE TO ASCII"
 FORTH_PREWORD2 = "REQUIRE"
 FORTH_STRING = 'S\" ABORT\" Z\" .\" C\"'
 
+# Lisp host keywords (bundled Notepad++ langs.model.xml "lisp" language).
+LISP_KW1 = ("not defun princ eval apply funcall quote identity function complement backquote "
+            "lambda set setq setf defmacro gensym symbol intern plist putprop hash array aref "
+            "car cdr cons list append reverse nth member assoc subst remove length mapc mapcar "
+            "mapcan nconc delete atom symbolp numberp boundp null listp consp minusp zerop "
+            "plusp evenp oddp eq eql equal cond case and or let if prog progn go return do "
+            "catch throw error break truncate float rem min max abs sin cos tan expt exp sqrt "
+            "random logand logior logxor lognot integer nil")
+LISP_KW2 = "t"
+
+LISP_TEXT = (
+    b"; Lisp demo\n"
+    b"(defun factorial (n)\n"
+    b"  \"Compute factorial.\"\n"
+    b"  (if (<= n 1)\n"
+    b"      1\n"
+    b"      (* n (factorial (- n 1)))))\n"
+    b"\n"
+    b"(setq *special-var* \'hello)\n"
+    b"(setq +other+ (list 1 2.5 -0x10 #x1F #o17 #b1010))\n"
+    b"\n"
+    b";; numbers and symbols\n"
+    b"(+ 1 2 #\\A)                  ; character literal\n"
+    b"#:keyword-symbol \'quoted-sym\n"
+    b"`(back ,quote thing)\n"
+    b"\n"
+    b"#| multi-line\n"
+    b"   comment |# (still code)\n"
+    b"\n"
+    b"(defun bad-id (x)\n"
+    b"  (let ((str \"esc\\\"aped\") (ch \'a))\n"
+    b"    (format t \"~A\" str)))\n"
+)
+
+
+
 # VHDL host keywords (bundled Notepad++ langs.model.xml "vhdl" language).
 VHDL_KW1 = (
 "access after alias all architecture array assert attribute begin "
@@ -2668,6 +2704,19 @@ FIXTURES = [
      b"{ locale words }\n"
      b"REQUIRE filename\n"
      b":NONAME .\" ;\n"),
+
+    ("lisp", "basic",
+     [LISP_KW1, LISP_KW2, "-", "-"], "-",
+     LISP_TEXT),
+    ("lisp", "folding",
+     [LISP_KW1, LISP_KW2, "-", "-"], "fold=1",
+     b"(defun outer (x)\n"
+     b"  (let ((a 1))\n"
+     b"    (+ a x)))\n"
+     b"(defun empty ()\n"
+     b"  nil)\n"
+     b"; tail comment\n"
+     b"[1 2 {3}]\n"),
 
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",

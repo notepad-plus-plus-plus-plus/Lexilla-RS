@@ -3458,6 +3458,32 @@
   "expected_file": "forth_basic.expected"
  },
  {
+  "lexer": "lisp",
+  "name": "basic",
+  "keywords": [
+   "not defun princ eval apply funcall quote identity function complement backquote lambda set setq setf defmacro gensym symbol intern plist putprop hash array aref car cdr cons list append reverse nth member assoc subst remove length mapc mapcar mapcan nconc delete atom symbolp numberp boundp null listp consp minusp zerop plusp evenp oddp eq eql equal cond case and or let if prog progn go return do catch throw error break truncate float rem min max abs sin cos tan expt exp sqrt random logand logior logxor lognot integer nil",
+   "t",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lisp_basic.txt",
+  "expected_file": "lisp_basic.expected"
+ },
+ {
+  "lexer": "lisp",
+  "name": "folding",
+  "keywords": [
+   "not defun princ eval apply funcall quote identity function complement backquote lambda set setq setf defmacro gensym symbol intern plist putprop hash array aref car cdr cons list append reverse nth member assoc subst remove length mapc mapcar mapcan nconc delete atom symbolp numberp boundp null listp consp minusp zerop plusp evenp oddp eq eql equal cond case and or let if prog progn go return do catch throw error break truncate float rem min max abs sin cos tan expt exp sqrt random logand logior logxor lognot integer nil",
+   "t",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "lisp_folding.txt",
+  "expected_file": "lisp_folding.expected"
+ },
+ {
   "lexer": "cmake",
   "name": "basic",
   "keywords": [

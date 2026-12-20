@@ -1417,3 +1417,35 @@ pub const SCE_FORTH_LOCALE: i32 = 11;
 
 /// `SCLEX_FORTH` — Forth.
 pub const SCLEX_FORTH: i32 = 52;
+
+// ---------------------------------------------------------------------------
+// lisp lexer styles (`SCE_LISP_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_LISP_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_LISP_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_LISP_NUMBER: i32 = 2;
+/// Keyword (functions and special operators).
+pub const SCE_LISP_KEYWORD: i32 = 3;
+/// Keyword (keywords).
+pub const SCE_LISP_KEYWORD_KW: i32 = 4;
+/// Symbol.
+pub const SCE_LISP_SYMBOL: i32 = 5;
+/// String.
+pub const SCE_LISP_STRING: i32 = 6;
+/// String unterminated at end of file (reserved).
+pub const SCE_LISP_STRINGEOL: i32 = 8;
+/// Identifier.
+pub const SCE_LISP_IDENTIFIER: i32 = 9;
+/// Operator.
+pub const SCE_LISP_OPERATOR: i32 = 10;
+/// Special variable or macro result.
+pub const SCE_LISP_SPECIAL: i32 = 11;
+/// Multi-line comment (`#| ... |#`).
+pub const SCE_LISP_MULTI_COMMENT: i32 = 12;
+
+/// `SCLEX_LISP` — Lisp.
+pub const SCLEX_LISP: i32 = 21;

@@ -70,6 +70,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::forth::LM_FORTH);
         catalogue.add(&lexers::html::LM_HYPERTEXT);
         catalogue.add(&lexers::json::LM_JSON);
+        catalogue.add(&lexers::lisp::LM_LISP);
         catalogue.add(&lexers::lua::LM_LUA);
         catalogue.add(&lexers::makefile::LM_MAKE);
         catalogue.add(&lexers::markdown::LM_MARKDOWN);
@@ -123,7 +124,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 31);
+        assert_eq!(cat.count(), 32);
         assert_eq!(cat.name(0), "ada");
         assert_eq!(cat.name(1), "bash");
         assert_eq!(cat.name(2), "batch");
@@ -135,26 +136,27 @@ mod tests {
         assert_eq!(cat.name(8), "forth");
         assert_eq!(cat.name(9), "hypertext");
         assert_eq!(cat.name(10), "json");
-        assert_eq!(cat.name(11), "lua");
-        assert_eq!(cat.name(12), "makefile");
-        assert_eq!(cat.name(13), "markdown");
-        assert_eq!(cat.name(14), "matlab");
-        assert_eq!(cat.name(15), "octave");
-        assert_eq!(cat.name(16), "pascal");
-        assert_eq!(cat.name(17), "perl");
-        assert_eq!(cat.name(18), "phpscript");
-        assert_eq!(cat.name(19), "powershell");
-        assert_eq!(cat.name(20), "props");
-        assert_eq!(cat.name(21), "python");
-        assert_eq!(cat.name(22), "ruby");
-        assert_eq!(cat.name(23), "rust");
-        assert_eq!(cat.name(24), "sql");
-        assert_eq!(cat.name(25), "toml");
-        assert_eq!(cat.name(26), "vb");
-        assert_eq!(cat.name(27), "vbscript");
-        assert_eq!(cat.name(28), "vhdl");
-        assert_eq!(cat.name(29), "xml");
-        assert_eq!(cat.name(30), "yaml");
+        assert_eq!(cat.name(11), "lisp");
+        assert_eq!(cat.name(12), "lua");
+        assert_eq!(cat.name(13), "makefile");
+        assert_eq!(cat.name(14), "markdown");
+        assert_eq!(cat.name(15), "matlab");
+        assert_eq!(cat.name(16), "octave");
+        assert_eq!(cat.name(17), "pascal");
+        assert_eq!(cat.name(18), "perl");
+        assert_eq!(cat.name(19), "phpscript");
+        assert_eq!(cat.name(20), "powershell");
+        assert_eq!(cat.name(21), "props");
+        assert_eq!(cat.name(22), "python");
+        assert_eq!(cat.name(23), "ruby");
+        assert_eq!(cat.name(24), "rust");
+        assert_eq!(cat.name(25), "sql");
+        assert_eq!(cat.name(26), "toml");
+        assert_eq!(cat.name(27), "vb");
+        assert_eq!(cat.name(28), "vbscript");
+        assert_eq!(cat.name(29), "vhdl");
+        assert_eq!(cat.name(30), "xml");
+        assert_eq!(cat.name(31), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

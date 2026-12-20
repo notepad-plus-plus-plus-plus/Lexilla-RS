@@ -38,6 +38,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `xml` (`SCLEX_XML`) | Implemented, differentially verified against the C++ reference (XML declaration, processing instructions, CDATA, DTD blocks, folding) |
 | `phpscript` (`SCLEX_PHPSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `json` (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
+| `lisp` (`SCLEX_LISP`) | Implemented, differentially verified against the C++ reference (two keyword slots, `;` and `#| |#` comments, `#` macro dispatch with radix literals and character literals, quoted symbols, `*special*` variables, operator-based parenthesis folding) |
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `matlab` / `octave` (`SCLEX_MATLAB` / `SCLEX_OCTAVE`) | Implemented, differentially verified against the C++ reference (transpose-vs-string apostrophe tracking, `end` keyword/number by bracket depth, `!` commands, `...` continuation, nested block comments with line-state depth, `arguments` blocks and classdef scopes, keyword folding) |
@@ -69,7 +70,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
-   reference checkout), lexes a battery of 270 documents with configured
+   reference checkout), lexes a battery of 272 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
    `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs
