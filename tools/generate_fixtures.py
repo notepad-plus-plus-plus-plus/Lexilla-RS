@@ -36,6 +36,10 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# Smalltalk host keywords (bundled Notepad++ langs.model.xml "smalltalk" language).
+ST_KW = ("ifTrue: ifFalse: whileTrue: whileFalse: ifNil: ifNotNil: "
+         "whileTrue whileFalse repeat isNil notNil")
+
 # TeX keywords: slot 0 carries the bundled Notepad++ "tex" words plus the
 # plain TeX control words; slots 1-6 are the ConTeXt interface lists
 # (marker words per interface) used by the % interface=... detection.
@@ -2925,6 +2929,41 @@ FIXTURES = [
      b"\\[\n"
      b"display math\n"
      b"\\]\n"),
+    ("smalltalk", "basic",
+     [ST_KW, "-", "-", "-"], "-",
+     b"| rectangle surface area |\n"
+     b"rectangle := 4 @ 5.\n"
+     b"surface := rectangle * 2.\n"
+     b"self drawSurface: surface.\n"
+     b"^ area ifTrue: [self update] ifFalse: [nil]\n"
+     b"Transcript show: 'Hello'; cr.\n"
+     b"#symbol and #'quoted symbol' and #+\n"
+     b"$a $A $1\n"
+     b"2r1010 16#FF 3r-21\n"
+     b"1.5 1.5e3 2r1.01e2 3s14 10s7\n"
+     b"-42 -3.14\n"
+     b"super initialize. super method.\n"
+     b"Object subclass: #Rectangle\n"
+     b"smalltalkObject := nil.\n"
+     b"flag := true.\n"
+     b"x := y := 0.\n"
+     b"a := b + 3 * 2 - 1 // 4 \\ 2\n"),
+
+    ("smalltalk", "comments_and_strings",
+     [ST_KW, "-", "-", "-"], "-",
+     b"\"a plain comment\" self\n"
+     b"\"multi\n"
+     b"line comment\" 1\n"
+     b"'a string' 'with ''doubled'' quotes'\n"
+     b"'multi\n"
+     b"line string' 2\n"
+     b"weird \"# comment in string\" after\n"),
+
+    ("smalltalk", "init_comment_resume",
+     [ST_KW, "-", "-", "-"], "-",
+     b"before := 1.\n"
+     b"resume inside \"comment\" after\n"),
+
 
 
 

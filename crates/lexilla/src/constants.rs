@@ -1586,3 +1586,40 @@ pub const SCE_TEX_SYMBOL: i32 = 3;
 pub const SCE_TEX_COMMAND: i32 = 4;
 /// Text.
 pub const SCE_TEX_TEXT: i32 = 5;
+
+/// `SCLEX_SMALLTALK` — Smalltalk.
+pub const SCLEX_SMALLTALK: i32 = 72;
+/// Default.
+pub const SCE_ST_DEFAULT: i32 = 0;
+/// String.
+pub const SCE_ST_STRING: i32 = 1;
+/// Number.
+pub const SCE_ST_NUMBER: i32 = 2;
+/// Comment.
+pub const SCE_ST_COMMENT: i32 = 3;
+/// Symbol.
+pub const SCE_ST_SYMBOL: i32 = 4;
+/// Binary selector.
+pub const SCE_ST_BINARY: i32 = 5;
+/// Bool.
+pub const SCE_ST_BOOL: i32 = 6;
+/// Self.
+pub const SCE_ST_SELF: i32 = 7;
+/// Super.
+pub const SCE_ST_SUPER: i32 = 8;
+/// Nil.
+pub const SCE_ST_NIL: i32 = 9;
+/// Global.
+pub const SCE_ST_GLOBAL: i32 = 10;
+/// Return.
+pub const SCE_ST_RETURN: i32 = 11;
+/// Special.
+pub const SCE_ST_SPECIAL: i32 = 12;
+/// Keyword send.
+pub const SCE_ST_KWSEND: i32 = 13;
+/// Assign.
+pub const SCE_ST_ASSIGN: i32 = 14;
+/// Character.
+pub const SCE_ST_CHARACTER: i32 = 15;
+/// Special selector.
+pub const SCE_ST_SPEC_SEL: i32 = 16;

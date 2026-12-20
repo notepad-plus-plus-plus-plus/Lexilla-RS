@@ -52,6 +52,7 @@ MODULES = {
     "ruby": ["ruby"],
     "rust": ["rust"],
     "smalltalk": ["smalltalk"],
+    "smalltalk": ["smalltalk"],
     "sql": ["sql"],
     "tcl": ["tcl"],
     "tex": ["tex"],
@@ -107,6 +108,7 @@ DESCRIPTOR = {
     "rust": ("rust", "LM_RUST"),
     
     "SML": ("sml", "LM_SML"),
+    "smalltalk": ("smalltalk", "LM_SMALLTALK"),
     "smalltalk": ("smalltalk", "LM_SMALLTALK"),
     "sql": ("sql", "LM_SQL"),
     "tex": ("tex", "LM_TEX"),

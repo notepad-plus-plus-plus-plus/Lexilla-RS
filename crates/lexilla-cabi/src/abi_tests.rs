@@ -376,7 +376,7 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 36);
+    assert_eq!(count, 37);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "ada");
@@ -433,22 +433,24 @@ fn catalogue_exports() {
     unsafe { GetLexerName(26, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "rust");
     unsafe { GetLexerName(27, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "sql");
+    assert_eq!(cstr(buffer.as_ptr()), "smalltalk");
     unsafe { GetLexerName(28, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "tcl");
+    assert_eq!(cstr(buffer.as_ptr()), "sql");
     unsafe { GetLexerName(29, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "tex");
+    assert_eq!(cstr(buffer.as_ptr()), "tcl");
     unsafe { GetLexerName(30, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "toml");
+    assert_eq!(cstr(buffer.as_ptr()), "tex");
     unsafe { GetLexerName(31, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vb");
+    assert_eq!(cstr(buffer.as_ptr()), "toml");
     unsafe { GetLexerName(32, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
+    assert_eq!(cstr(buffer.as_ptr()), "vb");
     unsafe { GetLexerName(33, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
+    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
     unsafe { GetLexerName(34, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
     unsafe { GetLexerName(35, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    unsafe { GetLexerName(36, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };

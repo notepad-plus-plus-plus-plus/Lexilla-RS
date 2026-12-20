@@ -3628,6 +3628,45 @@
   "expected_file": "tex_folding.expected"
  },
  {
+  "lexer": "smalltalk",
+  "name": "basic",
+  "keywords": [
+   "ifTrue: ifFalse: whileTrue: whileFalse: ifNil: ifNotNil: whileTrue whileFalse repeat isNil notNil",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "smalltalk_basic.txt",
+  "expected_file": "smalltalk_basic.expected"
+ },
+ {
+  "lexer": "smalltalk",
+  "name": "comments_and_strings",
+  "keywords": [
+   "ifTrue: ifFalse: whileTrue: whileFalse: ifNil: ifNotNil: whileTrue whileFalse repeat isNil notNil",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "smalltalk_comments_and_strings.txt",
+  "expected_file": "smalltalk_comments_and_strings.expected"
+ },
+ {
+  "lexer": "smalltalk",
+  "name": "init_comment_resume",
+  "keywords": [
+   "ifTrue: ifFalse: whileTrue: whileFalse: ifNil: ifNotNil: whileTrue whileFalse repeat isNil notNil",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "smalltalk_init_comment_resume.txt",
+  "expected_file": "smalltalk_init_comment_resume.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [
