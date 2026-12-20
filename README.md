@@ -57,7 +57,8 @@ verified; the remaining upstream lexers are ported incrementally.
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~75 languages: Ruby, Fortran, ...) | Not yet ported |
+| `r` (`SCLEX_R`) | Implemented, differentially verified against the C++ reference (hex/exponent numbers with `L`/`i` qualifiers, `...`/`..N` objects, Unicode XID identifiers, backtick identifiers, `%..%` infix with EOL error style, `r"(...)"`-style raw strings with line-state delimiter/dash carry, escape-sequence option, identifier sub-styles, `{`/`}` folding with `fold.at.else`) |
+| Remaining upstream lexers (~74 languages: Verilog, TeX, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

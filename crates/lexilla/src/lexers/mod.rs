@@ -20,6 +20,7 @@ pub mod perl;
 pub mod powershell;
 pub mod props;
 pub mod python;
+pub mod r;
 pub mod ruby;
 pub mod rust;
 pub(crate) mod shared;

@@ -3342,6 +3342,97 @@
   "expected_file": "ada_apostrophe_states.expected"
  },
  {
+  "lexer": "r",
+  "name": "basic",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "...elt ...length ...names ..getNamespace .amatch_bounds .amatch_costs .AtNames .axisPars .bincode .C .cache_class .Call .Call.graphics .check_tzones .checkHT .checkMFClasses .class2 .classEnv .clipPath .col .colMeans .colSums .Date .decode_numeric_version .defineGroup .Defunct .deparseOpts .Deprecated",
+   "..2dge .asmatrix .bdiag .C2nC .CR2RC .CR2T .dense2g .dense2kind .dense2m .dense2sparse .dense2sy .dense2v .diag.dsC .diag2dense .diag2mat .diag2sparse .diag2sT .diag2tT .diagN2U .diagU2N",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "r_basic.txt",
+  "expected_file": "r_basic.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "strings",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "r_strings.txt",
+  "expected_file": "r_strings.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "strings_escapes_prop",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.r.escape.sequence=1",
+  "text_file": "r_strings_escapes_prop.txt",
+  "expected_file": "r_strings_escapes_prop.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "infix",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "r_infix.txt",
+  "expected_file": "r_infix.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "rawstrings",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "r_rawstrings.txt",
+  "expected_file": "r_rawstrings.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "unicode_identifiers",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "r_unicode_identifiers.txt",
+  "expected_file": "r_unicode_identifiers.expected"
+ },
+ {
+  "lexer": "r",
+  "name": "folding",
+  "keywords": [
+   "break else F FALSE for function if in Inf NA NA_character_ NA_complex_ NA_integer_ NA_real_ NaN next NULL repeat T TRUE while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.at.else=1",
+  "text_file": "r_folding.txt",
+  "expected_file": "r_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [

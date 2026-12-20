@@ -1501,3 +1501,38 @@ pub const SCE_TCL_BLOCK_COMMENT: i32 = 21;
 
 /// `SCLEX_TCL` — Tcl.
 pub const SCLEX_TCL: i32 = 25;
+
+/// `SCLEX_R` — R, S, SPlus statistics program.
+pub const SCLEX_R: i32 = 86;
+/// White space.
+pub const SCE_R_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_R_COMMENT: i32 = 1;
+/// Keywords.
+pub const SCE_R_KWORD: i32 = 2;
+/// Keywords 2 (base-priority packages).
+pub const SCE_R_BASEKWORD: i32 = 3;
+/// Keywords 3 (recommended-priority packages).
+pub const SCE_R_OTHERKWORD: i32 = 4;
+/// Number.
+pub const SCE_R_NUMBER: i32 = 5;
+/// Double quoted string.
+pub const SCE_R_STRING: i32 = 6;
+/// Single quoted string.
+pub const SCE_R_STRING2: i32 = 7;
+/// Operator.
+pub const SCE_R_OPERATOR: i32 = 8;
+/// Identifier.
+pub const SCE_R_IDENTIFIER: i32 = 9;
+/// Infix operator.
+pub const SCE_R_INFIX: i32 = 10;
+/// End of line where infix operator is not closed.
+pub const SCE_R_INFIXEOL: i32 = 11;
+/// Backticks.
+pub const SCE_R_BACKTICKS: i32 = 12;
+/// Double quoted raw string.
+pub const SCE_R_RAWSTRING: i32 = 13;
+/// Single quoted raw string.
+pub const SCE_R_RAWSTRING2: i32 = 14;
+/// Escape sequence.
+pub const SCE_R_ESCAPESEQUENCE: i32 = 15;

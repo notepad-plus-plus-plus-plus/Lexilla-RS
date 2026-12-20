@@ -36,6 +36,18 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# R host keywords (bundled Notepad++ langs.model.xml "r" language).
+R_KW = ("break else F FALSE for function if in Inf NA NA_character_ NA_complex_ "
+        "NA_integer_ NA_real_ NaN next NULL repeat T TRUE while")
+R_KW2 = ("...elt ...length ...names ..getNamespace .amatch_bounds .amatch_costs "
+         ".AtNames .axisPars .bincode .C .cache_class .Call .Call.graphics "
+         ".check_tzones .checkHT .checkMFClasses .class2 .classEnv .clipPath "
+         ".col .colMeans .colSums .Date .decode_numeric_version .defineGroup "
+         ".Defunct .deparseOpts .Deprecated")
+R_KW3 = ("..2dge .asmatrix .bdiag .C2nC .CR2RC .CR2T .dense2g .dense2kind "
+         ".dense2m .dense2sparse .dense2sy .dense2v .diag.dsC .diag2dense "
+         ".diag2mat .diag2sparse .diag2sT .diag2tT .diagN2U .diagU2N")
+
 # Ada host keywords (bundled Notepad++ langs.model.xml "ada" language).
 ADA_KW = ("abort abs abstract accept access aliased all and array at begin body case constant "
           "declare delay delta digits do else elsif end entry exception exit for function generic "
@@ -2607,6 +2619,105 @@ FIXTURES = [
      b"   C := 'if';\n"
      b"   A := V'Access;\n"
      b"end Demo;\n"),
+    ("r", "basic",
+     [R_KW, R_KW2, R_KW3, "-"], "-",
+     b"# A linear model session\n"
+     b"model <- lm(y ~ x + z, data = df)\n"
+     b"\n"
+     b"if (is.na(x)) {\n"
+     b"  x <- 0x1Fp2\n"
+     b"} else {\n"
+     b"  x <- 1.5e-3L\n"
+     b"}\n"
+     b"\n"
+     b"repeat {\n"
+     b"  break\n"
+     b"}\n"
+     b"\n"
+     b"count <- 42i\n"
+     b"label <- .Call.graphics\n"
+     b"sparse <- .diag2dense\n"
+     b"plain_identifier.1_x <- NA_character_\n"
+     b"... <- function(dots) dots\n"
+     b"..1 <- 3\n"
+     b"hex <- 0xABCDEF\n"
+     b"totally_keyword <- for\n"
+     b"\n"),
+
+    ("r", "strings",
+     [R_KW, "-", "-", "-"], "-",
+     b"bt <- `backtick name`\n"
+     b"bt2 <- `with \\. escape`\n"
+     b"s1 <- \"double quoted with \\n escape\"\n"
+     b"s2 <- 'single quoted \\' too'\n"
+     b"s3 <- \"multiline\n"
+     b"continues here\"\n"
+     b"n1 <- \"unterminated...\n"
+     b"after <- 1\n"
+     b"e1 <- \"a\\tb\\u00e9c\"\n"
+     b"e2 <- \"x\\101y\\U0001F600z\"\n"
+     b"e3 <- \"brace \\u{1F600} end\"\n"
+     b"e4 <- \"eof escape \\\"\n"),
+
+    ("r", "strings_escapes_prop",
+     [R_KW, "-", "-", "-"], "lexer.r.escape.sequence=1",
+     b"s1 <- \"double quoted with \\n escape\"\n"
+     b"s2 <- 'single \\653 octal'\n"
+     b"s3 <- \"hex \\x41 oct \\102 uni \\u00e9 big \\U0001F600\"\n"
+     b"s4 <- \"brace \\u{41}{42}\"\n"
+     b"s5 <- 'bad \\q stays escape-coloured'\n"
+     b"s6 <- \"eol then \\\"\n"
+     b"tail <- \"after\"\n"),
+
+    ("r", "infix",
+     [R_KW, "-", "-", "-"], "-",
+     b"a <- matrix(1:6, 2)\n"
+     b"b <- a %*% t(a)\n"
+     b"c <- a %o% b\n"
+     b"neg <- a %/% b %% c\n"
+     b"broken <- a %*\n"
+     b"t(a)\n"
+     b"still_broken <- a %%\n"
+     b"\n"),
+
+    ("r", "rawstrings",
+     [R_KW, "-", "-", "-"], "-",
+     b"r1 <- r\"(raw (with) parens)\"\n"
+     b"r2 <- r'--[single \"dash\"]--'\n"
+     b"r3 <- r--{{brace \dashes}}--\n"
+     b"r4 <- r\"(multiline\n"
+     b"continues)\"\n"
+     b"err1 <- r\"(no terminator\n"
+     b"next_line <- 1\n"
+     b"err2 <- r\"(not a raw string at all)\"\n"),
+
+    ("r", "unicode_identifiers",
+     [R_KW, "-", "-", "-"], "-",
+     b"\xc3\xa9l\xc3\xa9ment <- 1\n"
+     b"\xce\xb1 <- 3.14\n"
+     b"\xe4\xb8\xad\xe6\x96\x87\xe5\x8f\x98\xe9\x87\x8f <- \xce\xb1 * 2\n"
+     b"mixed\.\xc3\xa9id <- TRUE\n"
+     b"plain <- 0\n"),
+
+    ("r", "folding",
+     [R_KW, "-", "-", "-"], "fold=1;fold.compact=1;fold.at.else=1",
+     b"f <- function(x) {\n"
+     b"  if (x > 0) {\n"
+     b"    y <- x\n"
+     b"  } else {\n"
+     b"    y <- -x\n"
+     b"  }\n"
+     b"  for (i in 1:10) {\n"
+     b"    y <- y + i\n"
+     b"  }\n"
+     b"  y\n"
+     b"}\n"
+     b"\n"
+     b"g <- function() {\n"
+     b"\n"
+     b"}\n"
+     b"\n"),
+
 
     ("vhdl", "basic",
      [VHDL_KW1, VHDL_KW2, VHDL_KW3, VHDL_KW4, VHDL_KW5, VHDL_KW6, "-"], "-",
