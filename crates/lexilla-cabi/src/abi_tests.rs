@@ -376,17 +376,21 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 11);
+    assert_eq!(count, 14);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "cpp");
+    assert_eq!(cstr(buffer.as_ptr()), "bash");
+    unsafe { GetLexerName(1, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "batch");
     unsafe { GetLexerName(2, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "css");
-    unsafe { GetLexerName(3, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "cpp");
+    unsafe { GetLexerName(5, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "diff");
-    unsafe { GetLexerName(9, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(11, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "python");
-    unsafe { GetLexerName(10, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(12, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "sql");
+    unsafe { GetLexerName(13, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };

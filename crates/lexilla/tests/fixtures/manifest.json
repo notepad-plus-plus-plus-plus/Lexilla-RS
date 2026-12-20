@@ -1337,5 +1337,453 @@
   "props": "fold.compact=1",
   "text_file": "lua_folding_compact.txt",
   "expected_file": "lua_folding_compact.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "basic",
+  "keywords": [
+   "if for in do goto call set echo exist errorlevel not else",
+   "del copy dir md rd cls start",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_basic.txt",
+  "expected_file": "batch_basic.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "labels_and_comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_labels_and_comments.txt",
+  "expected_file": "batch_labels_and_comments.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "variables",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_variables.txt",
+  "expected_file": "batch_variables.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "operators_and_pipes",
+  "keywords": [
+   "echo if",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_operators_and_pipes.txt",
+  "expected_file": "batch_operators_and_pipes.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "commands_and_externals",
+  "keywords": [
+   "echo goto call set",
+   "notepad regedit cmd mytool.exe",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_commands_and_externals.txt",
+  "expected_file": "batch_commands_and_externals.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "line_continuation",
+  "keywords": [
+   "echo set",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_line_continuation.txt",
+  "expected_file": "batch_line_continuation.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "drive_change",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_drive_change.txt",
+  "expected_file": "batch_drive_change.expected"
+ },
+ {
+  "lexer": "batch",
+  "name": "quoted_words",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "batch_quoted_words.txt",
+  "expected_file": "batch_quoted_words.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "basic",
+  "keywords": [
+   "select from where and or not null insert into values update set delete create table view drop alter join inner left right outer on group by order having as distinct union",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sql_basic.txt",
+  "expected_file": "sql_basic.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sql_comments.txt",
+  "expected_file": "sql_comments.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "strings_and_numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sql_strings_and_numbers.txt",
+  "expected_file": "sql_strings_and_numbers.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "pldoc",
+  "keywords": [
+   "-",
+   "-",
+   "param return since author",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sql_pldoc.txt",
+  "expected_file": "sql_pldoc.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "sqlplus",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "rem prompt set show",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sql_sqlplus.txt",
+  "expected_file": "sql_sqlplus.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "props_backticks_numbersign",
+  "keywords": [
+   "select from",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.sql.backticks.identifier=1;lexer.sql.numbersign.comment=1;sql.backslash.escapes=1",
+  "text_file": "sql_props_backticks_numbersign.txt",
+  "expected_file": "sql_props_backticks_numbersign.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "props_dotted",
+  "keywords": [
+   "select from where",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.sql.allow.dotted.word=1",
+  "text_file": "sql_props_dotted.txt",
+  "expected_file": "sql_props_dotted.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "folding_begin_end",
+  "keywords": [
+   "if then else elsif begin end loop case when",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.sql.only.begin=1",
+  "text_file": "sql_folding_begin_end.txt",
+  "expected_file": "sql_folding_begin_end.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "folding_full",
+  "keywords": [
+   "if then else elsif begin end loop case when select from merge matched exception declare function procedure package exit",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.sql.at.else=1",
+  "text_file": "sql_folding_full.txt",
+  "expected_file": "sql_folding_full.expected"
+ },
+ {
+  "lexer": "sql",
+  "name": "folding_comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.compact=1",
+  "text_file": "sql_folding_comments.txt",
+  "expected_file": "sql_folding_comments.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "basic",
+  "keywords": [
+   "if then else elif fi for while do done case esac in function select until time",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_basic.txt",
+  "expected_file": "bash_basic.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_strings.txt",
+  "expected_file": "bash_strings.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "scalars",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_scalars.txt",
+  "expected_file": "bash_scalars.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "arithmetic",
+  "keywords": [
+   "echo let",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_arithmetic.txt",
+  "expected_file": "bash_arithmetic.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "backticks_and_cmdsub",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_backticks_and_cmdsub.txt",
+  "expected_file": "bash_backticks_and_cmdsub.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "heredocs",
+  "keywords": [
+   "echo cat",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_heredocs.txt",
+  "expected_file": "bash_heredocs.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "globs_and_tests",
+  "keywords": [
+   "echo test",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_globs_and_tests.txt",
+  "expected_file": "bash_globs_and_tests.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "operators_and_numbers",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_operators_and_numbers.txt",
+  "expected_file": "bash_operators_and_numbers.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "line_continuation_and_options",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "bash_line_continuation_and_options.txt",
+  "expected_file": "bash_line_continuation_and_options.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "command_substitution_inside",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.bash.command.substitution=1",
+  "text_file": "bash_command_substitution_inside.txt",
+  "expected_file": "bash_command_substitution_inside.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "command_substitution_track",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.bash.command.substitution=2",
+  "text_file": "bash_command_substitution_track.txt",
+  "expected_file": "bash_command_substitution_track.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "styling_inside",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.bash.styling.inside.string=1;lexer.bash.styling.inside.backticks=1;lexer.bash.styling.inside.parameter=1;lexer.bash.styling.inside.heredoc=1",
+  "text_file": "bash_styling_inside.txt",
+  "expected_file": "bash_styling_inside.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "special_parameter_prop",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.bash.special.parameter=abc",
+  "text_file": "bash_special_parameter_prop.txt",
+  "expected_file": "bash_special_parameter_prop.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "nested_backticks_off",
+  "keywords": [
+   "echo",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.bash.nested.backticks=0",
+  "text_file": "bash_nested_backticks_off.txt",
+  "expected_file": "bash_nested_backticks_off.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "folding",
+  "keywords": [
+   "if then else elif fi for while do done case esac in function",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "bash_folding.txt",
+  "expected_file": "bash_folding.expected"
+ },
+ {
+  "lexer": "bash",
+  "name": "folding_comments_compact",
+  "keywords": [
+   "if then fi",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.compact=1",
+  "text_file": "bash_folding_comments_compact.txt",
+  "expected_file": "bash_folding_comments_compact.expected"
  }
 ]

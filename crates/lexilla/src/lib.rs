@@ -48,8 +48,8 @@ pub mod test_support;
 pub mod word_list;
 
 /// The catalogue of lexers implemented by this crate, in upstream
-/// registration order (`cpp`, `cppnocase`, `css`, `diff`, `json`, `lua`,
-/// `makefile`, `markdown`, `props`, `python`, `yaml`).
+/// registration order (`bash`, `batch`, `cpp`, `cppnocase`, `css`, `diff`,
+/// `json`, `lua`, `makefile`, `markdown`, `props`, `python`, `sql`, `yaml`).
 ///
 /// As further lexers are ported they are added here so `LexerNameFromID`,
 /// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
@@ -58,6 +58,8 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
     static CATALOGUE: std::sync::OnceLock<lexer_module::Catalogue> = std::sync::OnceLock::new();
     CATALOGUE.get_or_init(|| {
         let mut catalogue = lexer_module::Catalogue::default();
+        catalogue.add(&lexers::bash::LM_BASH);
+        catalogue.add(&lexers::batch::LM_BATCH);
         catalogue.add(&lexers::cpp::LM_CPP);
         catalogue.add(&lexers::cpp::LM_CPP_NOCASE);
         catalogue.add(&lexers::css::LM_CSS);
@@ -68,6 +70,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::markdown::LM_MARKDOWN);
         catalogue.add(&lexers::props::LM_PROPS);
         catalogue.add(&lexers::python::LM_PYTHON);
+        catalogue.add(&lexers::sql::LM_SQL);
         catalogue.add(&lexers::yaml::LM_YAML);
         catalogue
     })
@@ -102,18 +105,31 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 11);
-        assert_eq!(cat.name(0), "cpp");
-        assert_eq!(cat.name(1), "cppnocase");
-        assert_eq!(cat.name(2), "css");
-        assert_eq!(cat.name(3), "diff");
-        assert_eq!(cat.name(4), "json");
-        assert_eq!(cat.name(5), "lua");
-        assert_eq!(cat.name(6), "makefile");
-        assert_eq!(cat.name(7), "markdown");
-        assert_eq!(cat.name(8), "props");
-        assert_eq!(cat.name(9), "python");
-        assert_eq!(cat.name(10), "yaml");
+        assert_eq!(cat.count(), 14);
+        assert_eq!(cat.name(0), "bash");
+        assert_eq!(cat.name(1), "batch");
+        assert_eq!(cat.name(2), "cpp");
+        assert_eq!(cat.name(3), "cppnocase");
+        assert_eq!(cat.name(4), "css");
+        assert_eq!(cat.name(5), "diff");
+        assert_eq!(cat.name(6), "json");
+        assert_eq!(cat.name(7), "lua");
+        assert_eq!(cat.name(8), "makefile");
+        assert_eq!(cat.name(9), "markdown");
+        assert_eq!(cat.name(10), "props");
+        assert_eq!(cat.name(11), "python");
+        assert_eq!(cat.name(12), "sql");
+        assert_eq!(cat.name(13), "yaml");
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_BASH)
+                .map(|lm| lm.language_name),
+            Some("bash")
+        );
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_BATCH)
+                .map(|lm| lm.language_name),
+            Some("batch")
+        );
         assert_eq!(
             cat.find_by_id(constants::SCLEX_CPP)
                 .map(|lm| lm.language_name),
@@ -134,6 +150,11 @@ mod tests {
                 .map(|lm| lm.language_name),
             Some("python")
         );
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_SQL)
+                .map(|lm| lm.language_name),
+            Some("sql")
+        );
         assert!(cat.find_by_id(9999).is_none());
     }
 
@@ -142,6 +163,9 @@ mod tests {
         assert!(create_lexer("cpp").is_some());
         assert!(create_lexer("python").is_some());
         assert!(create_lexer("json").is_some());
+        assert!(create_lexer("bash").is_some());
+        assert!(create_lexer("batch").is_some());
+        assert!(create_lexer("sql").is_some());
         assert!(create_lexer("nosuchlexer").is_none());
         assert_eq!(lexer_name_from_id(constants::SCLEX_PYTHON), Some("python"));
         assert_eq!(lexer_name_from_id(5555), None);

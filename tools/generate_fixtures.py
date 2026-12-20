@@ -541,6 +541,317 @@ FIXTURES = [
      b"end\n"
      b"\n"
      b"x = [[literal\nstring]]\n"),
+
+    # ---- batch ----
+    ("batch", "basic",
+     ["if for in do goto call set echo exist errorlevel not else", "del copy dir md rd cls start", "-", "-"], "-",
+     b"@echo off\n"
+     b"rem a simple batch script\n"
+     b"setlocal\n"
+     b"set NAME=value\n"
+     b"echo %NAME%\n"
+     b"if exist file.txt (\n"
+     b"  del file.txt\n"
+     b")\n"
+     b"for %%i in (1 2 3) do echo %%i\n"
+     b"goto :eof\n"
+     b":label\n"
+     b"echo done\n"),
+    ("batch", "labels_and_comments",
+     ["-", "-", "-", "-"], "-",
+     b":: fake label comment\n"
+     b":real label\n"
+     b"echo after\n"
+     b":: with : colon inside\n"
+     b"  : indented label\n"
+     b":\n"
+     b"goto label\n"),
+    ("batch", "variables",
+     ["-", "-", "-", "-"], "-",
+     b"%1 %2 %*\n"
+     b"%PATH%\n"
+     b"set x=%TEMP%\\sub\n"
+     b"%%i %%~fi %~dp0\n"
+     b"%%a\n"
+     b"100%% done\n"
+     b"!VAR! !x\n"),
+    ("batch", "operators_and_pipes",
+     ["echo if", "-", "-", "-"], "-",
+     b"echo a | echo b\n"
+     b"dir > list.txt 2>&1\n"
+     b"if %a% == %b% echo equal\n"
+     b"if not exist x ( echo y ) else echo z\n"
+     b"copy a.txt + b.txt out.txt\n"
+     b"echo escaped ^| pipe\n"
+     b"echo \"quoted | pipe\"\n"),
+    ("batch", "commands_and_externals",
+     ["echo goto call set", "notepad regedit cmd mytool.exe", "-", "-"], "-",
+     b"notepad\n"
+     b"notepad.exe\n"
+     b".\\mytool.exe /switch\n"
+     b"call :subroutine arg1\n"
+     b"call other.bat\n"
+     b"start /min cmd.exe\n"
+     b"cd.\\subdir\n"
+     b"md. newdir\n"
+     b"dir|sort\n"
+     b"echo:text\n"),
+    ("batch", "line_continuation",
+     ["echo set", "-", "-", "-"], "-",
+     b"set LONG=value1 ^\n"
+     b"value2 ^\n"
+     b"value3\n"
+     b"echo one ^\n"
+     b"two\n"
+     b"echo regular line\n"),
+    ("batch", "drive_change",
+     ["-", "-", "-", "-"], "-",
+     b"C:\n"
+     b"C:\\subdir\n"
+     b"D: other\n"
+     b"Z:\n"
+     b"echo C:\\ path\n"),
+    ("batch", "quoted_words",
+     ["echo", "-", "-", "-"], "-",
+     b"echo \"string with spaces\"\n"
+     b"echo 'single quoted'\n"
+     b"echo a\"b\"c\n"
+     b"set \"VAR=with spaces\"\n"
+     b"echo \"unterminated\n"),
+
+    # ---- sql ----
+    ("sql", "basic",
+     ["select from where and or not null insert into values update set delete create table view drop alter join inner left right outer on group by order having as distinct union", "-", "-", "-"], "-",
+     b"SELECT id, name FROM users\n"
+     b"WHERE age > 18 AND name <> ''\n"
+     b"ORDER BY name;\n"
+     b"\n"
+     b"INSERT INTO users (id, name) VALUES (1, 'Bob');\n"
+     b"\n"
+     b"CREATE TABLE t (\n"
+     b"  id INTEGER PRIMARY KEY,\n"
+     b"  name VARCHAR(100)\n"
+     b");\n"),
+    ("sql", "comments",
+     ["-", "-", "-", "-"], "-",
+     b"-- line comment\n"
+     b"SELECT 1; -- trailing comment\n"
+     b"/* block comment */\n"
+     b"/* multi\n"
+     b"   line */\n"
+     b"/** doc comment @param x */\n"
+     b"/*! mysql hint */\n"
+     b"SELECT /* inline */ 2;\n"),
+    ("sql", "strings_and_numbers",
+     ["-", "-", "-", "-"], "-",
+     b"SELECT 'single', \"double\" FROM t;\n"
+     b"SELECT 'it''s';\n"
+     b"SELECT 1, 1.5, .5, 1e10, 1E-3, -2, +3;\n"
+     b"SELECT 'unterminated;\n"
+     b"SELECT \"quoted ident\";\n"
+     b"SELECT q'[bracket q]', q'{brace}', Q'<angle>';\n"),
+    ("sql", "pldoc",
+     ["-", "-", "param return since author", "-", "-", "-", "-"], "-",
+     b"/**\n"
+     b" * Does something.\n"
+     b" * @param x the value\n"
+     b" * @return nothing\n"
+     b" */\n"
+     b"SELECT 1;\n"),
+    ("sql", "sqlplus",
+     ["-", "-", "-", "rem prompt set show", "-", "-", "-"], "-",
+     b"REM a sqlplus comment\n"
+     b"PROMPT hello\n"
+     b"SET pagesize 100\n"
+     b"SHOW user\n"
+     b"SELECT 1;\n"
+     b"REM everything follows\n"),
+    ("sql", "props_backticks_numbersign",
+     ["select from", "-", "-", "-"], "lexer.sql.backticks.identifier=1;lexer.sql.numbersign.comment=1;sql.backslash.escapes=1",
+     b"SELECT `weird ident` FROM `tbl`;\n"
+     b"# hash comment\n"
+     b"SELECT 'a\\'b';\n"
+     b"SELECT \"d\\\"q\";\n"),
+    ("sql", "props_dotted",
+     ["select from where", "-", "-", "-"], "lexer.sql.allow.dotted.word=1",
+     b"SELECT schema.table.column FROM db.schema.table;\n"
+     b"SELECT plain FROM t;\n"),
+    ("sql", "folding_begin_end",
+     ["if then else elsif begin end loop case when", "-", "-", "-"], "fold=1;fold.compact=1;fold.sql.only.begin=1",
+     b"BEGIN\n"
+     b"  SELECT 1;\n"
+     b"END;\n"
+     b"\n"
+     b"CREATE PROCEDURE p AS\n"
+     b"BEGIN\n"
+     b"  IF x THEN\n"
+     b"    SELECT 2;\n"
+     b"  END IF;\n"
+     b"END;\n"),
+    ("sql", "folding_full",
+     ["if then else elsif begin end loop case when select from merge matched exception declare function procedure package exit", "-", "-", "-"], "fold=1;fold.sql.at.else=1",
+     b"SELECT a FROM (\n"
+     b"  SELECT b FROM t\n"
+     b");\n"
+     b"DECLARE\n"
+     b"  x NUMBER;\n"
+     b"BEGIN\n"
+     b"  CASE\n"
+     b"    WHEN x = 1 THEN\n"
+     b"      NULL;\n"
+     b"    ELSE\n"
+     b"      NULL;\n"
+     b"  END CASE;\n"
+     b"EXCEPTION\n"
+     b"  WHEN OTHERS THEN\n"
+     b"    NULL;\n"
+     b"END;\n"
+     b"MERGE INTO t\n"
+     b"USING s ON (t.id = s.id)\n"
+     b"WHEN MATCHED THEN\n"
+     b"  UPDATE SET t.a = s.a;\n"
+     b"CREATE VIEW v AS\n"
+     b"SELECT * FROM t;\n"),
+    ("sql", "folding_comments",
+     ["-", "-", "-", "-"], "fold=1;fold.comment=1;fold.compact=1",
+     b"-- comment block start\n"
+     b"-- more comment\n"
+     b"SELECT 1;\n"
+     b"/* stream comment\n"
+     b"   continues */\n"
+     b"-- single\n"
+     b"-- pair one\n"
+     b"-- pair two\n"),
+
+    # ---- bash ----
+    ("bash", "basic",
+     ["if then else elif fi for while do done case esac in function select until time", "-", "-", "-"], "-",
+     b"#!/bin/bash\n"
+     b"# comment\n"
+     b"if [ -f file ]; then\n"
+     b"  echo hello\n"
+     b"fi\n"
+     b"for i in 1 2 3; do\n"
+     b"  echo $i\n"
+     b"done\n"
+     b"while true; do break; done\n"
+     b"case $x in\n"
+     b"  a) echo a ;;\n"
+     b"  *) echo other ;;\n"
+     b"esac\n"),
+    ("bash", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"echo \"double quoted $var\"\n"
+     b"echo 'single quoted $var'\n"
+     b"echo $'c-string \\n'\n"
+     b"echo $\"locale string\"\n"
+     b"echo \"nested `backtick` inside\"\n"
+     b"echo \"unterminated\n"),
+    ("bash", "scalars",
+     ["echo", "-", "-", "-"], "-",
+     b"echo $var\n"
+     b"echo ${var}\n"
+     b"echo ${var:-default}\n"
+     b"echo $1 $2 $@ $* $# $? $! $$ $- $_\n"
+     b"echo $ \n"
+     b"echo ${\n"
+     b"echo $[1+2]\n"),
+    ("bash", "arithmetic",
+     ["echo let", "-", "-", "-"], "-",
+     b"echo $((1 + 2 * 3))\n"
+     b"echo $[x + 1]\n"
+     b"((x = y + 1))\n"
+     b"if (( a > b )); then echo yes; fi\n"
+     b"let x=1+2\n"),
+    ("bash", "backticks_and_cmdsub",
+     ["echo", "-", "-", "-"], "-",
+     b"echo `date`\n"
+     b"echo `echo nested \\`echo inner\\``\n"
+     b"echo $(date)\n"
+     b"echo $(echo $(echo deep))\n"
+     b"echo $( ( subshell ) )\n"),
+    ("bash", "heredocs",
+     ["echo cat", "-", "-", "-"], "-",
+     b"cat <<EOF\ntext $var here\nEOF\n"
+     b"cat <<-INDENT\n\tindented\n\tINDENT\n"
+     b"cat <<'QUOTED'\nno $expansion here\nQUOTED\n"
+     b"cat <<\"DQ\"\n\"quoted delim\"\nDQ\n"
+     b"cat <<< string\n"),
+    ("bash", "globs_and_tests",
+     ["echo test", "-", "-", "-"], "-",
+     b"ls *(x)\n"
+     b"ls +(y)\n"
+     b"echo not@(glob\n"
+     b"[ -f file ]\n"
+     b"[[ -f file && -r file ]]\n"
+     b"test -x file\n"
+     b"[ -1 invalid-op ]\n"
+     b"x=-option\n"),
+    ("bash", "operators_and_numbers",
+     ["echo", "-", "-", "-"], "-",
+     b"x=10\n"
+     b"echo 0x1f 010 2#1010 10#99 64#z 99#1\n"
+     b"echo 1.5 2.5.5 1e10\n"
+     b"a=1; a+=2; a++\n"
+     b"echo a|b & c;d\n"
+     b"echo ((a)b)\n"),
+    ("bash", "line_continuation_and_options",
+     ["echo", "-", "-", "-"], "-",
+     b"echo one \\\n"
+     b"two \\\n"
+     b"three\n"
+     b"echo \\\n"
+     b"echo \\ \\\n"
+     b"echo done\n"),
+    ("bash", "command_substitution_inside",
+     ["echo", "-", "-", "-"], "lexer.bash.command.substitution=1",
+     b"echo $(date)\n"
+     b"echo $(echo nested $var)\n"
+     b"echo $(cmd1 | cmd2 > file)\n"),
+    ("bash", "command_substitution_track",
+     ["echo", "-", "-", "-"], "lexer.bash.command.substitution=2",
+     b"echo $(date)\n"
+     b"echo $(echo $(echo deep))\n"
+     b"echo $((1+2))\n"),
+    ("bash", "styling_inside",
+     ["echo", "-", "-", "-"], "lexer.bash.styling.inside.string=1;lexer.bash.styling.inside.backticks=1;lexer.bash.styling.inside.parameter=1;lexer.bash.styling.inside.heredoc=1",
+     b"echo \"inner `cmd` and ${var}\"\n"
+     b"echo `echo \"quoted\"`\n"
+     b"echo ${x:-\"default\"}\n"
+     b"cat <<EOF\nheredoc `cmd` ${var}\nEOF\n"),
+    ("bash", "special_parameter_prop",
+     ["echo", "-", "-", "-"], "lexer.bash.special.parameter=abc",
+     b"echo $a $b $c $d $@\n"
+     b"echo ${a}\n"),
+    ("bash", "nested_backticks_off",
+     ["echo", "-", "-", "-"], "lexer.bash.nested.backticks=0",
+     b"echo `echo \\`inner\\``\n"
+     b"echo `outer \\`inner\\` done`\n"),
+    ("bash", "folding",
+     ["if then else elif fi for while do done case esac in function", "-", "-", "-"], "fold=1;fold.compact=1",
+     b"#!/bin/bash\n"
+     b"if [ -f x ]; then\n"
+     b"  echo one\n"
+     b"else\n"
+     b"  echo two\n"
+     b"fi\n"
+     b"for i in 1 2\n"
+     b"do\n"
+     b"  echo $i\n"
+     b"done\n"
+     b"echo end\n"),
+    ("bash", "folding_comments_compact",
+     ["if then fi", "-", "-", "-"], "fold=1;fold.comment=1;fold.compact=1",
+     b"# comment block start\n"
+     b"# more comments\n"
+     b"# and more\n"
+     b"if true; then\n"
+     b"  echo x\n"
+     b"fi\n"
+     b"main() {\n"
+     b"  echo {\n"
+     b"  echo }\n"
+     b"}\n"),
 ]
 
 def main():
@@ -581,6 +892,9 @@ def main():
          os.path.join(lexilla_dir, "lexers", "LexYAML.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexCSS.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexLua.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexBash.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexBatch.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexSQL.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

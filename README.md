@@ -26,6 +26,8 @@ verified; the remaining upstream lexers are ported incrementally.
 | Component | Status |
 | --- | --- |
 | Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
+| `bash` (`SCLEX_BASH`) | Implemented, differentially verified against the C++ reference |
+| `batch` (`SCLEX_BATCH`) | Implemented, differentially verified against the C++ reference |
 | `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
 | `css` (`SCLEX_CSS`, incl. SCSS/LESS/HSS modes) | Implemented, differentially verified against the C++ reference |
 | `diff` (`SCLEX_DIFF`) | Implemented, differentially verified against the C++ reference |
@@ -34,10 +36,11 @@ verified; the remaining upstream lexers are ported incrementally.
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
 | `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
+| `sql` (`SCLEX_SQL`, incl. PL/SQL folding and SQL*Plus) | Implemented, differentially verified against the C++ reference |
 | `python` (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~90 languages: HTML/XML, SQL, Bash, Perl, ...) | Not yet ported |
+| Remaining upstream lexers (~85 languages: HTML/XML, Perl, Pascal, Ruby, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly
@@ -51,7 +54,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
-   reference checkout), lexes a battery of 103 documents with configured
+   reference checkout), lexes a battery of 137 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
    `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs
@@ -89,7 +92,7 @@ crates/lexilla/          the lexer library
   src/lex_accessor.rs    buffered document access, styling, IndentAmount
   src/style_context.rs   the per-character lexer state machine context
   src/word_list.rs       sorted keyword lists (^ prefixes, ~ abbreviations)
-  src/lexers/            cpp, json, python
+  src/lexers/            the language lexers
   tests/fixtures/        differential fixtures from the C++ reference
   tests/differential.rs  byte-for-byte comparison against those fixtures
 crates/lexilla-cabi/     Lexilla.h compatible C ABI (Lexilla.dll)

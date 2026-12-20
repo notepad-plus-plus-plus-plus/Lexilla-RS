@@ -472,3 +472,119 @@ pub const SCE_LUA_LABEL: i32 = 20;
 
 /// `SCLEX_LUA` — Lua.
 pub const SCLEX_LUA: i32 = 15;
+
+// ---------------------------------------------------------------------------
+// batch lexer styles (`SCE_BAT_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_BAT_DEFAULT: i32 = 0;
+/// Line comment.
+pub const SCE_BAT_COMMENT: i32 = 1;
+/// Keyword.
+pub const SCE_BAT_WORD: i32 = 2;
+/// Label.
+pub const SCE_BAT_LABEL: i32 = 3;
+/// Hide line `@`.
+pub const SCE_BAT_HIDE: i32 = 4;
+/// Command.
+pub const SCE_BAT_COMMAND: i32 = 5;
+/// Identifier.
+pub const SCE_BAT_IDENTIFIER: i32 = 6;
+/// Operator.
+pub const SCE_BAT_OPERATOR: i32 = 7;
+/// After label.
+pub const SCE_BAT_AFTER_LABEL: i32 = 8;
+
+/// `SCLEX_BATCH` — batch files.
+pub const SCLEX_BATCH: i32 = 12;
+
+// ---------------------------------------------------------------------------
+// sql lexer styles (`SCE_SQL_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_SQL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_SQL_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_SQL_COMMENTLINE: i32 = 2;
+/// C style comment in Doc type.
+pub const SCE_SQL_COMMENTDOC: i32 = 3;
+/// Number.
+pub const SCE_SQL_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_SQL_WORD: i32 = 5;
+/// Double quoted string.
+pub const SCE_SQL_STRING: i32 = 6;
+/// Single quoted string.
+pub const SCE_SQL_CHARACTER: i32 = 7;
+/// SQL*Plus.
+pub const SCE_SQL_SQLPLUS: i32 = 8;
+/// SQL*Plus prompt.
+pub const SCE_SQL_SQLPLUS_PROMPT: i32 = 9;
+/// Operator.
+pub const SCE_SQL_OPERATOR: i32 = 10;
+/// Identifier.
+pub const SCE_SQL_IDENTIFIER: i32 = 11;
+/// SQL*Plus comment.
+pub const SCE_SQL_SQLPLUS_COMMENT: i32 = 13;
+/// Line comment in Doc type.
+pub const SCE_SQL_COMMENTLINEDOC: i32 = 15;
+/// Keyword 2.
+pub const SCE_SQL_WORD2: i32 = 16;
+/// Comment Doc keyword.
+pub const SCE_SQL_COMMENTDOCKEYWORD: i32 = 17;
+/// Comment Doc keyword error.
+pub const SCE_SQL_COMMENTDOCKEYWORDERROR: i32 = 18;
+/// User keywords 1.
+pub const SCE_SQL_USER1: i32 = 19;
+/// User keywords 2.
+pub const SCE_SQL_USER2: i32 = 20;
+/// User keywords 3.
+pub const SCE_SQL_USER3: i32 = 21;
+/// User keywords 4.
+pub const SCE_SQL_USER4: i32 = 22;
+/// Quoted identifier.
+pub const SCE_SQL_QUOTEDIDENTIFIER: i32 = 23;
+/// Q operator.
+pub const SCE_SQL_QOPERATOR: i32 = 24;
+
+/// `SCLEX_SQL` — SQL, including PL/SQL and SQL*Plus.
+pub const SCLEX_SQL: i32 = 7;
+
+// ---------------------------------------------------------------------------
+// bash lexer styles (`SCE_SH_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_SH_DEFAULT: i32 = 0;
+/// Error.
+pub const SCE_SH_ERROR: i32 = 1;
+/// Line comment: `#`.
+pub const SCE_SH_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_SH_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_SH_WORD: i32 = 4;
+/// String.
+pub const SCE_SH_STRING: i32 = 5;
+/// Single quoted string.
+pub const SCE_SH_CHARACTER: i32 = 6;
+/// Operators.
+pub const SCE_SH_OPERATOR: i32 = 7;
+/// Identifiers.
+pub const SCE_SH_IDENTIFIER: i32 = 8;
+/// Scalar variable.
+pub const SCE_SH_SCALAR: i32 = 9;
+/// Parameter.
+pub const SCE_SH_PARAM: i32 = 10;
+/// Backtick quoted command.
+pub const SCE_SH_BACKTICKS: i32 = 11;
+/// Heredoc delimiter.
+pub const SCE_SH_HERE_DELIM: i32 = 12;
+/// Heredoc quoted string.
+pub const SCE_SH_HERE_Q: i32 = 13;
+
+/// `SCLEX_BASH` — Bash.
+pub const SCLEX_BASH: i32 = 62;
