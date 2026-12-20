@@ -657,6 +657,10 @@ factory_thunks!(
     factory_11 = 11,
     factory_12 = 12,
     factory_13 = 13,
+    factory_14 = 14,
+    factory_15 = 15,
+    factory_16 = 16,
+    factory_17 = 17,
 );
 
 /// Create a factory function for the lexer at `index` (`GetLexerFactory`).
@@ -667,9 +671,10 @@ factory_thunks!(
 /// difference.
 #[unsafe(no_mangle)]
 pub extern "system" fn GetLexerFactory(index: c_uint) -> Option<LexerFactoryFunction> {
-    const THUNKS: [LexerFactoryFunction; 14] = [
+    const THUNKS: [LexerFactoryFunction; 18] = [
         factory_0, factory_1, factory_2, factory_3, factory_4, factory_5, factory_6, factory_7,
-        factory_8, factory_9, factory_10, factory_11, factory_12, factory_13,
+        factory_8, factory_9, factory_10, factory_11, factory_12, factory_13, factory_14,
+        factory_15, factory_16, factory_17,
     ];
     if (index as usize) < lexilla::catalogue().count() {
         THUNKS.get(index as usize).copied()

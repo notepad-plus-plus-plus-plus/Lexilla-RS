@@ -588,3 +588,144 @@ pub const SCE_SH_HERE_Q: i32 = 13;
 
 /// `SCLEX_BASH` — Bash.
 pub const SCLEX_BASH: i32 = 62;
+
+// ---------------------------------------------------------------------------
+// pascal lexer styles (`SCE_PAS_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_PAS_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_PAS_IDENTIFIER: i32 = 1;
+/// Comment: `{ ... }`.
+pub const SCE_PAS_COMMENT: i32 = 2;
+/// Comment: `(* ... *)`.
+pub const SCE_PAS_COMMENT2: i32 = 3;
+/// Line comment: `// ...`.
+pub const SCE_PAS_COMMENTLINE: i32 = 4;
+/// Preprocessor: `{$ ... }`.
+pub const SCE_PAS_PREPROCESSOR: i32 = 5;
+/// Preprocessor: `(*$ ... *)`.
+pub const SCE_PAS_PREPROCESSOR2: i32 = 6;
+/// Number.
+pub const SCE_PAS_NUMBER: i32 = 7;
+/// Hex Number.
+pub const SCE_PAS_HEXNUMBER: i32 = 8;
+/// Keyword.
+pub const SCE_PAS_WORD: i32 = 9;
+/// Single quoted string.
+pub const SCE_PAS_STRING: i32 = 10;
+/// End of line where string is not closed.
+pub const SCE_PAS_STRINGEOL: i32 = 11;
+/// Character.
+pub const SCE_PAS_CHARACTER: i32 = 12;
+/// Operator.
+pub const SCE_PAS_OPERATOR: i32 = 13;
+/// Inline Assembler.
+pub const SCE_PAS_ASM: i32 = 14;
+/// Triple quoted multiline string.
+pub const SCE_PAS_MULTILINESTRING: i32 = 15;
+
+/// `SCLEX_PASCAL` — Pascal.
+pub const SCLEX_PASCAL: i32 = 18;
+
+// ---------------------------------------------------------------------------
+// vb / vbscript lexer styles (`SCE_B_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_B_DEFAULT: i32 = 0;
+/// Comment: `'`.
+pub const SCE_B_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_B_NUMBER: i32 = 2;
+/// Keyword.
+pub const SCE_B_KEYWORD: i32 = 3;
+/// Double quoted string.
+pub const SCE_B_STRING: i32 = 4;
+/// Preprocessor.
+pub const SCE_B_PREPROCESSOR: i32 = 5;
+/// Operators.
+pub const SCE_B_OPERATOR: i32 = 6;
+/// Identifiers.
+pub const SCE_B_IDENTIFIER: i32 = 7;
+/// Date.
+pub const SCE_B_DATE: i32 = 8;
+/// End of line where string is not closed.
+pub const SCE_B_STRINGEOL: i32 = 9;
+/// Keywords2.
+pub const SCE_B_KEYWORD2: i32 = 10;
+/// Keywords3.
+pub const SCE_B_KEYWORD3: i32 = 11;
+/// Keywords4.
+pub const SCE_B_KEYWORD4: i32 = 12;
+/// Constant.
+pub const SCE_B_CONSTANT: i32 = 13;
+/// Asm.
+pub const SCE_B_ASM: i32 = 14;
+/// Label.
+pub const SCE_B_LABEL: i32 = 15;
+/// Error.
+pub const SCE_B_ERROR: i32 = 16;
+/// Hexadecimal number.
+pub const SCE_B_HEXNUMBER: i32 = 17;
+/// Binary number.
+pub const SCE_B_BINNUMBER: i32 = 18;
+/// Comment block.
+pub const SCE_B_COMMENTBLOCK: i32 = 19;
+/// Doc line.
+pub const SCE_B_DOCLINE: i32 = 20;
+/// Doc block.
+pub const SCE_B_DOCBLOCK: i32 = 21;
+/// Doc keyword.
+pub const SCE_B_DOCKEYWORD: i32 = 22;
+
+/// Internal state, highlighted as number (`SCE_B_FILENUMBER`).
+pub const SCE_B_FILENUMBER: i32 = SCE_B_DEFAULT + 100;
+
+/// `SCLEX_VB` — Visual Basic.
+pub const SCLEX_VB: i32 = 8;
+/// `SCLEX_VBSCRIPT` — VBScript.
+pub const SCLEX_VBSCRIPT: i32 = 28;
+
+// ---------------------------------------------------------------------------
+// powershell lexer styles (`SCE_POWERSHELL_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_POWERSHELL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_POWERSHELL_COMMENT: i32 = 1;
+/// String.
+pub const SCE_POWERSHELL_STRING: i32 = 2;
+/// Character.
+pub const SCE_POWERSHELL_CHARACTER: i32 = 3;
+/// Number.
+pub const SCE_POWERSHELL_NUMBER: i32 = 4;
+/// Variable.
+pub const SCE_POWERSHELL_VARIABLE: i32 = 5;
+/// Operator.
+pub const SCE_POWERSHELL_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_POWERSHELL_IDENTIFIER: i32 = 7;
+/// Keyword.
+pub const SCE_POWERSHELL_KEYWORD: i32 = 8;
+/// Cmdlet.
+pub const SCE_POWERSHELL_CMDLET: i32 = 9;
+/// Alias.
+pub const SCE_POWERSHELL_ALIAS: i32 = 10;
+/// Function.
+pub const SCE_POWERSHELL_FUNCTION: i32 = 11;
+/// User keywords 1.
+pub const SCE_POWERSHELL_USER1: i32 = 12;
+/// Stream comment.
+pub const SCE_POWERSHELL_COMMENTSTREAM: i32 = 13;
+/// Here string.
+pub const SCE_POWERSHELL_HERE_STRING: i32 = 14;
+/// Here character.
+pub const SCE_POWERSHELL_HERE_CHARACTER: i32 = 15;
+/// Comment doc keyword.
+pub const SCE_POWERSHELL_COMMENTDOCKEYWORD: i32 = 16;
+
+/// `SCLEX_POWERSHELL` — PowerShell.
+pub const SCLEX_POWERSHELL: i32 = 88;

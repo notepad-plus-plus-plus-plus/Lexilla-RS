@@ -852,6 +852,263 @@ FIXTURES = [
      b"  echo {\n"
      b"  echo }\n"
      b"}\n"),
+
+    # ---- pascal ----
+    ("pascal", "basic",
+     ["program begin end var procedure function if then else while do repeat until for to", "-", "-", "-"], "-",
+     b"program Hello;\n"
+     b"{ block comment }\n"
+     b"(* another comment *)\n"
+     b"// line comment\n"
+     b"var\n"
+     b"  X: Integer;\n"
+     b"begin\n"
+     b"  X := 42;\n"
+     b"  WriteLn('Hello, world!');\n"
+     b"end.\n"),
+    ("pascal", "numbers_and_strings",
+     ["-", "-", "-", "-"], "-",
+     b"x := 42; y := 3.14; z := -2; w := +5;\n"
+     b"h := $1F;\n"
+     b"s := 'single';\n"
+     b"t := 'it''s';\n"
+     b"c := #65;\n"
+     b"u := 'unterminated\n"),
+    ("pascal", "preprocessor_and_smart",
+     ["begin end property read write default stored add remove", "-", "-", "-"],
+     "lexer.pascal.smart.highlighting=1",
+     b"{$MODE DELPHI}\n"
+     b"type\n"
+     b"  TFoo = class\n"
+     b"  private\n"
+     b"    FV: Integer;\n"
+     b"  public\n"
+     b"    property Value: Integer read FV write FV default 0;\n"
+     b"    property Name: string read FName write FName stored true;\n"
+     b"  end;\n"),
+    ("pascal", "smart_off",
+     ["property read write default stored", "-", "-", "-"],
+     "lexer.pascal.smart.highlighting=0",
+     b"property Value: Integer read FV write FV default 0;\n"
+     b"property Name: string index 1;\n"),
+    ("pascal", "asm_block",
+     ["asm begin end mov xor", "-", "-", "-"], "-",
+     b"begin\n"
+     b"  asm\n"
+     b"    mov eax, 1\n"
+     b"    xor ebx, ebx\n"
+     b"    @loop:\n"
+     b"    dec eax\n"
+     b"    jnz @loop\n"
+     b"  end;\n"
+     b"end.\n"),
+    ("pascal", "multiline_string",
+     ["-", "-", "-", "-"], "-",
+     b"s := '''first\n"
+     b"second\n"
+     b"''';\n"
+     b"t := '''''\n"
+     b"five quotes\n"
+     b"''''';\n"
+     b"q := '''no end\n"),
+    ("pascal", "folding",
+     ["begin end case record class interface try", "-", "-", "-"],
+     "fold=1;fold.compact=1;fold.preprocessor=1;fold.comment=1",
+     b"{$IFDEF UNICODE}\n"
+     b"{$IFNDEF TEST}\n"
+     b"type\n"
+     b"  TMyClass = class(TObject)\n"
+     b"  private\n"
+     b"    { stream comment\n"
+     b"      continues }\n"
+     b"    procedure P;\n"
+     b"  end;\n"
+     b"{$ENDIF}\n"
+     b"{$ENDIF}\n"
+     b"implementation\n"
+     b"\n"
+     b"procedure TMyClass.P;\n"
+     b"begin\n"
+     b"  case x of\n"
+     b"    1: begin\n"
+     b"      y;\n"
+     b"    end;\n"
+     b"  end;\n"
+     b"  record case ignored\n"
+     b"  try\n"
+     b"    z;\n"
+     b"  except\n"
+     b"  end;\n"
+     b"end;\n"),
+    ("pascal", "folding_declarations",
+     ["type class interface dispinterface procedure function of", "-", "-", "-"],
+     "fold=1",
+     b"type\n"
+     b"  TForward = class;\n"
+     b"  TEvent = procedure(Sender: TObject) of object;\n"
+     b"  TSimple = class(TObject);\n"
+     b"  TMethod = class\n"
+     b"  public\n"
+     b"    class procedure CP;\n"
+     b"    class function CF: Integer;\n"
+     b"    class property CPV: Integer read F;\n"
+     b"    class var CV: Integer;\n"
+     b"    class operator Add(a: TMethod): TMethod;\n"
+     b"  end;\n"
+     b"  IForward = interface;\n"
+     b"  IReal = interface\n"
+     b"    procedure P;\n"
+     b"  end;\n"
+     b"  IDisp = dispinterface;\n"),
+
+    # ---- powershell ----
+    ("powershell", "basic",
+     ["if else elseif switch foreach while do for function return filter in break continue", "get-childitem write-host get-content", "gps gc gci", "-", "-", "-"], "-",
+     b"# comment\n"
+     b"if ($true) {\n"
+     b"  Write-Host 'hello'\n"
+     b"} else {\n"
+     b"  $x = Get-Content file.txt\n"
+     b"  gps\n"
+     b"}\n"
+     b"foreach ($i in 1..10) { $sum += $i }\n"),
+    ("powershell", "strings_and_heres",
+     ["-", "-", "-", "-"], "-",
+     b"$a = \"double `\"escaped`\" $var\"\n"
+     b"$b = 'single ''q'''\n"
+     b"$c = @\"\n"
+     b"here \"doc\" $var\n"
+     b"\"@\n"
+     b"$d = @'\n"
+     b"literal here\n"
+     b"'@\n"
+     b"$e = \"unterminated\n"),
+    ("powershell", "numbers_and_vars",
+     ["-", "-", "-", "-"], "-",
+     b"$a = 42\n"
+     b"$b = 0x1F\n"
+     b"$c = 1.5\n"
+     b"$d = 1e10\n"
+     b"$e = 1kb 2mb 3gb 4tb\n"
+     b"$f = 5l 6y 7s 8n\n"
+     b"$g = $env:PATH\n"
+     b"$h = 1.5.5\n"
+     b"9.x\n"),
+    ("powershell", "comments_doc",
+     ["-", "-", "-", "synopsis example description", "-", "-"], "-",
+     b"# single line\n"
+     b"<#\n"
+     b"stream comment\n"
+     b".SYNOPSIS\n"
+     b"Does something.\n"
+     b".EXAMPLE\n"
+     b"Get-Foo\n"
+     b".NOTAKNOWNKEYWORD\n"
+     b"#>\n"
+     b"#region one\n"
+     b"x\n"
+     b"#endregion\n"),
+    ("powershell", "folding",
+     ["if else foreach function", "-", "-", "-"], "fold=1",
+     b"function Test-Fold {\n"
+     b"  param($a)\n"
+     b"  if ($a) {\n"
+     b"    $b = 1\n"
+     b"  } else {\n"
+     b"    $b = 2\n"
+     b"  }\n"
+     b"  foreach ($i in $a) {\n"
+     b"    $b += $i\n"
+     b"  }\n"
+     b"}\n"
+     b"#region block\n"
+     b"x\n"
+     b"#endregion\n"),
+    ("powershell", "folding_comment_stream",
+     ["-", "-", "-", "-", "-", "-"], "fold=1;fold.comment=1;fold.compact=1;fold.at.else=1",
+     b"<#\n"
+     b".SYNOPSIS\n"
+     b"  doc comment\n"
+     b"#>\n"
+     b"function f {\n"
+     b"  if ($x)\n"
+     b"  {\n"
+     b"    1\n"
+     b"  }\n"
+     b"  else\n"
+     b"  {\n"
+     b"    2\n"
+     b"  }\n"
+     b"}\n"),
+
+    # ---- vb ----
+    ("vb", "basic",
+     ["dim set if then else end sub function as string integer exit for each in next do while loop select case", "-", "-", "-"], "-",
+     b"' comment\n"
+     b"Dim x As Integer\n"
+     b"x = 42\n"
+     b"If x > 0 Then\n"
+     b"  MsgBox \"positive\"\n"
+     b"Else\n"
+     b"  MsgBox \"negative\"\n"
+     b"End If\n"
+     b"For i = 1 To 10\n"
+     b"  s = s & i\n"
+     b"Next\n"),
+    ("vb", "strings_numbers_dates",
+     ["dim", "-", "-", "-"], "-",
+     b"a = \"double \"\"quoted\"\"\"\n"
+     b"b = \"trailing 'single'\n"
+     b"c = &H1F\n"
+     b"d = &O17\n"
+     b"e = &B1010\n"
+     b"f = 3.14\n"
+     b"g = #1/1/2000#\n"
+     b"h = #12:00:00 PM#\n"
+     b"i = #123#\n"
+     b"j = #511#\n"),
+    ("vb", "identifiers_and_types",
+     ["rem print", "-", "-", "-"], "-",
+     b"Dim x%\n"
+     b"Dim s$\n"
+     b"Dim o!\n"
+     b"Dim d#\n"
+     b"print [Weird Name]\n"
+     b"rem this is a comment\n"
+     b"RemUpper not a comment\n"
+     b"r\xc3\xa9sum\xc3\xa9 = 1\n"),
+    ("vb", "preprocessor",
+     ["if then else end", "-", "-", "-"], "-",
+     b"#If VBA7 Then\n"
+     b"Declare PtrSafe Sub foo Lib \"bar\"\n"
+     b"#Else\n"
+     b"Declare Sub foo Lib \"bar\"\n"
+     b"#End If\n"
+     b"'after\n"),
+    ("vb", "folding",
+     ["sub function end if then", "-", "-", "-"], "fold=1",
+     b"Sub Main()\n"
+     b"  If a Then\n"
+     b"    b\n"
+     b"  End If\n"
+     b"End Sub\n"
+     b"\n"
+     b"Function F(x)\n"
+     b"  F = x\n"
+     b"End Function\n"),
+    ("vb", "multiline_string_prop",
+     ["dim", "-", "-", "-"], "lexer.vb.strings.multiline=1",
+     b"a = \"first line\n"
+     b"second line\"\n"
+     b"b = \"ok\"\n"),
+    ("vbscript", "basic",
+     ["dim set if then else end sub function as string integer exit for each in next do while loop select case", "-", "-", "-"], "-",
+     b"' comment\n"
+     b"Dim x%\n"
+     b"Set r = CreateObject(\"wscript.shell\")\n"
+     b"If x > 0 Then\n"
+     b"  MsgBox \"pos\"\n"
+     b"End If\n"),
 ]
 
 def main():
@@ -895,6 +1152,9 @@ def main():
          os.path.join(lexilla_dir, "lexers", "LexBash.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexBatch.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexSQL.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexPascal.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexPowerShell.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexVB.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

@@ -142,7 +142,7 @@ fn run_fixture(entry: &FixtureEntry) {
 fn differential_fixtures() {
     let manifest_text = fs::read_to_string(fixtures_dir().join("manifest.json")).expect("manifest");
     let manifest: Vec<FixtureEntry> = serde_json::from_str(&manifest_text).expect("manifest json");
-    assert!(manifest.len() >= 137, "expected a full fixture battery");
+    assert!(manifest.len() >= 158, "expected a full fixture battery");
     for entry in &manifest {
         run_fixture(entry);
     }

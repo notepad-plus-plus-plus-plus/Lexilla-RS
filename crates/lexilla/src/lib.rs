@@ -49,7 +49,8 @@ pub mod word_list;
 
 /// The catalogue of lexers implemented by this crate, in upstream
 /// registration order (`bash`, `batch`, `cpp`, `cppnocase`, `css`, `diff`,
-/// `json`, `lua`, `makefile`, `markdown`, `props`, `python`, `sql`, `yaml`).
+/// `json`, `lua`, `makefile`, `markdown`, `pascal`, `powershell`, `props`,
+/// `python`, `sql`, `vb`, `vbscript`, `yaml`).
 ///
 /// As further lexers are ported they are added here so `LexerNameFromID`,
 /// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
@@ -68,9 +69,13 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::lua::LM_LUA);
         catalogue.add(&lexers::makefile::LM_MAKE);
         catalogue.add(&lexers::markdown::LM_MARKDOWN);
+        catalogue.add(&lexers::pascal::LM_PASCAL);
+        catalogue.add(&lexers::powershell::LM_POWERSHELL);
         catalogue.add(&lexers::props::LM_PROPS);
         catalogue.add(&lexers::python::LM_PYTHON);
         catalogue.add(&lexers::sql::LM_SQL);
+        catalogue.add(&lexers::vb::LM_VB);
+        catalogue.add(&lexers::vb::LM_VBSCRIPT);
         catalogue.add(&lexers::yaml::LM_YAML);
         catalogue
     })
@@ -105,7 +110,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 14);
+        assert_eq!(cat.count(), 18);
         assert_eq!(cat.name(0), "bash");
         assert_eq!(cat.name(1), "batch");
         assert_eq!(cat.name(2), "cpp");
@@ -116,10 +121,14 @@ mod tests {
         assert_eq!(cat.name(7), "lua");
         assert_eq!(cat.name(8), "makefile");
         assert_eq!(cat.name(9), "markdown");
-        assert_eq!(cat.name(10), "props");
-        assert_eq!(cat.name(11), "python");
-        assert_eq!(cat.name(12), "sql");
-        assert_eq!(cat.name(13), "yaml");
+        assert_eq!(cat.name(10), "pascal");
+        assert_eq!(cat.name(11), "powershell");
+        assert_eq!(cat.name(12), "props");
+        assert_eq!(cat.name(13), "python");
+        assert_eq!(cat.name(14), "sql");
+        assert_eq!(cat.name(15), "vb");
+        assert_eq!(cat.name(16), "vbscript");
+        assert_eq!(cat.name(17), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),
@@ -165,6 +174,10 @@ mod tests {
         assert!(create_lexer("json").is_some());
         assert!(create_lexer("bash").is_some());
         assert!(create_lexer("batch").is_some());
+        assert!(create_lexer("pascal").is_some());
+        assert!(create_lexer("powershell").is_some());
+        assert!(create_lexer("vb").is_some());
+        assert!(create_lexer("vbscript").is_some());
         assert!(create_lexer("sql").is_some());
         assert!(create_lexer("nosuchlexer").is_none());
         assert_eq!(lexer_name_from_id(constants::SCLEX_PYTHON), Some("python"));

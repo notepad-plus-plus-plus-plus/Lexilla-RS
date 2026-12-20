@@ -1785,5 +1785,284 @@
   "props": "fold=1;fold.comment=1;fold.compact=1",
   "text_file": "bash_folding_comments_compact.txt",
   "expected_file": "bash_folding_comments_compact.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "basic",
+  "keywords": [
+   "program begin end var procedure function if then else while do repeat until for to",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "pascal_basic.txt",
+  "expected_file": "pascal_basic.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "numbers_and_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "pascal_numbers_and_strings.txt",
+  "expected_file": "pascal_numbers_and_strings.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "preprocessor_and_smart",
+  "keywords": [
+   "begin end property read write default stored add remove",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.pascal.smart.highlighting=1",
+  "text_file": "pascal_preprocessor_and_smart.txt",
+  "expected_file": "pascal_preprocessor_and_smart.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "smart_off",
+  "keywords": [
+   "property read write default stored",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.pascal.smart.highlighting=0",
+  "text_file": "pascal_smart_off.txt",
+  "expected_file": "pascal_smart_off.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "asm_block",
+  "keywords": [
+   "asm begin end mov xor",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "pascal_asm_block.txt",
+  "expected_file": "pascal_asm_block.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "multiline_string",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "pascal_multiline_string.txt",
+  "expected_file": "pascal_multiline_string.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "folding",
+  "keywords": [
+   "begin end case record class interface try",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1;fold.preprocessor=1;fold.comment=1",
+  "text_file": "pascal_folding.txt",
+  "expected_file": "pascal_folding.expected"
+ },
+ {
+  "lexer": "pascal",
+  "name": "folding_declarations",
+  "keywords": [
+   "type class interface dispinterface procedure function of",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "pascal_folding_declarations.txt",
+  "expected_file": "pascal_folding_declarations.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "basic",
+  "keywords": [
+   "if else elseif switch foreach while do for function return filter in break continue",
+   "get-childitem write-host get-content",
+   "gps gc gci",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "powershell_basic.txt",
+  "expected_file": "powershell_basic.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "strings_and_heres",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "powershell_strings_and_heres.txt",
+  "expected_file": "powershell_strings_and_heres.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "numbers_and_vars",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "powershell_numbers_and_vars.txt",
+  "expected_file": "powershell_numbers_and_vars.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "comments_doc",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "synopsis example description",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "powershell_comments_doc.txt",
+  "expected_file": "powershell_comments_doc.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "folding",
+  "keywords": [
+   "if else foreach function",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "powershell_folding.txt",
+  "expected_file": "powershell_folding.expected"
+ },
+ {
+  "lexer": "powershell",
+  "name": "folding_comment_stream",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.compact=1;fold.at.else=1",
+  "text_file": "powershell_folding_comment_stream.txt",
+  "expected_file": "powershell_folding_comment_stream.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "basic",
+  "keywords": [
+   "dim set if then else end sub function as string integer exit for each in next do while loop select case",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "vb_basic.txt",
+  "expected_file": "vb_basic.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "strings_numbers_dates",
+  "keywords": [
+   "dim",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "vb_strings_numbers_dates.txt",
+  "expected_file": "vb_strings_numbers_dates.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "identifiers_and_types",
+  "keywords": [
+   "rem print",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "vb_identifiers_and_types.txt",
+  "expected_file": "vb_identifiers_and_types.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "preprocessor",
+  "keywords": [
+   "if then else end",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "vb_preprocessor.txt",
+  "expected_file": "vb_preprocessor.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "folding",
+  "keywords": [
+   "sub function end if then",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "vb_folding.txt",
+  "expected_file": "vb_folding.expected"
+ },
+ {
+  "lexer": "vb",
+  "name": "multiline_string_prop",
+  "keywords": [
+   "dim",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.vb.strings.multiline=1",
+  "text_file": "vb_multiline_string_prop.txt",
+  "expected_file": "vb_multiline_string_prop.expected"
+ },
+ {
+  "lexer": "vbscript",
+  "name": "basic",
+  "keywords": [
+   "dim set if then else end sub function as string integer exit for each in next do while loop select case",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "vbscript_basic.txt",
+  "expected_file": "vbscript_basic.expected"
  }
 ]
