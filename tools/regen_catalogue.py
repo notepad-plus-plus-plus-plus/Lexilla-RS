@@ -71,7 +71,6 @@ DESCRIPTOR = {
     "asm": ("asm", "LM_ASM"),
     "bash": ("bash", "LM_BASH"),
     "batch": ("batch", "LM_BATCH"),
-    "bib": ("bibtex", "LM_BIBTEX"),
     "cmake": ("cmake", "LM_CMAKE"),
     "COBOL": ("cobol", "LM_COBOL"),
     "coffeescript": ("coffee", "LM_COFFEE"),

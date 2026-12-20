@@ -220,7 +220,16 @@ impl Document for TestDocument {
     }
 
     fn get_level(&self, line: SciPosition) -> i32 {
-        self.line_levels[line as usize]
+        // The differential harness clamps out-of-range fold-level reads to
+        // the base level: Lexilla 5.6.0's BibTeX colouriser walks one line
+        // past the document end and asks `GetLevel` for it, where the
+        // reference `TestDocument` would throw `std::out_of_range` and
+        // abort. The clamped value matches what `SetLevel` returns for the
+        // matching out-of-range write.
+        self.line_levels
+            .get(line as usize)
+            .copied()
+            .unwrap_or(0x400)
     }
 
     fn set_level(&mut self, line: SciPosition, level: i32) -> i32 {

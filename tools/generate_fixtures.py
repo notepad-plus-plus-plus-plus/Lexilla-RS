@@ -36,6 +36,11 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# BibTeX entry names (upstream LexBibTeX.cxx comment list).
+BIBTEX_ENTRIES = ("article book booklet conference inbook incollection inproceedings "
+                  "manual mastersthesis misc phdthesis proceedings techreport unpublished "
+                  "string url")
+
 # Inno Setup host keywords (bundled Notepad++ langs.model.xml "inno" language).
 INNO_SECTIONS = "setup types tasks files dirs icons runs uninstallrun code custommessages messages components ini registry installdelete uninstalldelete langoptions languages"
 INNO_KEYWORDS = ("name appname appvername appversion defaultdirname defaultgroupname uncompressed "
@@ -3204,6 +3209,7 @@ FIXTURES = [
      b"Name: x\n"
      b"[Run]\n"
      b"Filename: y\n"),
+
 
 
 
