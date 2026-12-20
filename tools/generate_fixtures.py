@@ -33,6 +33,9 @@ RUST_KW1 = "as break const continue crate else enum extern false fn impl in let 
 RUST_KW2 = "bool char f32 f64 i8 i16 i32 i64 isize str u8 u16 u32 u64 usize"
 RUST_KW3 = "box extern internal override union"
 
+# Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
+RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
+
 CMAKE_KW1 = "add_custom_target add_definitions add_executable add_library add_subdirectory aux_source_directory build_command cmake_minimum_required cmake_policy configure_file create_test_sourcelist define_property else elseif enable_language enable_testing endforeach endfunction endif endmacro endwhile exec_program execute_process export function file find_file find_library find_package find_path find_program fltk_wrap_ui get_cmake_property get_directory_property get_filename_component get_property get_source_file_property get_target_property get_test_property include include_directories include_external_mspython include_regular_expression install link_directories list load_cache load_command macro mark_as_advanced math message option output_required_files project qt_wrap_cpp qt_wrap_ui remove_definitions return separate_arguments set set_directory_properties set_property set_source_files_properties set_target_properties set_tests_properties site_name source_group string target_link_libraries try_compile try_run variable_watch while build_name exec foreach it endsw"
 CMAKE_KW2 = "CMAKE_CACHE_ARGS CMAKE_CURRENT_BINARY_DIR CMAKE_CURRENT_LIST_DIR CMAKE_CURRENT_SOURCE_DIR BOOL CACHE DIRECTORY FILES PATTERN EXCLUDE REGEX PROPERTIES VERSION SOVERSION RPATH DESTINATION COMPONENT FILES_MATCHING USE_SOURCE_PERMISSIONS OPTIONAL"
 
@@ -2215,6 +2218,150 @@ FIXTURES = [
      ["-", "-", "-", "-"], "-",
      b"#!/usr/bin/env rust-script\n"
      b"fn main() {}\n"),
+
+    # --- Ruby (SCLEX_RUBY) ---
+    ("ruby", "basic",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"# A Ruby example\n"
+     b"class Point\n"
+     b"  attr_accessor :x, :y\n"
+     b"\n"
+     b"  def initialize(x, y)\n"
+     b"    @x = x\n"
+     b"    @y = y\n"
+     b"  end\n"
+     b"\n"
+     b"  def to_s\n"
+     b"    \"(#{@x}, #{@y})\"\n"
+     b"  end\n"
+     b"end\n"
+     b"\n"
+     b"module Geometry\n"
+     b"  ORIGIN = Point.new(0, 0)\n"
+     b"end\n"
+     b"\n"
+     b"p = Point.new(3, 4)\n"
+     b"puts p.to_s if p.x > 0\n"
+     b"x = p ? p.x : 0\n"
+     b"total = 0\n"
+     b"(1..10).each do |i|\n"
+     b"  total += i\n"
+     b"end\n"
+     b"puts \"total: #{total}\" unless total == 0\n"),
+    ("ruby", "strings_percent",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"a = 'single \\\' quoted'\n"
+     b"b = \"double \\\" escaped\"\n"
+     b"c = %q(single #{not_interpolated})\n"
+     b"d = %Q(double #{interpolated})\n"
+     b"e = %w[one two three]\n"
+     b"f = %W[#{interp} words]\n"
+     b"g = %i[sym1 sym2]\n"
+     b"h = %I[#{interp} sym]\n"
+     b"i = %s(no_interp)\n"
+     b"j = `ls -l #{dir}`\n"
+     b"k = %r|^/usr/local$|\n"
+     b"l = %{braces}\n"
+     b"m = %*stars*\n"
+     b"n = \"nested #{\"deep #{deeper}\"} done\"\n"
+     b"o = \"ivar #@x and gvar #$g and #@@@@@c\"\n"),
+    ("ruby", "regex_and_division",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"s1 = /simple/\n"
+     b"s2 = /with\\d+ flags/imx\n"
+     b"s3 = if x then /after_keyword/ end\n"
+     b"s4 = a / b / c\n"
+     b"s5 = arr[0] / 2\n"
+     b"s6 = f(x) / 4\n"
+     b"s7 = 10 / 5\n"
+     b"s8 = x /y/\n"
+     b"line =~ /pattern #{var}/\n"
+     b"gsub!(/\\s+/, ' ')\n"
+     b"m = /#{'a#{b}c'}/ =~ s\n"
+     b"# comment inside regex /still/\n"
+     b"r = /a#not_a_comment b/\n"
+     b"q = /#{x ? y : z}/\n"),
+    ("ruby", "heredocs",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"text = <<EOS\n"
+     b"plain here doc #{interp}\n"
+     b"EOS\n"
+     b"raw = <<'QEOS'\n"
+     b"no #{interp} here\n"
+     b"QEOS\n"
+     b"cmd = <<`SHELL`\n"
+     b"echo #{$HOME}\n"
+     b"SHELL\n"
+     b"indented = <<-IND\n"
+     b"  indented target\n"
+     b"  IND\n"
+     b"squiggly = <<~TILDE\n"
+     b"    content\n"
+     b"    TILDE\n"
+     b"shift = 1 << 2\n"
+     b"x = a << b\n"
+     b"puts <<A, <<B\n"
+     b"first\n"
+     b"A\n"
+     b"second\n"
+     b"B\n"),
+    ("ruby", "qmarks_and_globals",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"q1 = ?a\n"
+     b"q2 = ?\\n\n"
+     b"q3 = ?\\C-x\n"
+     b"q4 = ?\\M-a\n"
+     b"q5 = ?\\s\n"
+     b"tern = flag ? one : two\n"
+     b"g1 = $stdout.puts \"x\"\n"
+     b"g2 = $:\n"
+     b"g3 = $0\n"
+     b"g4 = $-w\n"
+     b"g5 = $_\n"
+     b"iv = @instance\n"
+     b"cv = @@class_var\n"
+     b"syms = [:one, :two, :+, :[], :<=>, :[], :'quoted']\n"
+     b"hash = { key: 'v', :'quoted key' => 2 }\n"
+     b"m(:arg, :+)\n"),
+    ("ruby", "pod_and_data",
+     [RUBY_KW, "-", "-", "-"], "-",
+     b"=begin\n"
+     b"This is POD documentation.\n"
+     b"=end\n"
+     b"x = 1\n"
+     b"=begin multi\n"
+     b"more POD with =end on its own line follows\n"
+     b"   =end\n"
+     b"y = 2\n"
+     b"z = 3\n"
+     b"__END__\n"
+     b"data section ignored\n"
+     b"more data\n"),
+    ("ruby", "folding",
+     [RUBY_KW, "-", "-", "-"], "fold=1;fold.compact=1",
+     b"class Outer\n"
+     b"  def method_a\n"
+     b"    if cond\n"
+     b"      work\n"
+     b"    end\n"
+     b"  end\n"
+     b"\n"
+     b"  def endless_method = compute\n"
+     b"\n"
+     b"  def setter=(value)\n"
+     b"    @value = value\n"
+     b"  end\n"
+     b"\n"
+     b"  block = lambda { |x| x * 2 }\n"
+     b"\n"
+     b"  words = %w[a b c]\n"
+     b"\n"
+     b"  def write\n"
+     b"    io = <<DATA\n"
+     b"heredoc body\n"
+     b"DATA\n"
+     b"  end\n"
+     b"end\n"),
     ("cmake", "basic",
      [CMAKE_KW1, CMAKE_KW2, "-", "-"], "-",
      b"# A comment\n"

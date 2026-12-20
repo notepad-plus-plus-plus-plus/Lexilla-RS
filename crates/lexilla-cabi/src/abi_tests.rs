@@ -376,7 +376,7 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 25);
+    assert_eq!(count, 26);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "bash");
@@ -401,18 +401,20 @@ fn catalogue_exports() {
     unsafe { GetLexerName(17, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "python");
     unsafe { GetLexerName(18, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "rust");
+    assert_eq!(cstr(buffer.as_ptr()), "ruby");
     unsafe { GetLexerName(19, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "sql");
+    assert_eq!(cstr(buffer.as_ptr()), "rust");
     unsafe { GetLexerName(20, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "toml");
+    assert_eq!(cstr(buffer.as_ptr()), "sql");
     unsafe { GetLexerName(21, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vb");
+    assert_eq!(cstr(buffer.as_ptr()), "toml");
     unsafe { GetLexerName(22, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
+    assert_eq!(cstr(buffer.as_ptr()), "vb");
     unsafe { GetLexerName(23, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    assert_eq!(cstr(buffer.as_ptr()), "vbscript");
     unsafe { GetLexerName(24, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    unsafe { GetLexerName(25, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };
@@ -430,6 +432,10 @@ fn name_from_id() {
     assert_eq!(
         unsafe { CStr::from_ptr(LexerNameFromID(120)) }.to_bytes(),
         b"json"
+    );
+    assert_eq!(
+        unsafe { CStr::from_ptr(LexerNameFromID(22)) }.to_bytes(),
+        b"ruby"
     );
     assert!(LexerNameFromID(9999).is_null());
 }

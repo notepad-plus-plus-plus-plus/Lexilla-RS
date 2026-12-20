@@ -3199,6 +3199,97 @@
   "expected_file": "rust_shebang.expected"
  },
  {
+  "lexer": "ruby",
+  "name": "basic",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_basic.txt",
+  "expected_file": "ruby_basic.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "strings_percent",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_strings_percent.txt",
+  "expected_file": "ruby_strings_percent.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "regex_and_division",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_regex_and_division.txt",
+  "expected_file": "ruby_regex_and_division.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "heredocs",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_heredocs.txt",
+  "expected_file": "ruby_heredocs.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "qmarks_and_globals",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_qmarks_and_globals.txt",
+  "expected_file": "ruby_qmarks_and_globals.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "pod_and_data",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ruby_pod_and_data.txt",
+  "expected_file": "ruby_pod_and_data.expected"
+ },
+ {
+  "lexer": "ruby",
+  "name": "folding",
+  "keywords": [
+   "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "ruby_folding.txt",
+  "expected_file": "ruby_folding.expected"
+ },
+ {
   "lexer": "cmake",
   "name": "basic",
   "keywords": [

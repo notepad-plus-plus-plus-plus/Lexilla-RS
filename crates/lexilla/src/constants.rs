@@ -1202,3 +1202,87 @@ pub const SCE_CMAKE_NUMBER: i32 = 14;
 
 /// `SCLEX_CMAKE` — CMake.
 pub const SCLEX_CMAKE: i32 = 80;
+
+// ---------------------------------------------------------------------------
+// ruby lexer styles (`SCE_RB_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_RB_DEFAULT: i32 = 0;
+/// Error.
+pub const SCE_RB_ERROR: i32 = 1;
+/// Comment.
+pub const SCE_RB_COMMENTLINE: i32 = 2;
+/// POD.
+pub const SCE_RB_POD: i32 = 3;
+/// Number.
+pub const SCE_RB_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_RB_WORD: i32 = 5;
+/// Quoted string.
+pub const SCE_RB_STRING: i32 = 6;
+/// Quoted string.
+pub const SCE_RB_CHARACTER: i32 = 7;
+/// Class name definition.
+pub const SCE_RB_CLASSNAME: i32 = 8;
+/// Function or method name definition.
+pub const SCE_RB_DEFNAME: i32 = 9;
+/// Operator.
+pub const SCE_RB_OPERATOR: i32 = 10;
+/// Identifiers.
+pub const SCE_RB_IDENTIFIER: i32 = 11;
+/// RegEx.
+pub const SCE_RB_REGEX: i32 = 12;
+/// Global.
+pub const SCE_RB_GLOBAL: i32 = 13;
+/// Symbol.
+pub const SCE_RB_SYMBOL: i32 = 14;
+/// Module name.
+pub const SCE_RB_MODULE_NAME: i32 = 15;
+/// Instance variable.
+pub const SCE_RB_INSTANCE_VAR: i32 = 16;
+/// Class variable.
+pub const SCE_RB_CLASS_VAR: i32 = 17;
+/// Back ticks.
+pub const SCE_RB_BACKTICKS: i32 = 18;
+/// Data section.
+pub const SCE_RB_DATASECTION: i32 = 19;
+/// Here-doc (delimiter).
+pub const SCE_RB_HERE_DELIM: i32 = 20;
+/// Here-doc (single quoted, q).
+pub const SCE_RB_HERE_Q: i32 = 21;
+/// Here-doc (double quoted, qq).
+pub const SCE_RB_HERE_QQ: i32 = 22;
+/// Here-doc (back ticks, qx).
+pub const SCE_RB_HERE_QX: i32 = 23;
+/// Single quoted string, generic.
+pub const SCE_RB_STRING_Q: i32 = 24;
+/// qq = double quoted string.
+pub const SCE_RB_STRING_QQ: i32 = 25;
+/// qx = back ticks.
+pub const SCE_RB_STRING_QX: i32 = 26;
+/// qr = regex.
+pub const SCE_RB_STRING_QR: i32 = 27;
+/// qw = array.
+pub const SCE_RB_STRING_QW: i32 = 28;
+/// Keyword demoted.
+pub const SCE_RB_WORD_DEMOTED: i32 = 29;
+/// Standard input stream.
+pub const SCE_RB_STDIN: i32 = 30;
+/// Standard output stream.
+pub const SCE_RB_STDOUT: i32 = 31;
+/// Standard error stream.
+pub const SCE_RB_STDERR: i32 = 40;
+/// String array.
+pub const SCE_RB_STRING_W: i32 = 41;
+/// Symbol array.
+pub const SCE_RB_STRING_I: i32 = 42;
+/// Interpolable symbol array.
+pub const SCE_RB_STRING_QI: i32 = 43;
+/// Symbol.
+pub const SCE_RB_STRING_QS: i32 = 44;
+/// Upper bound of Ruby styles.
+pub const SCE_RB_UPPER_BOUND: i32 = 45;
+
+/// `SCLEX_RUBY` — Ruby.
+pub const SCLEX_RUBY: i32 = 22;
