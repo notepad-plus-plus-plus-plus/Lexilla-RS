@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate differential test fixtures by running the original C++ Lexilla
-implementation (via scripts/reference_dump.cpp) over a battery of test
+implementation (via tools/reference_dump.cpp) over a battery of test
 documents, and write the expected style/level output into the repository so
 `cargo test` can verify the Rust port byte-for-byte without a C++ toolchain.
 
@@ -1239,10 +1239,11 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     # Build the reference harness next to the reference sources.
-    # The reference_dump.cpp harness lives next to the repository checkout in
-    # the development workspace; LEXILLA_REFERENCE_DUMP overrides the location.
+    # The harness is kept in tools/reference_dump.cpp; LEXILLA_REFERENCE_DUMP
+    # overrides the location (for example when using an unmodified checkout).
     candidates = [
         os.environ.get("LEXILLA_REFERENCE_DUMP", ""),
+        os.path.join(repo_root, "tools", "reference_dump.cpp"),
         os.path.join(repo_root, "..", "..", "scripts", "reference_dump.cpp"),
         os.path.join(os.path.dirname(repo_root), "reference_dump.cpp"),
     ]
@@ -1251,6 +1252,16 @@ def main():
         print("reference_dump.cpp not found; set LEXILLA_REFERENCE_DUMP to its path.")
         return 4
     binary = tempfile.mktemp(prefix="reference_dump_")
+    # Compile every reference lexer together with the catalogue in
+    # src/Lexilla.cxx so any ported lexer can get fixtures without editing
+    # the generator.
+    lexers_dir = os.path.join(lexilla_dir, "lexers")
+    lexer_sources = sorted(
+        name for name in os.listdir(lexers_dir)
+        if name.startswith("Lex") and name.endswith(".cxx"))
+    if not lexer_sources:
+        print("no lexer sources found in", lexers_dir)
+        return 5
     build = subprocess.run(
         ["g++", "-std=c++20", "-D_CRT_SECURE_NO_WARNINGS=1",
          "-I", os.path.join(lexilla_dir, "include"),
@@ -1258,23 +1269,8 @@ def main():
          "-I", scintilla_include,
          "-I", os.path.join(lexilla_dir, "test"),
          script,
-         os.path.join(lexilla_dir, "lexers", "LexCPP.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexPython.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexJSON.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexDiff.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexProps.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexMake.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexMarkdown.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexYAML.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexCSS.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexLua.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexBash.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexBatch.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexSQL.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexPascal.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexPowerShell.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexVB.cxx"),
-         os.path.join(lexilla_dir, "lexers", "LexTOML.cxx"),
+         *[os.path.join(lexers_dir, name) for name in lexer_sources],
+         os.path.join(lexilla_dir, "src", "Lexilla.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

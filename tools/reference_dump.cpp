@@ -1,0 +1,88 @@
+// Lexilla-RS fixture harness.
+//
+// Drives the original C++ Lexilla lexers exactly like a Scintilla host:
+// CreateLexer, WordListSet for slots 0..3, PropertySet, Lex, and Fold (when
+// the `fold` property is set), then dumps the styled bytes and the fold
+// levels of the document. tools/generate_fixtures.py compiles this file
+// together with the reference lexlib and lexer sources and stores its output
+// as the expected side of the differential fixtures.
+//
+// Usage: reference_dump <lexer> <kw0> <kw1> <kw2> <kw3> <props> <text-file>
+// A word list or the property string may be "-" to leave it unset; the
+// property string uses `key=value` pairs separated by `;`.
+
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "ILexer.h"
+#include "Lexilla.h"
+#include "TestDocument.h"
+
+int main(int argc, char *argv[]) {
+        if (argc != 8) {
+                fprintf(stderr, "usage: %s <lexer> <kw0> <kw1> <kw2> <kw3> <props> <text-file>\n", argv[0]);
+                return 1;
+        }
+
+        Scintilla::ILexer5 *plexer = CreateLexer(argv[1]);
+        if (!plexer) {
+                fprintf(stderr, "no lexer named '%s'\n", argv[1]);
+                return 1;
+        }
+
+        for (int wl = 0; wl < 4; wl++) {
+                if (strcmp(argv[2 + wl], "-") != 0) {
+                        plexer->WordListSet(wl, argv[2 + wl]);
+                }
+        }
+
+        const std::string props = argv[6];
+        if (props != "-") {
+                std::istringstream stream(props);
+                std::string pair;
+                while (std::getline(stream, pair, ';')) {
+                        if (pair.empty()) {
+                                continue;
+                        }
+                        const size_t equals = pair.find('=');
+                        if (equals == std::string::npos) {
+                                continue;
+                        }
+                        plexer->PropertySet(pair.substr(0, equals).c_str(), pair.substr(equals + 1).c_str());
+                }
+        }
+
+        std::ifstream textFile(argv[7], std::ios::binary);
+        std::ostringstream buffer;
+        buffer << textFile.rdbuf();
+        const std::string text = buffer.str();
+
+        TestDocument document;
+        document.Set(text);
+
+        plexer->Lex(0, document.Length(), 0, &document);
+        if (props.find("fold=1") != std::string::npos) {
+                plexer->Fold(0, document.Length(), 0, &document);
+        }
+
+        printf("styles:%lld\n", static_cast<long long>(document.Length()));
+        for (Sci_Position pos = 0; pos < document.Length(); pos++) {
+                printf("%s%d", pos ? "," : "", static_cast<unsigned char>(document.StyleAt(pos)));
+        }
+        printf("\n");
+
+        if (props.find("fold=1") != std::string::npos) {
+                printf("levels:%lld\n", static_cast<long long>(document.MaxLine()));
+                for (Sci_Position line = 0; line < document.MaxLine(); line++) {
+                        printf("%s%d", line ? "," : "", document.GetLevel(line));
+                }
+                printf("\n");
+        }
+
+        plexer->Release();
+        return 0;
+}
