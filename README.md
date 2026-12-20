@@ -26,12 +26,18 @@ verified; the remaining upstream lexers are ported incrementally.
 | Component | Status |
 | --- | --- |
 | Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
-| `cpp` lexer (`SCLEX_CPP`) | Implemented, differentially verified against the C++ reference |
-| `cppnocase` lexer (`SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
-| `json` lexer (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
-| `python` lexer (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
-| Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~100 languages) | Not yet ported |
+| `cpp` / `cppnocase` (`SCLEX_CPP` / `SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
+| `css` (`SCLEX_CSS`, incl. SCSS/LESS/HSS modes) | Implemented, differentially verified against the C++ reference |
+| `diff` (`SCLEX_DIFF`) | Implemented, differentially verified against the C++ reference |
+| `json` (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
+| `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
+| `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
+| `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
+| `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
+| `python` (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
+| `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
+| Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
+| Remaining upstream lexers (~90 languages: HTML/XML, SQL, Bash, Perl, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly
@@ -44,11 +50,12 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    `SparseState`, `CharacterSet`, `OptionSet`, and `InList` from the
    reference repository are ported as Rust tests.
 2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
-   original C++ lexers (via `scripts/reference_dump.cpp`), lexes a battery of
-   documents with configured keywords and properties, and stores the style
-   bytes and fold levels under `crates/lexilla/tests/fixtures/`. The Rust
-   port must reproduce those outputs byte for byte; the fixtures are
-   committed so `cargo test` needs no C++ toolchain.
+   original C++ lexers (via a `reference_dump.cpp` harness kept next to the
+   reference checkout), lexes a battery of 103 documents with configured
+   keywords and properties, and stores the style bytes and fold levels under
+   `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
+   outputs byte for byte; the fixtures are committed so `cargo test` needs
+   no C++ toolchain.
 3. **ABI round trip.** The C ABI tests fabricate a host `IDocument` object
    and drive `CreateLexer`, the `ILexer5` method table, styling, folding, and
    release exactly as a C++ host would.
