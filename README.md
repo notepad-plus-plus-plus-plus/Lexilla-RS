@@ -45,10 +45,11 @@ verified; the remaining upstream lexers are ported incrementally.
 | `sql` (`SCLEX_SQL`, incl. PL/SQL folding and SQL*Plus) | Implemented, differentially verified against the C++ reference |
 | `toml` (`SCLEX_TOML`, incl. tables, dotted/quoted keys, date-times and folding) | Implemented, differentially verified against the C++ reference |
 | `python` (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
+| `rust` (`SCLEX_RUST`) | Implemented, differentially verified against the C++ reference (raw strings/identifiers, byte/C strings, lifetimes, numeric escapes, doc comments, syntax/explicit folding) |
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~77 languages: Ruby, Fortran, ...) | Not yet ported |
+| Remaining upstream lexers (~76 languages: Ruby, Fortran, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

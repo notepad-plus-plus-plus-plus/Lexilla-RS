@@ -15,6 +15,7 @@ pub mod perl;
 pub mod powershell;
 pub mod props;
 pub mod python;
+pub mod rust;
 pub(crate) mod shared;
 pub mod sql;
 pub mod toml;

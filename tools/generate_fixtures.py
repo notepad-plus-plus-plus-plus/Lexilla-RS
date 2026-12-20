@@ -29,6 +29,10 @@ PERL_KW = (
     "lt map my ne next no not or our package print printf redo require return reverse say scalar "
     "sort split sub switch try unless until use while xor __DATA__ __END__")
 
+RUST_KW1 = "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn"
+RUST_KW2 = "bool char f32 f64 i8 i16 i32 i64 isize str u8 u16 u32 u64 usize"
+RUST_KW3 = "box extern internal override union"
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -1756,6 +1760,147 @@ FIXTURES = [
      b"print \"r ${\\$x} s\";\n"
      b"print \"t \\$escaped u\";\n"
      b"print \"v @{[sort @a]} w\";\n"),
+    ("rust", "basic",
+     [RUST_KW1, RUST_KW2, RUST_KW3, "-"], "-",
+     b"fn main() {\n"
+     b"    let x: i32 = 42;\n"
+     b"    let s = \"hello\";\n"
+     b"    let c = 'a';\n"
+     b"    if x > 0 {\n"
+     b"        println!(\"{}\", x);\n"
+     b"    } else {\n"
+     b"        return;\n"
+     b"    }\n"
+     b"}\n"
+     b"struct Point { x: f64, y: f64 }\n"
+     b"impl Point {\n"
+     b"    fn new() -> Self { Self { x: 0.0, y: 0.0 } }\n"
+     b"}\n"
+     b"let v: Vec<u8> = vec![1, 2, 3];\n"
+     b"let r = &v[0];\n"
+     b"a < b && c > d || e == f;\n"
+     b"x >>= 2; y <<= 1;\n"
+     b"let t = 1..2;\n"
+     b"let u = 1...;\n"
+     b"loop { break; }\n"
+     b"'static\n"
+     b"'a\n"),
+    ("rust", "numbers",
+     ["-", "-", "-", "-"], "-",
+     b"let a = 42;\n"
+     b"let b = 0x1F;\n"
+     b"let c = 0b1010;\n"
+     b"let d = 0o17;\n"
+     b"let e = 1.5;\n"
+     b"let f = 1.5e10;\n"
+     b"let g = 1.5E-3;\n"
+     b"let h = 42u8;\n"
+     b"let i = 42i64;\n"
+     b"let j = 42usize;\n"
+     b"let k = 42u128;\n"
+     b"let l = 1.5f32;\n"
+     b"let m = 1.5f64;\n"
+     b"let n = 1_000_000;\n"
+     b"let o = 0x_11;\n"
+     b"let p = 1.foo();\n"
+     b"let q = 1..2;\n"
+     b"let r = 3.;\n"
+     b"let s = 2.3.4;\n"
+     b"let t = 0x1p4;\n"),
+    ("rust", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"let a = \"simple\";\n"
+     b"let b = \"esc \\\\ \\\" \\n \\r \\t \\0 \\x41 \\u{1F600} \\u1234\";\n"
+     b"let c = \"unterminated\n"
+     b"let d = \"line\n"
+     b"continuation\\\"\n"
+     b"     still\";\n"
+     b"let e = \"bad \\xZZ escape\";\n"
+     b"let f = \"bad \\u{} escape\";\n"
+     b"let g = b\"byte\";\n"
+     b"let h = b\"\\xff\";\n"
+     b"let i = \"multi\n"
+     b"line \\n ok\";\n"),
+    ("rust", "raw_strings",
+     ["-", "-", "-", "-"], "-",
+     b"let a = r\"raw\";\n"
+     b"let b = r\"with \" quote\";\n"
+     b"let c = r#\"hash \" quote\"#;\n"
+     b"let d = r##\"two \"# hashes\"##;\n"
+     b"let e = r#\"unterminated;\n"
+     b"let f = br\"byte raw\";\n"
+     b"let g = br#\"byte raw hash\"#;\n"
+     b"let h = r\"bad\"x;\n"
+     b"let i = c\"c string\";\n"
+     b"let j = cr#\"c raw\"#;\n"),
+    ("rust", "comments",
+     ["-", "-", "-", "-"], "-",
+     b"// line comment\n"
+     b"/// doc line comment\n"
+     b"//! inner doc comment\n"
+     b"/* block */\n"
+     b"/** doc block */\n"
+     b"/*! inner doc */\n"
+     b"/* nested /* inner */ outer */\n"
+     b"/* unterminated\n"
+     b"let x = 1; // after\n"),
+    ("rust", "lifetimes_chars",
+     ["-", "-", "-", "-"], "-",
+     b"fn f<'a>(x: &'a str) {}\n"
+     b"let c = 'x';\n"
+     b"let d = '\\\\n';\n"
+     b"let e = '\\u{1F600}';\n"
+     b"let f = '\\x41';\n"
+     b"let g = b'x';\n"
+     b"let h = '\\'';\n"
+     b"let i = 'unterminated\n"
+     b"let j = b'\\u{1}';\n"
+     b"struct S<'a> { x: &'a str }\n"),
+    ("rust", "macros_idents",
+     [RUST_KW1, RUST_KW2, RUST_KW3, "-"], "-",
+     b"println!(\"x\");\n"
+     b"vec![1];\n"
+     b"assert_eq!(1, 1);\n"
+     b"r#async.fn();\n"
+     b"r#crate;\n"
+     b"r#self;\n"
+     b"r#Self;\n"
+     b"r#fn;\n"
+     b"ident;\n"
+     b"r#type x;\n"),
+    ("rust", "fold_braces",
+     [RUST_KW1, "-", "-", "-"], "fold=1",
+     b"fn main() {\n"
+     b"    if x {\n"
+     b"        a();\n"
+     b"    } else {\n"
+     b"        b();\n"
+     b"    }\n"
+     b"}\n"
+     b"// {\n"
+     b"// }\n"
+     b"/* block\n"
+     b"   comment */\n"),
+    ("rust", "fold_explicit",
+     [RUST_KW1, "-", "-", "-"],
+     "fold=1;fold.comment=1;fold.rust.explicit.start=//{;fold.rust.explicit.end=//}",
+     b"fn a() {\n"
+     b"    //{\n"
+     b"    let x = 1;\n"
+     b"    //}\n"
+     b"}\n"),
+    ("rust", "fold_compact",
+     [RUST_KW1, "-", "-", "-"], "fold=1;fold.compact=1",
+     b"fn a() {\n"
+     b"}\n"
+     b"\n"
+     b"fn b() {\n"
+     b"    x();\n"
+     b"}\n"),
+    ("rust", "shebang",
+     ["-", "-", "-", "-"], "-",
+     b"#!/usr/bin/env rust-script\n"
+     b"fn main() {}\n"),
 ]
 
 

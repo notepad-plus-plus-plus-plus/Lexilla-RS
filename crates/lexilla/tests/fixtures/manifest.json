@@ -2911,5 +2911,148 @@
   "props": "-",
   "text_file": "perl_interpolation.txt",
   "expected_file": "perl_interpolation.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "basic",
+  "keywords": [
+   "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn",
+   "bool char f32 f64 i8 i16 i32 i64 isize str u8 u16 u32 u64 usize",
+   "box extern internal override union",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_basic.txt",
+  "expected_file": "rust_basic.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_numbers.txt",
+  "expected_file": "rust_numbers.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_strings.txt",
+  "expected_file": "rust_strings.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "raw_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_raw_strings.txt",
+  "expected_file": "rust_raw_strings.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_comments.txt",
+  "expected_file": "rust_comments.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "lifetimes_chars",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_lifetimes_chars.txt",
+  "expected_file": "rust_lifetimes_chars.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "macros_idents",
+  "keywords": [
+   "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn",
+   "bool char f32 f64 i8 i16 i32 i64 isize str u8 u16 u32 u64 usize",
+   "box extern internal override union",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_macros_idents.txt",
+  "expected_file": "rust_macros_idents.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "fold_braces",
+  "keywords": [
+   "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "rust_fold_braces.txt",
+  "expected_file": "rust_fold_braces.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "fold_explicit",
+  "keywords": [
+   "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.rust.explicit.start=//{;fold.rust.explicit.end=//}",
+  "text_file": "rust_fold_explicit.txt",
+  "expected_file": "rust_fold_explicit.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "fold_compact",
+  "keywords": [
+   "as break const continue crate else enum extern false fn impl in let loop match mod move mut pub ref return self Self static struct trait true type unsafe use where while async await dyn",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "rust_fold_compact.txt",
+  "expected_file": "rust_fold_compact.expected"
+ },
+ {
+  "lexer": "rust",
+  "name": "shebang",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "rust_shebang.txt",
+  "expected_file": "rust_shebang.expected"
  }
 ]

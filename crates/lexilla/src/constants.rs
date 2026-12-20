@@ -1104,3 +1104,63 @@ pub const SCE_PL_STRING_QR_VAR: i32 = 66;
 
 /// `SCLEX_PERL` — Perl.
 pub const SCLEX_PERL: i32 = 6;
+
+// ---------------------------------------------------------------------------
+// rust lexer styles (`SCE_RUST_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_RUST_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_RUST_COMMENTBLOCK: i32 = 1;
+/// Line comment.
+pub const SCE_RUST_COMMENTLINE: i32 = 2;
+/// Doc comment.
+pub const SCE_RUST_COMMENTBLOCKDOC: i32 = 3;
+/// Doc comment line.
+pub const SCE_RUST_COMMENTLINEDOC: i32 = 4;
+/// Number.
+pub const SCE_RUST_NUMBER: i32 = 5;
+/// Keywords.
+pub const SCE_RUST_WORD: i32 = 6;
+/// Keywords 2.
+pub const SCE_RUST_WORD2: i32 = 7;
+/// Keywords 3.
+pub const SCE_RUST_WORD3: i32 = 8;
+/// Keywords 4.
+pub const SCE_RUST_WORD4: i32 = 9;
+/// Keywords 5.
+pub const SCE_RUST_WORD5: i32 = 10;
+/// Keywords 6.
+pub const SCE_RUST_WORD6: i32 = 11;
+/// Keywords 7.
+pub const SCE_RUST_WORD7: i32 = 12;
+/// Regular string.
+pub const SCE_RUST_STRING: i32 = 13;
+/// Raw string.
+pub const SCE_RUST_STRINGR: i32 = 14;
+/// Character.
+pub const SCE_RUST_CHARACTER: i32 = 15;
+/// Operator.
+pub const SCE_RUST_OPERATOR: i32 = 16;
+/// Identifier.
+pub const SCE_RUST_IDENTIFIER: i32 = 17;
+/// Lifetime.
+pub const SCE_RUST_LIFETIME: i32 = 18;
+/// Macro.
+pub const SCE_RUST_MACRO: i32 = 19;
+/// Lexical error.
+pub const SCE_RUST_LEXERROR: i32 = 20;
+/// Byte string.
+pub const SCE_RUST_BYTESTRING: i32 = 21;
+/// Raw byte string.
+pub const SCE_RUST_BYTESTRINGR: i32 = 22;
+/// Byte character.
+pub const SCE_RUST_BYTECHARACTER: i32 = 23;
+/// C string.
+pub const SCE_RUST_CSTRING: i32 = 24;
+/// Raw C string.
+pub const SCE_RUST_CSTRINGR: i32 = 25;
+
+/// `SCLEX_RUST` — Rust.
+pub const SCLEX_RUST: i32 = 111;
