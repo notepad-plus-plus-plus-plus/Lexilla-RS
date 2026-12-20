@@ -38,6 +38,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
+| `perl` (`SCLEX_PERL`) | Implemented, differentially verified against the C++ reference (quote-like operators, regex disambiguation, here-docs incl. indented, POD, formats, sub prototypes, interpolated variable segments, POD/package/comment/heredoc folding) |
 | `pascal` (`SCLEX_PASCAL`, incl. smart highlighting and multiline strings) | Implemented, differentially verified against the C++ reference |
 | `powershell` (`SCLEX_POWERSHELL`, incl. here-strings and doc comments) | Implemented, differentially verified against the C++ reference |
 | `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
@@ -47,7 +48,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `vb` / `vbscript` (`SCLEX_VB` / `SCLEX_VBSCRIPT`) | Implemented, differentially verified against the C++ reference |
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
-| Remaining upstream lexers (~78 languages: Perl, Ruby, Fortran, ...) | Not yet ported |
+| Remaining upstream lexers (~77 languages: Ruby, Fortran, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

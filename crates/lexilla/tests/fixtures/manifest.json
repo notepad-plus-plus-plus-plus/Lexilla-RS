@@ -2703,5 +2703,213 @@
   "props": "-",
   "text_file": "phpscript_continue_default.txt",
   "expected_file": "phpscript_continue_default.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "basic",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_basic.txt",
+  "expected_file": "perl_basic.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_strings.txt",
+  "expected_file": "perl_strings.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "q_operators",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_q_operators.txt",
+  "expected_file": "perl_q_operators.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "regex_disambiguation",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_regex_disambiguation.txt",
+  "expected_file": "perl_regex_disambiguation.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_numbers.txt",
+  "expected_file": "perl_numbers.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "heredoc",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_heredoc.txt",
+  "expected_file": "perl_heredoc.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "pod",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_pod.txt",
+  "expected_file": "perl_pod.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "format",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_format.txt",
+  "expected_file": "perl_format.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "sub_prototype",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_sub_prototype.txt",
+  "expected_file": "perl_sub_prototype.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "datasection",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_datasection.txt",
+  "expected_file": "perl_datasection.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "special_vars",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_special_vars.txt",
+  "expected_file": "perl_special_vars.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "operators",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_operators.txt",
+  "expected_file": "perl_operators.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "folding_braces",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "perl_folding_braces.txt",
+  "expected_file": "perl_folding_braces.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "folding_pod_package",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.perl.pod=1;fold.perl.package=1",
+  "text_file": "perl_folding_pod_package.txt",
+  "expected_file": "perl_folding_pod_package.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "folding_comment_explicit",
+  "keywords": [
+   "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local lt map my ne next no not or our package print printf redo require return reverse say scalar sort split sub switch try unless until use while xor __DATA__ __END__",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.perl.comment.explicit=1",
+  "text_file": "perl_folding_comment_explicit.txt",
+  "expected_file": "perl_folding_comment_explicit.expected"
+ },
+ {
+  "lexer": "perl",
+  "name": "interpolation",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "perl_interpolation.txt",
+  "expected_file": "perl_interpolation.expected"
  }
 ]

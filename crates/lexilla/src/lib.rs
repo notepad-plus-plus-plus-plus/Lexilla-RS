@@ -71,6 +71,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::makefile::LM_MAKE);
         catalogue.add(&lexers::markdown::LM_MARKDOWN);
         catalogue.add(&lexers::pascal::LM_PASCAL);
+        catalogue.add(&lexers::perl::LM_PERL);
         catalogue.add(&lexers::html::LM_PHPSCRIPT);
         catalogue.add(&lexers::powershell::LM_POWERSHELL);
         catalogue.add(&lexers::props::LM_PROPS);
@@ -114,7 +115,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 22);
+        assert_eq!(cat.count(), 23);
         assert_eq!(cat.name(0), "bash");
         assert_eq!(cat.name(1), "batch");
         assert_eq!(cat.name(2), "cpp");
@@ -127,16 +128,17 @@ mod tests {
         assert_eq!(cat.name(9), "makefile");
         assert_eq!(cat.name(10), "markdown");
         assert_eq!(cat.name(11), "pascal");
-        assert_eq!(cat.name(12), "phpscript");
-        assert_eq!(cat.name(13), "powershell");
-        assert_eq!(cat.name(14), "props");
-        assert_eq!(cat.name(15), "python");
-        assert_eq!(cat.name(16), "sql");
-        assert_eq!(cat.name(17), "toml");
-        assert_eq!(cat.name(18), "vb");
-        assert_eq!(cat.name(19), "vbscript");
-        assert_eq!(cat.name(20), "xml");
-        assert_eq!(cat.name(21), "yaml");
+        assert_eq!(cat.name(12), "perl");
+        assert_eq!(cat.name(13), "phpscript");
+        assert_eq!(cat.name(14), "powershell");
+        assert_eq!(cat.name(15), "props");
+        assert_eq!(cat.name(16), "python");
+        assert_eq!(cat.name(17), "sql");
+        assert_eq!(cat.name(18), "toml");
+        assert_eq!(cat.name(19), "vb");
+        assert_eq!(cat.name(20), "vbscript");
+        assert_eq!(cat.name(21), "xml");
+        assert_eq!(cat.name(22), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

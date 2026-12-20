@@ -24,6 +24,11 @@ PY_KW = "and assert break class continue def del elif else except exec finally f
 PHP_KW = "and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends false final for foreach function global if implements include include_once instanceof interface isset list new old_function or print private protected public require require_once return static switch throw true try unset use var while xor"
 SGML_KW = "doctype element entity attlist notation include ignore cdata ndata system public idref idrefs name names nmtoken nmtokens number numbers nutoken nutokens entity ententities"
 
+PERL_KW = (
+    "and cmp do each else elsif eq eval for foreach function ge gt if key keys last le local "
+    "lt map my ne next no not or our package print printf redo require return reverse say scalar "
+    "sort split sub switch try unless until use while xor __DATA__ __END__")
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -1514,7 +1519,245 @@ FIXTURES = [
      b"if ($a) {\n"
      b"  echo $b;\n"
      b"}\n"),
+
+    ("perl", "basic",
+     [PERL_KW, "-", "-", "-"], "-",
+     b"#!/usr/bin/perl\n"
+     b"use strict;\n"
+     b"use warnings;\n"
+     b"\n"
+     b"my $count = 0;\n"
+     b"my @items = (1, 2, 3);\n"
+     b"my %hash = (a => 1, b => 2);\n"
+     b"foreach my $item (@items) {\n"
+     b"    $count += $item;\n"
+     b"}\n"
+     b"print \"count: $count\\n\";\n"
+     b"print $hash{a}, \"\\n\";\n"
+     b"if ($count > 5) {\n"
+     b"    print \"big\\n\";\n"
+     b"} elsif ($count == 5) {\n"
+     b"    print \"five\\n\";\n"
+     b"} else {\n"
+     b"    print \"small\\n\";\n"
+     b"}\n"
+     b"my $ref = \\@items;\n"
+     b"$ref->[0] = 9;\n"
+     b"local *SYM = *other;\n"
+     b"$obj->method(1, 2);\n"
+     b"Foo::Bar::baz();\n"),
+    ("perl", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"my $a = \"simple\";\n"
+     b"my $b = \"inter $x and ${y} plus @{[1]} done\";\n"
+     b"my $c = 'single \\\\';\n"
+     b"my $d = `back \\\\` tick`;\n"
+     b"my $e = \"tab\\tnewline\\n\";\n"
+     b"my $f = \"unterminated\n"
+     b"my $g = \"escaped \\\" quote\";\n"
+     b"print \"$1 $_ $#argv\\n\";\n"),
+    ("perl", "q_operators",
+     ["-", "-", "-", "-"], "-",
+     b"my $s1 = q(single);\n"
+     b"my $s2 = qq(double $x);\n"
+     b"my $s3 = qx(command);\n"
+     b"my @l = qw(one two three);\n"
+     b"my $r = qr/pattern/;\n"
+     b"my $m = m{brace};\n"
+     b"my $m2 = m/slash/;\n"
+     b"my $m3 = m(paren);\n"
+     b"my $m4 = m<angle>;\n"
+     b"my $s4 = s/old/new/g;\n"
+     b"my $s5 = s{old}{new};\n"
+     b"my $s6 = s(old)(new);\n"
+     b"my $s7 = tr/a-z/A-Z/;\n"
+     b"my $s8 = y{a}{b};\n"
+     b"my $s9 = q#hash delim#;\n"
+     b"my $nested = qr{a{b}c};\n"
+     b"my $esc = qq{a\\}b};\n"),
+    ("perl", "regex_disambiguation",
+     [PERL_KW, "-", "-", "-"], "-",
+     b"if (/pattern/) { }\n"
+     b"while (<STDIN>) { }\n"
+     b"split /,/;\n"
+     b"$x = $a / $b;\n"
+     b"$y = $a//;\n"
+     b"$z = 10 / 2; # division\n"
+     b"@a = (1) / 2;\n"
+     b"foo() / 2;\n"
+     b"${x} / 2;\n"
+     b"@{x} / 2;\n"
+     b"%h / 2;\n"
+     b"sub { } / 2;\n"
+     b"$x++ / 2;\n"
+     b"$x-- / 2;\n"
+     b"a => /x/;\n"
+     b"{word} / 2;\n"),
+    ("perl", "numbers",
+     ["-", "-", "-", "-"], "-",
+     b"my $a = 42;\n"
+     b"my $b = 0x1F;\n"
+     b"my $c = 0b1010;\n"
+     b"my $d = 0177;\n"
+     b"my $e = 0199;\n"
+     b"my $f = 0102;\n"
+     b"my $g = 1.5;\n"
+     b"my $h = 1.5e10;\n"
+     b"my $i = 1_000_000;\n"
+     b"my $j = 65.2.3;\n"
+     b"my $k = v65.66.67;\n"
+     b"my $l = 127.0.0.1;\n"
+     b"my $m = 0x1p4;\n"
+     b"my $n = 3.14159;\n"
+     b"my $o = 1e;\n"
+     b"my $p = 10.;\n"),
+    ("perl", "heredoc",
+     ["-", "-", "-", "-"], "-",
+     b"my $a = <<EOF;\n"
+     b"line one\n"
+     b"line $interp two\n"
+     b"EOF\n"
+     b"my $b = <<\"QT\";\n"
+     b"quoted $interp\n"
+     b"QT\n"
+     b"my $c = <<'RAW';\n"
+     b"no $interp here\n"
+     b"RAW\n"
+     b"my $d = <<`CMD`;\n"
+     b"command output\n"
+     b"CMD\n"
+     b"my $e = <<~INDENT;\n"
+     b"    indented line\n"
+     b"    INDENT\n"
+     b"my $f = 1 << 2;\n"
+     b"my $g = $x << 3;\n"),
+    ("perl", "pod",
+     ["-", "-", "-", "-"], "-",
+     b"my $code = 1;\n"
+     b"\n"
+     b"=head1 NAME\n"
+     b"\n"
+     b"Sample - a sample module\n"
+     b"\n"
+     b"=head2 Details\n"
+     b"\n"
+     b"    verbatim paragraph\n"
+     b"        indented more\n"
+     b"\n"
+     b"Regular POD text\n"
+     b"spans lines\n"
+     b"\n"
+     b"=cut\n"
+     b"\n"
+     b"my $after = 2;\n"),
+    ("perl", "format",
+     ["-", "-", "-", "-"], "-",
+     b"format STDOUT =\n"
+     b"@<<<<<<   @||||||   @>>>>>>\n"
+     b"$a,       $b,       $c\n"
+     b".\n"
+     b"write;\n"
+     b"format TOP =\n"
+     b"Page @<<\n"
+     b"$page\n"
+     b".\n"),
+    ("perl", "sub_prototype",
+     [PERL_KW, "-", "-", "-"], "-",
+     b"sub plain { }\n"
+     b"sub withproto ($$) { }\n"
+     b"sub withname proto (\\@) { }\n"
+     b"sub abc::pqr :const :prototype($$) { }\n"
+     b"sub method_like :attribute { }\n"
+     b"my $x = sort {$a <=> $b} @list;\n"),
+    ("perl", "datasection",
+     ["-", "-", "-", "-"], "-",
+     b"print \"code here\";\n"
+     b"__END__\n"
+     b"This is no longer code\n"
+     b"=head1 even pod here\n"),
+    ("perl", "special_vars",
+     ["-", "-", "-", "-"], "-",
+     b"print $_;\n"
+     b"print $0 $1 $2 $10;\n"
+     b"print $^A $^W;\n"
+     b"print @+ @-;\n"
+     b"print $#array;\n"
+     b"print ${var};\n"
+     b"print @{[map { $_ } 1..3]};\n"
+     b"print $! $@ $< $> $( $);;\n"
+     b"print $$ $; $, $. $/ $:;\n"
+     b"print $\\\\ $` $' $\";\n"),
+    ("perl", "operators",
+     [PERL_KW, "-", "-", "-"], "-",
+     b"my @s = sort { $a <=> $b } @list;\n"
+     b"if (-f $file && -d $dir) { }\n"
+     b"if (-e $path) { }\n"
+     b"$x = ** 2;\n"
+     b"$x *= 2;\n"
+     b"$x .= \"s\";\n"
+     b"$x x= 3;\n"
+     b"$y = $x ** 2;\n"
+     b"<STDIN>;\n"
+     b"<>;\n"
+     b"<=>;\n"
+     b"<<>>;\n"
+     b"*glob = \\*other;\n"
+     b"*sym = *old;\n"
+     b"%hash2 = %hash;\n"
+     b"$a = $b ? $c : $d;\n"
+     b".. .. .\n"),
+    ("perl", "folding_braces",
+     [PERL_KW, "-", "-", "-"], "fold=1",
+     b"sub f {\n"
+     b"    if (1) {\n"
+     b"        return 2;\n"
+     b"    }\n"
+     b"    my @a = qw(\n"
+     b"        x\n"
+     b"        y\n"
+     b"    );\n"
+     b"}\n"
+     b"# { fold marker\n"
+     b"# } end\n"),
+    ("perl", "folding_pod_package",
+     [PERL_KW, "-", "-", "-"], "fold=1;fold.perl.pod=1;fold.perl.package=1",
+     b"#!/usr/bin/perl\n"
+     b"=head1 TOP\n"
+     b"\n"
+     b"=head2 Sub\n"
+     b"\n"
+     b"=cut\n"
+     b"\n"
+     b"package My::Module;\n"
+     b"\n"
+     b"sub x {\n"
+     b"    1;\n"
+     b"}\n"
+     b"\n"
+     b"package Other;\n"
+     b"1;\n"),
+    ("perl", "folding_comment_explicit",
+     [PERL_KW, "-", "-", "-"], "fold=1;fold.perl.comment.explicit=1",
+     b"my $a = 1;\n"
+     b"# {\n"
+     b"my $b = 2;\n"
+     b"# }\n"
+     b"my $c = 3;\n"),
+    ("perl", "interpolation",
+     ["-", "-", "-", "-"], "-",
+     b"print \"a $var b\";\n"
+     b"print \"c ${var}d\";\n"
+     b"print \"e $hash{k}f\";\n"
+     b"print \"g $arr[0]h\";\n"
+     b"print \"i $#j\";\n"
+     b"print \"k @$l m\";\n"
+     b"print \"n @+ o\";\n"
+     b"print \"p $^F q\";\n"
+     b"print \"r ${\\$x} s\";\n"
+     b"print \"t \\$escaped u\";\n"
+     b"print \"v @{[sort @a]} w\";\n"),
 ]
+
 
 
 def main():

@@ -1006,3 +1006,101 @@ pub const SCLEX_HTML: i32 = 4;
 pub const SCLEX_XML: i32 = 5;
 /// `SCLEX_PHPSCRIPT` — plain PHP file.
 pub const SCLEX_PHPSCRIPT: i32 = 69;
+
+// ---------------------------------------------------------------------------
+// perl lexer styles (`SCE_PL_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_PL_DEFAULT: i32 = 0;
+/// Error.
+pub const SCE_PL_ERROR: i32 = 1;
+/// Comment.
+pub const SCE_PL_COMMENTLINE: i32 = 2;
+/// POD: `=` at beginning of line.
+pub const SCE_PL_POD: i32 = 3;
+/// Number.
+pub const SCE_PL_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_PL_WORD: i32 = 5;
+/// Double quoted string.
+pub const SCE_PL_STRING: i32 = 6;
+/// Single quoted string.
+pub const SCE_PL_CHARACTER: i32 = 7;
+/// Symbols / punctuation. currently not used.
+pub const SCE_PL_PUNCTUATION: i32 = 8;
+/// Preprocessor. currently not used.
+pub const SCE_PL_PREPROCESSOR: i32 = 9;
+/// Operators.
+pub const SCE_PL_OPERATOR: i32 = 10;
+/// Identifiers (functions, etc.).
+pub const SCE_PL_IDENTIFIER: i32 = 11;
+/// Scalars: `$var`.
+pub const SCE_PL_SCALAR: i32 = 12;
+/// Array: `@var`.
+pub const SCE_PL_ARRAY: i32 = 13;
+/// Hash: `%var`.
+pub const SCE_PL_HASH: i32 = 14;
+/// Symbol table: `*var`.
+pub const SCE_PL_SYMBOLTABLE: i32 = 15;
+/// `sce_pl_variable_indexer` allocated but unused.
+pub const SCE_PL_VARIABLE_INDEXER: i32 = 16;
+/// Regex: `/re/` or `m{re}`.
+pub const SCE_PL_REGEX: i32 = 17;
+/// Substitution: `s/re/ore/`.
+pub const SCE_PL_REGSUBST: i32 = 18;
+/// Long quote (qq, qr, qw, qx) -- obsolete: replaced by qq, qx, qr, qw.
+pub const SCE_PL_LONGQUOTE: i32 = 19;
+/// Back ticks.
+pub const SCE_PL_BACKTICKS: i32 = 20;
+/// Data section: `__data__` or `__end__` at beginning of line.
+pub const SCE_PL_DATASECTION: i32 = 21;
+/// Here-doc (delimiter).
+pub const SCE_PL_HERE_DELIM: i32 = 22;
+/// Here-doc (single quoted, q).
+pub const SCE_PL_HERE_Q: i32 = 23;
+/// Here-doc (double quoted, qq).
+pub const SCE_PL_HERE_QQ: i32 = 24;
+/// Here-doc (back ticks, qx).
+pub const SCE_PL_HERE_QX: i32 = 25;
+/// Single quoted string, generic.
+pub const SCE_PL_STRING_Q: i32 = 26;
+/// qq = double quoted string.
+pub const SCE_PL_STRING_QQ: i32 = 27;
+/// qx = back ticks.
+pub const SCE_PL_STRING_QX: i32 = 28;
+/// qr = regex.
+pub const SCE_PL_STRING_QR: i32 = 29;
+/// qw = array.
+pub const SCE_PL_STRING_QW: i32 = 30;
+/// POD: verbatim paragraphs.
+pub const SCE_PL_POD_VERB: i32 = 31;
+/// Subroutine prototype.
+pub const SCE_PL_SUB_PROTOTYPE: i32 = 40;
+/// Format identifier.
+pub const SCE_PL_FORMAT_IDENT: i32 = 41;
+/// Format body.
+pub const SCE_PL_FORMAT: i32 = 42;
+/// Double quoted string (interpolated variable).
+pub const SCE_PL_STRING_VAR: i32 = 43;
+/// Translation: `tr{}{}` `y{}{}`.
+pub const SCE_PL_XLAT: i32 = 44;
+/// Regex: `/re/` or `m{re}` (interpolated variable).
+pub const SCE_PL_REGEX_VAR: i32 = 54;
+/// Substitution: `s/re/ore/` (interpolated variable).
+pub const SCE_PL_REGSUBST_VAR: i32 = 55;
+/// Back ticks (interpolated variable).
+pub const SCE_PL_BACKTICKS_VAR: i32 = 57;
+/// Here-doc (double quoted, qq) (interpolated variable).
+pub const SCE_PL_HERE_QQ_VAR: i32 = 61;
+/// Here-doc (back ticks, qx) (interpolated variable).
+pub const SCE_PL_HERE_QX_VAR: i32 = 62;
+/// qq = double quoted string (interpolated variable).
+pub const SCE_PL_STRING_QQ_VAR: i32 = 64;
+/// qx = back ticks (interpolated variable).
+pub const SCE_PL_STRING_QX_VAR: i32 = 65;
+/// qr = regex (interpolated variable).
+pub const SCE_PL_STRING_QR_VAR: i32 = 66;
+
+/// `SCLEX_PERL` — Perl.
+pub const SCLEX_PERL: i32 = 6;
