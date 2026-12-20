@@ -36,6 +36,52 @@ RUST_KW3 = "box extern internal override union"
 # Ruby host keywords (bundled Notepad++ langs.model.xml "ruby" language).
 RUBY_KW = ("ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or raise redo rescue retry return self super then true undef unless until when while yield")
 
+# PostScript host keywords (bundled Notepad++ langs.model.xml "postscript" language).
+PS_KW1 = ("$error = == FontDirectory StandardEncoding UserObjects abs add aload anchorsearch and arc "
+          "arcn arcto array ashow astore atan awidthshow begin bind bitshift bytesavailable cachestatus "
+          "ceiling charpath clear cleardictstack cleartomark clip clippath closefile closepath concat "
+          "concatmatrix copy copypage cos count countdictstack countexecstack counttomark currentcmykcolor "
+          "currentcolorspace currentdash currentdict currentfile currentflat currentfont currentgray "
+          "currenthsbcolor currentlinecap currentlinejoin currentlinewidth currentmatrix currentmiterlimit "
+          "currentpagedevice currentpoint currentrgbcolor currentscreen currenttransfer cvi cvlit cvn cvr "
+          "cvrs cvs cvx def defaultmatrix definefont dict dictstack div dtransform dup echo end eoclip "
+          "eofill eq erasepage errordict exch exec execstack executeonly executive exit exp false file "
+          "fill findfont flattenpath floor flush flushfile for forall ge get getinterval grestore "
+          "grestoreall gsave gt idetmatrix idiv idtransform if ifelse image imagemask index initclip "
+          "initgraphics initmatrix inustroke invertmatrix itransform known kshow le length lineto ln load "
+          "log loop lt makefont mark matrix maxlength mod moveto mul ne neg newpath noaccess nor not null "
+          "nulldevice or pathbbox pathforall pop print prompt pstack put putinterval quit rand rcheck "
+          "rcurveto read readhexstring readline readonly readstring rectstroke repeat resetfile restore "
+          "reversepath rlineto rmoveto roll rotate round rrand run save scale scalefont search "
+          "setblackgeneration setcachedevice setcachelimit setcharwidth setcolorscreen setcolortransfer "
+          "setdash setflat setfont setgray sethsbcolor setlinecap setlinejoin setlinewidth setmatrix "
+          "setmiterlimit setpagedevice setrgbcolor setscreen settransfer setvmthreshold show showpage sin "
+          "sqrt srand stack start status statusdict stop stopped store string stringwidth stroke strokepath "
+          "sub systemdict token transform translate true truncate type ueofill undefineresource userdict "
+          "usertime version vmstatus wcheck where widthshow write writehexstring writestring xcheck xor")
+PS_KW2 = ("GlobalFontDirectory ISOLatin1Encoding SharedFontDirectory UserObject arct colorimage cshow "
+          "currentblackgeneration currentcacheparams currentcolor currentcolorrendering currentcolorscreen "
+          "currentcolortransfer currentdevparams currentglobal currentgstate currenthmalftone "
+          "currentobjectformat currentoverprint currentpacking currentpagedevice currentshared "
+          "currentstrokeadjust currentsystemparams currentundercolorremoval currentuserparams "
+          "defineresource defineuserobject deletefile execform execuserobject filenameforall fileposition "
+          "filter findencoding findresource gcheck globaldict glyphshow gstate ineofill infill instroke "
+          "inueofill inufill inustroke languagelevel makepattern packedarray printobject product realtime "
+          "rectclip rectfill rectstroke renamefile resourceforall resourcestatus revision rootfont scheck "
+          "selectfont serialnumber setbbox setcachedevice2 setcacheparams setcmykcolor setcolor "
+          "setcolorrendering setcolorscreen setcolorspace setdevparams setfileposition setglobal setgstate "
+          "sethalftone setobjectformat setoverprint setpacking setpagedevice setpattern setshared "
+          "setstrokeadjust setsystemparams setucacheparams setundercolorremoval setuserparams "
+          "setvmthreshold shareddict startjob uappend ucache ucachestatus ueofill ufill undef undefinefont "
+          "undefineresource undefineuserobject upath ustroke ustrokepath vmreclaim writeobject xshow "
+          "xyshow yshow")
+PS_KW3 = "cliprestore clipsave composefont currentsmoothness findcolorrendering setsmoothness shfill"
+PS_KW4 = (".begintransparencygroup .bytestring .charboxpath .currentblendmode .currentcurvejoin "
+          ".dashpath .dicttomark .execn .filename .forceput .forceundef .knownget .makeoperator "
+          ".setblendmode .setsafe .stringbreak .stringmatch .tempfile .type1decrypt .type1encrypt "
+          "arccos arcsin copydevice copyscanlines currentdevice finddevice findlibfile flushpage "
+          "getdeviceprops getenv makeimagedevice makewordimagedevice max min putdeviceprops setdevice")
+
 # R host keywords (bundled Notepad++ langs.model.xml "r" language).
 R_KW = ("break else F FALSE for function if in Inf NA NA_character_ NA_complex_ "
         "NA_integer_ NA_real_ NaN next NULL repeat T TRUE while")
@@ -2717,6 +2763,88 @@ FIXTURES = [
      b"\n"
      b"}\n"
      b"\n"),
+    ("ps", "basic",
+     [PS_KW1, PS_KW2, PS_KW3, PS_KW4], "-",
+     b"%!PS-Adobe-3.0\n"
+     b"/square { dup mul } def\n"
+     b"5 square = \n"
+     b"x y moveto 100 200 lineto stroke\n"
+     b"gsave currentdict begin showpage end grestore\n"
+     b"mydict 3 dict def mydict /key val put\n"
+     b"setpagedevice setsmoothness .setsafe\n"
+     b"onlykw2 currentcolortransfer\n"
+     b"onlykw4 .stringbreak\n"
+     b"notakeyword plainname\n"
+     b"[ 1 2 3 ] aload pop\n"
+     b"<< /Type /Page >>\n"
+     b"/lit //immeval\n"
+     b"\n"),
+
+    ("ps", "numbers",
+     [PS_KW1, "-", "-", "-"], "-",
+     b"3.14 -2.5 +.5 .5 1e10 1E-5 1e+3\n"
+     b"16#FF 2#1010 36#ZZ 8#177\n"
+     b"37#8 1#0 0#1\n"
+     b"1..2 12 123a 4.5.6\n"
+     b"2e 3E+ 1e 10exp\n"
+     b"9 0\n"),
+
+    ("ps", "dsc_comments",
+     [PS_KW1, "-", "-", "-"], "-",
+     b"%!PS-Adobe-3.0\n"
+     b"%%Pages: 1 2\n"
+     b"%%Creator: Some Tool\n"
+     b"%%+ a continuation value\n"
+     b"%%BeginProlog\n"
+     b"/ep { end } bind def\n"
+     b"%%EndProlog\n"
+     b"% a plain comment\n"
+     b"%%Trailer\n"
+     b"%%EOF\n"),
+
+    ("ps", "text_and_strings",
+     [PS_KW1, "-", "-", "-"], "-",
+     b"(hello world) print\n"
+     b"(nested (inner) parens) show\n"
+     b"(escaped \\) paren) show\n"
+     b"(multi\n"
+     b"line (with\n"
+     b"deeper) text) length\n"
+     b"<48656C6C6F> print\n"
+     b"<48 65 6C 6C 6F>\n"
+     b"<48G6 bad>\n"
+     b"<~85@#string~> print\n"
+     b"<~with bad char~>\n"
+     b"stray > here\n"
+     b"stray ) there\n"
+     b"tail <4865\n"),
+
+    ("ps", "folding",
+     [PS_KW1, "-", "-", "-"], "fold=1;fold.compact=1;fold.at.else=1",
+     b"/draw {\n"
+     b"  newpath\n"
+     b"  0 0 moveto\n"
+     b"  { 1 0 rlineto } repeat\n"
+     b"  closepath stroke\n"
+     b"} def\n"
+     b"\n"
+     b"gsave {\n"
+     b"  {\n"
+     b"    x\n"
+     b"  } {\n"
+     b"    y\n"
+     b"  } ifelse\n"
+     b"} grestore\n"
+     b"\n"),
+
+    ("ps", "level_prop",
+     [PS_KW1, PS_KW2, PS_KW3, PS_KW4], "ps.level=1",
+     b"begin setsmoothness currentcolortransfer .stringbreak plainname\n"),
+
+    ("ps", "level0_prop",
+     [PS_KW1, PS_KW2, PS_KW3, PS_KW4], "ps.level=0",
+     b"begin setsmoothness currentcolortransfer .stringbreak plainname\n"),
+
 
 
     ("vhdl", "basic",

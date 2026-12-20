@@ -19,6 +19,7 @@ pub mod pascal;
 pub mod perl;
 pub mod powershell;
 pub mod props;
+pub mod ps;
 pub mod python;
 pub mod r;
 pub mod ruby;

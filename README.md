@@ -58,7 +58,8 @@ verified; the remaining upstream lexers are ported incrementally.
 | `yaml` (`SCLEX_YAML`) | Implemented, differentially verified against the C++ reference |
 | Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified, Windows `Lexilla.dll` build exercised in CI. Runtime verification on a Windows Scintilla host is pending |
 | `r` (`SCLEX_R`) | Implemented, differentially verified against the C++ reference (hex/exponent numbers with `L`/`i` qualifiers, `...`/`..N` objects, Unicode XID identifiers, backtick identifiers, `%..%` infix with EOL error style, `r"(...)"`-style raw strings with line-state delimiter/dash carry, escape-sequence option, identifier sub-styles, `{`/`}` folding with `fold.at.else`) |
-| Remaining upstream lexers (~74 languages: Verilog, TeX, ...) | Not yet ported |
+| `ps` (`SCLEX_PS`) | Implemented, differentially verified against the C++ reference (`%` comments and the full DSC machinery (`%%Header:` values, `%%+` continuations), radix numbers `16#FF` with name-fallback on malformed forms, `/literal` and `//immeval`, `(text)` strings with nested parens and line-state carry, `<hex>` and `<~Base85~>` strings with bad-character styling, `ps.level` keyword gating, `{ }` procedure folding with `fold.at.else`) |
+| Remaining upstream lexers (~73 languages: Verilog, TeX, ...) | Not yet ported |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
 as upstream Lexilla, so a Notepad++++-compatible host configures them exactly

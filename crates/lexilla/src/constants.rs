@@ -1536,3 +1536,38 @@ pub const SCE_R_RAWSTRING: i32 = 13;
 pub const SCE_R_RAWSTRING2: i32 = 14;
 /// Escape sequence.
 pub const SCE_R_ESCAPESEQUENCE: i32 = 15;
+
+/// `SCLEX_PS` — PostScript.
+pub const SCLEX_PS: i32 = 42;
+/// White space.
+pub const SCE_PS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_PS_COMMENT: i32 = 1;
+/// DSC comment.
+pub const SCE_PS_DSC_COMMENT: i32 = 2;
+/// DSC comment value.
+pub const SCE_PS_DSC_VALUE: i32 = 3;
+/// Number.
+pub const SCE_PS_NUMBER: i32 = 4;
+/// Name.
+pub const SCE_PS_NAME: i32 = 5;
+/// Keyword.
+pub const SCE_PS_KEYWORD: i32 = 6;
+/// Literal.
+pub const SCE_PS_LITERAL: i32 = 7;
+/// Immediately evaluated literal.
+pub const SCE_PS_IMMEVAL: i32 = 8;
+/// Array parenthesis.
+pub const SCE_PS_PAREN_ARRAY: i32 = 9;
+/// Dictionary parenthesis.
+pub const SCE_PS_PAREN_DICT: i32 = 10;
+/// Procedure parenthesis.
+pub const SCE_PS_PAREN_PROC: i32 = 11;
+/// Text.
+pub const SCE_PS_TEXT: i32 = 12;
+/// Hexadecimal string.
+pub const SCE_PS_HEXSTRING: i32 = 13;
+/// Base85 string.
+pub const SCE_PS_BASE85STRING: i32 = 14;
+/// Bad string character.
+pub const SCE_PS_BADSTRINGCHAR: i32 = 15;
