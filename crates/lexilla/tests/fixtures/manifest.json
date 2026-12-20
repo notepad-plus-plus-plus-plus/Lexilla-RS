@@ -1155,5 +1155,187 @@
   "props": "fold=1;fold.comment.yaml=1",
   "text_file": "yaml_folding_comments.txt",
   "expected_file": "yaml_folding_comments.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "css_basic.txt",
+  "expected_file": "css_basic.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "selectors",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "css_selectors.txt",
+  "expected_file": "css_selectors.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "at_rules",
+  "keywords": [
+   "media",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "css_at_rules.txt",
+  "expected_file": "css_at_rules.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "comments_and_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "css_comments_and_strings.txt",
+  "expected_file": "css_comments_and_strings.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "scss",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.css.scss.language=1",
+  "text_file": "css_scss.txt",
+  "expected_file": "css_scss.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "css_folding.txt",
+  "expected_file": "css_folding.expected"
+ },
+ {
+  "lexer": "css",
+  "name": "folding_comment",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "css_folding_comment.txt",
+  "expected_file": "css_folding_comment.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "basic",
+  "keywords": [
+   "function end if then else do for while return local",
+   "print pairs ipairs",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lua_basic.txt",
+  "expected_file": "lua_basic.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "long_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lua_long_strings.txt",
+  "expected_file": "lua_long_strings.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "numbers_and_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lua_numbers_and_strings.txt",
+  "expected_file": "lua_numbers_and_strings.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "labels_and_goto",
+  "keywords": [
+   "goto do end",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lua_labels_and_goto.txt",
+  "expected_file": "lua_labels_and_goto.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "word_lists",
+  "keywords": [
+   "-",
+   "print",
+   "string",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "lua_word_lists.txt",
+  "expected_file": "lua_word_lists.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "folding",
+  "keywords": [
+   "function end if do",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold.compact=0",
+  "text_file": "lua_folding.txt",
+  "expected_file": "lua_folding.expected"
+ },
+ {
+  "lexer": "lua",
+  "name": "folding_compact",
+  "keywords": [
+   "function end",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold.compact=1",
+  "text_file": "lua_folding_compact.txt",
+  "expected_file": "lua_folding_compact.expected"
  }
 ]

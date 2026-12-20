@@ -376,15 +376,17 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 9);
+    assert_eq!(count, 11);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "cpp");
     unsafe { GetLexerName(2, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "css");
+    unsafe { GetLexerName(3, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "diff");
-    unsafe { GetLexerName(7, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(9, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "python");
-    unsafe { GetLexerName(8, buffer.as_mut_ptr(), 64) };
+    unsafe { GetLexerName(10, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };

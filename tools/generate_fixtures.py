@@ -418,6 +418,129 @@ FIXTURES = [
      b"# two more\n"
      b"# three\n"
      b"end: 1\n"),
+    ("css", "basic", ["-", "-", "-", "-"], "-",
+     b"body {\n"
+     b"  margin: 0;\n"
+     b"  color: #ff0000;\n"
+     b"  background: url(\"img.png\");\n"
+     b"}\n"
+     b"\n"
+     b".class #id\n"
+     b"{\n"
+     b"  font: 12px \"Helvetica\", sans-serif;\n"
+     b"  width: 50% !important;\n"
+     b"}\n"),
+    ("css", "selectors", ["-", "-", "-", "-"], "-",
+     b"a:hover, a:focus { color: red; }\n"
+     b"div > p + span ~ em { margin: 0; }\n"
+     b"*[hidden] { display: none; }\n"
+     b"input[type=\"text\"] { border: 1px; }\n"
+     b"::selection { background: yellow; }\n"
+     b"a::before { content: \"x\"; }\n"),
+    ("css", "at_rules", ["media", "-", "-", "-"], "-",
+     b"@import url(\"other.css\");\n"
+     b"@media screen {\n"
+     b"  body { color: blue; }\n"
+     b"}\n"
+     b"@charset \"utf-8\";\n"
+     b"@font-face { font-family: X; }\n"),
+    ("css", "comments_and_strings", ["-", "-", "-", "-"], "-",
+     b"/* block comment */\n"
+     b"a { /* inner */ color: /* mid */ red; }\n"
+     b"b { content: \"string with /* inside\"; }\n"
+     b"c { content: 'single'; }\n"
+     b"d { background: url(http://example.com/a.png); }\n"),
+    ("css", "scss", ["-", "-", "-", "-"], "lexer.css.scss.language=1",
+     b"$primary-color: #333;\n"
+     b"\n"
+     b".wrapper {\n"
+     b"  color: $primary-color;\n"
+     b"\n"
+     b"  .nested {\n"
+     b"    border: 1px;\n"
+     b"  }\n"
+     b"\n"
+     b"  &:hover {\n"
+     b"    color: red;\n"
+     b"  }\n"
+     b"}\n"
+     b"// line comment\n"),
+    ("css", "folding", ["-", "-", "-", "-"], "fold=1;fold.compact=1",
+     b".outer {\n"
+     b"  color: red;\n"
+     b"\n"
+     b"  .inner {\n"
+     b"    margin: 0;\n"
+     b"  }\n"
+     b"}\n"
+     b"@media screen {\n"
+     b"  .x { top: 0; }\n"
+     b"}\n"),
+    ("css", "folding_comment", ["-", "-", "-", "-"], "fold=1;fold.comment=1",
+     b"/* comment block\n"
+     b"   spanning lines */\n"
+     b".a { color: red; }\n"
+     b"/* another\n"
+     b"   block */\n"
+     b"b { top: 0; }\n"),
+
+    ("lua", "basic", ["function end if then else do for while return local", "print pairs ipairs", "-", "-"], "-",
+     b"-- line comment\n"
+     b"local function greet(name)\n"
+     b"  print(\"hello \" .. name)\n"
+     b"end\n"
+     b"\n"
+     b"--[[ block comment ]]\n"
+     b"for i = 1, 10 do\n"
+     b"  if i % 2 == 0 then print(i) end\n"
+     b"end\n"
+     b"greet(\"world\")\n"),
+    ("lua", "long_strings", ["-", "-", "-", "-"], "-",
+     b"s1 = [[simple long]]\n"
+     b"s2 = [=[with ]=] inside... no wait]\n"
+     b"--[[ block comment with ]] end\n"
+     b"t = {}\n"
+     b"x = 1\n"),
+    ("lua", "numbers_and_strings", ["-", "-", "-", "-"], "-",
+     b"a = 42\n"
+     b"b = 0x1F\n"
+     b"c = 3.14\n"
+     b"d = 1e10\n"
+     b"e = .5\n"
+     b"f = 1E+3\n"
+     b"s1 = \"double\\\ncontinued\"\n"
+     b"s2 = 'single\\z\n   escaped'\n"
+     b"u = \"unterminated\n"
+     b"after = 1\n"),
+    ("lua", "labels_and_goto", ["goto do end", "-", "-", "-"], "-",
+     b"::top::\n"
+     b"do return end\n"
+     b":: done ::\n"
+     b"goto skip\n"
+     b"print(\"dead\")\n"
+     b"::skip::\n"),
+    ("lua", "word_lists", ["-", "print", "string", "-"], "-",
+     b"print(string.format(\"%d\", 42))\n"
+     b"os.time()\n"
+     b"table.insert(t, 1)\n"),
+    ("lua", "folding", ["function end if do", "-", "-", "-"], "fold.compact=0",
+     b"function f(x)\n"
+     b"  if x then\n"
+     b"    do\n"
+     b"      return 1\n"
+     b"    end\n"
+     b"  end\n"
+     b"end\n"
+     b"\n"
+     b"while true do\n"
+     b"  break\n"
+     b"end\n"),
+    ("lua", "folding_compact", ["function end", "-", "-", "-"], "fold.compact=1",
+     b"function g()\n"
+     b"  local t = {1, 2, 3}\n"
+     b"end\n"
+     b"\n"
+     b"x = [[literal\nstring]]\n"),
 ]
 
 def main():
@@ -456,6 +579,8 @@ def main():
          os.path.join(lexilla_dir, "lexers", "LexMake.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexMarkdown.cxx"),
          os.path.join(lexilla_dir, "lexers", "LexYAML.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexCSS.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexLua.cxx"),
          os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
          os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
          os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),

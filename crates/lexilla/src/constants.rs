@@ -366,3 +366,109 @@ pub const SCE_MARKDOWN_FRONT_KEY: i32 = 24;
 
 /// `SCLEX_MARKDOWN` — Markdown.
 pub const SCLEX_MARKDOWN: i32 = 98;
+
+// ---------------------------------------------------------------------------
+// CSS lexer styles (`SCE_CSS_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_CSS_DEFAULT: i32 = 0;
+/// Tag selectors.
+pub const SCE_CSS_TAG: i32 = 1;
+/// Class selectors.
+pub const SCE_CSS_CLASS: i32 = 2;
+/// Pseudo-classes.
+pub const SCE_CSS_PSEUDOCLASS: i32 = 3;
+/// Unknown pseudo-classes.
+pub const SCE_CSS_UNKNOWN_PSEUDOCLASS: i32 = 4;
+/// Operators.
+pub const SCE_CSS_OPERATOR: i32 = 5;
+/// CSS1 properties.
+pub const SCE_CSS_IDENTIFIER: i32 = 6;
+/// Unknown properties.
+pub const SCE_CSS_UNKNOWN_IDENTIFIER: i32 = 7;
+/// Values.
+pub const SCE_CSS_VALUE: i32 = 8;
+/// Comments.
+pub const SCE_CSS_COMMENT: i32 = 9;
+/// ID selectors.
+pub const SCE_CSS_ID: i32 = 10;
+/// `!important`.
+pub const SCE_CSS_IMPORTANT: i32 = 11;
+/// At-rules.
+pub const SCE_CSS_DIRECTIVE: i32 = 12;
+/// Double quoted strings.
+pub const SCE_CSS_DOUBLESTRING: i32 = 13;
+/// Single quoted strings.
+pub const SCE_CSS_SINGLESTRING: i32 = 14;
+/// CSS2 properties.
+pub const SCE_CSS_IDENTIFIER2: i32 = 15;
+/// Attribute selectors.
+pub const SCE_CSS_ATTRIBUTE: i32 = 16;
+/// CSS3 properties.
+pub const SCE_CSS_IDENTIFIER3: i32 = 17;
+/// Pseudo-elements.
+pub const SCE_CSS_PSEUDOELEMENT: i32 = 18;
+/// Browser-specific identifiers.
+pub const SCE_CSS_EXTENDED_IDENTIFIER: i32 = 19;
+/// Browser-specific pseudo-classes.
+pub const SCE_CSS_EXTENDED_PSEUDOCLASS: i32 = 20;
+/// Browser-specific pseudo-elements.
+pub const SCE_CSS_EXTENDED_PSEUDOELEMENT: i32 = 21;
+/// At-rule group (`@media` and similar).
+pub const SCE_CSS_GROUP_RULE: i32 = 22;
+/// SCSS/LESS/HSS variables.
+pub const SCE_CSS_VARIABLE: i32 = 23;
+
+/// `SCLEX_CSS` — Cascading Style Sheets (plus SCSS/LESS/HSS modes).
+pub const SCLEX_CSS: i32 = 38;
+
+// ---------------------------------------------------------------------------
+// Lua lexer styles (`SCE_LUA_*`)
+// ---------------------------------------------------------------------------
+
+/// White space.
+pub const SCE_LUA_DEFAULT: i32 = 0;
+/// Block comment (Lua 5.0).
+pub const SCE_LUA_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_LUA_COMMENTLINE: i32 = 2;
+/// Doc comment.
+pub const SCE_LUA_COMMENTDOC: i32 = 3;
+/// Number.
+pub const SCE_LUA_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_LUA_WORD: i32 = 5;
+/// (Double quoted) string.
+pub const SCE_LUA_STRING: i32 = 6;
+/// Character (single quoted string).
+pub const SCE_LUA_CHARACTER: i32 = 7;
+/// Literal string.
+pub const SCE_LUA_LITERALSTRING: i32 = 8;
+/// Preprocessor (obsolete in Lua 4.0 and up).
+pub const SCE_LUA_PREPROCESSOR: i32 = 9;
+/// Operators.
+pub const SCE_LUA_OPERATOR: i32 = 10;
+/// Identifier (everything else).
+pub const SCE_LUA_IDENTIFIER: i32 = 11;
+/// End of line where string is not closed.
+pub const SCE_LUA_STRINGEOL: i32 = 12;
+/// Other keywords (basic functions).
+pub const SCE_LUA_WORD2: i32 = 13;
+/// Other keywords (string/table/math functions).
+pub const SCE_LUA_WORD3: i32 = 14;
+/// Other keywords ((coroutines), I/O and system facilities).
+pub const SCE_LUA_WORD4: i32 = 15;
+/// Other keywords (user list 5).
+pub const SCE_LUA_WORD5: i32 = 16;
+/// Other keywords (user list 6).
+pub const SCE_LUA_WORD6: i32 = 17;
+/// Other keywords (user list 7).
+pub const SCE_LUA_WORD7: i32 = 18;
+/// Other keywords (user list 8).
+pub const SCE_LUA_WORD8: i32 = 19;
+/// Labels (`::name::`).
+pub const SCE_LUA_LABEL: i32 = 20;
+
+/// `SCLEX_LUA` — Lua.
+pub const SCLEX_LUA: i32 = 15;

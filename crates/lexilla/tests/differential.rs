@@ -82,8 +82,14 @@ fn run_fixture(entry: &FixtureEntry) {
                 continue;
             }
             let (key, value) = pair.split_once('=').expect("prop pair");
+            // 0 means the value changed, -1 means it was already that value
+            // (both apply the option; mirrors the reference PropertySet).
             let result = lexer.property_set(key, value.as_bytes());
-            assert_eq!(result, 0, "property {key} rejected for {}", entry.name);
+            assert!(
+                result == 0 || result == -1,
+                "property {key} rejected for {}",
+                entry.name
+            );
         }
     }
 
@@ -136,7 +142,7 @@ fn run_fixture(entry: &FixtureEntry) {
 fn differential_fixtures() {
     let manifest_text = fs::read_to_string(fixtures_dir().join("manifest.json")).expect("manifest");
     let manifest: Vec<FixtureEntry> = serde_json::from_str(&manifest_text).expect("manifest json");
-    assert!(manifest.len() >= 85, "expected a full fixture battery");
+    assert!(manifest.len() >= 100, "expected a full fixture battery");
     for entry in &manifest {
         run_fixture(entry);
     }
