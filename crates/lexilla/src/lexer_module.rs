@@ -1,0 +1,246 @@
+//! The lexer interface and module registry.
+//!
+//! [`Lexer5`] is the Rust equivalent of Scintilla's `ILexer5` interface;
+//! [`LexerModule`] mirrors `Lexilla::LexerModule` and [`Catalogue`] mirrors
+//! `CatalogueModules`. The global catalogue populated here is what the
+//! Lexilla-compatible entry points use.
+
+use crate::character_category::LexicalClass;
+use crate::document::Document;
+use crate::test_support::TestDocument;
+
+/// A lexer instance: the Rust equivalent of `Scintilla::ILexer5`.
+///
+/// Method semantics mirror the C++ interface:
+/// - `property_set` returns 0 when the property was known, -1 otherwise.
+/// - `word_list_set` returns 0 when the word list exists and changed,
+///   -1 when the index is unknown or the list did not change.
+/// - `release` is handled by dropping the lexer (the C++ `Release` method
+///   maps to destruction); the trait therefore has no `release` method.
+pub trait Lexer5: Send {
+    /// Interface version: [`crate::constants::LV_RELEASE_5`].
+    fn version(&self) -> i32 {
+        crate::constants::LV_RELEASE_5
+    }
+
+    /// `\n`-joined list of property names (`PropertyNames`).
+    fn property_names(&mut self) -> String;
+    /// Type of a property (`PropertyType`).
+    fn property_type(&mut self, name: &str) -> i32;
+    /// Description of a property (`DescribeProperty`).
+    fn describe_property(&mut self, name: &str) -> String;
+    /// Set a property, returning 0 when known and -1 when unknown
+    /// (`PropertySet`).
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize;
+    /// Current value of a property (`PropertyGet`).
+    fn property_get(&mut self, key: &str) -> Vec<u8>;
+    /// `\n`-joined word list descriptions (`DescribeWordListSets`).
+    fn describe_word_list_sets(&mut self) -> String;
+    /// Replace word list `n`, returning 0 when changed and -1 otherwise
+    /// (`WordListSet`).
+    fn word_list_set(&mut self, n: i32, wl: &[u8]) -> isize;
+    /// Style the range `[start_pos, start_pos + length_doc)` (`Lex`).
+    fn lex(&mut self, start_pos: usize, length_doc: isize, init_style: i32, doc: &mut dyn Document);
+    /// Fold the range `[start_pos, start_pos + length_doc)` (`Fold`).
+    fn fold(
+        &mut self,
+        start_pos: usize,
+        length_doc: isize,
+        init_style: i32,
+        doc: &mut dyn Document,
+    );
+    /// Lexer-specific private operation (`PrivateCall`); the pointer is
+    /// transported opaquely as an address, 0 meaning null.
+    fn private_call(&mut self, operation: i32, pointer: usize) -> usize {
+        let _ = operation;
+        let _ = pointer;
+        0
+    }
+    /// Supported line end types (`LineEndTypesSupported`); default is
+    /// [`crate::constants::SC_LINE_END_TYPE_DEFAULT`].
+    fn line_end_types_supported(&mut self) -> i32 {
+        crate::constants::SC_LINE_END_TYPE_DEFAULT
+    }
+    /// Allocate a substyle range (`AllocateSubStyles`); unsupported by default.
+    fn allocate_sub_styles(&mut self, style_base: i32, number_styles: i32) -> i32 {
+        let _ = style_base;
+        let _ = number_styles;
+        -1
+    }
+    /// First allocated substyle for a base style (`SubStylesStart`).
+    fn sub_styles_start(&mut self, style_base: i32) -> i32 {
+        let _ = style_base;
+        -1
+    }
+    /// Number of allocated substyles for a base style (`SubStylesLength`).
+    fn sub_styles_length(&mut self, style_base: i32) -> i32 {
+        let _ = style_base;
+        0
+    }
+    /// Map a substyle back to its base, preserving inactive flags
+    /// (`StyleFromSubStyle`).
+    fn style_from_sub_style(&mut self, sub_style: i32) -> i32 {
+        sub_style
+    }
+    /// The primary style of `style` (`PrimaryStyleFromStyle`).
+    fn primary_style_from_style(&mut self, style: i32) -> i32 {
+        style
+    }
+    /// Free all substyles (`FreeSubStyles`).
+    fn free_sub_styles(&mut self) {}
+    /// Bind identifiers to a substyle (`SetIdentifiers`).
+    fn set_identifiers(&mut self, style: i32, identifiers: &str) {
+        let _ = style;
+        let _ = identifiers;
+    }
+    /// Distance from primary to secondary styles (`DistanceToSecondaryStyles`).
+    fn distance_to_secondary_styles(&mut self) -> i32 {
+        0
+    }
+    /// The base styles that support substyles (`GetSubStyleBases`), as a
+    /// byte list matching the reference `char *` (values are style numbers).
+    fn get_sub_style_bases(&mut self) -> Vec<u8> {
+        Vec::new()
+    }
+    /// Number of named styles (`NamedStyles`).
+    fn named_styles(&mut self) -> i32 {
+        0
+    }
+    /// Name of a style (`NameOfStyle`).
+    fn name_of_style(&mut self, style: i32) -> String {
+        let _ = style;
+        String::new()
+    }
+    /// Tags of a style (`TagsOfStyle`).
+    fn tags_of_style(&mut self, style: i32) -> String {
+        let _ = style;
+        String::new()
+    }
+    /// Description of a style (`DescriptionOfStyle`).
+    fn description_of_style(&mut self, style: i32) -> String {
+        let _ = style;
+        String::new()
+    }
+    /// Lexer name (`GetName`).
+    fn get_name(&mut self) -> String;
+    /// Lexer identifier (`GetIdentifier`).
+    fn get_identifier(&mut self) -> i32;
+}
+
+/// Convenience helper for tests and hosts: run the lexer over the whole
+/// document and return the style bytes.
+#[must_use]
+pub fn lex_whole_document(
+    lexer: &mut dyn Lexer5,
+    doc: &mut TestDocument,
+    init_style: i32,
+) -> Vec<u8> {
+    let length = doc.length();
+    lexer.lex(0, length, init_style, doc);
+    doc.styles_text().to_vec()
+}
+
+/// A `LexerModule` is responsible for lexing and folding a particular
+/// language. The [`Catalogue`] maintains a list of lexer modules which can be
+/// searched to find a module appropriate to a particular language.
+pub struct LexerModule {
+    /// `SCLEX_*` identifier of the language.
+    pub language: i32,
+    /// Lexer name as used by `CreateLexer` (lower case, as in upstream).
+    pub language_name: &'static str,
+    /// Word list descriptions, one per keyword list slot.
+    pub word_list_descriptions: &'static [&'static str],
+    /// Style metadata when the lexer defines it.
+    pub lex_classes: &'static [LexicalClass],
+    /// Factory creating a new lexer instance (`fnFactory`).
+    pub factory: fn() -> Box<dyn Lexer5>,
+}
+
+impl LexerModule {
+    /// Create a new lexer instance (`LexerModule::Create`).
+    #[must_use]
+    pub fn create(&self) -> Box<dyn Lexer5> {
+        (self.factory)()
+    }
+
+    /// Number of word lists, or -1 when no descriptions exist
+    /// (`GetNumWordLists`).
+    #[must_use]
+    pub fn num_word_lists(&self) -> i32 {
+        if self.word_list_descriptions.is_empty() {
+            -1
+        } else {
+            self.word_list_descriptions.len() as i32
+        }
+    }
+
+    /// Description of word list `index` (`GetWordListDescription`).
+    #[must_use]
+    pub fn word_list_description(&self, index: usize) -> &'static str {
+        self.word_list_descriptions
+            .get(index)
+            .copied()
+            .unwrap_or("")
+    }
+
+    /// Number of named styles (`NamedStyles`).
+    #[must_use]
+    pub fn named_styles(&self) -> usize {
+        self.lex_classes.len()
+    }
+}
+
+/// A catalogue of lexer modules (`CatalogueModules`).
+#[derive(Default)]
+pub struct Catalogue {
+    modules: Vec<&'static LexerModule>,
+}
+
+impl Catalogue {
+    /// Find a module by `SCLEX_*` identifier (`Find` by language).
+    #[must_use]
+    pub fn find_by_id(&self, language: i32) -> Option<&'static LexerModule> {
+        self.modules
+            .iter()
+            .copied()
+            .find(|lm| lm.language == language)
+    }
+
+    /// Find a module by lexer name (`Find` by name).
+    #[must_use]
+    pub fn find_by_name(&self, language_name: &str) -> Option<&'static LexerModule> {
+        self.modules
+            .iter()
+            .copied()
+            .find(|lm| lm.language_name == language_name)
+    }
+
+    /// Add a module to the catalogue (`AddLexerModule`).
+    pub fn add(&mut self, module: &'static LexerModule) {
+        self.modules.push(module);
+    }
+
+    /// Number of modules in the catalogue (`Count`).
+    #[must_use]
+    pub fn count(&self) -> usize {
+        self.modules.len()
+    }
+
+    /// Name of the module at `index`, or empty (`Name`).
+    #[must_use]
+    pub fn name(&self, index: usize) -> &'static str {
+        self.modules.get(index).map_or("", |lm| lm.language_name)
+    }
+
+    /// Create a lexer from the module at `index` (`Create`).
+    #[must_use]
+    pub fn create(&self, index: usize) -> Option<Box<dyn Lexer5>> {
+        self.modules.get(index).map(|lm| lm.create())
+    }
+
+    /// Iterate the modules in registration order.
+    #[must_use]
+    pub fn modules(&self) -> &[&'static LexerModule] {
+        &self.modules
+    }
+}

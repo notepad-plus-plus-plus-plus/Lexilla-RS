@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lexilla",
+    "crates/lexilla-cabi",
+]
+default-members = ["crates/lexilla"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Notepad++++ contributors"]
+repository = "https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = "thin"

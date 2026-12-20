@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Generate differential test fixtures by running the original C++ Lexilla
+implementation (via scripts/reference_dump.cpp) over a battery of test
+documents, and write the expected style/level output into the repository so
+`cargo test` can verify the Rust port byte-for-byte without a C++ toolchain.
+
+Usage:
+    generate_fixtures.py <lexilla-reference-dir> <scintilla-include-dir> <repo-root>
+
+The reference sources are the bundled Notepad++++ reference snapshots.
+"""
+
+import os
+import subprocess
+import sys
+import tempfile
+
+FIXTURES = [
+    # (lexer, name, keywords0..3, props, text)
+    ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
+     b"int main() {\n\t// comment\n\treturn 0;\n}\n"),
+    ("cpp", "keywords_and_classes",
+     ["int return void class struct public private const",
+      "NULL",
+      "-", "std string vector"],
+     "-",
+     b"class Foo {\npublic:\n\tint value;\n};\n\nint main() {\n\tstd::string s;\n\tFoo f;\n\treturn 0;\n}\n"),
+    ("cpp", "comments", ["-", "-", "-", "-"], "-",
+     b"a // line comment\nb /* block */ c\n// TODO fix\n/** doc */\n/// doc line\n//! doc bang\n"
+     b"/* multi\n   line\n   comment */\nint x;\n"),
+    ("cpp", "doc_keywords",
+     ["-", "-", "param return brief", "-"], "-",
+     b"/** \\brief Does things.\n    \\param x the value.\n    \\return nothing.\n*/\nvoid f(int x);\n"),
+    ("cpp", "preprocessor",
+     ["if else endif define include", "-", "-", "-"],
+     "-",
+     b"#define VALUE 42\n#if VALUE\nint active;\n#else\nint inactive;\n#endif\n#include <string>\n#include \"local.h\"\n"
+     b"#ifdef UNDEFINED_THING\nint hidden;\n#endif\nint visible;\n"),
+    ("cpp", "preprocessor_expression",
+     ["if else endif", "-", "-", "-"],
+     "-",
+     b"#if 1 + 2 == 3\nint yes;\n#else\nint no;\n#endif\n#if defined FOO\nint foo_yes;\n#endif\n"
+     b"#if !defined BAR\nint bar_no;\n#endif\n"),
+    ("cpp", "raw_strings", ["-", "-", "-", "-"], "-",
+     b'const char *a = R"(plain)";\nconst char *b = R"deli(with (parens) inside)deli";\n'
+     b'const char *c = R"()";\nconst char *d = "normal";\n'),
+    ("cpp", "numbers", ["-", "-", "-", "-"], "-",
+     b"int a = 42;\nint b = 0x1F;\nint c = 0b1010;\nfloat d = 3.14;\nfloat e = 1e10;\n"
+     b"float f = 1.5e-3;\nint g = 1'000'000;\nlong h = 123456789L;\nint i = 0x'FF;\nfloat j = .5;\n"),
+    ("cpp", "numbers_underscore_separator", ["-", "-", "-", "-"], "lexer.cpp.digit.separator=_",
+     b"int a = 1_000_000;\nint b = 1'000;\nfloat c = 1_5.0;\n"),
+    ("cpp", "strings", ["-", "-", "-", "-"], "-",
+     b'char *s = "hello\\nworld";\nchar c = \'x\';\nchar e = \'\\\\\';\n'
+     b'const char *u = u8"utf8";\nconst wchar_t *w = L"wide";\n'
+     b'const char *unterminated = "oops\nint after;\n'),
+    ("cpp", "escape_sequences", ["-", "-", "-", "-"], "lexer.cpp.escape.sequence=1",
+     b'char *s = "a\\x41\\u0042\\U0001F600\\101\\tb\\nc";\nchar c = \'\\n\';\n'),
+    ("cpp", "operators_and_regex", ["-", "-", "-", "-"], "-",
+     b"a + b - c * d / e % f;\na == b; a != b; a <= b; a >= b;\n"
+     b"if (x) { y(); } else { z(); }\n"
+     b're.search("pattern[abc]*", text);\nvar re = /abc+d/gi;\n'),
+    ("cpp", "user_literals", ["-", "-", "-", "-"], "-",
+     b'auto t = 42s;\nauto x = 1_000u;\nauto f = 2.5f;\nauto str = "text"_; \n'),
+    ("cpp", "verbatim_cs", ["-", "-", "-", "-"], "-",
+     b'string p = @"C:\\path\\to";\nstring q = @"with ""quotes""";\nstring r = "normal";\n'),
+    ("cpp", "hashquoted", ["-", "-", "-", "-"], "lexer.cpp.hashquoted.strings=1",
+     b'string a = #"hash quoted";\nstring b = #"escaped \\" ok";\n'),
+    ("cpp", "triplequoted", ["-", "-", "-", "-"], "lexer.cpp.triplequoted.strings=1",
+     b'string a = """triple\nquoted\nstring""";\nstring b = "x";\n'),
+    ("cpp", "backquoted_go", ["-", "-", "-", "-"], "lexer.cpp.backquoted.strings=1",
+     b'var s = `raw\nstring`;\nvar t = "normal";\n'),
+    ("cpp", "template_literal", ["-", "-", "-", "-"], "lexer.cpp.backquoted.strings=2",
+     b'let s = `count ${value + 1} times`;\nlet t = `plain`;\n'),
+    ("cpp", "uuid_idl", ["-", "-", "-", "-"], "-",
+     b'uuid(8a637b0c-2ee6-11d4-8c4f-00c04fde9a26)\ninterface Foo { };\n'),
+    ("cpp", "task_markers",
+     ["-", "-", "-", "TODO FIXME NOTE"], "-",
+     b"// TODO fix this\nint a; // NOTE and FIXME here\n/* TODO in block */\nint b;\n"),
+    ("cpp", "folding_braces", ["int return void if else", "-", "-", "-"],
+     "fold=1;fold.compact=1",
+     b"int main() {\n\tif (x) {\n\t\ty();\n\t}\n\treturn 0;\n}\n\nvoid g() {\n\tz();\n}\n"),
+    ("cpp", "folding_comments", ["-", "-", "-", "-"],
+     "fold=1;fold.comment=1;fold.compact=1",
+     b"/* header\n   comment\n*/\nint a;\n// {\nint b;\n// }\n{ }\n"),
+    ("cpp", "folding_preprocessor", ["-", "-", "-", "-"],
+     "fold=1;fold.preprocessor=1;fold.compact=1",
+     b"#region part\nint a;\n#endregion\n#if 1\nint b;\n#endif\n"),
+    ("cpp", "styling_within_preprocessor", ["include define", "-", "-", "-"],
+     "styling.within.preprocessor=1",
+     b"#include <string>\n#define VALUE 42\nint x;\n"),
+    ("cpp", "inactive_styling", ["if else endif", "-", "-", "-"], "-",
+     b"#if 0\nint dead;\n#else\nint alive;\n#endif\n"),
+    ("cpp", "shebang", ["-", "-", "-", "-"], "-",
+     b"#!/usr/bin/env node\nvar x = 1;\n"),
+    ("cpp", "line_continuation", ["-", "-", "-", "-"], "-",
+     b'#define LONG \\\n    multi \\\n    line\nint a;\nconst char *s = "cont\ninued";\nint c;\n'),
+    ("cpp", "dollars_disabled", ["-", "-", "-", "-"], "lexer.cpp.allow.dollars=0",
+     b"int $var = 1;\nint normal = 2;\n"),
+    ("cpp", "cppnocase_basic", ["INT Return VOID", "-", "-", "-"], "-",
+     b"int main() { INT x; RETURN 0; }\nint y = void_z;\n"),
+    ("cpp", "no_case_keywords", ["int RETURN void", "-", "-", "-"], "-",
+     b"int Foo() { RETURN 1; }\nRETURN 2;\n"),
+
+    ("python", "basic",
+     ["def return class import from as if else elif while for in not and or None True False pass with try except finally raise yield lambda global is", "-", "-", "-"],
+     "-",
+     b"import os\nfrom sys import path as p\n\ndef hello(name):\n    # greet\n    print(f'hi {name}')\n    return None\n\nclass Foo:\n    def method(self):\n        pass\n"),
+    ("python", "strings",
+     ["-", "-", "-", "-"], "-",
+     b"s1 = 'single'\ns2 = \"double\"\ns3 = '''triple\nline'''\ns4 = \"\"\"triple\ndouble\"\"\"\nr1 = r'raw\\n'\nrb = rb'bytes\\x00'\nub = u'unicode'\nfr = f'{1+2}'\nbr = br'rawbytes'\n"),
+    ("python", "fstrings",
+     ["-", "-", "-", "-"], "-",
+     b'a = f"simple {x}"\nb = f"nested {d[\'key\']}"\nc = f"expr {a + f\'{inner}\'}"\nd = f"format {value:>10}"\ne = f"double {{braces}}"\nf = f\'\'\'multi\nline {x}\'\'\'\ng = f"quote-in {\':\'.join(seqs)}"\n'),
+    ("python", "fstrings_pre701",
+     ["-", "-", "-", "-"], "lexer.python.strings.f.pep.701=0",
+     b'a = f"simple {x}"\nb = f"colon {a:b}"\nc = f"q {\'x\'}"\n'),
+    ("python", "numbers",
+     ["-", "-", "-", "-"], "-",
+     b"a = 42\nb = 0x1F\nc = 0o777\nd = 0b1010\ne = 3.14\nf = 1e10\ng = 1.5e-3\nh = .5\ni = 10.\nj = 0XAB\nk = 0O12\nl = 0B11\n"),
+    ("python", "decorators",
+     ["def class", "-", "-", "-"], "-",
+     b"@decorator\ndef f():\n    pass\n\n@property\ndef x(self):\n    return 1\n\na = b @ c\n"),
+    ("python", "operators",
+     ["-", "-", "-", "-"], "-",
+     b"a = b + c - d * e / f // g % h\ni = j ** k\nl = m << n >> o\np = q & r | s ^ t\nu = ~v\nw = not x\ny = z < w or a > b and c == d != e\n"),
+    ("python", "classname_defname",
+     ["class def import", "-", "-", "-"], "-",
+     b"class MyClass:\n    def method(self):\n        pass\n\ndef function():\n    pass\n\nimport module\nimport module as alias\n"),
+    ("python", "keywords2",
+     ["-", "self print open", "-", "-"], "-",
+     b"self.x\nprint(y)\nfoo.open()\n"),
+    ("python", "stringeol",
+     ["-", "-", "-", "-"], "-",
+     b"a = 'unterminated\nb = 1\nc = \"also open\nd = 2\n"),
+    ("python", "comment_block",
+     ["-", "-", "-", "-"], "-",
+     b"## block comment\n# normal comment\na = 1\n"),
+    ("python", "decorator_attributes",
+     ["def", "-", "-", "-"], "lexer.python.decorator.attributes=2;lexer.python.identifier.attributes=1",
+     b"@decorator.attr\ndef f():\n    pass\n\nobj.attribute = 1\n"),
+    ("python", "match_case",
+     ["match case", "-", "-", "-"], "-",
+     b"match command:\n    case \"quit\":\n        pass\n\nx = match\ny = case\n"),
+    ("python", "unicode_identifiers",
+     ["-", "-", "-", "-"], "-",
+     "x = 1\nd\u00e9f = 2\n\u03bb = 3\n".encode(),
+     ),
+    ("python", "no_unicode_identifiers",
+     ["-", "-", "-", "-"], "lexer.python.unicode.identifiers=0",
+     "x = 1\nd\u00e9f = 2\n\u03bb = 3\n".encode()),
+    ("python", "sub_identifiers",
+     ["-", "open", "-", "-"], "lexer.python.keywords2.no.sub.identifiers=1",
+     b"open(x)\nfoo.open()\n"),
+    ("python", "cython_keywords",
+     ["cdef cpdef int class", "-", "-", "-"], "-",
+     b"cdef int func(x):\n    return x\n\ncpdef int g(x):\n    pass\n\ncdef class Foo:\n    pass\n"),
+    ("python", "folding",
+     ["def class if else", "-", "-", "-"], "fold=1",
+     b"def f():\n    x = 1\n    if x:\n        y = 2\n    return x\n\nclass C:\n    def m(self):\n        pass\n\n# comment line\nz = 3\n"),
+    ("python", "folding_quotes",
+     ["-", "-", "-", "-"], "fold=1;fold.quotes.python=1",
+     b'a = """\nline1\nline2\n"""\nb = 1\n'),
+    ("python", "folding_compact",
+     ["def", "-", "-", "-"], "fold=1;fold.compact=1",
+     b"def f():\n    pass\n\n\nx = 1\n"),
+    ("python", "strings_over_newline",
+     ["-", "-", "-", "-"], "lexer.python.strings.over.newline=1",
+     b"a = 'multi\nline'\nb = 1\n"),
+    ("python", "literals_disabled",
+     ["-", "-", "-", "-"], "lexer.python.strings.u=0;lexer.python.strings.b=0",
+     b"a = u'uni'\nb = b'bytes'\nc = 'plain'\n"),
+    ("python", "no_base2or8",
+     ["-", "-", "-", "-"], "lexer.python.literals.binary=0",
+     b"a = 0b1010\nb = 0o777\nc = 0x1F\n"),
+
+    ("json", "basic", ["-", "-", "-", "-"], "-",
+     b'{\n  "name": "test",\n  "n": 42,\n  "f": 2.5e3,\n  "t": true,\n  "arr": [1, 2, -3]\n}\n'),
+    ("json", "keywords", ["true false null", "-", "-", "-"], "-",
+     b'{"a": true, "b": false, "c": null, "d": tru, "e": TRUE}\n'),
+    ("json", "comments", ["-", "-", "-", "-"], "lexer.json.allow.comments=1",
+     b'{\n  // line comment\n  /* block\n     comment */\n  "a": 1\n}\n'),
+    ("json", "uris", ["-", "-", "-", "-"], "-",
+     b'{"site": "https://example.com/path?q=1", "ftp": "ftp://files.example.org", "mail": "mailto:a@b.c"}\n'),
+    ("json", "jsonld", ["-", "context id type value graph", "-", "-"], "-",
+     b'{"@context": "https://schema.org", "@id": "x:1", "@type": "Thing", "x:y": 1}\n'),
+    ("json", "compact_iri", ["-", "-", "-", "-"], "-",
+     b'{"schema:name": "ok", "not a:iri here": "x", "bad%char:x": "y"}\n'),
+    ("json", "escape_sequences", ["-", "-", "-", "-"], "lexer.json.escape.sequence=1",
+     b'{"s": "a\\u0041\\tb\\nc\\\\d\\"e", "bad": "x\\q"}\n'),
+    ("json", "errors", ["-", "-", "-", "-"], "-",
+     b'{a: 1, "b": [1 2], "c": }\n'),
+    ("json", "stringeol", ["-", "-", "-", "-"], "-",
+     b'{"a": "unterminated\n}\n'),
+    ("json", "propertynames", ["-", "-", "-", "-"], "-",
+     b'{\n    "key" : "value",\n    "spaced key"  :  2,\n    "nested": {"in": 1},\n    "not a prop" ,\n    "escaped\\"quote": 3\n}\n'),
+    ("json", "folding", ["-", "-", "-", "-"], "fold=1;fold.compact=1",
+     b'{\n  "a": {\n    "b": [\n      1,\n      2\n    ]\n  },\n  "c": 3\n}\n'),
+    ("json", "folding_no_compact", ["-", "-", "-", "-"], "fold=1",
+     b'{\n  "a": {\n    "b": 1\n  }\n}\n'),
+    ("json", "numbers", ["-", "-", "-", "-"], "-",
+     b'{"ints": [0, 42, -17, +3], "floats": [1.5, -0.5e2, 1E+3, 2.5e-4], "others": [1., .5, 1e, 1e+]}\n'),
+]
+
+
+def main():
+    if len(sys.argv) != 4:
+        print(__doc__)
+        return 1
+    lexilla_dir, scintilla_include, repo_root = sys.argv[1], sys.argv[2], sys.argv[3]
+    out_dir = os.path.join(repo_root, "crates", "lexilla", "tests", "fixtures")
+    os.makedirs(out_dir, exist_ok=True)
+
+    # Build the reference harness next to the reference sources.
+    # The reference_dump.cpp harness lives next to the repository checkout in
+    # the development workspace; LEXILLA_REFERENCE_DUMP overrides the location.
+    candidates = [
+        os.environ.get("LEXILLA_REFERENCE_DUMP", ""),
+        os.path.join(repo_root, "..", "..", "scripts", "reference_dump.cpp"),
+        os.path.join(os.path.dirname(repo_root), "reference_dump.cpp"),
+    ]
+    script = next((c for c in candidates if c and os.path.exists(c)), None)
+    if script is None:
+        print("reference_dump.cpp not found; set LEXILLA_REFERENCE_DUMP to its path.")
+        return 4
+    binary = tempfile.mktemp(prefix="reference_dump_")
+    build = subprocess.run(
+        ["g++", "-std=c++20", "-D_CRT_SECURE_NO_WARNINGS=1",
+         "-I", os.path.join(lexilla_dir, "include"),
+         "-I", os.path.join(lexilla_dir, "lexlib"),
+         "-I", scintilla_include,
+         "-I", os.path.join(lexilla_dir, "test"),
+         script,
+         os.path.join(lexilla_dir, "lexers", "LexCPP.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexPython.cxx"),
+         os.path.join(lexilla_dir, "lexers", "LexJSON.cxx"),
+         os.path.join(lexilla_dir, "test", "TestDocument.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "Accessor.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "CharacterCategory.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "CharacterSet.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "DefaultLexer.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "InList.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "LexAccessor.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "LexerBase.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "LexerModule.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "LexerSimple.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "OptionSet.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "PropSetSimple.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "StyleContext.cxx"),
+         os.path.join(lexilla_dir, "lexlib", "WordList.cxx"),
+         "-o", binary],
+        capture_output=True, text=True)
+    if build.returncode != 0:
+        print(build.stderr)
+        return 2
+
+    manifest = []
+    for lexer, name, keywords, props, text in FIXTURES:
+        text_path = os.path.join(out_dir, f"{lexer}_{name}.txt")
+        with open(text_path, "wb") as f:
+            f.write(text)
+        args = [binary, lexer] + list(keywords[:4])
+        while len(args) < 6:
+            args.append("-")
+        args.append(props if props != "-" else "-")
+        args.append(text_path)
+        run = subprocess.run(args, capture_output=True, text=True)
+        if run.returncode != 0:
+            print(f"reference run failed for {name}: {run.stderr}")
+            return 3
+        expected_path = os.path.join(out_dir, f"{lexer}_{name}.expected")
+        with open(expected_path, "w") as f:
+            f.write(run.stdout)
+        manifest.append({
+            "lexer": lexer,
+            "name": name,
+            "keywords": keywords,
+            "props": props,
+            "text_file": f"{lexer}_{name}.txt",
+            "expected_file": f"{lexer}_{name}.expected",
+        })
+        print(f"generated {lexer}/{name} ({len(run.stdout)} bytes expected)")
+
+    import json
+    with open(os.path.join(out_dir, "manifest.json"), "w") as f:
+        json.dump(manifest, f, indent=1)
+    os.remove(binary)
+    print(f"\n{len(manifest)} fixtures written to {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

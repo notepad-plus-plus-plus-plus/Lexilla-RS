@@ -1,0 +1,111 @@
+<div align="center">
+
+# Lexilla-RS
+
+**Rust implementation of the Lexilla lexer library for Notepad++++.**
+
+Language lexers, styling infrastructure, and the Lexilla compatible C ABI —
+ported from the C++ Lexilla reference with behavioural parity as the goal.
+
+[![CI](https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS/actions/workflows/ci.yml)
+
+</div>
+
+Lexilla is the lexer library of the Scintilla editor ecosystem: it turns
+document text into styled tokens through language lexers, driven by Scintilla
+(or any host implementing its document interface). This repository is the
+Notepad++++ project's Rust implementation of that library. The C++ Lexilla
+sources bundled with the main project are the behavioural reference; this
+crate is an independent Rust implementation of the same observable behaviour.
+
+## Status
+
+Early development. The foundation and the first lexers are complete and
+verified; the remaining upstream lexers are ported incrementally.
+
+| Component | Status |
+| --- | --- |
+| Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
+| `cpp` lexer (`SCLEX_CPP`) | Implemented, differentially verified against the C++ reference |
+| `cppnocase` lexer (`SCLEX_CPPNOCASE`) | Implemented, differentially verified against the C++ reference |
+| `json` lexer (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
+| `python` lexer (`SCLEX_PYTHON`) | Implemented, differentially verified against the C++ reference |
+| Lexilla.h compatible C ABI | Implemented; Linux cdylib exports verified. Runtime verification on a Windows Scintilla host is pending |
+| Remaining upstream lexers (~100 languages) | Not yet ported |
+
+The catalogue registers lexers with the same names and `SCLEX_*` identifiers
+as upstream Lexilla, so a Notepad++++-compatible host configures them exactly
+like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
+`lexer.cpp.*` properties, and the same `SCE_*` style numbers.
+
+## How parity is verified
+
+1. **Upstream unit tests.** The tests of `WordList`, `PropSetSimple`,
+   `SparseState`, `CharacterSet`, `OptionSet`, and `InList` from the
+   reference repository are ported as Rust tests.
+2. **Differential fixtures.** `tools/generate_fixtures.py` builds the
+   original C++ lexers (via `scripts/reference_dump.cpp`), lexes a battery of
+   documents with configured keywords and properties, and stores the style
+   bytes and fold levels under `crates/lexilla/tests/fixtures/`. The Rust
+   port must reproduce those outputs byte for byte; the fixtures are
+   committed so `cargo test` needs no C++ toolchain.
+3. **ABI round trip.** The C ABI tests fabricate a host `IDocument` object
+   and drive `CreateLexer`, the `ILexer5` method table, styling, folding, and
+   release exactly as a C++ host would.
+
+## Supported systems
+
+| Platform | Status |
+| --- | --- |
+| Linux x64 | Development and testing platform; cdylib builds |
+| Windows x64 | Delivery target (with Notepad++++); builds are exercised in CI, `Lexilla.dll` runtime verification against a Scintilla host is pending |
+
+## Building
+
+Prerequisites: a stable Rust toolchain (see `rust-toolchain.toml`; rustfmt
+and clippy components are used by CI).
+
+```sh
+cargo build                 # library
+cargo build -p lexilla-cabi # also produces liblexilla.so / Lexilla.dll
+cargo test --workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+## Repository layout
+
+```
+crates/lexilla/          the lexer library
+  src/constants.rs       SCLEX_*/SCE_* protocol constants
+  src/document.rs        Document trait (the host side of the interface)
+  src/lex_accessor.rs    buffered document access, styling, IndentAmount
+  src/style_context.rs   the per-character lexer state machine context
+  src/word_list.rs       sorted keyword lists (^ prefixes, ~ abbreviations)
+  src/lexers/            cpp, json, python
+  tests/fixtures/        differential fixtures from the C++ reference
+  tests/differential.rs  byte-for-byte comparison against those fixtures
+crates/lexilla-cabi/     Lexilla.h compatible C ABI (Lexilla.dll)
+tools/                   fixture and table generators
+```
+
+## Regenerating the differential fixtures
+
+Maintainers with a checkout of the bundled C++ reference sources can
+regenerate the expected outputs:
+
+```sh
+python3 tools/generate_fixtures.py <lexilla-cxx> <scintilla-include> <repo-root>
+```
+
+Committing the regenerated fixtures keeps the CI verification reproducible
+without a C++ toolchain.
+
+## Project relationship
+
+Lexilla-RS is an independent implementation for the Notepad++++ project.
+Lexilla is a product reference only; this repository is not affiliated with
+or endorsed by the Lexilla, Scintilla, or Notepad++ projects. The upstream
+Lexilla sources are Copyright 1998-2021 by Neil Hodgson and distributed
+under their own license; their behaviour, interface names, and constant
+values are referenced here with attribution.

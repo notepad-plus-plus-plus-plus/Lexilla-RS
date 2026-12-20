@@ -1,0 +1,18 @@
+[package]
+name = "lexilla-cabi"
+description = "C ABI (Lexilla.h compatible) bindings for the Lexilla-RS lexer library"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+# Produces Lexilla.dll on Windows / liblexilla.so elsewhere, matching the
+# default Lexilla shared library name used by Notepad++ and Scintilla hosts.
+name = "Lexilla"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+lexilla = { path = "../lexilla" }
+
+[lints]

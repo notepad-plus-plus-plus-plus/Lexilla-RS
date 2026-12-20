@@ -1,0 +1,860 @@
+[
+ {
+  "lexer": "cpp",
+  "name": "basic",
+  "keywords": [
+   "int return void char if else",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_basic.txt",
+  "expected_file": "cpp_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "keywords_and_classes",
+  "keywords": [
+   "int return void class struct public private const",
+   "NULL",
+   "-",
+   "std string vector"
+  ],
+  "props": "-",
+  "text_file": "cpp_keywords_and_classes.txt",
+  "expected_file": "cpp_keywords_and_classes.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_comments.txt",
+  "expected_file": "cpp_comments.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "doc_keywords",
+  "keywords": [
+   "-",
+   "-",
+   "param return brief",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_doc_keywords.txt",
+  "expected_file": "cpp_doc_keywords.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "preprocessor",
+  "keywords": [
+   "if else endif define include",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_preprocessor.txt",
+  "expected_file": "cpp_preprocessor.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "preprocessor_expression",
+  "keywords": [
+   "if else endif",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_preprocessor_expression.txt",
+  "expected_file": "cpp_preprocessor_expression.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "raw_strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_raw_strings.txt",
+  "expected_file": "cpp_raw_strings.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_numbers.txt",
+  "expected_file": "cpp_numbers.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "numbers_underscore_separator",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.digit.separator=_",
+  "text_file": "cpp_numbers_underscore_separator.txt",
+  "expected_file": "cpp_numbers_underscore_separator.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_strings.txt",
+  "expected_file": "cpp_strings.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "escape_sequences",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.escape.sequence=1",
+  "text_file": "cpp_escape_sequences.txt",
+  "expected_file": "cpp_escape_sequences.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "operators_and_regex",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_operators_and_regex.txt",
+  "expected_file": "cpp_operators_and_regex.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "user_literals",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_user_literals.txt",
+  "expected_file": "cpp_user_literals.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "verbatim_cs",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_verbatim_cs.txt",
+  "expected_file": "cpp_verbatim_cs.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "hashquoted",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.hashquoted.strings=1",
+  "text_file": "cpp_hashquoted.txt",
+  "expected_file": "cpp_hashquoted.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "triplequoted",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.triplequoted.strings=1",
+  "text_file": "cpp_triplequoted.txt",
+  "expected_file": "cpp_triplequoted.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "backquoted_go",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.backquoted.strings=1",
+  "text_file": "cpp_backquoted_go.txt",
+  "expected_file": "cpp_backquoted_go.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "template_literal",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.backquoted.strings=2",
+  "text_file": "cpp_template_literal.txt",
+  "expected_file": "cpp_template_literal.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "uuid_idl",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_uuid_idl.txt",
+  "expected_file": "cpp_uuid_idl.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "task_markers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "TODO FIXME NOTE"
+  ],
+  "props": "-",
+  "text_file": "cpp_task_markers.txt",
+  "expected_file": "cpp_task_markers.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "folding_braces",
+  "keywords": [
+   "int return void if else",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "cpp_folding_braces.txt",
+  "expected_file": "cpp_folding_braces.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "folding_comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.compact=1",
+  "text_file": "cpp_folding_comments.txt",
+  "expected_file": "cpp_folding_comments.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "folding_preprocessor",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.preprocessor=1;fold.compact=1",
+  "text_file": "cpp_folding_preprocessor.txt",
+  "expected_file": "cpp_folding_preprocessor.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "styling_within_preprocessor",
+  "keywords": [
+   "include define",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "styling.within.preprocessor=1",
+  "text_file": "cpp_styling_within_preprocessor.txt",
+  "expected_file": "cpp_styling_within_preprocessor.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "inactive_styling",
+  "keywords": [
+   "if else endif",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_inactive_styling.txt",
+  "expected_file": "cpp_inactive_styling.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "shebang",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_shebang.txt",
+  "expected_file": "cpp_shebang.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "line_continuation",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_line_continuation.txt",
+  "expected_file": "cpp_line_continuation.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "dollars_disabled",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.cpp.allow.dollars=0",
+  "text_file": "cpp_dollars_disabled.txt",
+  "expected_file": "cpp_dollars_disabled.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "cppnocase_basic",
+  "keywords": [
+   "INT Return VOID",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_cppnocase_basic.txt",
+  "expected_file": "cpp_cppnocase_basic.expected"
+ },
+ {
+  "lexer": "cpp",
+  "name": "no_case_keywords",
+  "keywords": [
+   "int RETURN void",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "cpp_no_case_keywords.txt",
+  "expected_file": "cpp_no_case_keywords.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "basic",
+  "keywords": [
+   "def return class import from as if else elif while for in not and or None True False pass with try except finally raise yield lambda global is",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_basic.txt",
+  "expected_file": "python_basic.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "strings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_strings.txt",
+  "expected_file": "python_strings.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "fstrings",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_fstrings.txt",
+  "expected_file": "python_fstrings.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "fstrings_pre701",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.strings.f.pep.701=0",
+  "text_file": "python_fstrings_pre701.txt",
+  "expected_file": "python_fstrings_pre701.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_numbers.txt",
+  "expected_file": "python_numbers.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "decorators",
+  "keywords": [
+   "def class",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_decorators.txt",
+  "expected_file": "python_decorators.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "operators",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_operators.txt",
+  "expected_file": "python_operators.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "classname_defname",
+  "keywords": [
+   "class def import",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_classname_defname.txt",
+  "expected_file": "python_classname_defname.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "keywords2",
+  "keywords": [
+   "-",
+   "self print open",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_keywords2.txt",
+  "expected_file": "python_keywords2.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "stringeol",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_stringeol.txt",
+  "expected_file": "python_stringeol.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "comment_block",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_comment_block.txt",
+  "expected_file": "python_comment_block.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "decorator_attributes",
+  "keywords": [
+   "def",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.decorator.attributes=2;lexer.python.identifier.attributes=1",
+  "text_file": "python_decorator_attributes.txt",
+  "expected_file": "python_decorator_attributes.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "match_case",
+  "keywords": [
+   "match case",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_match_case.txt",
+  "expected_file": "python_match_case.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "unicode_identifiers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_unicode_identifiers.txt",
+  "expected_file": "python_unicode_identifiers.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "no_unicode_identifiers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.unicode.identifiers=0",
+  "text_file": "python_no_unicode_identifiers.txt",
+  "expected_file": "python_no_unicode_identifiers.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "sub_identifiers",
+  "keywords": [
+   "-",
+   "open",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.keywords2.no.sub.identifiers=1",
+  "text_file": "python_sub_identifiers.txt",
+  "expected_file": "python_sub_identifiers.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "cython_keywords",
+  "keywords": [
+   "cdef cpdef int class",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "python_cython_keywords.txt",
+  "expected_file": "python_cython_keywords.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "folding",
+  "keywords": [
+   "def class if else",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "python_folding.txt",
+  "expected_file": "python_folding.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "folding_quotes",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.quotes.python=1",
+  "text_file": "python_folding_quotes.txt",
+  "expected_file": "python_folding_quotes.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "folding_compact",
+  "keywords": [
+   "def",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "python_folding_compact.txt",
+  "expected_file": "python_folding_compact.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "strings_over_newline",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.strings.over.newline=1",
+  "text_file": "python_strings_over_newline.txt",
+  "expected_file": "python_strings_over_newline.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "literals_disabled",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.strings.u=0;lexer.python.strings.b=0",
+  "text_file": "python_literals_disabled.txt",
+  "expected_file": "python_literals_disabled.expected"
+ },
+ {
+  "lexer": "python",
+  "name": "no_base2or8",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.python.literals.binary=0",
+  "text_file": "python_no_base2or8.txt",
+  "expected_file": "python_no_base2or8.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_basic.txt",
+  "expected_file": "json_basic.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "keywords",
+  "keywords": [
+   "true false null",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_keywords.txt",
+  "expected_file": "json_keywords.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "comments",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.json.allow.comments=1",
+  "text_file": "json_comments.txt",
+  "expected_file": "json_comments.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "uris",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_uris.txt",
+  "expected_file": "json_uris.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "jsonld",
+  "keywords": [
+   "-",
+   "context id type value graph",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_jsonld.txt",
+  "expected_file": "json_jsonld.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "compact_iri",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_compact_iri.txt",
+  "expected_file": "json_compact_iri.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "escape_sequences",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.json.escape.sequence=1",
+  "text_file": "json_escape_sequences.txt",
+  "expected_file": "json_escape_sequences.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "errors",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_errors.txt",
+  "expected_file": "json_errors.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "stringeol",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_stringeol.txt",
+  "expected_file": "json_stringeol.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "propertynames",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_propertynames.txt",
+  "expected_file": "json_propertynames.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "json_folding.txt",
+  "expected_file": "json_folding.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "folding_no_compact",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "json_folding_no_compact.txt",
+  "expected_file": "json_folding_no_compact.expected"
+ },
+ {
+  "lexer": "json",
+  "name": "numbers",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "json_numbers.txt",
+  "expected_file": "json_numbers.expected"
+ }
+]

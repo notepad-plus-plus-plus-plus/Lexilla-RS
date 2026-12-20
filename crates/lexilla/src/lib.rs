@@ -1,0 +1,134 @@
+//! Lexilla-RS: Rust implementation of the Lexilla lexer library.
+//!
+//! Lexilla is the lexer library of the Scintilla editor ecosystem: it turns
+//! document text into styled tokens through language lexers. This crate is
+//! the Notepad++++ project's Rust implementation of that library, ported
+//! from the C++ Lexilla reference with behavioural parity as the goal.
+//!
+//! # Structure
+//!
+//! - [`constants`] — fixed `SCLEX_*` identifiers, `SCE_*` style numbers and
+//!   other protocol constants.
+//! - [`document`] — the [`Document`](document::Document) trait hosts
+//!   implement to expose text, styling and per-line state to lexers.
+//! - [`lex_accessor`] / [`style_context`] — the lexer-side infrastructure
+//!   (ports of `LexAccessor`, `StyleContext`, and `Accessor::IndentAmount`).
+//! - [`word_list`] / [`prop_set`] / [`option_set`] / [`sub_styles`] /
+//!   [`sparse_state`] / [`character_set`] / [`character_category`] —
+//!   supporting data structures.
+//! - [`lexer_module`] — the [`Lexer5`](lexer_module::Lexer5) interface,
+//!   [`LexerModule`](lexer_module::LexerModule) descriptors and the
+//!   [`catalogue`].
+//! - [`lexers`] — the language lexers.
+//! - [`test_support`] — a [`TestDocument`](test_support::TestDocument) used
+//!   by the behaviour tests, mirroring upstream `TestDocument.cxx`.
+//!
+//! # Compatibility
+//!
+//! Lexer names, `SCLEX_*` identifiers, style numbers, word list slots,
+//! property names and their semantics are identical to upstream Lexilla so
+//! the Notepad++++ application (and Notepad++-compatible hosts) can configure
+//! lexers exactly as they do with the C++ library. The `lexilla-cabi` crate
+//! additionally exposes the C ABI entry points of `Lexilla.h`.
+
+pub mod character_category;
+pub mod character_set;
+pub mod constants;
+pub mod document;
+pub mod in_list;
+pub mod lex_accessor;
+pub mod lexer_module;
+pub mod lexers;
+pub mod option_set;
+pub mod prop_set;
+pub mod sparse_state;
+pub mod style_context;
+pub mod sub_styles;
+pub mod test_support;
+pub mod word_list;
+
+/// The catalogue of lexers implemented by this crate, in upstream
+/// registration order (`cpp`, `cppnocase`, `json`, `python`).
+///
+/// As further lexers are ported they are added here so `LexerNameFromID`,
+/// `GetLexerCount`/`GetLexerName` and `CreateLexer` behave like the C++
+/// library.
+pub fn catalogue() -> &'static lexer_module::Catalogue {
+    static CATALOGUE: std::sync::OnceLock<lexer_module::Catalogue> = std::sync::OnceLock::new();
+    CATALOGUE.get_or_init(|| {
+        let mut catalogue = lexer_module::Catalogue::default();
+        catalogue.add(&lexers::cpp::LM_CPP);
+        catalogue.add(&lexers::cpp::LM_CPP_NOCASE);
+        catalogue.add(&lexers::json::LM_JSON);
+        catalogue.add(&lexers::python::LM_PYTHON);
+        catalogue
+    })
+}
+
+/// Create a lexer instance by name (`CreateLexer`).
+///
+/// Returns `None` when no lexer with that name exists.
+#[must_use]
+pub fn create_lexer(name: &str) -> Option<Box<dyn lexer_module::Lexer5>> {
+    let cat = catalogue();
+    let index = (0..cat.count()).find(|i| cat.name(*i) == name)?;
+    cat.create(index)
+}
+
+/// Name of the lexer with `SCLEX_*` identifier `identifier`
+/// (`LexerNameFromID`), or `None` when unknown.
+#[must_use]
+pub fn lexer_name_from_id(identifier: i32) -> Option<&'static str> {
+    catalogue()
+        .find_by_id(identifier)
+        .map(|lm| lm.language_name)
+}
+
+/// Default namespace of the library (`GetNameSpace`).
+pub const NAMESPACE: &str = "lexilla";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn catalogue_registration_and_ids() {
+        let cat = catalogue();
+        assert_eq!(cat.count(), 4);
+        assert_eq!(cat.name(0), "cpp");
+        assert_eq!(cat.name(1), "cppnocase");
+        assert_eq!(cat.name(2), "json");
+        assert_eq!(cat.name(3), "python");
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_CPP)
+                .map(|lm| lm.language_name),
+            Some("cpp")
+        );
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_CPPNOCASE)
+                .map(|lm| lm.language_name),
+            Some("cppnocase")
+        );
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_JSON)
+                .map(|lm| lm.language_name),
+            Some("json")
+        );
+        assert_eq!(
+            cat.find_by_id(constants::SCLEX_PYTHON)
+                .map(|lm| lm.language_name),
+            Some("python")
+        );
+        assert!(cat.find_by_id(9999).is_none());
+    }
+
+    #[test]
+    fn create_lexer_by_name_and_id() {
+        assert!(create_lexer("cpp").is_some());
+        assert!(create_lexer("python").is_some());
+        assert!(create_lexer("json").is_some());
+        assert!(create_lexer("nosuchlexer").is_none());
+        assert_eq!(lexer_name_from_id(constants::SCLEX_PYTHON), Some("python"));
+        assert_eq!(lexer_name_from_id(5555), None);
+    }
+}

@@ -1,0 +1,601 @@
+//! End-to-end tests of the Lexilla.h compatible C ABI.
+//!
+//! A fake C++ `IDocument` host is fabricated in Rust: an object whose first
+//! member points at a method table in the declaration order of Scintilla's
+//! `ILexer.h`. Driving the exported `CreateLexer`/vtable/`Lex` path through
+//! it exercises the object layout, the 28 method thunks, the document
+//! adapter and release, the same path a C++ host would take at runtime.
+//!
+//! Real MSVC vtable layout verification against a Windows Scintilla host
+//! remains pending (see README).
+
+use std::ffi::{CStr, c_char, c_int, c_void};
+
+use crate::{CreateLexer, GetLexerCount, GetLexerName, LexerNameFromID};
+
+// ---------------------------------------------------------------------------
+// Fake C++ IDocument implementation
+// ---------------------------------------------------------------------------
+
+/// Host-side document state, heap allocated and referenced by the fake
+/// object.
+struct HostDocState {
+    text: Vec<u8>,
+    styles: Vec<u8>,
+    line_starts: Vec<isize>,
+    end_styled: isize,
+}
+
+impl HostDocState {
+    fn new(text: &[u8]) -> Box<Self> {
+        let mut line_starts = vec![0isize];
+        for (pos, b) in text.iter().enumerate() {
+            if *b == b'\n' {
+                line_starts.push(pos as isize + 1);
+            }
+        }
+        if *line_starts.last().unwrap() != text.len() as isize {
+            line_starts.push(text.len() as isize);
+        }
+        Box::new(Self {
+            text: text.to_vec(),
+            styles: vec![0; text.len() + 1],
+            line_starts,
+            end_styled: 0,
+        })
+    }
+
+    fn max_line(&self) -> isize {
+        self.line_starts.len() as isize - 1
+    }
+}
+
+unsafe extern "system" fn fake_version(_this: *const c_void) -> c_int {
+    2 // dvRelease4
+}
+
+unsafe extern "system" fn fake_set_error_status(_this: *mut c_void, _status: c_int) {}
+
+unsafe extern "system" fn fake_length(this: *const c_void) -> isize {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    state.text.len() as isize
+}
+
+unsafe extern "system" fn fake_get_char_range(
+    this: *const c_void,
+    buffer: *mut c_char,
+    position: isize,
+    length: isize,
+) {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    let out = unsafe { std::slice::from_raw_parts_mut(buffer as *mut u8, length as usize) };
+    let start = position.max(0) as usize;
+    let take = out.len().min(state.text.len().saturating_sub(start));
+    out[..take].copy_from_slice(&state.text[start..start + take]);
+}
+
+unsafe extern "system" fn fake_style_at(this: *const c_void, position: isize) -> c_char {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    if position < 0 {
+        0
+    } else {
+        state.styles[position as usize] as c_char
+    }
+}
+
+unsafe extern "system" fn fake_line_from_position(this: *const c_void, position: isize) -> isize {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    if position >= state.text.len() as isize {
+        return state.max_line();
+    }
+    let index = state.line_starts.partition_point(|start| *start < position);
+    let mut line = index as isize;
+    if state.line_starts[index] > position {
+        line -= 1;
+    }
+    line
+}
+
+unsafe extern "system" fn fake_line_start(this: *const c_void, line: isize) -> isize {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    if line < 0 {
+        0
+    } else if line >= state.line_starts.len() as isize {
+        state.text.len() as isize
+    } else {
+        state.line_starts[line as usize]
+    }
+}
+
+unsafe extern "system" fn fake_line_end(this: *const c_void, line: isize) -> isize {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    let max_line = state.max_line();
+    if line == max_line || line == max_line + 1 {
+        return state.text.len() as isize;
+    }
+    let mut position = unsafe { fake_line_start(this, line + 1) };
+    position -= 1;
+    if position > unsafe { fake_line_start(this, line) }
+        && state.text[(position - 1) as usize] == b'\r'
+    {
+        position -= 1;
+    }
+    position
+}
+
+unsafe extern "system" fn fake_get_level(_this: *const c_void, _line: isize) -> c_int {
+    0x400
+}
+
+unsafe extern "system" fn fake_set_level(this: *mut c_void, line: isize, level: c_int) -> c_int {
+    let state = unsafe { &mut *((*(this as *mut FakeIDocument)).state) };
+    let _ = line;
+    let _ = level;
+    0x400 + (state.text.len() as c_int) // arbitrary but stable
+}
+
+unsafe extern "system" fn fake_get_line_state(_this: *const c_void, _line: isize) -> c_int {
+    0
+}
+
+unsafe extern "system" fn fake_set_line_state(
+    _this: *mut c_void,
+    _line: isize,
+    state_value: c_int,
+) -> c_int {
+    state_value
+}
+
+unsafe extern "system" fn fake_start_styling(this: *mut c_void, position: isize) {
+    let state = unsafe { &mut *((*(this as *mut FakeIDocument)).state) };
+    state.end_styled = position;
+}
+
+unsafe extern "system" fn fake_set_style_for(
+    this: *mut c_void,
+    length: isize,
+    style: c_char,
+) -> bool {
+    let state = unsafe { &mut *((*(this as *mut FakeIDocument)).state) };
+    let start = state.end_styled as usize;
+    for i in 0..length as usize {
+        state.styles[start + i] = style as u8;
+    }
+    state.end_styled += length;
+    true
+}
+
+unsafe extern "system" fn fake_set_styles(
+    this: *mut c_void,
+    length: isize,
+    styles: *const c_char,
+) -> bool {
+    let state = unsafe { &mut *((*(this as *mut FakeIDocument)).state) };
+    let start = state.end_styled as usize;
+    let source = unsafe { std::slice::from_raw_parts(styles as *const u8, length as usize) };
+    state.styles[start..start + length as usize].copy_from_slice(source);
+    state.end_styled += length;
+    true
+}
+
+unsafe extern "system" fn fake_decoration_set_current_indicator(_this: *mut c_void, _i: c_int) {}
+
+unsafe extern "system" fn fake_decoration_fill_range(
+    _this: *mut c_void,
+    _p: isize,
+    _v: c_int,
+    _l: isize,
+) {
+}
+
+unsafe extern "system" fn fake_change_lexer_state(_this: *mut c_void, _s: isize, _e: isize) {}
+
+unsafe extern "system" fn fake_code_page(_this: *const c_void) -> c_int {
+    65001
+}
+
+unsafe extern "system" fn fake_is_dbcs_lead_byte(_this: *const c_void, _ch: c_char) -> bool {
+    false
+}
+
+unsafe extern "system" fn fake_buffer_pointer(_this: *mut c_void) -> *const c_char {
+    std::ptr::null()
+}
+
+unsafe extern "system" fn fake_get_line_indentation(_this: *mut c_void, _line: isize) -> c_int {
+    0
+}
+
+unsafe extern "system" fn fake_get_relative_position(
+    this: *const c_void,
+    position_start: isize,
+    character_offset: isize,
+) -> isize {
+    // Byte semantics are fine for the ASCII test texts used here.
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    let mut pos = position_start;
+    if character_offset < 0 {
+        let mut offset = character_offset;
+        while offset < 0 {
+            if pos <= 0 {
+                return -1;
+            }
+            pos -= 1;
+            offset += 1;
+        }
+        let _ = state;
+        return pos;
+    }
+    let mut offset = character_offset;
+    while offset > 0 && (pos as usize) < state.text.len() {
+        pos += 1;
+        offset -= 1;
+    }
+    pos
+}
+
+unsafe extern "system" fn fake_get_character_and_width(
+    this: *const c_void,
+    position: isize,
+    width: *mut isize,
+) -> c_int {
+    let state = unsafe { &*(*(this as *const FakeIDocument)).state };
+    if position < 0 || position >= state.text.len() as isize {
+        if !width.is_null() {
+            unsafe { *width = 1 };
+        }
+        return 0;
+    }
+    if !width.is_null() {
+        unsafe { *width = 1 };
+    }
+    c_int::from(state.text[position as usize])
+}
+
+#[repr(C)]
+struct FakeIDocumentVTable {
+    version: unsafe extern "system" fn(*const c_void) -> c_int,
+    set_error_status: unsafe extern "system" fn(*mut c_void, c_int),
+    length: unsafe extern "system" fn(*const c_void) -> isize,
+    get_char_range: unsafe extern "system" fn(*const c_void, *mut c_char, isize, isize),
+    style_at: unsafe extern "system" fn(*const c_void, isize) -> c_char,
+    line_from_position: unsafe extern "system" fn(*const c_void, isize) -> isize,
+    line_start: unsafe extern "system" fn(*const c_void, isize) -> isize,
+    get_level: unsafe extern "system" fn(*const c_void, isize) -> c_int,
+    set_level: unsafe extern "system" fn(*mut c_void, isize, c_int) -> c_int,
+    get_line_state: unsafe extern "system" fn(*const c_void, isize) -> c_int,
+    set_line_state: unsafe extern "system" fn(*mut c_void, isize, c_int) -> c_int,
+    start_styling: unsafe extern "system" fn(*mut c_void, isize),
+    set_style_for: unsafe extern "system" fn(*mut c_void, isize, c_char) -> bool,
+    set_styles: unsafe extern "system" fn(*mut c_void, isize, *const c_char) -> bool,
+    decoration_set_current_indicator: unsafe extern "system" fn(*mut c_void, c_int),
+    decoration_fill_range: unsafe extern "system" fn(*mut c_void, isize, c_int, isize),
+    change_lexer_state: unsafe extern "system" fn(*mut c_void, isize, isize),
+    code_page: unsafe extern "system" fn(*const c_void) -> c_int,
+    is_dbcs_lead_byte: unsafe extern "system" fn(*const c_void, c_char) -> bool,
+    buffer_pointer: unsafe extern "system" fn(*mut c_void) -> *const c_char,
+    get_line_indentation: unsafe extern "system" fn(*mut c_void, isize) -> c_int,
+    line_end: unsafe extern "system" fn(*const c_void, isize) -> isize,
+    get_relative_position: unsafe extern "system" fn(*const c_void, isize, isize) -> isize,
+    get_character_and_width: unsafe extern "system" fn(*const c_void, isize, *mut isize) -> c_int,
+}
+
+static FAKE_IDOCUMENT_VTABLE: FakeIDocumentVTable = FakeIDocumentVTable {
+    version: fake_version,
+    set_error_status: fake_set_error_status,
+    length: fake_length,
+    get_char_range: fake_get_char_range,
+    style_at: fake_style_at,
+    line_from_position: fake_line_from_position,
+    line_start: fake_line_start,
+    get_level: fake_get_level,
+    set_level: fake_set_level,
+    get_line_state: fake_get_line_state,
+    set_line_state: fake_set_line_state,
+    start_styling: fake_start_styling,
+    set_style_for: fake_set_style_for,
+    set_styles: fake_set_styles,
+    decoration_set_current_indicator: fake_decoration_set_current_indicator,
+    decoration_fill_range: fake_decoration_fill_range,
+    change_lexer_state: fake_change_lexer_state,
+    code_page: fake_code_page,
+    is_dbcs_lead_byte: fake_is_dbcs_lead_byte,
+    buffer_pointer: fake_buffer_pointer,
+    get_line_indentation: fake_get_line_indentation,
+    line_end: fake_line_end,
+    get_relative_position: fake_get_relative_position,
+    get_character_and_width: fake_get_character_and_width,
+};
+
+/// The fake host object: vptr first, then the state pointer.
+#[repr(C)]
+struct FakeIDocument {
+    vptr: *const FakeIDocumentVTable,
+    state: *mut HostDocState,
+}
+
+impl FakeIDocument {
+    fn new(text: &[u8]) -> (Box<Self>, Box<HostDocState>) {
+        let state_ptr = Box::into_raw(HostDocState::new(text));
+        let obj = Box::new(Self {
+            vptr: &FAKE_IDOCUMENT_VTABLE,
+            state: state_ptr,
+        });
+        (obj, unsafe { Box::from_raw(state_ptr) })
+    }
+}
+
+// ---------------------------------------------------------------------------
+// ILexer5 vtable mirror (for driving the lexer object from the test)
+// ---------------------------------------------------------------------------
+
+#[repr(C)]
+struct CLexerVTableProbe {
+    version: unsafe extern "system" fn(*mut c_void) -> c_int,
+    release: unsafe extern "system" fn(*mut c_void),
+    property_names: unsafe extern "system" fn(*mut c_void) -> *const c_char,
+    property_type: unsafe extern "system" fn(*mut c_void, *const c_char) -> c_int,
+    describe_property: unsafe extern "system" fn(*mut c_void, *const c_char) -> *const c_char,
+    property_set: unsafe extern "system" fn(*mut c_void, *const c_char, *const c_char) -> isize,
+    describe_word_list_sets: unsafe extern "system" fn(*mut c_void) -> *const c_char,
+    word_list_set: unsafe extern "system" fn(*mut c_void, c_int, *const c_char) -> isize,
+    lex: unsafe extern "system" fn(*mut c_void, usize, isize, i32, *mut c_void),
+    fold: unsafe extern "system" fn(*mut c_void, usize, isize, i32, *mut c_void),
+    private_call: unsafe extern "system" fn(*mut c_void, c_int, *mut c_void) -> *mut c_void,
+    line_end_types_supported: unsafe extern "system" fn(*mut c_void) -> c_int,
+    allocate_sub_styles: unsafe extern "system" fn(*mut c_void, c_int, c_int) -> c_int,
+    sub_styles_start: unsafe extern "system" fn(*mut c_void, c_int) -> c_int,
+    sub_styles_length: unsafe extern "system" fn(*mut c_void, c_int) -> c_int,
+    style_from_sub_style: unsafe extern "system" fn(*mut c_void, c_int) -> c_int,
+    primary_style_from_style: unsafe extern "system" fn(*mut c_void, c_int) -> c_int,
+    free_sub_styles: unsafe extern "system" fn(*mut c_void),
+    set_identifiers: unsafe extern "system" fn(*mut c_void, c_int, *const c_char),
+    distance_to_secondary_styles: unsafe extern "system" fn(*mut c_void) -> c_int,
+    get_sub_style_bases: unsafe extern "system" fn(*mut c_void) -> *const c_char,
+    named_styles: unsafe extern "system" fn(*mut c_void) -> c_int,
+    name_of_style: unsafe extern "system" fn(*mut c_void, c_int) -> *const c_char,
+    tags_of_style: unsafe extern "system" fn(*mut c_void, c_int) -> *const c_char,
+    description_of_style: unsafe extern "system" fn(*mut c_void, c_int) -> *const c_char,
+    get_name: unsafe extern "system" fn(*mut c_void) -> *const c_char,
+    get_identifier: unsafe extern "system" fn(*mut c_void) -> c_int,
+    property_get: unsafe extern "system" fn(*mut c_void, *const c_char) -> *const c_char,
+}
+
+unsafe fn vtable_of(lexer: *mut c_void) -> &'static CLexerVTableProbe {
+    unsafe { &**(lexer as *const *const CLexerVTableProbe) }
+}
+
+fn cstr(ptr: *const c_char) -> String {
+    unsafe { CStr::from_ptr(ptr).to_string_lossy().into_owned() }
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+#[test]
+fn catalogue_exports() {
+    let count = GetLexerCount();
+    assert_eq!(count, 4);
+    let mut buffer = [0 as c_char; 64];
+    unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "cpp");
+    unsafe { GetLexerName(3, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "python");
+    // Too-short buffer is not written beyond the initial NUL.
+    unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };
+    assert_eq!(cstr(buffer.as_ptr()), "");
+    assert_eq!(unsafe { GetLexerName(99, buffer.as_mut_ptr(), 64) }, ());
+}
+
+#[test]
+fn name_from_id() {
+    assert!(!LexerNameFromID(3).is_null());
+    assert_eq!(
+        unsafe { CStr::from_ptr(LexerNameFromID(3)) }.to_bytes(),
+        b"cpp"
+    );
+    assert_eq!(
+        unsafe { CStr::from_ptr(LexerNameFromID(120)) }.to_bytes(),
+        b"json"
+    );
+    assert!(LexerNameFromID(9999).is_null());
+}
+
+#[test]
+fn create_unknown_returns_null() {
+    let name = c"nosuchlexer".as_ptr();
+    assert!(unsafe { CreateLexer(name) }.is_null());
+    assert!(unsafe { CreateLexer(std::ptr::null()) }.is_null());
+}
+
+#[test]
+fn end_to_end_python_lexing_through_abi() {
+    let text = b"def f(x):\n    return x + 1\n";
+    let (doc, state) = FakeIDocument::new(text);
+    let doc_ptr = &*doc as *const FakeIDocument as *mut c_void;
+
+    let name = c"python".as_ptr();
+    let lexer = unsafe { CreateLexer(name) };
+    assert!(!lexer.is_null());
+
+    let vtable = unsafe { vtable_of(lexer) };
+    assert_eq!(unsafe { (vtable.version)(lexer) }, 3);
+    assert_eq!(cstr(unsafe { (vtable.get_name)(lexer) }), "python");
+    assert_eq!(unsafe { (vtable.get_identifier)(lexer) }, 2); // SCLEX_PYTHON
+
+    // Property API through the ABI
+    let prop = c"fold".as_ptr();
+    assert_eq!(
+        unsafe { (vtable.property_set)(lexer, prop, c"1".as_ptr()) },
+        0
+    );
+    assert_eq!(cstr(unsafe { (vtable.property_get)(lexer, prop) }), "1");
+    assert!(cstr(unsafe { (vtable.property_names)(lexer) }).contains("fold"));
+
+    // Word list through the ABI
+    let kw = c"def return".as_ptr();
+    assert_eq!(unsafe { (vtable.word_list_set)(lexer, 0, kw) }, 0);
+    assert_eq!(unsafe { (vtable.word_list_set)(lexer, 9, kw) }, -1);
+
+    // Lex through the ABI
+    let length = state.text.len() as isize;
+    unsafe { (vtable.lex)(lexer, 0, length, 0, doc_ptr) };
+
+    let styles = &state.styles[..state.text.len()];
+    // 'def' -> SCE_P_WORD (5), space stays default, 'f' -> SCE_P_DEFNAME (9)
+    assert_eq!(styles[0], 5);
+    assert_eq!(styles[1], 5);
+    assert_eq!(styles[2], 5);
+    assert_eq!(styles[3], 0);
+    assert_eq!(styles[4], 9);
+    // 'return' on line 2 -> keyword
+    let return_pos = text.iter().position(|b| *b == b'r').unwrap();
+    assert_eq!(styles[return_pos], 5);
+
+    // Fold through the ABI
+    unsafe { (vtable.fold)(lexer, 0, length, 0, doc_ptr) };
+
+    // Release through the ABI
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn end_to_end_cpp_lexing_through_abi() {
+    let text = b"int x = 1; // c\n";
+    let (doc, state) = FakeIDocument::new(text);
+    let doc_ptr = &*doc as *const FakeIDocument as *mut c_void;
+
+    let lexer = unsafe { CreateLexer(c"cpp".as_ptr()) };
+    assert!(!lexer.is_null());
+    let vtable = unsafe { vtable_of(lexer) };
+    assert_eq!(cstr(unsafe { (vtable.get_name)(lexer) }), "cpp");
+    assert_eq!(unsafe { (vtable.get_identifier)(lexer) }, 3); // SCLEX_CPP
+    assert_eq!(
+        cstr(unsafe { (vtable.describe_word_list_sets)(lexer) })
+            .split('\n')
+            .next()
+            .unwrap(),
+        "Primary keywords and identifiers"
+    );
+
+    // Keywords must be set for word styling, as hosts do.
+    assert_eq!(
+        unsafe { (vtable.word_list_set)(lexer, 0, c"int return void".as_ptr()) },
+        0
+    );
+
+    unsafe { (vtable.lex)(lexer, 0, text.len() as isize, 0, doc_ptr) };
+    let styles = &state.styles[..state.text.len()];
+    assert_eq!(styles[0], 5); // int -> SCE_C_WORD
+    assert_eq!(styles[4], 11); // x -> SCE_C_IDENTIFIER
+    assert_eq!(styles[8], 4); // 1 -> SCE_C_NUMBER
+    assert_eq!(styles[11], 2); // comment -> SCE_C_COMMENTLINE
+
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn substyle_and_metadata_queries() {
+    let lexer = unsafe { CreateLexer(c"cpp".as_ptr()) };
+    let vtable = unsafe { vtable_of(lexer) };
+
+    // AllocateSubStyles for SCE_C_IDENTIFIER base (11)
+    let start = unsafe { (vtable.allocate_sub_styles)(lexer, 11, 4) };
+    assert_eq!(start, 0x80);
+    assert_eq!(unsafe { (vtable.sub_styles_start)(lexer, 11) }, 0x80);
+    assert_eq!(unsafe { (vtable.sub_styles_length)(lexer, 11) }, 4);
+    assert_eq!(unsafe { (vtable.style_from_sub_style)(lexer, 0x82) }, 11);
+    assert_eq!(
+        unsafe { (vtable.primary_style_from_style)(lexer, 0x82) },
+        0x82
+    );
+
+    unsafe { (vtable.set_identifiers)(lexer, 0x80, c"mytype".as_ptr()) };
+    // ValueFor goes through the lexer; observable via named styles metadata.
+    assert!(unsafe { (vtable.named_styles)(lexer) } > 0x80);
+
+    let bases = cstr(unsafe { (vtable.get_sub_style_bases)(lexer) });
+    assert!(bases.bytes().any(|b| b == 11));
+
+    unsafe { (vtable.free_sub_styles)(lexer) };
+    // After Free the classifier start resets to 0, matching upstream
+    // (testWordList.cxx: "subStyles.Free(); REQUIRE(subStyles.Start(base) == 0)").
+    assert_eq!(unsafe { (vtable.sub_styles_start)(lexer, 11) }, 0);
+
+    // Style metadata
+    assert_eq!(
+        cstr(unsafe { (vtable.name_of_style)(lexer, 0) }),
+        "SCE_C_DEFAULT"
+    );
+    assert_eq!(
+        cstr(unsafe { (vtable.tags_of_style)(lexer, 6) }),
+        "literal string"
+    );
+    assert!(cstr(unsafe { (vtable.description_of_style)(lexer, 10) }).contains("Operators"));
+
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn json_through_abi_with_comments() {
+    let text = b"{\"a\": 1 /* c */}\n";
+    let (doc, state) = FakeIDocument::new(text);
+    let doc_ptr = &*doc as *const FakeIDocument as *mut c_void;
+
+    let lexer = unsafe { CreateLexer(c"json".as_ptr()) };
+    let vtable = unsafe { vtable_of(lexer) };
+    let prop = c"lexer.json.allow.comments".as_ptr();
+    assert_eq!(
+        unsafe { (vtable.property_set)(lexer, prop, c"1".as_ptr()) },
+        0
+    );
+
+    unsafe { (vtable.lex)(lexer, 0, text.len() as isize, 0, doc_ptr) };
+    let styles = &state.styles[..state.text.len()];
+    let block_pos = text.iter().position(|b| *b == b'/').unwrap();
+    assert_eq!(styles[block_pos], 7); // SCE_JSON_BLOCKCOMMENT
+
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn bisect_create_only() {
+    let lexer = unsafe { CreateLexer(c"cpp".as_ptr()) };
+    assert!(!lexer.is_null());
+    let vtable = unsafe { vtable_of(lexer) };
+    assert_eq!(cstr(unsafe { (vtable.get_name)(lexer) }), "cpp");
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn bisect_lex_short() {
+    let text = b"int x;\n";
+    let (doc, state) = FakeIDocument::new(text);
+    let doc_ptr = &*doc as *const FakeIDocument as *mut c_void;
+    let lexer = unsafe { CreateLexer(c"cpp".as_ptr()) };
+    let vtable = unsafe { vtable_of(lexer) };
+    eprintln!("bisect: before lex");
+    unsafe { (vtable.lex)(lexer, 0, text.len() as isize, 0, doc_ptr) };
+    eprintln!(
+        "bisect: after lex styles={:?}",
+        &state.styles[..state.text.len()]
+    );
+    unsafe { (vtable.release)(lexer) };
+}
+
+#[test]
+fn bisect_lex_comment() {
+    let text = b"int x = 1; // c\n";
+    let (doc, state) = FakeIDocument::new(text);
+    let doc_ptr = &*doc as *const FakeIDocument as *mut c_void;
+    let lexer = unsafe { CreateLexer(c"cpp".as_ptr()) };
+    let vtable = unsafe { vtable_of(lexer) };
+    eprintln!("bisect2: before lex");
+    unsafe { (vtable.lex)(lexer, 0, text.len() as isize, 0, doc_ptr) };
+    eprintln!(
+        "bisect2: after lex styles={:?}",
+        &state.styles[..state.text.len()]
+    );
+    unsafe { (vtable.release)(lexer) };
+}

@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux-test:
+    name: Linux build, lint, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      - name: Build the Lexilla shared library
+        run: cargo build -p lexilla-cabi
+
+      - name: Verify Lexilla exports
+        run: |
+          nm -D --defined-only target/debug/libLexilla.so > exports.txt
+          for symbol in CreateLexer GetLexerCount GetLexerName GetLexerFactory \
+                        LexerNameFromID GetLibraryPropertyNames SetLibraryProperty \
+                        GetNameSpace; do
+            grep -q " T ${symbol}$" exports.txt || {
+              echo "Missing export: ${symbol}"
+              exit 1
+            }
+          done
+
+  windows-test:
+    name: Windows x64 build and test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      - name: Build Lexilla.dll
+        run: cargo build -p lexilla-cabi
+
+      - name: Verify Lexilla.dll is produced
+        shell: pwsh
+        run: |
+          if (-not (Test-Path target/debug/Lexilla.dll)) {
+            Write-Error "Lexilla.dll was not produced by the build"
+          }
