@@ -1838,6 +1838,18 @@ BAAN_PREDEF = "e.* fg.* tty.*"
 BAAN_ATTR = "title text"
 BAAN_ENUMS = "enum.field"
 
+# Haskell keywords: Notepad++ langs.model.xml instre1 (extended with
+# "foreign", which the lexer's FFI mode tracks); the FFI and reserved
+# operator lists follow the Haskell FFI spec / GHC reserved operators.
+# HASKELL_KW_MIN omits qualified/as/hiding so the contextual keyword-mode
+# branches of the lexer (import-2/3 transitions, module styling after
+# qualified) are exercised too — with those words in list 0 the lexer's
+# word-list branch wins and the mode resets to default instead.
+HASKELL_KW = "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _"
+HASKELL_KW_MIN = "case data default deriving do else foreign if import in infix infixl infixr instance let module newtype of then type where"
+HASKELL_FFI = "import export ccall safe unsafe interruptible stdcall javascript prim"
+HASKELL_RESERVED_OPS = ".. :: = \\ | <- -> @ ~ =>"
+
 
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
@@ -9235,6 +9247,133 @@ FIXTURES = [
      b"end\n"
      b"| comment run\n"
      b"| continues\n"),
+
+    # ------------------------------------------------------------------
+    # Haskell (haskell / literatehaskell)
+    # ------------------------------------------------------------------
+    ("haskell", "basic",
+     [HASKELL_KW, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "-",
+     b"module Main where\n"
+     b"\n"
+     b"import Data.List (sort, group)\n"
+     b"import qualified Data.Map as M hiding (empty)\n"
+     b"import safe Foreign.C.String\n"
+     b"\n"
+     b"foreign import ccall safe \"header.h\" c_func :: Int -> Int\n"
+     b"\n"
+     b"data Shape = Circle Double | Rect Double Double\n"
+     b"  deriving (Show, Eq)\n"
+     b"\n"
+     b"type family F a\n"
+     b"type instance F Int = Double\n"
+     b"\n"
+     b"main :: IO ()\n"
+     b"main = do\n"
+     b"  let xs = [1, 2.5, 0x1F, 0o17, 1.0e-3, 42##]\n"
+     b"      cons = Data.List.sort . group $ xs\n"
+     b"  if cons == M.empty then return () else print cons\n"
+     b"  flag = True && False\n"
+     b"  ch = 'a'\n"
+     b"  {-# INLINE main #-}\n"
+     b"  where\n"
+     b"    helper x = x + 1\n"),
+    ("haskell", "comments_and_quirks",
+     [HASKELL_KW_MIN, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "-",
+     b"-- a line comment\n"
+     b"--> operator not a comment\n"
+     b"{- outer\n"
+     b"  {- nested\n"
+     b"     {- deeper -}\n"
+     b"  still nested -}\n"
+     b"done -}\n"
+     b"{-# LANGUAGE BangPatterns\n"
+     b"   , LambdaCase #-}\n"
+     b"ok = 1\n"
+     b"#if defined(mingw32_HOST_OS)\n"
+     b"#define PIC \\\n"
+     b"  1\n"
+     b"#endif\n"
+     b"import qualified Data.Map as M hiding (empty)\n"
+     b"quoted = 'foo\n"
+     b"promoted = ''Bar\n"
+     b"consop = '(:~>)\n"
+     b"promlist = '[Int]\n"
+     b"ch = 'a'\n"
+     b"bad = \"unterminated\n"
+     b"lambda = \\x -> x\n"
+     b"cont = \"line \\\n"
+     b"     \\continued\"\n"
+     b"{-# OPTIONS_GHC -Wall\n"
+     b"#-}\n"),
+    ("haskell", "folding",
+     [HASKELL_KW, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "fold=1;fold.compact=1;fold.haskell.imports=1",
+     b"module Main where\n"
+     b"\n"
+     b"import Data.List\n"
+     b"import Data.Map\n"
+     b"\n"
+     b"main = do\n"
+     b"    let xs = [1..10]\n"
+     b"    if null xs\n"
+     b"        then return ()\n"
+     b"        else do\n"
+     b"            print xs\n"
+     b"            print xs\n"
+     b"    where\n"
+     b"        helper = sort\n"
+     b"\n"
+     b"-- trailing comment\n"),
+    ("literatehaskell", "basic",
+     [HASKELL_KW, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "-",
+     b"Literate text in bird style.\n"
+     b"Blank lines stay comments too.\n"
+     b"\n"
+     b"> module Main where\n"
+     b"> main = do\n"
+     b">     putStrLn \"hello\"\n"
+     b"\n"
+     b"Prose with a > not at column zero.\n"
+     b"\n"
+     b"> x :: Int\n"
+     b"> x = 42\n"
+     b"\n"
+     b"The end.\n"),
+    ("literatehaskell", "latex",
+     [HASKELL_KW, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "-",
+     b"LaTeX-style literate Haskell.\n"
+     b"\\begin{code}\n"
+     b"module Main where\n"
+     b"main = print 42\n"
+     b"\\end{code}\n"
+     b"Back to prose after the block.\n"
+     b"\n"
+     b"  \\begin{code}  \n"
+     b"indented = 1\n"
+     b"\\end{code}\n"
+     b"A false delimiter with trailing junk:\n"
+     b"\\begin{code} junk\n"
+     b"still just a comment\n"
+     b"\\end{code}\n"),
+    ("literatehaskell", "folding",
+     [HASKELL_KW, HASKELL_FFI, HASKELL_RESERVED_OPS],
+     "fold=1;fold.compact=1",
+     b"Prose before any code.\n"
+     b"\n"
+     b"> module Main where\n"
+     b"> main = do\n"
+     b">     if True\n"
+     b">         then print 1\n"
+     b">         else print 2\n"
+     b"\n"
+     b"Prose between blocks.\n"
+     b"\n"
+     b"> helper :: Int -> Int\n"
+     b"> helper x = x + 1\n"),
 ]
 
 

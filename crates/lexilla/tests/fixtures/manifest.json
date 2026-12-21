@@ -7135,5 +7135,77 @@
   "props": "fold=1;fold.comment=1",
   "text_file": "baan_folding.txt",
   "expected_file": "baan_folding.expected"
+ },
+ {
+  "lexer": "haskell",
+  "name": "basic",
+  "keywords": [
+   "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "-",
+  "text_file": "haskell_basic.txt",
+  "expected_file": "haskell_basic.expected"
+ },
+ {
+  "lexer": "haskell",
+  "name": "comments_and_quirks",
+  "keywords": [
+   "case data default deriving do else foreign if import in infix infixl infixr instance let module newtype of then type where",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "-",
+  "text_file": "haskell_comments_and_quirks.txt",
+  "expected_file": "haskell_comments_and_quirks.expected"
+ },
+ {
+  "lexer": "haskell",
+  "name": "folding",
+  "keywords": [
+   "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "fold=1;fold.compact=1;fold.haskell.imports=1",
+  "text_file": "haskell_folding.txt",
+  "expected_file": "haskell_folding.expected"
+ },
+ {
+  "lexer": "literatehaskell",
+  "name": "basic",
+  "keywords": [
+   "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "-",
+  "text_file": "literatehaskell_basic.txt",
+  "expected_file": "literatehaskell_basic.expected"
+ },
+ {
+  "lexer": "literatehaskell",
+  "name": "latex",
+  "keywords": [
+   "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "-",
+  "text_file": "literatehaskell_latex.txt",
+  "expected_file": "literatehaskell_latex.expected"
+ },
+ {
+  "lexer": "literatehaskell",
+  "name": "folding",
+  "keywords": [
+   "as case class data default deriving do else foreign hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _",
+   "import export ccall safe unsafe interruptible stdcall javascript prim",
+   ".. :: = \\ | <- -> @ ~ =>"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "literatehaskell_folding.txt",
+  "expected_file": "literatehaskell_folding.expected"
  }
 ]

@@ -4843,3 +4843,54 @@ pub const SCE_BAAN_FUNCDEF: i32 = 22;
 pub const SCE_BAAN_OBJECTDEF: i32 = 23;
 /// Define definition.
 pub const SCE_BAAN_DEFINEDEF: i32 = 24;
+
+/// `SCLEX_HASKELL` — Haskell.
+pub const SCLEX_HASKELL: i32 = 68;
+/// `SCLEX_LITERATEHASKELL` — Literate Haskell.
+pub const SCLEX_LITERATEHASKELL: i32 = 108;
+/// Default.
+pub const SCE_HA_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_HA_IDENTIFIER: i32 = 1;
+/// Keyword.
+pub const SCE_HA_KEYWORD: i32 = 2;
+/// Number.
+pub const SCE_HA_NUMBER: i32 = 3;
+/// String.
+pub const SCE_HA_STRING: i32 = 4;
+/// Character.
+pub const SCE_HA_CHARACTER: i32 = 5;
+/// Class.
+pub const SCE_HA_CLASS: i32 = 6;
+/// Module.
+pub const SCE_HA_MODULE: i32 = 7;
+/// Capital (constructor / qualified name).
+pub const SCE_HA_CAPITAL: i32 = 8;
+/// Data.
+pub const SCE_HA_DATA: i32 = 9;
+/// Import.
+pub const SCE_HA_IMPORT: i32 = 10;
+/// Operator.
+pub const SCE_HA_OPERATOR: i32 = 11;
+/// Instance.
+pub const SCE_HA_INSTANCE: i32 = 12;
+/// Line comment.
+pub const SCE_HA_COMMENTLINE: i32 = 13;
+/// Block comment (nesting level 0).
+pub const SCE_HA_COMMENTBLOCK: i32 = 14;
+/// Block comment (nesting level 1).
+pub const SCE_HA_COMMENTBLOCK2: i32 = 15;
+/// Block comment (nesting level 2).
+pub const SCE_HA_COMMENTBLOCK3: i32 = 16;
+/// Pragma.
+pub const SCE_HA_PRAGMA: i32 = 17;
+/// Preprocessor.
+pub const SCE_HA_PREPROCESSOR: i32 = 18;
+/// String end-of-line error.
+pub const SCE_HA_STRINGEOL: i32 = 19;
+/// Reserved operator.
+pub const SCE_HA_RESERVED_OPERATOR: i32 = 20;
+/// Literate comment.
+pub const SCE_HA_LITERATE_COMMENT: i32 = 21;
+/// Literate code delimiter.
+pub const SCE_HA_LITERATE_CODEDELIM: i32 = 22;

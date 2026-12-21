@@ -46,6 +46,7 @@ pub mod fsharp;
 pub mod gap;
 pub mod gdscript;
 pub mod gui4cli;
+pub mod haskell;
 pub mod hex;
 pub mod hollywood;
 pub mod html;
