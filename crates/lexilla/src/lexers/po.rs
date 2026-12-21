@@ -50,7 +50,7 @@ impl LexerPo {
         let styler = LexAccessor::new(doc);
         let mut sc = StyleContext::new(start_pos, length, init_style, styler);
         let mut escaped = false;
-        let cur_line = sc.styler.get_line(start_pos as isize);
+        let mut cur_line = sc.styler.get_line(start_pos as isize);
         // the line state holds the last state on or before the line that
         // isn't the default style
         let mut cur_line_state = if cur_line > 0 {
