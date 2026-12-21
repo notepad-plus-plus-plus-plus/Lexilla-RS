@@ -1,6 +1,7 @@
 [package]
 name = "notepadrust-syntax"
 description = "Syntax: a standalone Rust lexical analysis and syntax-highlighting engine designed to work with Edit"
+license = "MIT OR Apache-2.0"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

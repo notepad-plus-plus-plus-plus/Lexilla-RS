@@ -254,3 +254,11 @@ Copyright 1998-2021 by Neil Hodgson and distributed under their own license;
 the vendored black-box regression corpus under
 `crates/syntax/tests/upstream-examples/` carries that license
 (`LICENSE-upstream.txt` alongside it).
+
+## License
+
+Original code is licensed under your choice of
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The vendored
+reference corpus under `crates/syntax/tests/upstream-examples/`
+carries its upstream licence (`LICENSE-upstream.txt`); the full
+provenance record is [PROVENANCE.md](PROVENANCE.md).
