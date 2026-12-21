@@ -1546,6 +1546,46 @@ OSCRIPT_OBJECTS = ("cachetree capiconnect capierr capilog capilogin compiler dap
                    "uapisession uapiuser wapisession wapimap wapimaptask wapiwork")
 
 
+# DataFlex keywords (crafted from the language reference; the lexer compares
+# lower-cased identifiers against these lists, so all entries are lowercase).
+DATAFLEX_KW = ("boolean break char date define delete false for forward integer move "
+               "number repeat string true")
+DATAFLEX_SCOPE_OPEN = ("begin begin_row begin_constraints begin_transaction cd_popup_object class "
+                        "enum_list function item_list object procedure procedure_section struct "
+                        "type while")
+DATAFLEX_SCOPE_CLOSE = ("cd_end_object end end_class end_constraints end_enum_list end_function "
+                        "end_item_list end_object end_procedure end_row end_struct end_transaction "
+                        "end_type loop until")
+DATAFLEX_OPERATORS = "+ - * / < > = ^ and iand ior lt gt eq ne not or"
+
+# Progress / ABL keywords (primary list from the upstream
+# test/examples/progress/SciTE.properties, block/task lists crafted from the
+# lexer's classification rules).
+ABL_KW = ("as define display end forward message name object progress run using "
+          "variable visible")
+ABL_KW_BLOCK_START = "do for each procedure function repeat"
+ABL_KW_BLOCK_ANY = "if when on otherwise"
+ABL_TASKMARKERS = "TODO FIXME"
+
+# PowerPro keywords (crafted from the PowerPro script language).
+POWERPRO_KW1 = "if else elseif for endif endfor local return"
+POWERPRO_KW2 = "win debug exec"
+POWERPRO_KW3 = "mouse keyboard clipboard"
+POWERPRO_KW4 = "arg script text"
+
+# Clarion keywords (crafted from the Clarion language; the case sensitive
+# `clarion` lexer compares identifiers as written, the `clarionnocase`
+# variant compares them upper-cased, so these lists are uppercase).
+CLW_KW = "IF THEN ELSE END CASE OF RETURN LOOP WHILE DO UNTIL EXECUTE BREAK NEW"
+CLW_COMPILER_DIRECTIVES = "COMPILE EQUATE INCLUDE OMIT"
+CLW_BUILTIN_PROCS = "MESSAGE STOP BEEP CLIP"
+CLW_RUNTIME_EXPRESSIONS = "TRUE FALSE NULL"
+CLW_STRUCTS_DATATYPES = "MAP MODULE PROCEDURE CLASS QUEUE GROUP FILE RECORD WINDOW"
+CLW_ATTRIBUTES = "BIND PROTECTED PRIVATE"
+CLW_STANDARD_EQUATES = "EQU: OPT:"
+CLW_RESERVED_LABELS = "APPLICATION CHAIN"
+
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -7851,6 +7891,279 @@ FIXTURES = [
      b"// comment run two\n"
      b"// comment run three\n"
      b"end\n"),
+
+    # ------------------------------------------------------------------
+    # DataFlex (dataflex)
+    # ------------------------------------------------------------------
+    ("dataflex", "basic",
+     [DATAFLEX_KW, DATAFLEX_SCOPE_OPEN, DATAFLEX_SCOPE_CLOSE, DATAFLEX_OPERATORS], "-",
+     b"// line comment\n"
+     b"#REM preprocessor remark line\n"
+     b"#COMMAND replace command\n"
+     b'Move "hello world" To sGreeting\n'
+     b"Showln 'it''s quoted'\n"
+     b"Integer iCount\n"
+     b"If iCount gt 10 Move True To bValid\n"
+     b"For iCount From 1 To 10\n"
+     b'    Showln "counting"\n'
+     b"Loop\n"
+     b"Repeat\n"
+     b'    Move (Repeat("d", 5)) To sFoo\n'
+     b"Until iCount > 10\n"
+     b"customer.date and file.end_class\n"
+     b"Variable = Value + 42\n"
+     b"$01FF hex and |CI$22a inline\n"
+     b"{ MetaTag #BeginSection }\n"
+     b"!iCode\n"
+     b'x!"y ends the quote at eol\n'
+     b"5.5e-3 and 1.2E+4 numbers\n"
+     b"/ImageFile this is an image line\n"
+     b"/* terminates the image\n"),
+
+    ("dataflex", "strings_and_states",
+     [DATAFLEX_KW, DATAFLEX_SCOPE_OPEN, DATAFLEX_SCOPE_CLOSE, DATAFLEX_OPERATORS], "-",
+     b'"double quoted with ""doubling""\'\n'
+     b"'single quoted with ''doubling''\"\n"
+     b"open 'first then \"second on the same line\n"
+     b'"still open at the end of the line\n'
+     b"next line back to default\n"
+     b"struct while begin end_struct loop\n"
+     b"Repeat (Repeat(\"d\", 5)) not first on line\n"),
+
+    ("dataflex", "folding",
+     [DATAFLEX_KW, DATAFLEX_SCOPE_OPEN, DATAFLEX_SCOPE_CLOSE, DATAFLEX_OPERATORS],
+     "fold=1;fold.compact=1;fold.comment=1;fold.preprocessor=1",
+     b"Procedure DoSomething\n"
+     b"    Integer iCounter\n"
+     b"    For iCounter From 1 To 10\n"
+     b'        Showln "counting"\n'
+     b"    Loop\n"
+     b"End_Procedure\n"
+     b"// first comment line\n"
+     b"// second comment line\n"
+     b"// third comment line\n"
+     b"Move 1 To iAfter\n"
+     b"#COMMAND outer\n"
+     b"#HEADER\n"
+     b"#ENDHEADER\n"
+     b"#ENDCOMMAND\n"
+     b"{ Meta #BeginSection }\n"
+     b"{ Meta #EndSection }\n"
+     b"/Image\n"
+     b"/* done with the image\n"),
+
+    # ------------------------------------------------------------------
+    # Progress 4GL (abl)
+    # ------------------------------------------------------------------
+    ("abl", "basic",
+     [ABL_KW, ABL_KW_BLOCK_START, ABL_KW_BLOCK_ANY, ABL_TASKMARKERS], "-",
+     b"// @ used in the non-annotation sense\n"
+     b'display "test" @ field.\n'
+     b"\n"
+     b"// [ used in the non-annotation sense\n"
+     b"a[b] = 12\n"
+     b"\n"
+     b"// source annotation examples\n"
+     b"@sourceannotation\n"
+     b"\t@source-annotation()\n"
+     b'@source_annotation(prop = "abc")\n'
+     b"\n"
+     b"// typed annotation examples\n"
+     b"[typedannotation]\n"
+     b"\t[typed-annotation()]\n"
+     b'[typed_annotation(prop = "abc")]\n'
+     b"\n"
+     b"// not an annotation because it is not the first non-whitespace char\n"
+     b"bad   @notannotation\n"
+     b"  bad   [notannotation]\n"
+     b"\n"
+     b"// TODO task marker in a line comment\n"
+     b"// FIXME fix this\n"
+     b"\n"
+     b"/* block comment */\n"
+     b"/* nested /* block */ comment */\n"
+     b'DISPLAY "this line of code is a test".\n'
+     b"&GLOBAL DEFINE something 1\n"),
+
+    ("abl", "compound_identifiers",
+     [ABL_KW, ABL_KW_BLOCK_START, ABL_KW_BLOCK_ANY, ABL_TASKMARKERS], "-",
+     b"DEFINE VARIABLE obj1 AS Progress.Lang.Object.\n"
+     b"DEFINE VARIABLE obj2 AS OBJECT.\n"
+     b"DEFINE VARIABLE obj3 AS Object2.\n"
+     b"DISPLAY customer.name.\n"
+     b"DISPLAY sports.customer.name.\n"
+     b"DISPLAY name.\n"
+     b"DISPLAY customer.cust-num.\n"
+     b"DISPLAY _user._user-id.\n"
+     b"DISPLAY sports.-address.\n"
+     b"MESSAGE customer.name:VISIBLE.\n"
+     b"RUN dir1/dir2/myprocedure.p.\n"
+     b"USING System.Windows.Forms.*.\n"
+     b"forward = 1.\n"),
+
+    ("abl", "folding",
+     [ABL_KW, ABL_KW_BLOCK_START, ABL_KW_BLOCK_ANY, ABL_TASKMARKERS],
+     "fold=1",
+     b"define variable i as integer no-undo.\n"
+     b"\n"
+     b"do i = 1 to 10:\n"
+     b"  display i.\n"
+     b"end.\n"
+     b"\n"
+     b"if i > 5 then do:\n"
+     b'  message "big".\n'
+     b"end.\n"
+     b"\n"
+     b"procedure showit:\n"
+     b'  display "it".\n'
+     b"end procedure.\n"
+     b"\n"
+     b"for each customer no-lock:\n"
+     b"  display customer.name.\n"
+     b"end.\n"
+     b"\n"
+     b"/* multi\n"
+     b"   line\n"
+     b"   comment */\n"
+     b'display "done".\n'),
+
+    # ------------------------------------------------------------------
+    # PowerPro (powerpro)
+    # ------------------------------------------------------------------
+    ("powerpro", "basic",
+     [POWERPRO_KW1, POWERPRO_KW2, POWERPRO_KW3, POWERPRO_KW4], "-",
+     b"// line comment\n"
+     b"/* block comment\n"
+     b"   spanning lines */\n"
+     b"; legacy comment line\n"
+     b";; double semicolon comment\n"
+     b'win.debug("hello world")\n'
+     b"for i = 1 to 10\n"
+     b"  total = total + i\n"
+     b"endfor\n"
+     b"if x > 5\n"
+     b"  x = 0\n"
+     b"endif\n"
+     b"function myfunc(a, b)\n"
+     b'  local v = "double \\" quoted"\n'
+     b"  return 'single \\' quoted'\n"
+     b"@mylabel\n"
+     b'  u = ?"verbatim string"\n'
+     b"  v = ?#alternate quote#\n"
+     b"3.14 and .5 are numbers\n"
+     b";;+ continued line\n"
+     b"  continued more\n"
+     b's = "unterminated\n'
+     b"x = y\n"),
+
+    ("powerpro", "folding",
+     [POWERPRO_KW1, POWERPRO_KW2, POWERPRO_KW3, POWERPRO_KW4],
+     "fold=1;fold.comment=1",
+     b"for i = 1 to 10\n"
+     b"  x = x + i\n"
+     b"endfor\n"
+     b"if x > 10 do\n"
+     b"  y = 2\n"
+     b"endif\n"
+     b"function one\n"
+     b"  a = 1\n"
+     b"function two\n"
+     b"  b = 2\n"
+     b"@mylabel\n"
+     b"  c = 3\n"
+     b"/* comment block\n"
+     b"   continues here */\n"
+     b"if single line if\n"
+     b"  z = 1\n"),
+
+    # ------------------------------------------------------------------
+    # Clarion (clarion, clarionnocase)
+    # ------------------------------------------------------------------
+    ("clarion", "basic",
+     [CLW_KW, CLW_COMPILER_DIRECTIVES, CLW_RUNTIME_EXPRESSIONS, CLW_BUILTIN_PROCS,
+      CLW_STRUCTS_DATATYPES, CLW_ATTRIBUTES, CLW_STANDARD_EQUATES, CLW_RESERVED_LABELS], "-",
+     b"MyProgram PROCEDURE\n"
+     b"  MAP\n"
+     b"    Foo PROCEDURE(STRING sName)\n"
+     b"  END\n"
+     b"  CODE\n"
+     b"    Message('Hello ''World')\n"
+     b"    IF CLIP(sName) = 'Smith'\n"
+     b"      sName = EQU:NAME\n"
+     b"      flag = TRUE\n"
+     b"      BIND(sName)\n"
+     b"      IF EOF(FileQ) THEN BREAK.\n"
+     b"    END\n"
+     b"    x = 10.5\n"
+     b"    y = 0FFH\n"
+     b"    dt = @D1\n"
+     b"    amt = @N10.2\n"
+     b"    ?EQUATE VALUE 42\n"
+     b"CHAIN at column one\n"
+     b"COMPILE at column one\n"
+     b"9invalid column one\n"
+     b"    ! comment line\n"
+     b"    | another comment\n"
+     b"* star comment at column one\n"),
+
+    ("clarion", "folding",
+     [CLW_KW, CLW_COMPILER_DIRECTIVES, CLW_RUNTIME_EXPRESSIONS, CLW_BUILTIN_PROCS,
+      CLW_STRUCTS_DATATYPES, CLW_ATTRIBUTES, CLW_STANDARD_EQUATES, CLW_RESERVED_LABELS],
+     "fold=1;fold.compact=1",
+     b"  MAP\n"
+     b"Foo PROCEDURE\n"
+     b"    LOOP\n"
+     b"      IF x = 1\n"
+     b"        BREAK\n"
+     b"      END\n"
+     b"    END\n"
+     b"    WINDOW WINDOW1\n"
+     b"    END\n"
+     b"  END\n"),
+
+    # Same keyword lists, but the keywords appear in lower and mixed case:
+    # the `clarionnocase` variant upper-cases identifiers before the word
+    # list lookups, so they still classify.
+    ("clarionnocase", "basic",
+     [CLW_KW, CLW_COMPILER_DIRECTIVES, CLW_RUNTIME_EXPRESSIONS, CLW_BUILTIN_PROCS,
+      CLW_STRUCTS_DATATYPES, CLW_ATTRIBUTES, CLW_STANDARD_EQUATES, CLW_RESERVED_LABELS], "-",
+     b"myprogram procedure\n"
+     b"  map\n"
+     b"    foo procedure(string sname)\n"
+     b"  end\n"
+     b"  code\n"
+     b"    message('hello ''world')\n"
+     b"    if clip(sname) = 'smith'\n"
+     b"      sname = equ:name\n"
+     b"      flag = true\n"
+     b"      bind(sname)\n"
+     b"      if eof(fileq) then Break.\n"
+     b"    end\n"
+     b"    x = 10.5\n"
+     b"    y = 0ffh\n"
+     b"    dt = @d1\n"
+     b"    ?equate value 42\n"
+     b"chain at column one\n"
+     b"compile at column one\n"
+     b"9invalid column one\n"
+     b"    ! comment line\n"
+     b"    | another comment\n"
+     b"* star comment at column one\n"),
+
+    ("clarionnocase", "folding",
+     [CLW_KW, CLW_COMPILER_DIRECTIVES, CLW_RUNTIME_EXPRESSIONS, CLW_BUILTIN_PROCS,
+      CLW_STRUCTS_DATATYPES, CLW_ATTRIBUTES, CLW_STANDARD_EQUATES, CLW_RESERVED_LABELS],
+     "fold=1;fold.compact=1",
+     b"  map\n"
+     b"foo procedure\n"
+     b"    loop\n"
+     b"      if x = 1\n"
+     b"        break\n"
+     b"      end\n"
+     b"    end\n"
+     b"    window window1\n"
+     b"    end\n"
+     b"  end\n"),
 ]
 
 

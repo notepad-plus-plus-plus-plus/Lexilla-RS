@@ -4234,3 +4234,145 @@ pub const SCE_OSCRIPT_OBJECT: i32 = 16;
 pub const SCE_OSCRIPT_PROPERTY: i32 = 17;
 /// Method.
 pub const SCE_OSCRIPT_METHOD: i32 = 18;
+
+/// `SCLEX_DATAFLEX` — DataFlex.
+pub const SCLEX_DATAFLEX: i32 = 129;
+/// White space.
+pub const SCE_DF_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_DF_IDENTIFIER: i32 = 1;
+/// Metatags { ... }.
+pub const SCE_DF_METATAG: i32 = 2;
+/// Image.
+pub const SCE_DF_IMAGE: i32 = 3;
+/// Comments.
+pub const SCE_DF_COMMENTLINE: i32 = 4;
+/// Preprocessor.
+pub const SCE_DF_PREPROCESSOR: i32 = 5;
+/// Preprocessor 2.
+pub const SCE_DF_PREPROCESSOR2: i32 = 6;
+/// Numbers.
+pub const SCE_DF_NUMBER: i32 = 7;
+/// Hex numbers.
+pub const SCE_DF_HEXNUMBER: i32 = 8;
+/// Keyword.
+pub const SCE_DF_WORD: i32 = 9;
+/// String.
+pub const SCE_DF_STRING: i32 = 10;
+/// End of line where string is not closed.
+pub const SCE_DF_STRINGEOL: i32 = 11;
+/// Scope keyword.
+pub const SCE_DF_SCOPEWORD: i32 = 12;
+/// Operators.
+pub const SCE_DF_OPERATOR: i32 = 13;
+/// iCode.
+pub const SCE_DF_ICODE: i32 = 14;
+
+/// `SCLEX_PROGRESS` — Progress 4GL (language name `abl`).
+pub const SCLEX_PROGRESS: i32 = 83;
+/// White space.
+pub const SCE_ABL_DEFAULT: i32 = 0;
+/// Number.
+pub const SCE_ABL_NUMBER: i32 = 1;
+/// Keyword.
+pub const SCE_ABL_WORD: i32 = 2;
+/// String.
+pub const SCE_ABL_STRING: i32 = 3;
+/// Character.
+pub const SCE_ABL_CHARACTER: i32 = 4;
+/// Preprocessor.
+pub const SCE_ABL_PREPROCESSOR: i32 = 5;
+/// Operator.
+pub const SCE_ABL_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_ABL_IDENTIFIER: i32 = 7;
+/// Block begin.
+pub const SCE_ABL_BLOCK: i32 = 8;
+/// Block end.
+pub const SCE_ABL_END: i32 = 9;
+/// Comment.
+pub const SCE_ABL_COMMENT: i32 = 10;
+/// Task marker.
+pub const SCE_ABL_TASKMARKER: i32 = 11;
+/// Line comment.
+pub const SCE_ABL_LINECOMMENT: i32 = 12;
+/// Annotation.
+pub const SCE_ABL_ANNOTATION: i32 = 13;
+/// Typed annotation.
+pub const SCE_ABL_TYPEDANNOTATION: i32 = 14;
+
+/// `SCLEX_POWERPRO` — PowerPro.
+pub const SCLEX_POWERPRO: i32 = 95;
+/// White space.
+pub const SCE_POWERPRO_DEFAULT: i32 = 0;
+/// Comment block.
+pub const SCE_POWERPRO_COMMENTBLOCK: i32 = 1;
+/// Comment line.
+pub const SCE_POWERPRO_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_POWERPRO_NUMBER: i32 = 3;
+/// Keyword list 1.
+pub const SCE_POWERPRO_WORD: i32 = 4;
+/// Keyword list 2.
+pub const SCE_POWERPRO_WORD2: i32 = 5;
+/// Keyword list 3.
+pub const SCE_POWERPRO_WORD3: i32 = 6;
+/// Keyword list 4.
+pub const SCE_POWERPRO_WORD4: i32 = 7;
+/// Double quoted string.
+pub const SCE_POWERPRO_DOUBLEQUOTEDSTRING: i32 = 8;
+/// Single quoted string.
+pub const SCE_POWERPRO_SINGLEQUOTEDSTRING: i32 = 9;
+/// Line continuation.
+pub const SCE_POWERPRO_LINECONTINUE: i32 = 10;
+/// Operator.
+pub const SCE_POWERPRO_OPERATOR: i32 = 11;
+/// Identifier.
+pub const SCE_POWERPRO_IDENTIFIER: i32 = 12;
+/// End of line where string is not closed.
+pub const SCE_POWERPRO_STRINGEOL: i32 = 13;
+/// Verbatim string.
+pub const SCE_POWERPRO_VERBATIM: i32 = 14;
+/// Alternate quote string.
+pub const SCE_POWERPRO_ALTQUOTE: i32 = 15;
+/// Function.
+pub const SCE_POWERPRO_FUNCTION: i32 = 16;
+
+/// `SCLEX_CLW` — Clarion (case sensitive).
+pub const SCLEX_CLW: i32 = 45;
+/// `SCLEX_CLWNOCASE` — Clarion (case insensitive).
+pub const SCLEX_CLWNOCASE: i32 = 46;
+/// White space.
+pub const SCE_CLW_DEFAULT: i32 = 0;
+/// Label.
+pub const SCE_CLW_LABEL: i32 = 1;
+/// Comment.
+pub const SCE_CLW_COMMENT: i32 = 2;
+/// String.
+pub const SCE_CLW_STRING: i32 = 3;
+/// User identifier.
+pub const SCE_CLW_USER_IDENTIFIER: i32 = 4;
+/// Integer constant.
+pub const SCE_CLW_INTEGER_CONSTANT: i32 = 5;
+/// Real constant.
+pub const SCE_CLW_REAL_CONSTANT: i32 = 6;
+/// Picture string.
+pub const SCE_CLW_PICTURE_STRING: i32 = 7;
+/// Keyword.
+pub const SCE_CLW_KEYWORD: i32 = 8;
+/// Compiler directive.
+pub const SCE_CLW_COMPILER_DIRECTIVE: i32 = 9;
+/// Runtime expressions.
+pub const SCE_CLW_RUNTIME_EXPRESSIONS: i32 = 10;
+/// Built-in procedures and functions.
+pub const SCE_CLW_BUILTIN_PROCEDURES_FUNCTION: i32 = 11;
+/// Structure and data types.
+pub const SCE_CLW_STRUCTURE_DATA_TYPE: i32 = 12;
+/// Attribute.
+pub const SCE_CLW_ATTRIBUTE: i32 = 13;
+/// Standard equate.
+pub const SCE_CLW_STANDARD_EQUATE: i32 = 14;
+/// Error.
+pub const SCE_CLW_ERROR: i32 = 15;
+/// Deprecated keyword.
+pub const SCE_CLW_DEPRECATED: i32 = 16;

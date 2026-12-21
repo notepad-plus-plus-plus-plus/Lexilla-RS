@@ -28,4 +28,5 @@ mathenv mode content
 \begin{align}
 aligned
 \end{align}
+Escaped specials \% \& \_ \# and math \$ end.
 backslash at end \

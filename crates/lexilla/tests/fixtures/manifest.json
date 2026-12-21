@@ -6398,5 +6398,177 @@
   "props": "fold=1;fold.compact=1;fold.comment=1;fold.preprocessor=1",
   "text_file": "oscript_folding.txt",
   "expected_file": "oscript_folding.expected"
+ },
+ {
+  "lexer": "dataflex",
+  "name": "basic",
+  "keywords": [
+   "boolean break char date define delete false for forward integer move number repeat string true",
+   "begin begin_row begin_constraints begin_transaction cd_popup_object class enum_list function item_list object procedure procedure_section struct type while",
+   "cd_end_object end end_class end_constraints end_enum_list end_function end_item_list end_object end_procedure end_row end_struct end_transaction end_type loop until",
+   "+ - * / < > = ^ and iand ior lt gt eq ne not or"
+  ],
+  "props": "-",
+  "text_file": "dataflex_basic.txt",
+  "expected_file": "dataflex_basic.expected"
+ },
+ {
+  "lexer": "dataflex",
+  "name": "strings_and_states",
+  "keywords": [
+   "boolean break char date define delete false for forward integer move number repeat string true",
+   "begin begin_row begin_constraints begin_transaction cd_popup_object class enum_list function item_list object procedure procedure_section struct type while",
+   "cd_end_object end end_class end_constraints end_enum_list end_function end_item_list end_object end_procedure end_row end_struct end_transaction end_type loop until",
+   "+ - * / < > = ^ and iand ior lt gt eq ne not or"
+  ],
+  "props": "-",
+  "text_file": "dataflex_strings_and_states.txt",
+  "expected_file": "dataflex_strings_and_states.expected"
+ },
+ {
+  "lexer": "dataflex",
+  "name": "folding",
+  "keywords": [
+   "boolean break char date define delete false for forward integer move number repeat string true",
+   "begin begin_row begin_constraints begin_transaction cd_popup_object class enum_list function item_list object procedure procedure_section struct type while",
+   "cd_end_object end end_class end_constraints end_enum_list end_function end_item_list end_object end_procedure end_row end_struct end_transaction end_type loop until",
+   "+ - * / < > = ^ and iand ior lt gt eq ne not or"
+  ],
+  "props": "fold=1;fold.compact=1;fold.comment=1;fold.preprocessor=1",
+  "text_file": "dataflex_folding.txt",
+  "expected_file": "dataflex_folding.expected"
+ },
+ {
+  "lexer": "abl",
+  "name": "basic",
+  "keywords": [
+   "as define display end forward message name object progress run using variable visible",
+   "do for each procedure function repeat",
+   "if when on otherwise",
+   "TODO FIXME"
+  ],
+  "props": "-",
+  "text_file": "abl_basic.txt",
+  "expected_file": "abl_basic.expected"
+ },
+ {
+  "lexer": "abl",
+  "name": "compound_identifiers",
+  "keywords": [
+   "as define display end forward message name object progress run using variable visible",
+   "do for each procedure function repeat",
+   "if when on otherwise",
+   "TODO FIXME"
+  ],
+  "props": "-",
+  "text_file": "abl_compound_identifiers.txt",
+  "expected_file": "abl_compound_identifiers.expected"
+ },
+ {
+  "lexer": "abl",
+  "name": "folding",
+  "keywords": [
+   "as define display end forward message name object progress run using variable visible",
+   "do for each procedure function repeat",
+   "if when on otherwise",
+   "TODO FIXME"
+  ],
+  "props": "fold=1",
+  "text_file": "abl_folding.txt",
+  "expected_file": "abl_folding.expected"
+ },
+ {
+  "lexer": "powerpro",
+  "name": "basic",
+  "keywords": [
+   "if else elseif for endif endfor local return",
+   "win debug exec",
+   "mouse keyboard clipboard",
+   "arg script text"
+  ],
+  "props": "-",
+  "text_file": "powerpro_basic.txt",
+  "expected_file": "powerpro_basic.expected"
+ },
+ {
+  "lexer": "powerpro",
+  "name": "folding",
+  "keywords": [
+   "if else elseif for endif endfor local return",
+   "win debug exec",
+   "mouse keyboard clipboard",
+   "arg script text"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "powerpro_folding.txt",
+  "expected_file": "powerpro_folding.expected"
+ },
+ {
+  "lexer": "clarion",
+  "name": "basic",
+  "keywords": [
+   "IF THEN ELSE END CASE OF RETURN LOOP WHILE DO UNTIL EXECUTE BREAK NEW",
+   "COMPILE EQUATE INCLUDE OMIT",
+   "TRUE FALSE NULL",
+   "MESSAGE STOP BEEP CLIP",
+   "MAP MODULE PROCEDURE CLASS QUEUE GROUP FILE RECORD WINDOW",
+   "BIND PROTECTED PRIVATE",
+   "EQU: OPT:",
+   "APPLICATION CHAIN"
+  ],
+  "props": "-",
+  "text_file": "clarion_basic.txt",
+  "expected_file": "clarion_basic.expected"
+ },
+ {
+  "lexer": "clarion",
+  "name": "folding",
+  "keywords": [
+   "IF THEN ELSE END CASE OF RETURN LOOP WHILE DO UNTIL EXECUTE BREAK NEW",
+   "COMPILE EQUATE INCLUDE OMIT",
+   "TRUE FALSE NULL",
+   "MESSAGE STOP BEEP CLIP",
+   "MAP MODULE PROCEDURE CLASS QUEUE GROUP FILE RECORD WINDOW",
+   "BIND PROTECTED PRIVATE",
+   "EQU: OPT:",
+   "APPLICATION CHAIN"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "clarion_folding.txt",
+  "expected_file": "clarion_folding.expected"
+ },
+ {
+  "lexer": "clarionnocase",
+  "name": "basic",
+  "keywords": [
+   "IF THEN ELSE END CASE OF RETURN LOOP WHILE DO UNTIL EXECUTE BREAK NEW",
+   "COMPILE EQUATE INCLUDE OMIT",
+   "TRUE FALSE NULL",
+   "MESSAGE STOP BEEP CLIP",
+   "MAP MODULE PROCEDURE CLASS QUEUE GROUP FILE RECORD WINDOW",
+   "BIND PROTECTED PRIVATE",
+   "EQU: OPT:",
+   "APPLICATION CHAIN"
+  ],
+  "props": "-",
+  "text_file": "clarionnocase_basic.txt",
+  "expected_file": "clarionnocase_basic.expected"
+ },
+ {
+  "lexer": "clarionnocase",
+  "name": "folding",
+  "keywords": [
+   "IF THEN ELSE END CASE OF RETURN LOOP WHILE DO UNTIL EXECUTE BREAK NEW",
+   "COMPILE EQUATE INCLUDE OMIT",
+   "TRUE FALSE NULL",
+   "MESSAGE STOP BEEP CLIP",
+   "MAP MODULE PROCEDURE CLASS QUEUE GROUP FILE RECORD WINDOW",
+   "BIND PROTECTED PRIVATE",
+   "EQU: OPT:",
+   "APPLICATION CHAIN"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "clarionnocase_folding.txt",
+  "expected_file": "clarionnocase_folding.expected"
  }
 ]
