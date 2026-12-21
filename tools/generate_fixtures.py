@@ -133,6 +133,32 @@ KIX_KW = ("? and beep big break call cd cls color cookie1 copy debug del dim dis
 KIX_FUNCS = ("abs addkey addprinterconnection addprogramgroup addprogramitem asc ascan at backupeventlog box cdbl chr cint cleareventlog close comparefiletimes createobject cstr dectohex delkey delprinterconnection delprogramgroup delprogramitem deltree delvalue dir enumgroup enumipinfo enumkey enumlocalgroup enumvalue execute exist existkey expandenvironmentvars fix formatnumber freefilehandle getdiskspace getfileattr getfilesize getfiletime getfileversion getobject iif ingroup instr instrrev int isdeclared join kbhit keyexist lcase left len loadhive loadkey logevent logoff ltrim memorysize messagebox open readline readprofilestring readtype readvalue redirectoutput right rnd round rtrim savekey sendkeys sendmessage setascii setconsole setdefaultprinter setfileattr setfocus setoption setsystemstate settitle setwallpaper showprogramgroup shutdown sidtoname split srnd ""substr trim ubound ucase unloadhive val vartype vartypename writeline writeprofilestring writevalue")
 KIX_MACROS = ("address build color comment cpu crlf csd curdir date day domain dos error fullname homedir homedrive homeshr hostname inwin ipaddress0 ipaddress1 ipaddress2 ipaddress3 kix lanroot ldomain ldrive lm logonmode longhomedir lserver maxpwage mdayno mhz monthno month msecs pid primarygroup priv productsuite producttype pwage ras result rserver scriptdir scriptexe scriptname serror sid site startdir syslang ticks time userid userlang wdayno wksta wuserid ydayno year")
 NCRON_SECT = ("AGAIN ALLOT AND Action BEGIN CASE COMPARE CONSTANT CREATE DO Days ELSE ENDCASE ENDOF EVAL-SUBST EVALUATE FALSE Hours I IF LEAVE LOOP Minutes Months NOT OF OFF ON OR PAD REPEAT Rule SET THEN TRUE Time UNTIL VALUE VARIABLE WHILE WeekDays Years")
+
+MSSQL_KW_STATEMENTS = ("action add all alter and any as asc authorization backup begin between break browse bulk by cascade case check checkpoint close clustered coalesce collate column commit committed compute confirm constraint contains containstable continue controlrow convert create cross current current_date current_time current_timestamp current_user cursor database dbcc deallocate declare default delete deny desc disable disk distinct distributed double drop dummy dump else enable end errlvl errorexit escape except exec execute exists exit fetch file fillfactor floppy for foreign forward_only freetext freetexttable from full function go goto grant group having holdlock identity identity_insert identitycol if in index inner insert instead intersect into is isolation join key kill left level like lineno load mirrorexit move national no nocheck nocount nonclustered norecovery not nounload null nullif of off offsets on once only open opendatasource openquery openrowset option or order outer output over percent perm permanent pipe plan precision prepare primary print privileges proc procedure processexit public raiserror read readtext read_only reconfigure recovery references repeatable replication restore restrict return returns revoke right rollback rowcount rowguidcol rule save schema select serializable session_user set setuser shutdown some statistics stats system_user table tape temp temporary textsize then to top tran transaction trigger truncate tsequal uncommitted union unique update updatetext use user values varying view waitfor when where while with work writetext")
+
+MSSQL_KW_DATA_TYPES = ("bigint binary bit char character datetime dec decimal float image int integer money nchar ntext numeric nvarchar real smalldatetime smallint smallmoney sql_variant sysname text timestamp tinyint uniqueidentifier varbinary varchar")
+
+MSSQL_KW_SYSTABLES = ("deleted inserted sysallocations sysalternates sysaltfiles syscacheobjects syscharsets syscolumns syscomments sysconfigures sysconstraints syscurconfigs syscursorcolumns syscursorrefs syscursors syscursortables sysdatabases sysdepends sysdevices sysfilegroups sysfiles sysfiles1 sysforeignkeys sysfulltextcatalogs sysindexes sysindexkeys syslanguages syslockinfo syslocks syslogins sysmembers sysmessages sysobjects sysoledbusers sysperfinfo syspermissions sysprocesses sysprotects sysreferences sysremote_catalogs sysremote_column_privileges sysremote_columns sysremote_foreign_keys sysremote_indexes sysremote_primary_keys sysremote_provider_types sysremote_schemata sysremote_statistics sysremote_table_privileges sysremote_tables sysremote_views sysremotelogins syssegments sysservers systypes sysusers sysxlogins")
+
+MSSQL_KW_GLOBAL_VARIABLES = ("connections cpu_busy cursor_rows datefirst dbts error fetch_status identity idle io_busy langid language lock_timeout max_connections max_precision nestlevel options pack_received pack_sent packet_errors procid remserver rowcount servername servicename spid textsize timetickstotal_errors total_read total_write trancount version")
+
+MSSQL_KW_FUNCTIONS = ("abs acos app_name approx_count_distinct ascii asin atan atn2 avg binary_checksum case cast ceiling char charindex checksum checksum_agg choose coalesce collationproperty col_length col_name columns_updated columnproperty convert cos cot count count_big current_timestamp current_user cursor_status databaseproperty databasepropertyex datalength dateadd datediff datediff_big datefromparts datename datepart datetime2fromparts datetimefromparts datetimeoffsetfromparts day db_id db_name degrees difference eomonth exp file_id file_name filegroup_id filegroup_name filegroupproperty fileproperty floor fn_dblog fn_escapecmdshellsymbols fn_escapecmdshellsymbolsremovequotes fn_generateparameterpattern fn_get_sql fn_getpersistedservernamecasevariation fn_helpcollations fn_chariswhitespace fn_isreplmergeagent fn_listextendedproperty fn_msfulltext fn_msgensqescstr fn_mssharedversion fn_removeparameterwithargument fn_repladjustcolumnmap fn_replbitstringtoint fn_replcomposepublicationsnapshotfolder fn_replgenerateshorterfilenameprefix fn_replgetagentcommandlinefromjobid fn_replgetbinary8lodword fn_replinttobitstring fn_replmakestringliteral fn_replprepadbinary8 fn_replquotename fn_replrotr fn_repltrimleadingzerosinhexstr fn_repluniquename fn_serverid fn_servershareddrives fn_skipparameterargument fn_sqlvarbasetostr fn_trace_geteventinfo fn_trace_getfilterinfo fn_trace_getinfo fn_trace_gettable fn_updateparameterwithargument fn_varbintohexstr fn_varbintohexsubstring fn_virtualfilestats fn_virtualservernodes formatmessage fulltextcatalogproperty fulltextserviceproperty getansinull getdate getutcdate grouping has_dbaccess host_id host_name ident_current ident_incr ident_seed iif index_col indexkey_property indexproperty is_member is_srvrolemember isdate isnull isnumeric left len log log10 lower ltrim max min month nchar newid nullif object_id object_name objectproperty openjson parse parsename patindex permissions pi power quotename radians rand replace replicate reverse right round rowcount_big rtrim scope_identity serverproperty sessionproperty session_user sign sin smalldatetimefromparts soundex space sqare sql_variant_property sqrt stats_date stdev stdevp str string_agg string_split stuff substring sum suser_sid suser_sname system_user tan timefromparts try_cast try_convert try_parse typeproperty unicode upper user_id user_name var varp year")
+
+MSSQL_KW_STORED_PROCEDURES = ("ms_sqlctrs_users sp_activedirectory_obj sp_activedirectory_scp sp_activedirectory_start sp_add_agent_parameter sp_add_agent_profile sp_add_data_file_recover_suspect_db sp_add_datatype_mapping sp_add_file_recover_suspect_db sp_add_log_file_recover_suspect_db sp_add_server_sortinfo sp_add_server_sortinfo75 sp_addalias sp_addapprole sp_addarticle sp_adddistpublisher sp_adddistributiondb sp_adddistributor sp_addextendedproc sp_addextendedproperty sp_addgroup sp_addlinkedserver sp_addlinkedsrvlogin sp_addlogin sp_addmergealternatepublisher sp_addmergearticle sp_addmergefilter sp_addmergepublication sp_addmergepullsubscription sp_addmergepullsubscription_agent sp_addmergesubscription sp_addmessage sp_addpublication sp_addpublication_snapshot sp_addpublisher sp_addpullsubscription sp_addpullsubscription_agent sp_addqueued_artinfo sp_addremotelogin sp_addrole sp_addrolemember sp_addscriptexec sp_addserver sp_addsrvrolemember sp_addsubscriber sp_addsubscriber_schedule sp_addsubscription sp_addsynctriggers sp_addtabletocontents sp_addtype sp_addumpdevice sp_adduser sp_adjustpublisheridentityrange sp_altermessage sp_approlepassword sp_article_validation sp_articlecolumn sp_articlefilter sp_articlesynctranprocs sp_articleview sp_attach_db sp_attach_single_file_db sp_attachsubscription sp_autostats sp_bcp_dbcmptlevel sp_bindefault sp_bindrule sp_bindsession sp_blockcnt sp_browsemergesnapshotfolder sp_browsesnapshotfolder sp_catalogs sp_catalogs_rowset sp_certify_removable sp_cleanupdbreplication sp_cleanupwebtask sp_column_privileges sp_column_privileges_ex sp_column_privileges_rowset sp_columns sp_columns_ex sp_columns_rowset sp_configure sp_convertwebtasks sp_copymergesnapshot sp_copysnapshot sp_copysubscription sp_create_removable sp_createmergepalrole sp_createorphan sp_createstats sp_cursor sp_cursor_list sp_cursorclose sp_cursorexecute sp_cursorfetch sp_cursoropen sp_cursoroption sp_cursorprepare sp_cursorprepexec sp_cursorunprepare sp_cycle_errorlog sp_databases sp_datatype_info sp_db_upgrade sp_dbcmptlevel sp_dbfixedrolepermission sp_dboption sp_dbremove sp_ddopen sp_defaultdb sp_defaultlanguage sp_deletemergeconflictrow sp_denylogin sp_depends sp_describe_cursor sp_describe_cursor_columns sp_describe_cursor_tables sp_detach_db sp_disableagentoffload sp_diskdefault sp_distcounters sp_drop_agent_parameter sp_drop_agent_profile sp_dropalias sp_dropanonymousagent sp_dropapprole sp_droparticle sp_dropdevice sp_dropdistpublisher sp_dropdistributiondb sp_dropdistributor sp_dropextendedproc sp_dropextendedproperty sp_dropgroup sp_droplinkedsrvlogin sp_droplogin sp_dropmergealternatepublisher sp_dropmergearticle sp_dropmergefilter sp_dropmergepublication sp_dropmergepullsubscription sp_dropmergesubscription sp_dropmessage sp_droporphans sp_droppublication sp_droppublisher sp_droppullsubscription sp_dropremotelogin sp_droprole sp_droprolemember sp_dropserver sp_dropsrvrolemember sp_dropsubscriber sp_dropsubscription sp_droptype sp_dropuser sp_dropwebtask sp_dsninfo sp_enableagentoffload sp_enum_oledb_providers sp_enumcodepages sp_enumcustomresolvers sp_enumdsn sp_enumerrorlogs sp_enumfullsubscribers sp_enumoledbdatasources sp_eventlog sp_execresultset sp_execute sp_executesql sp_expired_subscription_cleanup sp_fallback_ms_sel_fb_svr sp_fetchshowcmdsinput sp_fixindex sp_fkeys sp_foreign_keys_rowset sp_foreignkeys sp_fulltext_catalog sp_fulltext_column sp_fulltext_database sp_fulltext_getdata sp_fulltext_service sp_fulltext_table sp_generate_agent_parameter sp_generatefilters sp_get_distributor sp_getagentoffloadinfo sp_getapplock sp_getarticlepkcolbitmap sp_getbindtoken sp_getmbcscharlen sp_getmergedeletetype sp_getqueuedarticlesynctraninfo sp_getqueuedrows sp_getschemalock sp_getsqlqueueversion sp_getsubscriptiondtspackagename sp_gettypestring sp_grant_publication_access sp_grantdbaccess sp_grantlogin sp_help sp_help_agent_default sp_help_agent_parameter sp_help_agent_profile sp_help_datatype_mapping sp_help_fulltext_catalogs sp_help_fulltext_catalogs_cursor sp_help_fulltext_columns sp_help_fulltext_columns_cursor sp_help_fulltext_tables sp_help_fulltext_tables_cursor sp_help_publication_access sp_help_revlogin sp_helpallowmerge_publication sp_helparticle sp_helparticlecolumns sp_helparticledts sp_helpconstraint sp_helpdb sp_helpdbfixedrole sp_helpdevice sp_helpdistpublisher sp_helpdistributiondb sp_helpdistributor sp_helpdistributor_properties sp_helpextendedproc sp_helpfile sp_helpfilegroup sp_helpgroup sp_helpindex sp_helplanguage sp_helplinkedsrvlogin sp_helplog sp_helplogins sp_helpmergealternatepublisher sp_helpmergearticle sp_helpmergearticlecolumn sp_helpmergearticleconflicts sp_helpmergecleanupwait sp_helpmergeconflictrows sp_helpmergedeleteconflictrows sp_helpmergefilter sp_helpmergepublication sp_helpmergepullsubscription sp_helpmergesubscription sp_helpntgroup sp_helppublication sp_helppublicationsync sp_helppullsubscription sp_helpremotelogin sp_helpreplfailovermode sp_helpreplicationdb sp_helpreplicationdboption sp_helpreplicationoption sp_helprole sp_helprolemember sp_helprotect sp_helpserver sp_helpsort sp_helpsql sp_helpsrvrole sp_helpsrvrolemember sp_helpstats sp_helpsubscriberinfo sp_helpsubscription sp_helpsubscription_properties sp_helptext sp_helptrigger sp_helpuser sp_hexadecimal sp_change_agent_parameter sp_change_agent_profile sp_change_subscription_properties sp_change_users_login sp_changearticle sp_changedbowner sp_changedistpublisher sp_changedistributiondb sp_changedistributor_password sp_changedistributor_property sp_changegroup sp_changemergearticle sp_changemergefilter sp_changemergepublication sp_changemergepullsubscription sp_changemergesubscription sp_changeobjectowner sp_changepublication sp_changesubscriber sp_changesubscriber_schedule sp_changesubscription sp_changesubscriptiondtsinfo sp_changesubstatus sp_check_constbytable_rowset sp_check_constraints_rowset sp_check_for_sync_trigger sp_check_publication_access sp_check_removable sp_check_removable_sysusers sp_check_sync_trigger sp_checknames sp_indexes sp_indexes_rowset sp_indexoption sp_invalidate_textptr sp_isarticlecolbitset sp_ismbcsleadbyte sp_ivindexhasnullcols sp_link_publication sp_linkedservers sp_linkedservers_rowset sp_lock sp_logdevice sp_makewebtask sp_marksubscriptionvalidation sp_mergearticlecolumn sp_mergecleanupmetadata sp_mergecompletecleanup sp_mergedummyupdate sp_mergemetadataretentioncleanup sp_mergepreparecleanup sp_mergesubscription_cleanup sp_monitor sp_ms_marksystemobject sp_ms_replication_installed sp_ms_upd_sysobj_category sp_msacquireheadofqueuelock sp_msacquireserverresourcefordynamicsnapshot sp_msacquireslotlock sp_msactivate_auto_sub sp_msadd_compensating_cmd sp_msadd_distributor_alerts_and_responses sp_msadd_mergereplcommand sp_msadd_repl_job sp_msaddanonymousreplica sp_msaddexecarticle sp_msaddguidcolumn sp_msaddguidindex sp_msaddinitialarticle sp_msaddinitialpublication sp_msaddinitialschemaarticle sp_msaddinitialsubscription sp_msaddlogin_implicit_ntlogin sp_msaddmergedynamicsnapshotjob sp_msaddmergepub_snapshot sp_msaddmergeschemaarticle sp_msaddmergetriggers sp_msaddoffloadparameter sp_msaddpub_snapshot sp_msaddpubtocontents sp_msaddschemaarticle sp_msaddupdatetrigger sp_msadduser_implicit_ntlogin sp_msadjustmergeidentity sp_msagent_access_check sp_msalreadyhavegeneration sp_msareallcolumnscomputed sp_msarticlecleanup sp_msarticlecol sp_msarticlecolstatus sp_msbelongs sp_msbumpupcomplevel sp_mscleanup_conflict sp_mscleanup_conflict_table sp_mscleanup_metadata sp_mscleanup_publication_adinfo sp_mscleanup_zeroartnick_genhistory sp_mscleanupdynsnapshotvws sp_mscleanupforpullreinit sp_mscleanupmergepublisher sp_mscleanupmergepublisherdb sp_mscleanuptask sp_msclearcolumnbit sp_mscompletecleanup sp_mscomputearticlescreationorder sp_mscomputemergearticlescreationorder sp_mscomputemergeunresolvedrefs sp_mscomputeunresolvedrefs sp_mscontractsubsnb sp_mscopyregvalue sp_mscopyscriptfile sp_mscopysnapshot sp_mscreate_dist_tables sp_mscreate_distributor_tables sp_mscreate_mergesystables sp_mscreate_pub_tables sp_mscreate_replication_checkup_agent sp_mscreate_replication_status_table sp_mscreate_sub_tables sp_mscreatebeforetable sp_mscreatedupkeyupdatequery sp_mscreateglobalreplica sp_mscreateretry sp_msdbuseraccess sp_msdbuserpriv sp_msdefer_check sp_msdelete_specifiedcontents sp_msdeletecontents sp_msdeletepushagent sp_msdeleteretry sp_msdeletetranconflictrow sp_msdelgenzero sp_msdelrow sp_msdelsubrows sp_msdelsubrowsbatch sp_msdependencies sp_msdoesfilterhaveparent sp_msdrop_6x_replication_agent sp_msdrop_distributor_alerts_and_responses sp_msdrop_expired_mergesubscription sp_msdrop_expired_subscription sp_msdrop_mergesystables sp_msdrop_object sp_msdrop_pub_tables sp_msdrop_replcom sp_msdrop_repltran sp_msdrop_rladmin sp_msdrop_rlcore sp_msdrop_rlrecon sp_msdroparticleconstraints sp_msdroparticleprocs sp_msdroparticletombstones sp_msdroparticletriggers sp_msdropconstraints sp_msdropdynsnapshotvws sp_msdropfkreferencingarticle sp_msdropmergedynamicsnapshotjob sp_msdropmergepub_snapshot sp_msdropretry sp_msdroptemptable sp_msdummyupdate sp_msenum_misc_agents sp_msenum_replication_agents sp_msenum_replication_job sp_msenum_replqueues sp_msenum_replsqlqueues sp_msenum3rdpartypublications sp_msenumallpublications sp_msenumallsubscriptions sp_msenumcolumns sp_msenumdeletesmetadata sp_msenumgenerations sp_msenumchanges sp_msenummergepublications sp_msenumpartialdeletes sp_msenumpartialchanges sp_msenumpubreferences sp_msenumreplicas sp_msenumretries sp_msenumschemachange sp_msenumschemachange_70 sp_msenumschemachange_80 sp_msenumschemachange_80sp3 sp_msenumsubscriptions sp_msenumthirdpartypublicationvendornames sp_msenumtranpublications sp_msestimatemergesnapshotworkload sp_msestimatesnapshotworkload sp_msevalsubscriberinfo sp_msexclause sp_msexpandbelongs sp_msexpandnotbelongs sp_msexpandsubsnb sp_msexternalfkreferences sp_msfetchidentityrange sp_msfillupmissingcols sp_msfilterclause sp_msfix_6x_tasks sp_msfixlineageversions sp_msfixupagentoffloadinfo sp_msfixupaltsnapshotfolder sp_msfixupbeforeimagetables sp_msfixupdistributorinfo sp_msfixupdistributorsecurity sp_msfixupftpinfo sp_msfixupsharedagentproperties sp_msfixupuseftp sp_msfixupworkingdirectory sp_msflush_access_cache sp_msflush_command sp_msforeach_worker sp_msforeachdb sp_msforeachtable sp_msgen_sync_tran_procs sp_msgenreplnickname sp_msgentablenickname sp_msget_agent_names sp_msget_attach_state sp_msget_col_position sp_msget_colinfo sp_msget_current_activity sp_msget_file_existence sp_msget_jobstate sp_msget_load_hint sp_msget_map_position sp_msget_mergepullsubsagent_owner sp_msget_oledbinfo sp_msget_publication_from_taskname sp_msget_publisher_rpc sp_msget_pullsubsagent_owner sp_msget_qualified_name sp_msget_setup_paths sp_msget_shared_agent sp_msget_subtypedatasrc sp_msget_synctran_column sp_msget_synctran_commands sp_msget_type sp_msgetalertinfo sp_msgetarticlereinitvalue sp_msgetbeforetableinsert sp_msgetcolordinalfromcolname sp_msgetcolumnlist sp_msgetconflictinsertproc sp_msgetconflicttablename sp_msgetchangecount sp_msgetlastrecgen sp_msgetlastsentgen sp_msgetlastsentrecgens sp_msgetlastupdatedtime sp_msgetmakegenerationapplock sp_msgetmergelastupdatedtime sp_msgetmetadatabatch sp_msgetonerow sp_msgetpubinfo sp_msgetreplicainfo sp_msgetreplnick sp_msgetrowmetadata sp_msgetserverproperties sp_msgetsubscriberinfo sp_msgettablecontents sp_msgettools_path sp_msgettrancftsrcrow sp_msgettranconflictname sp_msgettranconflictrow sp_msgettranlastupdatedtime sp_msgettypestringudt sp_msgetversion sp_msgetviewcolumnlist sp_msguidtostr sp_mshasdbaccess sp_mshelp_distdb sp_mshelp_identity_property sp_mshelp_replication_status sp_mshelp_replication_table sp_mshelpalterbeforetable sp_mshelpcolumns sp_mshelpconflictpublications sp_mshelpcreatebeforetable sp_mshelpdestowner sp_mshelpfulltextindex sp_mshelpfulltextscript sp_mshelpindex sp_mshelpmergearticles sp_mshelpmergeconflictcounts sp_mshelpmergeconflictpublications sp_mshelpmergedynamicsnapshotjob sp_mshelpmergeidentity sp_mshelpmergeschemaarticles sp_mshelpobjectpublications sp_mshelptranconflictcounts sp_mshelptranconflictpublications sp_mshelptype sp_mshelpvalidationdate sp_mschange_priority sp_mschange_retention sp_mschangearticleresolver sp_mschangemergeschemaarticle sp_mschangeobjectowner sp_mschangeschemaarticle sp_mscheck_agent_instance sp_mscheck_subscription sp_mscheck_uid_owns_anything sp_mscheckatpublisher sp_mscheckexistsgeneration sp_mscheckidentityrange sp_mscheckmergereplication sp_mscheckmetadatamatch sp_mschecksnapshotstatus sp_mscheckvalidsystables sp_mschunkgeneration sp_msifexistsremotelogin sp_msindexcolfrombin sp_msindexspace sp_msinit_replication_perfmon sp_msinit_subscription_agent sp_msinitdynamicsubscriber sp_msinsertbeforeimageclause sp_msinsertcontents sp_msinsertdeleteconflict sp_msinserterrorlineage sp_msinsertgenerationschemachanges sp_msinsertgenhistory sp_msinsertschemachange sp_msinstance_qv sp_msis_col_replicated sp_msis_identity_insert sp_msis_pk_col sp_msisnonpkukupdateinconflict sp_msispkupdateinconflict sp_msispulldistributionjobnamegenerated sp_msispullmergejobnamegenerated sp_mskilldb sp_msload_replication_status sp_mslocalizeinterruptedgenerations sp_mslocktable sp_msloginmappings sp_msmakearticleprocs sp_msmakeconflictinsertproc sp_msmakeconflicttable sp_msmakectsview sp_msmakedynsnapshotvws sp_msmakeexpandproc sp_msmakegeneration sp_msmakeinsertproc sp_msmakejoinfilter sp_msmakeselectproc sp_msmakesystableviews sp_msmaketempinsertproc sp_msmaketrancftproc sp_msmakeupdateproc sp_msmakeviewproc sp_msmaptype sp_msmark_proc_norepl sp_msmarkreplinfo sp_msmarkschemaobject sp_msmatchkey sp_msmergepublishdb sp_msmergesubscribedb sp_msmergeupdatelastsyncinfo sp_msobjectprivs sp_msobjsearch sp_mspad_command sp_mspost_auto_proc sp_msprep_exclusive sp_msprepare_mergearticle sp_msprepare_sub_for_detach sp_mspreparecleanup sp_mspropagateschematorepubs sp_msproxiedmetadata sp_mspub_adjust_identity sp_mspublicationcleanup sp_mspublicationview sp_mspublishdb sp_mspurgecontentsorphans sp_msquerysubtype sp_msquiesceforcleanup sp_msquiescecheck sp_msquiescetriggersoff sp_msquiescetriggerson sp_msreenable_check sp_msrefcnt sp_msregistersubscription sp_msreinit_article sp_msreinit_failed_subscriptions sp_msreinit_hub sp_msreinitmergepublication sp_msreleasemakegenerationapplock sp_msreleaseslotlock sp_msremove_mergereplcommand sp_msremove_userscript sp_msremovedbreplication sp_msremoveoffloadparameter sp_msrepl_addrolemember sp_msrepl_backup_complete sp_msrepl_backup_start sp_msrepl_dbrole sp_msrepl_droprolemember sp_msrepl_fixpalrole sp_msrepl_gettype_mappings sp_msrepl_check_server sp_msrepl_isdbowner sp_msrepl_linkedservers_rowset sp_msrepl_pal_rolecheck sp_msrepl_schema sp_msrepl_startup sp_msrepl_validate_dts_package sp_msreplcheck_connection sp_msreplcheck_name sp_msreplcheck_permission sp_msreplcheck_publish sp_msreplcheck_pull sp_msreplcheck_qv sp_msreplcheck_subscribe sp_msreplcheckoffloadserver sp_msreplicationcompatlevel sp_msreplraiserror sp_msreplrole sp_msreplsup_table_has_pk sp_msreplupdateschema sp_msreseed sp_msreset_attach_state sp_msreset_queue sp_msreset_queued_reinit sp_msreset_synctran_bit sp_msrestore_sub sp_msrestore_sub_merge sp_msrestore_sub_tran sp_msretrieve_mergepublication sp_msretrieve_publication sp_msretrieve_publication_attributes sp_msscript_article_view sp_msscript_beginproc sp_msscript_begintrig1 sp_msscript_begintrig2 sp_msscript_compensating_insert sp_msscript_compensating_send sp_msscript_delete_pubwins sp_msscript_delete_statement sp_msscript_delete_subwins sp_msscript_dri sp_msscript_endproc sp_msscript_endtrig sp_msscript_executionmode_stmt sp_msscript_insert_pubwins sp_msscript_insert_statement sp_msscript_insert_subwins sp_msscript_missing_row_check sp_msscript_multirow_trigger sp_msscript_params sp_msscript_pkvar_assignment sp_msscript_procbodystart sp_msscript_pub_upd_trig sp_msscript_security sp_msscript_singlerow_trigger sp_msscript_sync_del_proc sp_msscript_sync_del_trig sp_msscript_sync_ins_proc sp_msscript_sync_ins_trig sp_msscript_sync_upd_proc sp_msscript_sync_upd_trig sp_msscript_trigger_assignment sp_msscript_trigger_exec_rpc sp_msscript_trigger_fetch_statement sp_msscript_trigger_update_checks sp_msscript_trigger_updates sp_msscript_trigger_variables sp_msscript_trigger_version_updates sp_msscript_update_pubwins sp_msscript_update_statement sp_msscript_update_subwins sp_msscript_validate_subscription sp_msscript_where_clause sp_msscriptdatabase sp_msscriptdb_worker sp_msscriptdelconflictfinder sp_msscriptinsertconflictfinder sp_msscriptmvastable sp_msscriptmvastableidx sp_msscriptmvastablenci sp_msscriptmvastablepkc sp_msscriptupdateconflictfinder sp_msscriptviewproc sp_mssendtosqlqueue sp_msset_current_activity sp_msset_sub_guid sp_msset_subscription_properties sp_mssetaccesslist sp_mssetalertinfo sp_mssetartprocs sp_mssetbit sp_mssetconflictscript sp_mssetconflicttable sp_mssetcontext_replagent sp_mssetfilteredstatus sp_mssetfilterparent sp_mssethighestversion sp_mssetlastrecgen sp_mssetlastsentgen sp_mssetreplicainfo sp_mssetreplicastatus sp_mssetrowmetadata sp_mssetserverproperties sp_mssetsubscriberinfo sp_mssettopology sp_mssetupbelongs sp_mssetupbelongs_withoutviewproc sp_mssetupnotbelongs sp_mssetupworktables sp_mssharedfixeddisk sp_mssqldmo70_version sp_mssqldmo80_version sp_mssqlole_version sp_mssqlole65_version sp_mssub_cleanup_orphans sp_mssub_cleanup_prop_table sp_mssub_check_identity sp_mssub_set_identity sp_mssubscription_enabled_for_syncmgr sp_mssubscriptionvalidated sp_mssubsetpublication sp_mssubst_filter_name sp_mssubst_filter_names sp_mstable_has_unique_index sp_mstable_not_modifiable sp_mstablechecks sp_mstablekeys sp_mstablenamefromnick sp_mstablenickname sp_mstablerefs sp_mstablespace sp_mstestbit sp_msunc_to_drive sp_msuniquecolname sp_msuniquename sp_msuniqueobjectname sp_msuniquetempname sp_msunmarkifneeded sp_msunmarkreplinfo sp_msunmarkschemaobject sp_msunregistersubscription sp_msupdate_agenttype_default sp_msupdate_mqserver_distdb sp_msupdate_mqserver_subdb sp_msupdate_replication_status sp_msupdatecontents sp_msupdategenhistory sp_msupdatelastsyncinfo sp_msupdatesharedagentproperties sp_msupdateschemachange sp_msupdatesysmergearticles sp_msupg_createcatalogcomputedcols sp_msupg_dosystabcatalogupgrades sp_msupg_dropcatalogcomputedcols sp_msupg_recreatecatalogfaketables sp_msupg_recreatesystemviews sp_msupg_removesystemcomputedcolumns sp_msupg_upgradecatalog sp_msupgradeconflicttable sp_msuplineageversion sp_msvalidate_agent_parameter sp_msvalidate_subscription sp_msvalidatearticle sp_msverifytranfilter sp_oacreate sp_oadestroy sp_oageterrorinfo sp_oagetproperty sp_oamethod sp_oasetproperty sp_oastop sp_objectfilegroup sp_oledb_column_constraints sp_oledb_database sp_oledb_defdb sp_oledb_deflang sp_oledb_indexinfo sp_oledb_language sp_oledb_ro_usrname sp_oledbinfo sp_password sp_pkeys sp_populateqtraninfo sp_prepare sp_prepexec sp_prepexecrpc sp_primary_keys_rowset sp_primarykeys sp_procedure_params_rowset sp_procedures_rowset sp_processmail sp_procoption sp_prop_oledb_provider sp_provider_types_rowset sp_publication_validation sp_publishdb sp_readerrorlog sp_readwebtask sp_recompile sp_refreshsubscriptions sp_refreshview sp_reinitmergepullsubscription sp_reinitmergesubscription sp_reinitpullsubscription sp_reinitsubscription sp_releaseapplock sp_releaseschemalock sp_remoteoption sp_remove_tempdb_file sp_removedbreplication sp_removesrvreplication sp_rename sp_renamedb sp_repladdcolumn sp_replcmds sp_replcounters sp_repldeletequeuedtran sp_repldone sp_repldropcolumn sp_replflush sp_replica sp_replication_agent_checkup sp_replicationdboption sp_replicationoption sp_replincrementlsn sp_replincrementlsn_internal sp_replpostcmd sp_replpostschema sp_replpostsyncstatus sp_replpostsyncstatus_int sp_replproberemoteserver sp_replqueuemonitor sp_replrestart sp_replscriptuniquekeywhereclause sp_replsendtoqueue sp_replsetoriginator sp_replsetoriginator_internal sp_replsetoriginator_pal sp_replsetsyncstatus sp_replshowcmds sp_replsqlqgetrows sp_replsync sp_repltablehasnonpkuniquekey sp_repltrans sp_replupdateschema sp_replwritetovarbin sp_reset_connection sp_resetstatus sp_resolve_logins sp_restoredbreplication sp_resyncexecute sp_resyncexecutesql sp_resyncmergesubscription sp_resyncprepare sp_resyncuniquetable sp_revoke_publication_access sp_revokedbaccess sp_revokelogin sp_runwebtask sp_script_insertforcftresolution sp_script_reconciliation_delproc sp_script_reconciliation_insproc sp_script_reconciliation_xdelproc sp_script_synctran_commands sp_scriptdelproc sp_scriptdynamicupdproc sp_scriptinsproc sp_scriptmappedupdproc sp_scriptpkwhereclause sp_scriptpublicationcustomprocs sp_scriptpubwinsrefreshcursorvars sp_scriptreconwhereclause sp_scriptsubconflicttable sp_scriptupdateparams sp_scriptupdproc sp_scriptxdelproc sp_scriptxupdproc sp_sdidebug sp_server_info sp_serveroption sp_setapprole sp_setnetname sp_setreplfailovermode sp_settriggerorder sp_setuserbylogin sp_showrowreplicainfo sp_schemata_rowset sp_spaceused sp_special_columns sp_sproc_columns sp_sqlexec sp_srvrolepermission sp_statistics sp_statistics_rowset sp_stored_procedures sp_subscribe sp_subscription_cleanup sp_table_constraints_rowset sp_table_privileges sp_table_privileges_ex sp_table_privileges_rowset sp_table_statistics_rowset sp_table_validation sp_tablecollations sp_tableoption sp_tables sp_tables_ex sp_tables_info_rowset sp_tables_rowset sp_tableswc sp_tempdbspace sp_trace_create sp_trace_generateevent sp_trace_getdata sp_trace_setevent sp_trace_setfilter sp_trace_setstatus sp_unbindefault sp_unbindrule sp_unprepare sp_unsubscribe sp_updateextendedproperty sp_updatestats sp_user_counter1 sp_user_counter10 sp_user_counter2 sp_user_counter3 sp_user_counter4 sp_user_counter5 sp_user_counter6 sp_user_counter7 sp_user_counter8 sp_user_counter9 sp_validatelogins sp_validatemergepublication sp_validatemergepullsubscription sp_validatemergesubscription sp_validatepropertyinputs sp_validlang sp_validname sp_verify_publication sp_vupgrade_distdb sp_vupgrade_mergetables sp_vupgrade_mssubscription_properties sp_vupgrade_publisher sp_vupgrade_publisherdb sp_vupgrade_registry sp_vupgrade_replication sp_vupgrade_replmsdb sp_vupgrade_subpass sp_vupgrade_subscription_databases sp_vupgrade_subscription_tables sp_vupgrade_syscol_status sp_who sp_who2 sp_xml_preparedocument sp_xml_removedocument xp_adsirequest xp_availablemedia xp_cleanupwebtask xp_cmdshell xp_controlqueueservice xp_convertwebtask xp_createprivatequeue xp_decodequeuecmd xp_deletemail xp_deleteprivatequeue xp_dirtree xp_displayparamstmt xp_displayqueuemesgs xp_dropwebtask xp_dsninfo xp_enum_activescriptengines xp_enum_oledb_providers xp_enumcodepages xp_enumdsn xp_enumerrorlogs xp_enumgroups xp_eventlog xp_execresultset xp_fileexist xp_findnextmsg xp_fixeddrives xp_get_mapi_default_profile xp_get_mapi_profiles xp_get_tape_devices xp_getadmingroupname xp_getfiledetails xp_getnetname xp_getprotocoldllinfo xp_grantlogin xp_instance_regaddmultistring xp_instance_regdeletekey xp_instance_regdeletevalue xp_instance_regenumkeys xp_instance_regenumvalues xp_instance_regread xp_instance_regremovemultistring xp_instance_regwrite xp_isntadmin xp_logevent xp_loginconfig xp_logininfo xp_makecab xp_makewebtask xp_mapdown_bitmap xp_mergelineages xp_mergexpusage xp_msadenabled xp_msadsiobjreg xp_msadsiobjregdb xp_msadsireg xp_msfulltext xp_mslocalsystem xp_msnt2000 xp_msplatform xp_msver xp_msx_enlist xp_ntsec_enumdomains xp_oledbinfo xp_orbitmap xp_peekqueue xp_printstatements xp_prop_oledb_provider xp_proxiedmetadata xp_qv xp_readerrorlog xp_readmail xp_readpkfromqueue xp_readpkfromvarbin xp_readwebtask xp_regaddmultistring xp_regdeletekey xp_regdeletevalue xp_regenumkeys xp_regenumvalues xp_regread xp_regremovemultistring xp_regwrite xp_repl_convert_encrypt xp_repl_encrypt xp_repl_help_connect xp_replproberemsrv xp_resetqueue xp_revokelogin xp_runwebtask xp_sendmail xp_servicecontrol xp_setsqlsecurity xp_showcolv xp_showlineage xp_sprintf xp_sqlagent_enum_jobs xp_sqlagent_is_starting xp_sqlagent_monitor xp_sqlagent_msx_account xp_sqlagent_notify xp_sqlagent_param xp_sqlagent_proxy_account xp_sqlmaint xp_sscanf xp_startmail xp_stopmail xp_subdirs xp_test_mapi_profile xp_unc_to_drive xp_unpackcab xp_updateftssqlaccount xp_userlock xp_varbintohexstr")
+
+REBOL_KW = ("about abs absolute add alert alias all alter and any any-block? any-function? any-string? any-type? any-word? append arccosine arcsine arctangent array as-pair ask at attempt back binary? bind bitset? block? break brightness? browse build-tag caret-to-offset catch center-face change change-dir char? charset checksum choose clean-path clear clear-fields close comment complement component? compose compress confirm connected? construct context copy cosine datatype? date? debase decimal? decode-cgi decompress dehex delete detab difference dir? dirize disarm dispatch divide do do-events does dump-face dump-obj echo either else email? empty? enbase entab equal? error? even? event? exclude exists? exit exp extract fifth file? find first flash focus for forall foreach forever form forskip found? fourth free func function function? get get-modes get-word? greater-or-equal? greater? halt has hash? head head? help hide hide-popup if image? import-email in in-window? index? info? inform input input? insert integer? intersect issue? join last launch layout length? lesser-or-equal? lesser? library? license link? list-dir list? lit-path? lit-word? load load-image log-10 log-2 log-e logic? loop lowercase make make-dir make-face max maximum maximum-of min minimum minimum-of modified? mold money? multiply native? negate negative? next none? not not-equal? now number? object? odd? offset-to-caret offset? op? open or pair? paren? parse parse-xml path? pick poke port? positive? power prin print probe protect protect-system query quit random read read-io recycle reduce refinement? reform rejoin remainder remold remove remove-each rename repeat repend replace request request-color request-date request-download request-file request-list request-pass request-text resend return reverse routine? same? save script? second secure select send series? set set-modes set-net set-path? set-word? show show-popup sign? sine size-text size? skip sort source span? split-path square-root strict-equal? strict-not-equal? string? struct? stylize subtract suffix? switch tag? tail tail? tangent third throw time? to to-binary to-bitset to-block to-char to-date to-decimal to-email to-file to-get-word to-hash to-hex to-idate to-image to-integer to-issue to-list to-lit-path to-lit-word to-local-file to-logic to-money to-pair to-paren to-path to-rebol-file to-refinement to-set-path to-set-word to-string to-tag to-time to-tuple to-url to-word trace trim try tuple? type? unfocus union unique unprotect unset unset? until unview update upgrade uppercase url? usage use value? view viewed? wait what what-dir while within? word? write write-io xor zero?")
+
+REBOL_KW2 = ("action? any-block? any-function? any-string? any-type? any-word? binary? bitset? block? char? component? connected? datatype? date? decimal? dir? email? empty? equal? error? even? event? exists? file? found? function? get-word? greater-or-equal greater? hash? head? image? index? info? input? integer? issue? length? lesser-or-equal? lesser? library? link-app? link? list? lit-path? lit-word? logic? modified? money? native? negative? none? not-equal? number? object? odd? offset? op? pair? paren? path? port? positive? rebol-command? rebol-encap? rebol-link? rebol-pro? rebol-view? refinement? routine? same? script? series? set-path? set-word? sign? size? strict-equal? strict-not-equal string? struct? suffix? tag? tail? time? tuple? type? unset? url? value? view? word? zero?")
+
+REBOL_KW3 = ("action! any-block! any-function! any-string! any-type! any-word! binary! bitset! block! char! datatype! date! decimal! email! error! event! file! function! get-word! hash! image! integer! issue! library! list! lit-path! lit-word! logic! money! native! none! number! object! op! pair! paren! path! port! refinement! routine! series! set-path! set-word! string! struct! symbol! tag! time! tuple! unset! url! word!")
+
+# MSSQL / REBOL host keywords (bundled N++ langs.model.xml "mssql"/"rebol" languages).
+# The MSSQL operators list is not in langs.model.xml; it follows the
+# Lexilla mssql test example SciTE.properties.
+MSSQL_KW_OPERATORS = ("intersect except union")
+# Scriptol keywords (the language has no Notepad++ entry; crafted from the
+# Scriptol reference documentation).
+SCRIPTOL_KW = ("alias and array bool break by case catch class const continue def default dict do dyn else end enum eq false file final float for foreach function goto if import in include int is isnt list load lock main method mod module new nil not null or print return script sleep string sum super switch text this throw to true try until use var when while with zero")
 NCRON_KW = ("</JScript> </SCRIPT> </VBScript> <JScript> <VBScript> ACCESS-DATE BEEP CALL_DIAL CALL_HANGUP CHAR CLIPBOARD CONSOLE CREATION-DATE CUR-DATE DATE- DATE-INTERVAL DELAY DIAL DIR-CREATE DIR-DELETE DIR-EMPTY DIR-SIZE Day@ Domain ERR-MSG EXIST FILE-ACCESS-DATE FILE-APPEND FILE-COPY FILE-CREATE FILE-CREATION-DATE FILE-CROP FILE-DATE FILE-DELETE FILE-EMPTY FILE-EXIST FILE-MOVE FILE-RENAME FILE-SIZE FILE-WRITE FILE-WRITE-DATE FOR-CHILD-WINDOWS FOR-FILES FOR-WINDOWS FREE-SPACE GET-CUR-TIME GET-REG GET-VER GetTickCount HANGUP HIDE-ICON HINT HINT-OFF HINT-POS HINT-SIZE HINTW HOST-EXIST Hour@ IDLE INTERVAL IS-ARCHIVE IS-DIR IS-HIDDEN IS-READONLY IS-SYSTEM KILL LAUNCH LOG LOGGEDON LOGOFF LogonBatch LogonInteractive LogonNetwork MOUSE-LBCLK MOUSE-LBDCLK MOUSE-LBDN MOUSE-LBUP MOUSE-MOVE MOUSE-MOVER MOUSE-MOVEW MOUSE-RBCLK MOUSE-RBDCLK MOUSE-RBDN MOUSE-RBUP MSG Min@ Mon@ MonitorResponseTime NHOST-EXIST No ""ONLINE PAUSE PLAY-SOUND PLAY-SOUNDW POP3-CHECK POWEROFF PROC-EXIST PROC-TIME PURGE-OLD PURGE-OLDA PURGE-OLDW Password QSTART-APP QSTART-APPW QUERY QUIT RASDomain RASError RASPassword RASPhone RASSecPassword RASUser RE-ALL RE-MATCH REBOOT REG-DELETE-KEY REG-DELETE-VALUE REG-DWORD REG-SZ REMINDER RUN SEND-KEYS SEND-KEYS-DELAY SHOW-ICON SHUTDOWN START-APP START-APPW START-QUIT START-TIME Sec@ SecPassword THINT THINTW TimeSec@ TMSG TQUERY User WDay@ WIN-ACTIVATE WIN-ACTIVE WIN-CLICK WIN-CLOSE WIN-EXIST WIN-HIDE WIN-HWND WIN-MAXIMIZE WIN-MINIMIZE WIN-MOVE WIN-MOVER WIN-RESTORE WIN-SEND-KEYS WIN-SHOW WIN-TERMINATE WIN-TOPMOST WIN-VER WIN-WAIT WINAPI WRITE-DATE WatchClipboard WatchConnect WatchDir WatchDisconnect WatchDriveInsert WatchDriveRemove WatchFile WatchProc WatchProcStop WatchWinActivate WatchWinCreate WatchWinDestroy WatchWindow WinNT Year@ Yes")
 NCRON_MOD = ("ALL AboveNormalPriority AsService BelowNormalPriority FILESONLY HighPriority IdlePriority LoadProfile NoActive NoDel NoLog NoRunAs NormalPriority OnceADay OnceAHour OnceAMonth OnceAWeek RECURSIVE RealtimePriority RunOnce SWHide ShowMaximized ShowMinimized ShowNoActivate ShowNormal StartIn StartPos StartSize TODEPTH WATCH-CHANGE-ATTRIBUTES WATCH-CHANGE-DIR-NAME WATCH-CHANGE-FILE-NAME WATCH-CHANGE-LAST-WRITE WATCH-CHANGE-SECURITY WATCH-CHANGE-SIZE WaitFor WatchSubtree WithoutProfile")
 
@@ -5898,6 +5924,268 @@ FIXTURES = [
      b"- break\r\n"
      b"test5 PASSED\r\n"
      b"lot PASSED\r\n"),
+
+    # ------------------------------------------------------------------
+    # REBOL (rebol)
+    # ------------------------------------------------------------------
+    ("rebol", "basic",
+     [REBOL_KW, REBOL_KW2, REBOL_KW3], "-",
+     b"REBOL [\n"
+     b"    ; a line comment\n"
+     b"    Title: \"My Script\"\n"
+     b"    print \"hello world\"\n"
+     b"    alert \"quoted ^\" string\"\n"
+     b"    braced {multi\n"
+     b"line} tail\n"
+     b"    print/only \"with refinement\"\n"
+     b"    sum: add 10 20\n"
+     b"    size: 640x480\n"
+     b"    version: 1.2.3\n"
+     b"    today: 2005-04-07\n"
+     b"    clock: 10:30\n"
+     b"    price: $12.99\n"
+     b"    page: %index.html\n"
+     b"    tag: <b>bold</b>\n"
+     b"    issue: #issue-1\n"
+     b"    bin: #{12345678}\n"
+     b"    mail: user@host.com\n"
+     b"    site: http://www.rebol.com\n"
+     b"    word-at-eol\n"
+     b"    123 (paren)\n"
+     b"    comment {block comment\n"
+     b"still comment}\n"
+     b"    after-block\n"
+     b"]\n"),
+
+    ("rebol", "wordlists",
+     ["print overlap", "alpha", "beta", "gamma", "delta", "epsilon", "zeta",
+      "overlap eighth"],
+     "-",
+     b"one two alpha beta gamma delta epsilon zeta eighth\n"
+     b"overlap print\n"
+     b"ONE TWO\n"
+     b"print/skip tail\n"),
+
+    ("rebol", "folding",
+     [REBOL_KW, REBOL_KW2, REBOL_KW3], "fold=1",
+     b"REBOL [\n"
+     b"  blocks: [\n"
+     b"    inner: [1 2 3]\n"
+     b"    data: {\n"
+     b"nested brace string\n"
+     b"}\n"
+     b"  ]\n"
+     b"  ; comment with [brackets]\n"
+     b"  tail: none\n"
+     b"]\n"
+     b"after\n"),
+
+    # ------------------------------------------------------------------
+    # MSSQL (mssql)
+    # ------------------------------------------------------------------
+    ("mssql", "basic",
+     [MSSQL_KW_STATEMENTS, MSSQL_KW_DATA_TYPES, MSSQL_KW_SYSTABLES,
+      MSSQL_KW_GLOBAL_VARIABLES, MSSQL_KW_FUNCTIONS, MSSQL_KW_STORED_PROCEDURES,
+      MSSQL_KW_OPERATORS],
+     "-",
+     b"-- line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"CREATE TABLE orders (\n"
+     b"    id int PRIMARY KEY,\n"
+     b"    name varchar(50) NOT NULL,\n"
+     b"    price decimal(10,2),\n"
+     b"    created datetime DEFAULT getdate()\n"
+     b");\n"
+     b"SELECT o.name, \"quoted col\", [bracketed col] FROM sysobjects o\n"
+     b"WHERE o.id = @@error AND o.crdate > @start_date;\n"
+     b"DECLARE @count int;\n"
+     b"SET @count = 42\n"
+     b"PRINT 'it''s a string'\n"
+     b"EXEC sp_fulltext_database 'enable'\n"
+     b"SELECT a FROM t1 INTERSECT SELECT b FROM t2;\n"
+     b"UPDATE t SET x = x * 2 WHERE y >= 10 AND z <> 5;\n"
+     b"INSERT INTO orders (id) VALUES (100);\n"),
+
+    ("mssql", "nested_comments",
+     [MSSQL_KW_STATEMENTS, MSSQL_KW_DATA_TYPES, MSSQL_KW_SYSTABLES,
+      MSSQL_KW_GLOBAL_VARIABLES, MSSQL_KW_FUNCTIONS, MSSQL_KW_STORED_PROCEDURES,
+      MSSQL_KW_OPERATORS],
+     "-",
+     b"/**\n"
+     b" /*\n"
+     b"  nested comment\n"
+     b"  /*\n"
+     b"    /****** Object: Table [dbo].[Issue] ******/\n"
+     b"   */\n"
+     b"  */\n"
+     b" */\n"
+     b"select 1\n"
+     b"select /* inline */ 2\n"
+     b"-- trailing unterminated /* comment\n"
+     b"select 3\n"),
+
+    ("mssql", "folding",
+     [MSSQL_KW_STATEMENTS, MSSQL_KW_DATA_TYPES, MSSQL_KW_SYSTABLES,
+      MSSQL_KW_GLOBAL_VARIABLES, MSSQL_KW_FUNCTIONS, MSSQL_KW_STORED_PROCEDURES,
+      MSSQL_KW_OPERATORS],
+     "fold=1;fold.comment=1",
+     b"begin\n"
+     b"    select 1\n"
+     b"    if x\n"
+     b"    begin\n"
+     b"        select 2\n"
+     b"    end\n"
+     b"    case\n"
+     b"        when 1\n"
+     b"    end\n"
+     b"end\n"
+     b"/* comment\n"
+     b"   spanning lines */\n"
+     b"select 3\n"
+     b"begin\n"
+     b"    select 4\n"
+     b"end\n"),
+
+    # ------------------------------------------------------------------
+    # Scriptol (scriptol)
+    # ------------------------------------------------------------------
+    ("scriptol", "basic",
+     [SCRIPTOL_KW], "-",
+     b"// cstyle comment\n"
+     b"` line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"class Foo extends Bar\n"
+     b"    int x = 10\n"
+     b"    real y = 1.5\n"
+     b"    print \"x = \" + x\n"
+     b"    text msg = 'single quoted'\n"
+     b"    object.method.field = nil\n"
+     b"    result = 42\n"
+     b"    a = (b + c) * 2 - d / e\n"
+     b"    if x > 1 and y < 2\n"
+     b"        print \"big\"\n"
+     b"    end\n"),
+
+    ("scriptol", "strings",
+     [SCRIPTOL_KW], "-",
+     b"a = \"double\"\n"
+     b"b = 'single'\n"
+     b"c = \"\"\"triple\n"
+     b"still triple\n"
+     b"\"\"\"\n"
+     b"d = '''triple single\n"
+     b"'''\n"
+     b"e = 'unterminated\n"
+     b"next line default\n"
+     b"f = \"with \\\"escaped\\\" quotes\"\n"
+     b"g = \"and \\'single\\' escapes\"\n"
+     b"h = 1 ` after space is comment\n"
+     b"i = 2`` persistent comment\n"
+     b"j = ` plain comment\n"),
+
+    ("scriptol", "folding",
+     [SCRIPTOL_KW], "fold=1",
+     b"class Foo\n"
+     b"    int x\n"
+     b"    method bar\n"
+     b"        if x\n"
+     b"            print 1\n"
+     b"        end\n"
+     b"\n"
+     b"    after blank\n"
+     b"    ` comment treated as whitespace\n"
+     b"    more code\n"
+     b"end\n"),
+
+    # ------------------------------------------------------------------
+    # AsciiDoc (asciidoc)
+    # ------------------------------------------------------------------
+    ("asciidoc", "basic", ["-", "-", "-", "-"], "-",
+     b"= Title level 1\n"
+     b"== Level 2\n"
+     b"=== Level 3\n"
+     b"==== Level 4\n"
+     b"===== Level 5\n"
+     b"====== Level 6\n"
+     b"\n"
+     b"* unordered item\n"
+     b"** nested item\n"
+     b". ordered item\n"
+     b".. nested ordered\n"
+     b"> blockquote text\n"
+     b"\n"
+     b"*strong* and **stronger** not at start\n"
+     b"_emphasis_ and __more__\n"
+     b"escaped \\* not strong\n"
+     b"https://example.com[link text]\n"),
+
+    ("asciidoc", "blocks", ["-", "-", "-", "-"], "-",
+     b":author: Jane Doe\n"
+     b":toc:\n"
+     b"\n"
+     b"----\n"
+     b"code block\n"
+     b"* not a list\n"
+     b"----\n"
+     b"\n"
+     b"++++\n"
+     b"passthrough <b>html</b>\n"
+     b"++++\n"
+     b"\n"
+     b"////\n"
+     b"comment block\n"
+     b"////\n"
+     b"\n"
+     b"....\n"
+     b"literal block\n"
+     b"....\n"
+     b"\n"
+     b"// line comment\n"
+     b"+literal span+\n"
+     b"[[not a link]] text\n"
+     b"kbd:[Ctrl-X]\n"
+     b"btn:[OK]\n"
+     b"link:file.adoc[link]\n"
+     b"mailto:someone@example.com[]\n"
+     b"include::file.adoc[]\n"
+     b"ifdef::attr[]\n"
+     b"stem:[x^2]\n"
+     b"NOTE: note text\n"
+     b"TIP: tip text\n"
+     b"WARNING: warning text\n"
+     b"CAUTION: caution\n"
+     b"IMPORTANT: important\n"),
+
+    # ------------------------------------------------------------------
+    # Terminal escape sequences (escseq)
+    # ------------------------------------------------------------------
+    ("escseq", "basic", ["-", "-", "-", "-"], "-",
+     b"\x1b[0m reset\n"
+     b"\x1b[1;31m bold red\n"
+     b"text before \x1b[42m green back\n"
+     b"\x1b[K erase\n"
+     b"\x1b[0u unknown\n"
+     b"\x1b[unterminated\n"
+     b"plain line without sequences\n"
+     b"two \x1b[31m sequences \x1b[44m in line\n"),
+
+    ("escseq", "colour_text", ["-", "-", "-", "-"],
+     "lexer.escseq.colour.text=1",
+     b"\x1b[0m reset\n"
+     b"\x1b[1m bright\n"
+     b"\x1b[31m red on default\n"
+     b"\x1b[31;44m red on blue\n"
+     b"\x1b[1;32m bright green\n"
+     b"\x1b[0;1;31;44m composite\n"
+     b"\x1b[90;103m bright fore and back\n"
+     b"\x1b[22m not bright\n"
+     b"\x1b[38;5;196m xterm 256\n"
+     b"\x1b[100m back 100\n"
+     b"\x1b[K then default\n"
+     b"\x1b[1m one \x1b[31m two \x1b[0m three\n"),
+
 ]
 
 

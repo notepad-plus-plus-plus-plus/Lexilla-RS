@@ -3088,3 +3088,518 @@ pub const SCE_LOT_PASS: i32 = 4;
 pub const SCE_LOT_FAIL: i32 = 5;
 /// Abort.
 pub const SCE_LOT_ABORT: i32 = 6;
+
+/// `SCLEX_SCRIPTOL` — Scriptol.
+pub const SCLEX_SCRIPTOL: i32 = 33;
+/// Default.
+pub const SCE_SCRIPTOL_DEFAULT: i32 = 0;
+/// White space.
+pub const SCE_SCRIPTOL_WHITE: i32 = 1;
+/// Comment line.
+pub const SCE_SCRIPTOL_COMMENTLINE: i32 = 2;
+/// Persistent comment.
+pub const SCE_SCRIPTOL_PERSISTENT: i32 = 3;
+/// C style comment.
+pub const SCE_SCRIPTOL_CSTYLE: i32 = 4;
+/// Comment block.
+pub const SCE_SCRIPTOL_COMMENTBLOCK: i32 = 5;
+/// Number.
+pub const SCE_SCRIPTOL_NUMBER: i32 = 6;
+/// String.
+pub const SCE_SCRIPTOL_STRING: i32 = 7;
+/// Character.
+pub const SCE_SCRIPTOL_CHARACTER: i32 = 8;
+/// String EOL.
+pub const SCE_SCRIPTOL_STRINGEOL: i32 = 9;
+/// Keyword.
+pub const SCE_SCRIPTOL_KEYWORD: i32 = 10;
+/// Operator.
+pub const SCE_SCRIPTOL_OPERATOR: i32 = 11;
+/// Identifier.
+pub const SCE_SCRIPTOL_IDENTIFIER: i32 = 12;
+/// Triple-quoted string.
+pub const SCE_SCRIPTOL_TRIPLE: i32 = 13;
+/// Class name.
+pub const SCE_SCRIPTOL_CLASSNAME: i32 = 14;
+/// Preprocessor.
+pub const SCE_SCRIPTOL_PREPROCESSOR: i32 = 15;
+
+/// `SCLEX_MSSQL` — MSSQL.
+pub const SCLEX_MSSQL: i32 = 55;
+/// Default.
+pub const SCE_MSSQL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MSSQL_COMMENT: i32 = 1;
+/// Line Comment.
+pub const SCE_MSSQL_LINE_COMMENT: i32 = 2;
+/// Number.
+pub const SCE_MSSQL_NUMBER: i32 = 3;
+/// String.
+pub const SCE_MSSQL_STRING: i32 = 4;
+/// Operator.
+pub const SCE_MSSQL_OPERATOR: i32 = 5;
+/// Identifier.
+pub const SCE_MSSQL_IDENTIFIER: i32 = 6;
+/// Variable.
+pub const SCE_MSSQL_VARIABLE: i32 = 7;
+/// Column Name.
+pub const SCE_MSSQL_COLUMN_NAME: i32 = 8;
+/// Statement.
+pub const SCE_MSSQL_STATEMENT: i32 = 9;
+/// Data Type.
+pub const SCE_MSSQL_DATATYPE: i32 = 10;
+/// System Table.
+pub const SCE_MSSQL_SYSTABLE: i32 = 11;
+/// Global Variable.
+pub const SCE_MSSQL_GLOBAL_VARIABLE: i32 = 12;
+/// Function.
+pub const SCE_MSSQL_FUNCTION: i32 = 13;
+/// Stored Procedure.
+pub const SCE_MSSQL_STORED_PROCEDURE: i32 = 14;
+/// Default pref datatype.
+pub const SCE_MSSQL_DEFAULT_PREF_DATATYPE: i32 = 15;
+/// Column Name 2.
+pub const SCE_MSSQL_COLUMN_NAME_2: i32 = 16;
+
+/// `SCLEX_REBOL` — REBOL.
+pub const SCLEX_REBOL: i32 = 71;
+/// Default.
+pub const SCE_REBOL_DEFAULT: i32 = 0;
+/// Comment line.
+pub const SCE_REBOL_COMMENTLINE: i32 = 1;
+/// Comment block.
+pub const SCE_REBOL_COMMENTBLOCK: i32 = 2;
+/// Preface.
+pub const SCE_REBOL_PREFACE: i32 = 3;
+/// Operator.
+pub const SCE_REBOL_OPERATOR: i32 = 4;
+/// Character.
+pub const SCE_REBOL_CHARACTER: i32 = 5;
+/// Quoted string.
+pub const SCE_REBOL_QUOTEDSTRING: i32 = 6;
+/// Braced string.
+pub const SCE_REBOL_BRACEDSTRING: i32 = 7;
+/// Number.
+pub const SCE_REBOL_NUMBER: i32 = 8;
+/// Pair.
+pub const SCE_REBOL_PAIR: i32 = 9;
+/// Tuple.
+pub const SCE_REBOL_TUPLE: i32 = 10;
+/// Binary.
+pub const SCE_REBOL_BINARY: i32 = 11;
+/// Money.
+pub const SCE_REBOL_MONEY: i32 = 12;
+/// Issue.
+pub const SCE_REBOL_ISSUE: i32 = 13;
+/// Tag.
+pub const SCE_REBOL_TAG: i32 = 14;
+/// File.
+pub const SCE_REBOL_FILE: i32 = 15;
+/// Email.
+pub const SCE_REBOL_EMAIL: i32 = 16;
+/// URL.
+pub const SCE_REBOL_URL: i32 = 17;
+/// Date.
+pub const SCE_REBOL_DATE: i32 = 18;
+/// Time.
+pub const SCE_REBOL_TIME: i32 = 19;
+/// Identifier.
+pub const SCE_REBOL_IDENTIFIER: i32 = 20;
+/// Keyword.
+pub const SCE_REBOL_WORD: i32 = 21;
+/// Keyword 2.
+pub const SCE_REBOL_WORD2: i32 = 22;
+/// Keyword 3.
+pub const SCE_REBOL_WORD3: i32 = 23;
+/// Keyword 4.
+pub const SCE_REBOL_WORD4: i32 = 24;
+/// Keyword 5.
+pub const SCE_REBOL_WORD5: i32 = 25;
+/// Keyword 6.
+pub const SCE_REBOL_WORD6: i32 = 26;
+/// Keyword 7.
+pub const SCE_REBOL_WORD7: i32 = 27;
+/// Keyword 8.
+pub const SCE_REBOL_WORD8: i32 = 28;
+
+/// `SCLEX_ASCIIDOC` — Asciidoc.
+pub const SCLEX_ASCIIDOC: i32 = 134;
+/// Default.
+pub const SCE_ASCIIDOC_DEFAULT: i32 = 0;
+/// Strong emphasis (single).
+pub const SCE_ASCIIDOC_STRONG1: i32 = 1;
+/// Strong emphasis.
+pub const SCE_ASCIIDOC_STRONG2: i32 = 2;
+/// Emphasis (single).
+pub const SCE_ASCIIDOC_EM1: i32 = 3;
+/// Emphasis.
+pub const SCE_ASCIIDOC_EM2: i32 = 4;
+/// Header level 1.
+pub const SCE_ASCIIDOC_HEADER1: i32 = 5;
+/// Header level 2.
+pub const SCE_ASCIIDOC_HEADER2: i32 = 6;
+/// Header level 3.
+pub const SCE_ASCIIDOC_HEADER3: i32 = 7;
+/// Header level 4.
+pub const SCE_ASCIIDOC_HEADER4: i32 = 8;
+/// Header level 5.
+pub const SCE_ASCIIDOC_HEADER5: i32 = 9;
+/// Header level 6.
+pub const SCE_ASCIIDOC_HEADER6: i32 = 10;
+/// Unordered list item.
+pub const SCE_ASCIIDOC_ULIST_ITEM: i32 = 11;
+/// Ordered list item.
+pub const SCE_ASCIIDOC_OLIST_ITEM: i32 = 12;
+/// Blockquote.
+pub const SCE_ASCIIDOC_BLOCKQUOTE: i32 = 13;
+/// Link.
+pub const SCE_ASCIIDOC_LINK: i32 = 14;
+/// Code block.
+pub const SCE_ASCIIDOC_CODEBK: i32 = 15;
+/// Passthrough block.
+pub const SCE_ASCIIDOC_PASSBK: i32 = 16;
+/// Comment.
+pub const SCE_ASCIIDOC_COMMENT: i32 = 17;
+/// Comment block.
+pub const SCE_ASCIIDOC_COMMENTBK: i32 = 18;
+/// Literal.
+pub const SCE_ASCIIDOC_LITERAL: i32 = 19;
+/// Literal block.
+pub const SCE_ASCIIDOC_LITERALBK: i32 = 20;
+/// Attribute.
+pub const SCE_ASCIIDOC_ATTRIB: i32 = 21;
+/// Attribute value.
+pub const SCE_ASCIIDOC_ATTRIBVAL: i32 = 22;
+/// Macro.
+pub const SCE_ASCIIDOC_MACRO: i32 = 23;
+
+/// `SCLEX_ESCSEQ` — terminal escape sequences.
+pub const SCLEX_ESCSEQ: i32 = 142;
+/// Default.
+pub const SCE_ESCSEQ_DEFAULT: i32 = 0;
+/// Black Default.
+pub const SCE_ESCSEQ_BLACK_DEFAULT: i32 = 1;
+/// Red Default.
+pub const SCE_ESCSEQ_RED_DEFAULT: i32 = 2;
+/// Green Default.
+pub const SCE_ESCSEQ_GREEN_DEFAULT: i32 = 3;
+/// Yellow Default.
+pub const SCE_ESCSEQ_YELLOW_DEFAULT: i32 = 4;
+/// Blue Default.
+pub const SCE_ESCSEQ_BLUE_DEFAULT: i32 = 5;
+/// Magenta Default.
+pub const SCE_ESCSEQ_MAGENTA_DEFAULT: i32 = 6;
+/// Cyan Default.
+pub const SCE_ESCSEQ_CYAN_DEFAULT: i32 = 7;
+/// White Default.
+pub const SCE_ESCSEQ_WHITE_DEFAULT: i32 = 8;
+/// Default Black.
+pub const SCE_ESCSEQ_DEFAULT_BLACK: i32 = 9;
+/// Black Black.
+pub const SCE_ESCSEQ_BLACK_BLACK: i32 = 10;
+/// Red Black.
+pub const SCE_ESCSEQ_RED_BLACK: i32 = 11;
+/// Green Black.
+pub const SCE_ESCSEQ_GREEN_BLACK: i32 = 12;
+/// Yellow Black.
+pub const SCE_ESCSEQ_YELLOW_BLACK: i32 = 13;
+/// Blue Black.
+pub const SCE_ESCSEQ_BLUE_BLACK: i32 = 14;
+/// Magenta Black.
+pub const SCE_ESCSEQ_MAGENTA_BLACK: i32 = 15;
+/// Cyan Black.
+pub const SCE_ESCSEQ_CYAN_BLACK: i32 = 16;
+/// White Black.
+pub const SCE_ESCSEQ_WHITE_BLACK: i32 = 17;
+/// Default Red.
+pub const SCE_ESCSEQ_DEFAULT_RED: i32 = 18;
+/// Black Red.
+pub const SCE_ESCSEQ_BLACK_RED: i32 = 19;
+/// Red Red.
+pub const SCE_ESCSEQ_RED_RED: i32 = 20;
+/// Green Red.
+pub const SCE_ESCSEQ_GREEN_RED: i32 = 21;
+/// Yellow Red.
+pub const SCE_ESCSEQ_YELLOW_RED: i32 = 22;
+/// Blue Red.
+pub const SCE_ESCSEQ_BLUE_RED: i32 = 23;
+/// Magenta Red.
+pub const SCE_ESCSEQ_MAGENTA_RED: i32 = 24;
+/// Cyan Red.
+pub const SCE_ESCSEQ_CYAN_RED: i32 = 25;
+/// White Red.
+pub const SCE_ESCSEQ_WHITE_RED: i32 = 26;
+/// Default Green.
+pub const SCE_ESCSEQ_DEFAULT_GREEN: i32 = 27;
+/// Black Green.
+pub const SCE_ESCSEQ_BLACK_GREEN: i32 = 28;
+/// Red Green.
+pub const SCE_ESCSEQ_RED_GREEN: i32 = 29;
+/// Green Green.
+pub const SCE_ESCSEQ_GREEN_GREEN: i32 = 30;
+/// Yellow Green.
+pub const SCE_ESCSEQ_YELLOW_GREEN: i32 = 40;
+/// Blue Green.
+pub const SCE_ESCSEQ_BLUE_GREEN: i32 = 41;
+/// Magenta Green.
+pub const SCE_ESCSEQ_MAGENTA_GREEN: i32 = 42;
+/// Cyan Green.
+pub const SCE_ESCSEQ_CYAN_GREEN: i32 = 43;
+/// White Green.
+pub const SCE_ESCSEQ_WHITE_GREEN: i32 = 44;
+/// Default Yellow.
+pub const SCE_ESCSEQ_DEFAULT_YELLOW: i32 = 45;
+/// Black Yellow.
+pub const SCE_ESCSEQ_BLACK_YELLOW: i32 = 46;
+/// Red Yellow.
+pub const SCE_ESCSEQ_RED_YELLOW: i32 = 47;
+/// Green Yellow.
+pub const SCE_ESCSEQ_GREEN_YELLOW: i32 = 48;
+/// Yellow Yellow.
+pub const SCE_ESCSEQ_YELLOW_YELLOW: i32 = 49;
+/// Blue Yellow.
+pub const SCE_ESCSEQ_BLUE_YELLOW: i32 = 50;
+/// Magenta Yellow.
+pub const SCE_ESCSEQ_MAGENTA_YELLOW: i32 = 51;
+/// Cyan Yellow.
+pub const SCE_ESCSEQ_CYAN_YELLOW: i32 = 52;
+/// White Yellow.
+pub const SCE_ESCSEQ_WHITE_YELLOW: i32 = 53;
+/// Default Blue.
+pub const SCE_ESCSEQ_DEFAULT_BLUE: i32 = 54;
+/// Black Blue.
+pub const SCE_ESCSEQ_BLACK_BLUE: i32 = 55;
+/// Red Blue.
+pub const SCE_ESCSEQ_RED_BLUE: i32 = 56;
+/// Green Blue.
+pub const SCE_ESCSEQ_GREEN_BLUE: i32 = 57;
+/// Yellow Blue.
+pub const SCE_ESCSEQ_YELLOW_BLUE: i32 = 58;
+/// Blue Blue.
+pub const SCE_ESCSEQ_BLUE_BLUE: i32 = 59;
+/// Magenta Blue.
+pub const SCE_ESCSEQ_MAGENTA_BLUE: i32 = 60;
+/// Cyan Blue.
+pub const SCE_ESCSEQ_CYAN_BLUE: i32 = 61;
+/// White Blue.
+pub const SCE_ESCSEQ_WHITE_BLUE: i32 = 62;
+/// Default Magenta.
+pub const SCE_ESCSEQ_DEFAULT_MAGENTA: i32 = 63;
+/// Black Magenta.
+pub const SCE_ESCSEQ_BLACK_MAGENTA: i32 = 64;
+/// Red Magenta.
+pub const SCE_ESCSEQ_RED_MAGENTA: i32 = 65;
+/// Green Magenta.
+pub const SCE_ESCSEQ_GREEN_MAGENTA: i32 = 66;
+/// Yellow Magenta.
+pub const SCE_ESCSEQ_YELLOW_MAGENTA: i32 = 67;
+/// Blue Magenta.
+pub const SCE_ESCSEQ_BLUE_MAGENTA: i32 = 68;
+/// Magenta Magenta.
+pub const SCE_ESCSEQ_MAGENTA_MAGENTA: i32 = 69;
+/// Cyan Magenta.
+pub const SCE_ESCSEQ_CYAN_MAGENTA: i32 = 70;
+/// White Magenta.
+pub const SCE_ESCSEQ_WHITE_MAGENTA: i32 = 71;
+/// Default Cyan.
+pub const SCE_ESCSEQ_DEFAULT_CYAN: i32 = 72;
+/// Black Cyan.
+pub const SCE_ESCSEQ_BLACK_CYAN: i32 = 73;
+/// Red Cyan.
+pub const SCE_ESCSEQ_RED_CYAN: i32 = 74;
+/// Green Cyan.
+pub const SCE_ESCSEQ_GREEN_CYAN: i32 = 75;
+/// Yellow Cyan.
+pub const SCE_ESCSEQ_YELLOW_CYAN: i32 = 76;
+/// Blue Cyan.
+pub const SCE_ESCSEQ_BLUE_CYAN: i32 = 77;
+/// Magenta Cyan.
+pub const SCE_ESCSEQ_MAGENTA_CYAN: i32 = 78;
+/// Cyan Cyan.
+pub const SCE_ESCSEQ_CYAN_CYAN: i32 = 79;
+/// White Cyan.
+pub const SCE_ESCSEQ_WHITE_CYAN: i32 = 80;
+/// Default White.
+pub const SCE_ESCSEQ_DEFAULT_WHITE: i32 = 81;
+/// Black White.
+pub const SCE_ESCSEQ_BLACK_WHITE: i32 = 82;
+/// Red White.
+pub const SCE_ESCSEQ_RED_WHITE: i32 = 83;
+/// Green White.
+pub const SCE_ESCSEQ_GREEN_WHITE: i32 = 84;
+/// Yellow White.
+pub const SCE_ESCSEQ_YELLOW_WHITE: i32 = 85;
+/// Blue White.
+pub const SCE_ESCSEQ_BLUE_WHITE: i32 = 86;
+/// Magenta White.
+pub const SCE_ESCSEQ_MAGENTA_WHITE: i32 = 87;
+/// Cyan White.
+pub const SCE_ESCSEQ_CYAN_WHITE: i32 = 88;
+/// White White.
+pub const SCE_ESCSEQ_WHITE_WHITE: i32 = 89;
+/// Bold Default.
+pub const SCE_ESCSEQ_BOLD_DEFAULT: i32 = 90;
+/// Bold Black Default.
+pub const SCE_ESCSEQ_BOLD_BLACK_DEFAULT: i32 = 91;
+/// Bold Red Default.
+pub const SCE_ESCSEQ_BOLD_RED_DEFAULT: i32 = 92;
+/// Bold Green Default.
+pub const SCE_ESCSEQ_BOLD_GREEN_DEFAULT: i32 = 93;
+/// Bold Yellow Default.
+pub const SCE_ESCSEQ_BOLD_YELLOW_DEFAULT: i32 = 94;
+/// Bold Blue Default.
+pub const SCE_ESCSEQ_BOLD_BLUE_DEFAULT: i32 = 95;
+/// Bold Magenta Default.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_DEFAULT: i32 = 96;
+/// Bold Cyan Default.
+pub const SCE_ESCSEQ_BOLD_CYAN_DEFAULT: i32 = 97;
+/// Bold White Default.
+pub const SCE_ESCSEQ_BOLD_WHITE_DEFAULT: i32 = 98;
+/// Bold Default Black.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_BLACK: i32 = 99;
+/// Bold Black Black.
+pub const SCE_ESCSEQ_BOLD_BLACK_BLACK: i32 = 100;
+/// Bold Red Black.
+pub const SCE_ESCSEQ_BOLD_RED_BLACK: i32 = 101;
+/// Bold Green Black.
+pub const SCE_ESCSEQ_BOLD_GREEN_BLACK: i32 = 102;
+/// Bold Yellow Black.
+pub const SCE_ESCSEQ_BOLD_YELLOW_BLACK: i32 = 103;
+/// Bold Blue Black.
+pub const SCE_ESCSEQ_BOLD_BLUE_BLACK: i32 = 104;
+/// Bold Magenta Black.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_BLACK: i32 = 105;
+/// Bold Cyan Black.
+pub const SCE_ESCSEQ_BOLD_CYAN_BLACK: i32 = 106;
+/// Bold White Black.
+pub const SCE_ESCSEQ_BOLD_WHITE_BLACK: i32 = 107;
+/// Bold Default Red.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_RED: i32 = 108;
+/// Bold Black Red.
+pub const SCE_ESCSEQ_BOLD_BLACK_RED: i32 = 109;
+/// Bold Red Red.
+pub const SCE_ESCSEQ_BOLD_RED_RED: i32 = 110;
+/// Bold Green Red.
+pub const SCE_ESCSEQ_BOLD_GREEN_RED: i32 = 111;
+/// Bold Yellow Red.
+pub const SCE_ESCSEQ_BOLD_YELLOW_RED: i32 = 112;
+/// Bold Blue Red.
+pub const SCE_ESCSEQ_BOLD_BLUE_RED: i32 = 113;
+/// Bold Magenta Red.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_RED: i32 = 114;
+/// Bold Cyan Red.
+pub const SCE_ESCSEQ_BOLD_CYAN_RED: i32 = 115;
+/// Bold White Red.
+pub const SCE_ESCSEQ_BOLD_WHITE_RED: i32 = 116;
+/// Bold Default Green.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_GREEN: i32 = 117;
+/// Bold Black Green.
+pub const SCE_ESCSEQ_BOLD_BLACK_GREEN: i32 = 118;
+/// Bold Red Green.
+pub const SCE_ESCSEQ_BOLD_RED_GREEN: i32 = 119;
+/// Bold Green Green.
+pub const SCE_ESCSEQ_BOLD_GREEN_GREEN: i32 = 120;
+/// Bold Yellow Green.
+pub const SCE_ESCSEQ_BOLD_YELLOW_GREEN: i32 = 121;
+/// Bold Blue Green.
+pub const SCE_ESCSEQ_BOLD_BLUE_GREEN: i32 = 122;
+/// Bold Magenta Green.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_GREEN: i32 = 123;
+/// Bold Cyan Green.
+pub const SCE_ESCSEQ_BOLD_CYAN_GREEN: i32 = 124;
+/// Bold White Green.
+pub const SCE_ESCSEQ_BOLD_WHITE_GREEN: i32 = 125;
+/// Bold Default Yellow.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_YELLOW: i32 = 126;
+/// Bold Black Yellow.
+pub const SCE_ESCSEQ_BOLD_BLACK_YELLOW: i32 = 127;
+/// Bold Red Yellow.
+pub const SCE_ESCSEQ_BOLD_RED_YELLOW: i32 = 128;
+/// Bold Green Yellow.
+pub const SCE_ESCSEQ_BOLD_GREEN_YELLOW: i32 = 129;
+/// Bold Yellow Yellow.
+pub const SCE_ESCSEQ_BOLD_YELLOW_YELLOW: i32 = 130;
+/// Bold Blue Yellow.
+pub const SCE_ESCSEQ_BOLD_BLUE_YELLOW: i32 = 131;
+/// Bold Magenta Yellow.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_YELLOW: i32 = 132;
+/// Bold Cyan Yellow.
+pub const SCE_ESCSEQ_BOLD_CYAN_YELLOW: i32 = 133;
+/// Bold White Yellow.
+pub const SCE_ESCSEQ_BOLD_WHITE_YELLOW: i32 = 134;
+/// Bold Default Blue.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_BLUE: i32 = 135;
+/// Bold Black Blue.
+pub const SCE_ESCSEQ_BOLD_BLACK_BLUE: i32 = 136;
+/// Bold Red Blue.
+pub const SCE_ESCSEQ_BOLD_RED_BLUE: i32 = 137;
+/// Bold Green Blue.
+pub const SCE_ESCSEQ_BOLD_GREEN_BLUE: i32 = 138;
+/// Bold Yellow Blue.
+pub const SCE_ESCSEQ_BOLD_YELLOW_BLUE: i32 = 139;
+/// Bold Blue Blue.
+pub const SCE_ESCSEQ_BOLD_BLUE_BLUE: i32 = 140;
+/// Bold Magenta Blue.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_BLUE: i32 = 141;
+/// Bold Cyan Blue.
+pub const SCE_ESCSEQ_BOLD_CYAN_BLUE: i32 = 142;
+/// Bold White Blue.
+pub const SCE_ESCSEQ_BOLD_WHITE_BLUE: i32 = 143;
+/// Bold Default Magenta.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_MAGENTA: i32 = 144;
+/// Bold Black Magenta.
+pub const SCE_ESCSEQ_BOLD_BLACK_MAGENTA: i32 = 145;
+/// Bold Red Magenta.
+pub const SCE_ESCSEQ_BOLD_RED_MAGENTA: i32 = 146;
+/// Bold Green Magenta.
+pub const SCE_ESCSEQ_BOLD_GREEN_MAGENTA: i32 = 147;
+/// Bold Yellow Magenta.
+pub const SCE_ESCSEQ_BOLD_YELLOW_MAGENTA: i32 = 148;
+/// Bold Blue Magenta.
+pub const SCE_ESCSEQ_BOLD_BLUE_MAGENTA: i32 = 149;
+/// Bold Magenta Magenta.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_MAGENTA: i32 = 150;
+/// Bold Cyan Magenta.
+pub const SCE_ESCSEQ_BOLD_CYAN_MAGENTA: i32 = 151;
+/// Bold White Magenta.
+pub const SCE_ESCSEQ_BOLD_WHITE_MAGENTA: i32 = 152;
+/// Bold Default Cyan.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_CYAN: i32 = 153;
+/// Bold Black Cyan.
+pub const SCE_ESCSEQ_BOLD_BLACK_CYAN: i32 = 154;
+/// Bold Red Cyan.
+pub const SCE_ESCSEQ_BOLD_RED_CYAN: i32 = 155;
+/// Bold Green Cyan.
+pub const SCE_ESCSEQ_BOLD_GREEN_CYAN: i32 = 156;
+/// Bold Yellow Cyan.
+pub const SCE_ESCSEQ_BOLD_YELLOW_CYAN: i32 = 157;
+/// Bold Blue Cyan.
+pub const SCE_ESCSEQ_BOLD_BLUE_CYAN: i32 = 158;
+/// Bold Magenta Cyan.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_CYAN: i32 = 159;
+/// Bold Cyan Cyan.
+pub const SCE_ESCSEQ_BOLD_CYAN_CYAN: i32 = 160;
+/// Bold White Cyan.
+pub const SCE_ESCSEQ_BOLD_WHITE_CYAN: i32 = 161;
+/// Bold Default White.
+pub const SCE_ESCSEQ_BOLD_DEFAULT_WHITE: i32 = 162;
+/// Bold Black White.
+pub const SCE_ESCSEQ_BOLD_BLACK_WHITE: i32 = 163;
+/// Bold Red White.
+pub const SCE_ESCSEQ_BOLD_RED_WHITE: i32 = 164;
+/// Bold Green White.
+pub const SCE_ESCSEQ_BOLD_GREEN_WHITE: i32 = 165;
+/// Bold Yellow White.
+pub const SCE_ESCSEQ_BOLD_YELLOW_WHITE: i32 = 166;
+/// Bold Blue White.
+pub const SCE_ESCSEQ_BOLD_BLUE_WHITE: i32 = 167;
+/// Bold Magenta White.
+pub const SCE_ESCSEQ_BOLD_MAGENTA_WHITE: i32 = 168;
+/// Bold Cyan White.
+pub const SCE_ESCSEQ_BOLD_CYAN_WHITE: i32 = 169;
+/// Bold White White.
+pub const SCE_ESCSEQ_BOLD_WHITE_WHITE: i32 = 170;
+/// Sequence Identifier.
+pub const SCE_ESCSEQ_IDENTIFIER: i32 = 171;
+/// Sequence Unknown.
+pub const SCE_ESCSEQ_UNKNOWN: i32 = 172;
