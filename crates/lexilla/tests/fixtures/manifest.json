@@ -4916,5 +4916,197 @@
   "props": "fold=1",
   "text_file": "f77_folding.txt",
   "expected_file": "f77_folding.expected"
+ },
+ {
+  "lexer": "PL/M",
+  "name": "basic",
+  "keywords": [
+   "procedure end do declare call return if then else while based label"
+  ],
+  "props": "-",
+  "text_file": "PL-M_basic.txt",
+  "expected_file": "PL-M_basic.expected"
+ },
+ {
+  "lexer": "PL/M",
+  "name": "folding",
+  "keywords": [
+   "procedure end do declare call return if then else while"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "PL-M_folding.txt",
+  "expected_file": "PL-M_folding.expected"
+ },
+ {
+  "lexer": "stata",
+  "name": "basic",
+  "keywords": [
+   "if else foreach forvalues while break continue return exit local global quietly",
+   "int float str byte long double"
+  ],
+  "props": "-",
+  "text_file": "stata_basic.txt",
+  "expected_file": "stata_basic.expected"
+ },
+ {
+  "lexer": "stata",
+  "name": "folding",
+  "keywords": [
+   "if else foreach while quietly",
+   "int float"
+  ],
+  "props": "fold=1;fold.at.else=1",
+  "text_file": "stata_folding.txt",
+  "expected_file": "stata_folding.expected"
+ },
+ {
+  "lexer": "DMAP",
+  "name": "basic",
+  "keywords": [
+   "app module subtable alter begin end do while if then else endif enddo",
+   "solve matrix",
+   "myext"
+  ],
+  "props": "-",
+  "text_file": "DMAP_basic.txt",
+  "expected_file": "DMAP_basic.expected"
+ },
+ {
+  "lexer": "DMAP",
+  "name": "folding",
+  "keywords": [
+   "app module begin end do while if then else endif enddo",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "DMAP_folding.txt",
+  "expected_file": "DMAP_folding.expected"
+ },
+ {
+  "lexer": "ave",
+  "name": "basic",
+  "keywords": [
+   "if then else end while for return break continue exit new nil true false",
+   "msgbox stop warn info",
+   "self",
+   "av file dialog list",
+   "table theme view project",
+   "make open close add"
+  ],
+  "props": "-",
+  "text_file": "ave_basic.txt",
+  "expected_file": "ave_basic.expected"
+ },
+ {
+  "lexer": "ave",
+  "name": "folding",
+  "keywords": [
+   "if then else end while for return",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "ave_folding.txt",
+  "expected_file": "ave_folding.expected"
+ },
+ {
+  "lexer": "bullant",
+  "name": "basic",
+  "keywords": [
+   "method case class debug test if lock transaction trap until while end return uses"
+  ],
+  "props": "-",
+  "text_file": "bullant_basic.txt",
+  "expected_file": "bullant_basic.expected"
+ },
+ {
+  "lexer": "bullant",
+  "name": "folding",
+  "keywords": [
+   "method case class if lock until while end uses"
+  ],
+  "props": "fold=1",
+  "text_file": "bullant_folding.txt",
+  "expected_file": "bullant_folding.expected"
+ },
+ {
+  "lexer": "escript",
+  "name": "basic",
+  "keywords": [
+   "program function end for foreach while if else elseif return var const",
+   "print uses list",
+   "myext myfunc"
+  ],
+  "props": "-",
+  "text_file": "escript_basic.txt",
+  "expected_file": "escript_basic.expected"
+ },
+ {
+  "lexer": "escript",
+  "name": "folding",
+  "keywords": [
+   "program function end for foreach while if else elseif",
+   "-",
+   "myfunc"
+  ],
+  "props": "fold=1",
+  "text_file": "escript_folding.txt",
+  "expected_file": "escript_folding.expected"
+ },
+ {
+  "lexer": "apdl",
+  "name": "basic",
+  "keywords": [
+   "begin prep post",
+   "k l nsel esolve solve",
+   "/prep7 /solu /post1 /title",
+   "*do *enddo *if *endif *get *set",
+   "all",
+   "sin cos abs"
+  ],
+  "props": "-",
+  "text_file": "apdl_basic.txt",
+  "expected_file": "apdl_basic.expected"
+ },
+ {
+  "lexer": "apdl",
+  "name": "folding",
+  "keywords": [
+   "begin prep post",
+   "k l",
+   "/solu /post1",
+   "*do *enddo *if *endif",
+   "all",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "apdl_folding.txt",
+  "expected_file": "apdl_folding.expected"
+ },
+ {
+  "lexer": "asy",
+  "name": "basic",
+  "keywords": [
+   "import void return new struct real pair string draw label picture path if else for while",
+   "add"
+  ],
+  "props": "-",
+  "text_file": "asy_basic.txt",
+  "expected_file": "asy_basic.expected"
+ },
+ {
+  "lexer": "asy",
+  "name": "folding",
+  "keywords": [
+   "import void return real pair draw label struct",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "asy_folding.txt",
+  "expected_file": "asy_folding.expected"
  }
 ]

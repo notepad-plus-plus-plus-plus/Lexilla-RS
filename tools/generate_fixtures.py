@@ -4999,6 +4999,304 @@ FIXTURES = [
      b"      END\n"),
 
 
+    # ------------------------------------------------------------------
+    # PL/M (plm)
+    # ------------------------------------------------------------------
+    ("PL/M", "basic",
+     ["procedure end do declare call return if then else while based label"], "-",
+     b"DECLARE X LABEL;\n"
+     b"$DECLARE CONTROL\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"CALL SUB;\n"
+     b"X = 10;\n"
+     b"IF X <= 10 THEN DO;\n"
+     b"  Y = X => Z;\n"
+     b"END;\n"
+     b"WHILE X > 0 DO\n"
+     b"  X = X - 1;\n"
+     b"END;\n"
+     b"1234;\n"
+     b"DECLARE LITERALLY 'AB''C';\n"
+     b"xyzzy = 12$FF;\n"),
+
+    ("PL/M", "folding",
+     ["procedure end do declare call return if then else while"], "fold=1;fold.comment=1",
+     b"MAIN: PROCEDURE;\n"
+     b"  DO I = 1 TO 10;\n"
+     b"    X = X + 1;\n"
+     b"  END;\n"
+     b"  IF X THEN\n"
+     b"    Y = 1;\n"
+     b"END MAIN;\n"
+     b"/* comment\n"
+     b"   block */\n"
+     b"NEXT: PROCEDURE;\n"
+     b"END NEXT;\n"),
+
+    # ------------------------------------------------------------------
+    # Stata (stata)
+    # ------------------------------------------------------------------
+    ("stata", "basic",
+     ["if else foreach forvalues while break continue return exit local global quietly",
+      "int float str byte long double"], "-",
+     b"use dataset, clear\n"
+     b"* comment line first\n"
+     b"summarize var1\n"
+     b"* not first so this is not a comment?\n"
+     b"regress y x\n"
+     b"// line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"local x = 5\n"
+     b"global g = 10\n"
+     b"quietly {\n"
+     b"  gen z = 1.5e3\n"
+     b"  gen w = .75\n"
+     b"}\n"
+     b"display \"a $macro `ref' \\ \" + string(x)\n"
+     b"foreach i of varlist _all {\n"
+     b"  quietly count if `i' > 0\n"
+     b"}\n"),
+
+    ("stata", "folding",
+     ["if else foreach while quietly", "int float"], "fold=1;fold.at.else=1",
+     b"program myprog\n"
+     b"  if x {\n"
+     b"    quietly {\n"
+     b"      gen a = 1\n"
+     b"    }\n"
+     b"  }\n"
+     b"  else {\n"
+     b"    gen b = 2\n"
+     b"  }\n"
+     b"  while x {\n"
+     b"    drop y\n"
+     b"  }\n"
+     b"end\n"),
+
+    # ------------------------------------------------------------------
+    # MSC Nastran DMAP (DMAP)
+    # ------------------------------------------------------------------
+    ("DMAP", "basic",
+     ["app module subtable alter begin end do while if then else endif enddo",
+      "solve matrix",
+      "myext"], "-",
+     b"SUBDMAP NAME\n"
+     b"MESSAGE 'IT''S A TEST'\n"
+     b"STRING = \"QUOTED \"\" INSIDE\" OK\n"
+     b"TYPE PARAM = 1.5E3\n"
+     b"X = -2.5\n"
+     b"MATPRIN A//AUTO\n"
+     b"$ whole line comment\n"
+     b"APP SOLVE\n"
+     b"ENDSUBDMAP\n"
+     b"ALTER 'THIS IS A VERY LONG COMMENT LINE THAT GOES PAST COLUMN 72 AND IS IGNORED ENTIRELY BY THE LEXER OK'\n"),
+
+    ("DMAP", "folding",
+     ["app module begin end do while if then else endif enddo", "-", "-"],
+     "fold=1",
+     b"SUBDMAP NAME\n"
+     b"DO WHILE I LT 10\n"
+     b"  IF J THEN\n"
+     b"    A = B\n"
+     b"  ELSE IF K THEN\n"
+     b"    C = D\n"
+     b"  ENDIF\n"
+     b"ENDDO\n"
+     b"ENDSUBDMAP\n"),
+
+    # ------------------------------------------------------------------
+    # Avenue (ave)
+    # ------------------------------------------------------------------
+    ("ave", "basic",
+     ["if then else end while for return break continue exit new nil true false",
+      "msgbox stop warn info",
+      "self",
+      "av file dialog list",
+      "table theme view project",
+      "make open close add"], "-",
+     b"' comment line\n"
+     b"if (x = 5) then\n"
+     b"  msgbox.info(\"hi\", \"title\")\n"
+     b"end\n"
+     b"self.make\n"
+     b"#123\n"
+     b"num = 3.14\n"
+     b"av.getproject\n"
+     b"s = \"unterminated\n"
+     b"next = 2\n"
+     b"[list, of, items]\n"
+     b"{ block, tokens }\n"),
+
+    ("ave", "folding",
+     ["if then else end while for return", "-", "-", "-", "-", "-"], "fold=1",
+     b"for each r in tab\n"
+     b"  while x do\n"
+     b"    if y then\n"
+     b"      z = 1\n"
+     b"    elseif w then\n"
+     b"      z = 2\n"
+     b"    end\n"
+     b"  end\n"
+     b"end\n"
+     b"proc(x) { y }\n"),
+
+    # ------------------------------------------------------------------
+    # Bullant (bullant)
+    # ------------------------------------------------------------------
+    ("bullant", "basic",
+     ["method case class debug test if lock transaction trap until while end return uses"], "-",
+     b"class Point\n"
+     b"  method Distance(other Point) returns Float\n"
+     b"    @off\n"
+     b"    this is inside an off block\n"
+     b"    @on\n"
+     b"    return 1.5\n"
+     b"  end method\n"
+     b"end class\n"
+     b"# hash comment\n"
+     b"until x > 10 do\n"
+     b"  x = x + 1\n"
+     b"end\n"
+     b"s = \"quoted \\\" string\" + 'c'\n"
+     b"unterminated = \"oops\n"
+     b"123.45 67\n"),
+
+    ("bullant", "folding",
+     ["method case class if lock until while end uses"], "fold=1",
+     b"class Foo\n"
+     b"  method Bar\n"
+     b"    if x then\n"
+     b"      lock\n"
+     b"        while y\n"
+     b"          z = 1\n"
+     b"        end\n"
+     b"      end\n"
+     b"    end\n"
+     b"  end\n"
+     b"end\n"
+     b"method Baz\n"
+     b"end\n"),
+
+    # ------------------------------------------------------------------
+    # ESCRIPT (escript)
+    # ------------------------------------------------------------------
+    ("escript", "basic",
+     ["program function end for foreach while if else elseif return var const",
+      "print uses list",
+      "myext myfunc"], "-",
+     b"program Test\n"
+     b"  var x = 5;\n"
+     b"  // line comment\n"
+     b"  /* block\n"
+     b"     comment */\n"
+     b"  if (x) then\n"
+     b"    print(\"hi\\n\");\n"
+     b"  else\n"
+     b"    print(\"bye\");\n"
+     b"  endif\n"
+     b"  #include <file>\n"
+     b"  foreach i in (1, 2)\n"
+     b"    x = x + 0.5;\n"
+     b"  endforeach\n"
+     b"  { brace }\n"
+     b"  a = b + c - d / e * f;\n"
+     b"endprogram\n"
+     b"function uses list()\n"
+     b"endfunction\n"),
+
+    ("escript", "folding",
+     ["program function end for foreach while if else elseif", "-", "myfunc"],
+     "fold=1",
+     b"program P\n"
+     b"  //{ explicit fold\n"
+     b"  if x\n"
+     b"    y = 1\n"
+     b"  endif\n"
+     b"  //}\n"
+     b"  function q\n"
+     b"    while w\n"
+     b"      z = 2\n"
+     b"    endwhile\n"
+     b"  endfunction\n"
+     b"endprogram\n"),
+
+    # ------------------------------------------------------------------
+    # ANSYS APDL (apdl)
+    # ------------------------------------------------------------------
+    ("apdl", "basic",
+     ["begin prep post", "k l nsel esolve solve", "/prep7 /solu /post1 /title", "*do *enddo *if *endif *get *set",
+      "all", "sin cos abs"],
+     "-",
+     b"/PREP7\n"
+     b"! line comment\n"
+     b"!! block comment\n"
+     b"still in block comment\n"
+     b"K,1,0,0,0\n"
+     b"L,1,2\n"
+     b"*SET,VAL,1.5E2\n"
+     b"X = 3 + -4\n"
+     b"TITLE = 'APDL'\n"
+     b"MSG = \"QUOTED\" + 'S'\n"
+     b"unterminated = \"oops\n"
+     b"*GET,ANS,ACTIVE,0,TIME\n"
+     b"NSIN = SIN(3.14)\n"
+     b"y = 1e-3\n"),
+
+    ("apdl", "folding",
+     ["begin prep post", "k l", "/solu /post1", "*do *enddo *if *endif", "all", "-"],
+     "fold=1",
+     b"/SOLU\n"
+     b"*DO,I,1,10\n"
+     b"  F,I,FY,100\n"
+     b"  *IF,I,EQ,5,THEN\n"
+     b"    *GET,X,ACTIVE\n"
+     b"  *ENDIF\n"
+     b"*ENDDO\n"
+     b"/POST1\n"
+     b"*DOWHILE,X\n"
+     b"*ENDDO\n"
+     b"PLNSOL,U,SUM\n"),
+
+    # ------------------------------------------------------------------
+    # Asymptote (asy)
+    # ------------------------------------------------------------------
+    ("asy", "basic",
+     ["import void return new struct real pair string draw label picture path if else for while", "add"], "-",
+     b"import graph;\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"// line comment\n"
+     b"real x = 1.5;\n"
+     b"pair p = (1,2);\n"
+     b"string s = \"quoted \\\" text\";\n"
+     b"char c = 'a';\n"
+     b"picture pic;\n"
+     b"draw(pic, p);\n"
+     b"label(pic, \"L\", p);\n"
+     b"# hash first line\n"
+     b"path g = (0,0)..(1,1);\n"
+     b"unterminated = \"oops\n"
+     b"x = y @ z;\n"),
+
+    ("asy", "folding",
+     ["import void return real pair draw label struct", "-"],
+     "fold=1;fold.comment=1",
+     b"void f()\n"
+     b"{\n"
+     b"  draw((0,0)--(1,1));\n"
+     b"  draw((0,1)--(1,0));\n"
+     b"  pair q = (2,2);\n"
+     b"  label(\"x\", q);\n"
+     b"  /* comment\n"
+     b"     block */\n"
+     b"  while (x) {\n"
+     b"    real y;\n"
+     b"  }\n"
+     b"}\n"
+     b"draw((5,5));\n"
+     b"label(\"z\", (6,6));\n"),
 ]
 
 
@@ -5066,7 +5364,8 @@ def main():
 
     manifest = []
     for lexer, name, keywords, props, text in FIXTURES:
-        text_path = os.path.join(out_dir, f"{lexer}_{name}.txt")
+        file_tag = lexer.replace("/", "-")
+        text_path = os.path.join(out_dir, f"{file_tag}_{name}.txt")
         with open(text_path, "wb") as f:
             f.write(text)
         args = [binary, lexer] + list(keywords[:8])
@@ -5078,7 +5377,7 @@ def main():
         if run.returncode != 0:
             print(f"reference run failed for {name}: {run.stderr}")
             return 3
-        expected_path = os.path.join(out_dir, f"{lexer}_{name}.expected")
+        expected_path = os.path.join(out_dir, f"{file_tag}_{name}.expected")
         with open(expected_path, "w") as f:
             f.write(run.stdout)
         manifest.append({
@@ -5086,8 +5385,8 @@ def main():
             "name": name,
             "keywords": keywords,
             "props": props,
-            "text_file": f"{lexer}_{name}.txt",
-            "expected_file": f"{lexer}_{name}.expected",
+            "text_file": f"{file_tag}_{name}.txt",
+            "expected_file": f"{file_tag}_{name}.expected",
         })
         print(f"generated {lexer}/{name} ({len(run.stdout)} bytes expected)")
 

@@ -2465,3 +2465,193 @@ pub const SCE_LOUT_OPERATOR: i32 = 8;
 pub const SCE_LOUT_IDENTIFIER: i32 = 9;
 /// String end-of-line error.
 pub const SCE_LOUT_STRINGEOL: i32 = 10;
+
+/// `SCLEX_PLM` — PL/M.
+pub const SCLEX_PLM: i32 = 82;
+/// Default.
+pub const SCE_PLM_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_PLM_COMMENT: i32 = 1;
+/// String.
+pub const SCE_PLM_STRING: i32 = 2;
+/// Number.
+pub const SCE_PLM_NUMBER: i32 = 3;
+/// Identifier.
+pub const SCE_PLM_IDENTIFIER: i32 = 4;
+/// Operator.
+pub const SCE_PLM_OPERATOR: i32 = 5;
+/// Control sequence.
+pub const SCE_PLM_CONTROL: i32 = 6;
+/// Keyword.
+pub const SCE_PLM_KEYWORD: i32 = 7;
+
+/// `SCLEX_STATA` — Stata.
+pub const SCLEX_STATA: i32 = 124;
+/// Default.
+pub const SCE_STATA_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_STATA_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_STATA_COMMENTLINE: i32 = 2;
+/// Block comment.
+pub const SCE_STATA_COMMENTBLOCK: i32 = 3;
+/// Number.
+pub const SCE_STATA_NUMBER: i32 = 4;
+/// Operator.
+pub const SCE_STATA_OPERATOR: i32 = 5;
+/// Identifier.
+pub const SCE_STATA_IDENTIFIER: i32 = 6;
+/// String.
+pub const SCE_STATA_STRING: i32 = 7;
+/// Type.
+pub const SCE_STATA_TYPE: i32 = 8;
+/// Keyword.
+pub const SCE_STATA_WORD: i32 = 9;
+/// Global macro.
+pub const SCE_STATA_GLOBAL_MACRO: i32 = 10;
+/// Macro.
+pub const SCE_STATA_MACRO: i32 = 11;
+
+/// `SCLEX_DMAP` — MSC Nastran DMAP.
+pub const SCLEX_DMAP: i32 = 112;
+/// Default.
+pub const SCE_DMAP_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_DMAP_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_DMAP_NUMBER: i32 = 2;
+/// Single-quoted string.
+pub const SCE_DMAP_STRING1: i32 = 3;
+/// Double-quoted string.
+pub const SCE_DMAP_STRING2: i32 = 4;
+/// String end-of-line error.
+pub const SCE_DMAP_STRINGEOL: i32 = 5;
+/// Operator.
+pub const SCE_DMAP_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_DMAP_IDENTIFIER: i32 = 7;
+/// Keyword.
+pub const SCE_DMAP_WORD: i32 = 8;
+/// Keyword 2.
+pub const SCE_DMAP_WORD2: i32 = 9;
+/// Keyword 3.
+pub const SCE_DMAP_WORD3: i32 = 10;
+
+/// `SCLEX_AVE` — Avenue.
+pub const SCLEX_AVE: i32 = 19;
+/// Default.
+pub const SCE_AVE_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_AVE_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_AVE_NUMBER: i32 = 2;
+/// Keyword.
+pub const SCE_AVE_WORD: i32 = 3;
+/// String.
+pub const SCE_AVE_STRING: i32 = 6;
+/// Enumeration.
+pub const SCE_AVE_ENUM: i32 = 7;
+/// String end-of-line error.
+pub const SCE_AVE_STRINGEOL: i32 = 8;
+/// Identifier.
+pub const SCE_AVE_IDENTIFIER: i32 = 9;
+/// Operator.
+pub const SCE_AVE_OPERATOR: i32 = 10;
+/// Keyword 1.
+pub const SCE_AVE_WORD1: i32 = 11;
+/// Keyword 2.
+pub const SCE_AVE_WORD2: i32 = 12;
+/// Keyword 3.
+pub const SCE_AVE_WORD3: i32 = 13;
+/// Keyword 4.
+pub const SCE_AVE_WORD4: i32 = 14;
+/// Keyword 5.
+pub const SCE_AVE_WORD5: i32 = 15;
+/// Keyword 6.
+pub const SCE_AVE_WORD6: i32 = 16;
+
+/// `SCLEX_BULLANT` — Bullant.
+pub const SCLEX_BULLANT: i32 = 27;
+
+/// `SCLEX_ESCRIPT` — ESCRIPT.
+pub const SCLEX_ESCRIPT: i32 = 41;
+/// Default.
+pub const SCE_ESCRIPT_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ESCRIPT_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_ESCRIPT_COMMENTLINE: i32 = 2;
+/// Doc comment.
+pub const SCE_ESCRIPT_COMMENTDOC: i32 = 3;
+/// Number.
+pub const SCE_ESCRIPT_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_ESCRIPT_WORD: i32 = 5;
+/// String.
+pub const SCE_ESCRIPT_STRING: i32 = 6;
+/// Operator.
+pub const SCE_ESCRIPT_OPERATOR: i32 = 7;
+/// Identifier.
+pub const SCE_ESCRIPT_IDENTIFIER: i32 = 8;
+/// Brace.
+pub const SCE_ESCRIPT_BRACE: i32 = 9;
+/// Keyword 2.
+pub const SCE_ESCRIPT_WORD2: i32 = 10;
+/// Keyword 3.
+pub const SCE_ESCRIPT_WORD3: i32 = 11;
+
+/// `SCLEX_APDL` — APDL.
+pub const SCLEX_APDL: i32 = 61;
+/// Default.
+pub const SCE_APDL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_APDL_COMMENT: i32 = 1;
+/// Block comment.
+pub const SCE_APDL_COMMENTBLOCK: i32 = 2;
+/// Number.
+pub const SCE_APDL_NUMBER: i32 = 3;
+/// String.
+pub const SCE_APDL_STRING: i32 = 4;
+/// Operator.
+pub const SCE_APDL_OPERATOR: i32 = 5;
+/// Word.
+pub const SCE_APDL_WORD: i32 = 6;
+/// Processor.
+pub const SCE_APDL_PROCESSOR: i32 = 7;
+/// Command.
+pub const SCE_APDL_COMMAND: i32 = 8;
+/// Slash command.
+pub const SCE_APDL_SLASHCOMMAND: i32 = 9;
+/// Star command.
+pub const SCE_APDL_STARCOMMAND: i32 = 10;
+/// Argument.
+pub const SCE_APDL_ARGUMENT: i32 = 11;
+/// Function.
+pub const SCE_APDL_FUNCTION: i32 = 12;
+
+/// `SCLEX_ASYMPTOTE` — Asymptote.
+pub const SCLEX_ASYMPTOTE: i32 = 85;
+/// Default.
+pub const SCE_ASY_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ASY_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_ASY_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_ASY_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_ASY_WORD: i32 = 4;
+/// String.
+pub const SCE_ASY_STRING: i32 = 5;
+/// Character.
+pub const SCE_ASY_CHARACTER: i32 = 6;
+/// Operator.
+pub const SCE_ASY_OPERATOR: i32 = 7;
+/// Identifier.
+pub const SCE_ASY_IDENTIFIER: i32 = 8;
+/// String end-of-line error.
+pub const SCE_ASY_STRINGEOL: i32 = 9;
+/// Doc line comment.
+pub const SCE_ASY_COMMENTLINEDOC: i32 = 10;
+/// Keyword 2.
+pub const SCE_ASY_WORD2: i32 = 11;
