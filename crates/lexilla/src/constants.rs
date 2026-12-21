@@ -2018,3 +2018,98 @@ pub const SCE_D_WORD5: i32 = 20;
 pub const SCE_D_WORD6: i32 = 21;
 /// Keyword 7.
 pub const SCE_D_WORD7: i32 = 22;
+
+/// `SCLEX_SAS` — SAS.
+pub const SCLEX_SAS: i32 = 125;
+/// Default.
+pub const SCE_SAS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_SAS_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_SAS_COMMENTLINE: i32 = 2;
+/// Comment block.
+pub const SCE_SAS_COMMENTBLOCK: i32 = 3;
+/// Number.
+pub const SCE_SAS_NUMBER: i32 = 4;
+/// Operator.
+pub const SCE_SAS_OPERATOR: i32 = 5;
+/// Identifier.
+pub const SCE_SAS_IDENTIFIER: i32 = 6;
+/// String.
+pub const SCE_SAS_STRING: i32 = 7;
+/// Type.
+pub const SCE_SAS_TYPE: i32 = 8;
+/// Keyword.
+pub const SCE_SAS_WORD: i32 = 9;
+/// Global macro.
+pub const SCE_SAS_GLOBAL_MACRO: i32 = 10;
+/// Macro.
+pub const SCE_SAS_MACRO: i32 = 11;
+/// Macro keyword.
+pub const SCE_SAS_MACRO_KEYWORD: i32 = 12;
+/// Block keyword.
+pub const SCE_SAS_BLOCK_KEYWORD: i32 = 13;
+/// Macro function.
+pub const SCE_SAS_MACRO_FUNCTION: i32 = 14;
+/// Statement.
+pub const SCE_SAS_STATEMENT: i32 = 15;
+
+/// `SCLEX_CSOUND` — Csound.
+pub const SCLEX_CSOUND: i32 = 74;
+/// Default.
+pub const SCE_CSOUND_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_CSOUND_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_CSOUND_NUMBER: i32 = 2;
+/// Operator.
+pub const SCE_CSOUND_OPERATOR: i32 = 3;
+/// Instrument.
+pub const SCE_CSOUND_INSTR: i32 = 4;
+/// Identifier.
+pub const SCE_CSOUND_IDENTIFIER: i32 = 5;
+/// Opcode.
+pub const SCE_CSOUND_OPCODE: i32 = 6;
+/// Header statement.
+pub const SCE_CSOUND_HEADERSTMT: i32 = 7;
+/// User keyword.
+pub const SCE_CSOUND_USERKEYWORD: i32 = 8;
+/// Comment block.
+pub const SCE_CSOUND_COMMENTBLOCK: i32 = 9;
+/// Parameter.
+pub const SCE_CSOUND_PARAM: i32 = 10;
+/// A-rate variable.
+pub const SCE_CSOUND_ARATE_VAR: i32 = 11;
+/// K-rate variable.
+pub const SCE_CSOUND_KRATE_VAR: i32 = 12;
+/// I-rate variable.
+pub const SCE_CSOUND_IRATE_VAR: i32 = 13;
+/// Global variable.
+pub const SCE_CSOUND_GLOBAL_VAR: i32 = 14;
+/// End of line where string is not closed.
+pub const SCE_CSOUND_STRINGEOL: i32 = 15;
+
+/// `SCLEX_ASN1` — ASN.1.
+pub const SCLEX_ASN1: i32 = 63;
+/// Default.
+pub const SCE_ASN1_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ASN1_COMMENT: i32 = 1;
+/// Identifier.
+pub const SCE_ASN1_IDENTIFIER: i32 = 2;
+/// String.
+pub const SCE_ASN1_STRING: i32 = 3;
+/// OID.
+pub const SCE_ASN1_OID: i32 = 4;
+/// Scalar.
+pub const SCE_ASN1_SCALAR: i32 = 5;
+/// Keyword.
+pub const SCE_ASN1_KEYWORD: i32 = 6;
+/// Attribute.
+pub const SCE_ASN1_ATTRIBUTE: i32 = 7;
+/// Descriptor.
+pub const SCE_ASN1_DESCRIPTOR: i32 = 8;
+/// Type.
+pub const SCE_ASN1_TYPE: i32 = 9;
+/// Operator.
+pub const SCE_ASN1_OPERATOR: i32 = 10;

@@ -2,11 +2,13 @@
 
 pub mod ada;
 pub mod asm;
+pub mod asn1;
 pub mod bash;
 pub mod batch;
 pub mod cmake;
 pub mod cobol;
 pub mod cpp;
+pub mod csound;
 pub mod css;
 pub mod d;
 pub mod diff;
@@ -33,6 +35,7 @@ pub mod python;
 pub mod r;
 pub mod ruby;
 pub mod rust;
+pub mod sas;
 pub(crate) mod shared;
 pub mod smalltalk;
 pub mod sml;
