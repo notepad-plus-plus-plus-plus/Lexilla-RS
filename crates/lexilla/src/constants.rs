@@ -1777,3 +1777,44 @@ pub const SCE_COBOL_OPERATOR: i32 = 10;
 pub const SCE_COBOL_IDENTIFIER: i32 = 11;
 /// B keyword.
 pub const SCE_COBOL_WORD2: i32 = 16;
+
+/// `SCLEX_VERILOG` — Verilog / SystemVerilog.
+pub const SCLEX_VERILOG: i32 = 56;
+/// Default.
+pub const SCE_V_DEFAULT: i32 = 0;
+/// Comment (block).
+pub const SCE_V_COMMENT: i32 = 1;
+/// Comment line.
+pub const SCE_V_COMMENTLINE: i32 = 2;
+/// Comment line (bang).
+pub const SCE_V_COMMENTLINEBANG: i32 = 3;
+/// Number.
+pub const SCE_V_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_V_WORD: i32 = 5;
+/// String.
+pub const SCE_V_STRING: i32 = 6;
+/// Keyword (secondary).
+pub const SCE_V_WORD2: i32 = 7;
+/// Keyword (system task).
+pub const SCE_V_WORD3: i32 = 8;
+/// Preprocessor.
+pub const SCE_V_PREPROCESSOR: i32 = 9;
+/// Operator.
+pub const SCE_V_OPERATOR: i32 = 10;
+/// Identifier.
+pub const SCE_V_IDENTIFIER: i32 = 11;
+/// String (end of line).
+pub const SCE_V_STRINGEOL: i32 = 12;
+/// User defined tasks and identifiers.
+pub const SCE_V_USER: i32 = 19;
+/// Documentation comment keyword.
+pub const SCE_V_COMMENT_WORD: i32 = 20;
+/// Input port.
+pub const SCE_V_INPUT: i32 = 21;
+/// Output port.
+pub const SCE_V_OUTPUT: i32 = 22;
+/// Input/Output port.
+pub const SCE_V_INOUT: i32 = 23;
+/// Port connect.
+pub const SCE_V_PORT_CONNECT: i32 = 24;

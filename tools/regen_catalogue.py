@@ -62,6 +62,7 @@ MODULES = {
     "toml": ["toml"],
     "vb": ["vb", "vbscript"],
     "verilog": ["verilog"],
+    "verilog": ["verilog"],
     "vhdl": ["vhdl"],
     "yaml": ["yaml"],
 }
@@ -121,6 +122,7 @@ DESCRIPTOR = {
     "toml": ("toml", "LM_TOML"),
     "vb": ("vb", "LM_VB"),
     "vbscript": ("vb", "LM_VBSCRIPT"),
+    "verilog": ("verilog", "LM_VERILOG"),
     "verilog": ("verilog", "LM_VERILOG"),
     "vhdl": ("vhdl", "LM_VHDL"),
     "xml": ("html", "LM_XML"),

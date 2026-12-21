@@ -97,6 +97,7 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::toml::LM_TOML);
         catalogue.add(&lexers::vb::LM_VB);
         catalogue.add(&lexers::vb::LM_VBSCRIPT);
+        catalogue.add(&lexers::verilog::LM_VERILOG);
         catalogue.add(&lexers::vhdl::LM_VHDL);
         catalogue.add(&lexers::html::LM_XML);
         catalogue.add(&lexers::yaml::LM_YAML);
@@ -133,7 +134,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 41);
+        assert_eq!(cat.count(), 42);
         assert_eq!(cat.name(0), "ada");
         assert_eq!(cat.name(1), "bash");
         assert_eq!(cat.name(2), "batch");
@@ -172,9 +173,10 @@ mod tests {
         assert_eq!(cat.name(35), "toml");
         assert_eq!(cat.name(36), "vb");
         assert_eq!(cat.name(37), "vbscript");
-        assert_eq!(cat.name(38), "vhdl");
-        assert_eq!(cat.name(39), "xml");
-        assert_eq!(cat.name(40), "yaml");
+        assert_eq!(cat.name(38), "verilog");
+        assert_eq!(cat.name(39), "vhdl");
+        assert_eq!(cat.name(40), "xml");
+        assert_eq!(cat.name(41), "yaml");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

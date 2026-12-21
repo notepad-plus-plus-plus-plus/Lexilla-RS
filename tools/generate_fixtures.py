@@ -70,6 +70,37 @@ INNO_PASCAL = ("and begin break case const continue div do downto else end exit 
                "shl shr string then to true try until uses var while with")
 INNO_USER = "initializewizard curstepchanged setupclose nextbuttonclick cancelbuttonclick shouldskippage deactivateprevpage activatepage"
 
+# Verilog host keywords (bundled Notepad++ langs.model.xml "verilog" language).
+VLOG_KW1 = ("accept_on alias always always_comb always_ff always_latch and assert assign "
+"assume attribute automatic before begin bind bins binsof bit break buf bufif0 bufif1 byte "
+"case casex casez cell chandle checker class clocking cmos config const constraint context "
+"continue cover covergroup coverpoint cross deassign default defparam design disable dist "
+"do edge else end endattribute endcase endchecker endclass endclocking endconfig "
+"endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive "
+"endprogram endproperty endsequence endspecify endtable endtask enum event eventually "
+"expect export extends extern final first_match for force foreach forever fork forkjoin "
+"function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins "
+"implements implies import incdir include initial inout input inside instance int integer "
+"interconnect interface intersect join join_any join_none large let liblist library local "
+"localparam logic longint macromodule matches medium modport module nand negedge nettype "
+"new nexttime nmos nor noshowcancelled not notif0 notif1 null or output package packed "
+"parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown "
+"pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos "
+"real realtime ref reg reject_on release repeat restrict return rnmos rpmos rtran rtranif0 "
+"rtranif1 scalared sequence shortint shortreal showcancelled signed small soft solve "
+"specify specparam static string strong strong0 strong1 struct super supply0 supply1 "
+"sync_accept_on sync_reject_on s_always s_eventually s_nexttime s_until s_until_with "
+"table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri "
+"tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until "
+"until_with untyped use var vectored virtual void wait wait_order wand weak weak0 weak1 "
+"while wildcard wire with within wor xnor xor")
+VLOG_KW2 = ("$acos $clog2 $display $finish $fopen $fullskew $info $itor $monitor $onehot "
+"$onehot0 $past $period $pow $random $readmemb $readmemh $realtobits $recovery $rewind "
+"$rose $rtoi $sampled $setup $signed $sin $size $sqrt $stime $stop $strobe $time "
+"$timeformat $typename $unsigned $urandom $urandom_range $value$plusargs $warning $write")
+VLOG_KW5 = "doc_kw_one doc_kw_two DOCUPPER"
+VLOG_DEFS = ("WIDTH=8 DATA_MEM 'DEPTH 4 addr(name) = name + 1 FLAG")
+
 # COBOL host keywords (bundled Notepad++ langs.model.xml "cobol" language).
 COBOL_A_KW = (
         "configuration data declaratives division environment file file-control function function-id "
@@ -3449,6 +3480,108 @@ FIXTURES = [
      b"      STOP RUN.\n"
      b" INIT-PARA.\n"
      b"      MOVE ZERO TO WS-COUNT.\n"),
+    ("verilog", "basic",
+     [VLOG_KW1, VLOG_KW2, "-", VLOG_KW5], "-",
+     b"module counter #(\n"
+     b"  parameter WIDTH = 8\n"
+     b") (\n"
+     b"  input wire clk,\n"
+     b"  input wire rst_n,\n"
+     b"  output reg [WIDTH-1:0] count,\n"
+     b"  inout io_pad\n"
+     b");\n"
+     b"\n"
+     b"  always @(posedge clk or negedge rst_n) begin\n"
+     b"    if (!rst_n)\n"
+     b"      count <= 8'h00;\n"
+     b"    else\n"
+     b"      count <= count + 1'b1;\n"
+     b"  end\n"
+     b"\n"
+     b"  // a comment line\n"
+     b"  /* block\n"
+     b"     comment */\n"
+     b"  //! bang comment\n"
+     b"  $display(\"value %d\", count);\n"
+     b"  wire \\escaped.name = clk & rst_n;\n"
+     b"  task automatic run;\n"
+     b"    int unsigned i;\n"
+     b"  endtask\n"
+     b"endmodule\n"),
+
+    ("verilog", "preprocessor",
+     [VLOG_KW1, "-", "-", "-"], "lexer.verilog.track.preprocessor=1",
+     b"`define WIDTH 16\n"
+     b"`ifdef WIDTH\n"
+     b"  wire [WIDTH-1:0] bus;\n"
+     b"`else\n"
+     b"  wire [7:0] bus;\n"
+     b"`endif\n"
+     b"`ifndef MISSING\n"
+     b"  wire ok;\n"
+     b"`endif\n"
+     b"`define DATA_MEM 'DEPTH 4\n"
+     b"`undef WIDTH\n"
+     b"`define addr(name) name + 1\n"
+     b"`undefineall\n"
+     b"wire tail;\n"),
+
+    ("verilog", "ports_and_update",
+     [VLOG_KW1, "-", "-", "-"],
+     "lexer.verilog.portstyling=1;lexer.verilog.update.preprocessor=1;lexer.verilog.track.preprocessor=1",
+     b"module m(input a, output b, inout c);\n"
+     b"  input d;\n"
+     b"  output e;\n"
+     b"  .port_connect(x),\n"
+     b"  .other(y);\n"
+     b"`define FLAG\n"
+     b"`ifdef FLAG\n"
+     b"  wire gated;\n"
+     b"`endif\n"
+     b"endmodule\n"),
+
+    ("verilog", "strings_and_numbers",
+     [VLOG_KW1, "-", "-", "-"], "-",
+     b"a = \"simple\";\n"
+     b"b = \"with \\\"esc\\\" and \\\\ here\";\n"
+     b"c = \"unterminated line\n"
+     b"next = 2;\n"
+     b"h1 = 8'hAB;\n"
+     b"h2 = 'hFF;\n"
+     b"d1 = 42;\n"
+     b"d2 = 4'd10;\n"
+     b"r1 = 2.5;\n"
+     b"r2 = .5;\n"
+     b"r3 = 1.2e-3;\n"
+     b"q1 = 8'b0101?;\n"),
+
+    ("verilog", "folding",
+     [VLOG_KW1, "-", "-", "-"], "fold=1;fold.comment=1;fold.compact=1;fold.at.else=1;fold.preprocessor=1;fold.preprocessor.else=1",
+     b"module top;\n"
+     b"  always_comb begin\n"
+     b"    case (sel)\n"
+     b"      2'b00: out = a;\n"
+     b"      2'b01: out = b;\n"
+     b"      default: out = 0;\n"
+     b"    endcase\n"
+     b"  end\n"
+     b"  // comment fold\n"
+     b"  // more comment\n"
+     b"  function automatic f;\n"
+     b"    fork\n"
+     b"      wait (ready);\n"
+     b"    join\n"
+     b"  endfunction\n"
+     b"  typedef class c;\n"
+     b"  class c;\n"
+     b"  endclass\n"
+     b"`ifdef GATE\n"
+     b"  wire g;\n"
+     b"`else\n"
+     b"  wire u;\n"
+     b"`endif\n"
+     b"endmodule\n"),
+
 
 
 

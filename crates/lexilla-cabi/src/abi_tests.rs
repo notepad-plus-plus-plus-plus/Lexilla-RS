@@ -376,7 +376,7 @@ fn cstr(ptr: *const c_char) -> String {
 #[test]
 fn catalogue_exports() {
     let count = GetLexerCount();
-    assert_eq!(count, 41);
+    assert_eq!(count, 42);
     let mut buffer = [0 as c_char; 64];
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "ada");
@@ -455,10 +455,12 @@ fn catalogue_exports() {
     unsafe { GetLexerName(37, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "vbscript");
     unsafe { GetLexerName(38, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
+    assert_eq!(cstr(buffer.as_ptr()), "verilog");
     unsafe { GetLexerName(39, buffer.as_mut_ptr(), 64) };
-    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    assert_eq!(cstr(buffer.as_ptr()), "vhdl");
     unsafe { GetLexerName(40, buffer.as_mut_ptr(), 64) };
+    assert_eq!(cstr(buffer.as_ptr()), "xml");
+    unsafe { GetLexerName(41, buffer.as_mut_ptr(), 64) };
     assert_eq!(cstr(buffer.as_ptr()), "yaml");
     // Too-short buffer is not written beyond the initial NUL.
     unsafe { GetLexerName(0, buffer.as_mut_ptr(), 2) };

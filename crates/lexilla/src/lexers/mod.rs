@@ -35,5 +35,6 @@ pub mod tcl;
 pub mod tex;
 pub mod toml;
 pub mod vb;
+pub mod verilog;
 pub mod vhdl;
 pub mod yaml;
