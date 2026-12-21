@@ -3997,3 +3997,240 @@ pub const SCE_NIX_KEYWORD3: i32 = 14;
 pub const SCE_NIX_KEYWORD4: i32 = 15;
 /// End of line where string is not closed.
 pub const SCE_NIX_STRINGEOL: i32 = 16;
+
+/// `SCLEX_ABAQUS` — ABAQUS.
+pub const SCLEX_ABAQUS: i32 = 84;
+/// White space.
+pub const SCE_ABAQUS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ABAQUS_COMMENT: i32 = 1;
+/// Comment block.
+pub const SCE_ABAQUS_COMMENTBLOCK: i32 = 2;
+/// Number.
+pub const SCE_ABAQUS_NUMBER: i32 = 3;
+/// String with apostrophe or double quotes.
+pub const SCE_ABAQUS_STRING: i32 = 4;
+/// Operators.
+pub const SCE_ABAQUS_OPERATOR: i32 = 5;
+/// Keyword.
+pub const SCE_ABAQUS_WORD: i32 = 6;
+/// Processor.
+pub const SCE_ABAQUS_PROCESSOR: i32 = 7;
+/// Command.
+pub const SCE_ABAQUS_COMMAND: i32 = 8;
+/// Slashcommand.
+pub const SCE_ABAQUS_SLASHCOMMAND: i32 = 9;
+/// Star command.
+pub const SCE_ABAQUS_STARCOMMAND: i32 = 10;
+/// Argument.
+pub const SCE_ABAQUS_ARGUMENT: i32 = 11;
+/// Function.
+pub const SCE_ABAQUS_FUNCTION: i32 = 12;
+
+/// `SCLEX_ERRORLIST` — Error list.
+pub const SCLEX_ERRORLIST: i32 = 10;
+/// Default.
+pub const SCE_ERR_DEFAULT: i32 = 0;
+/// Python error.
+pub const SCE_ERR_PYTHON: i32 = 1;
+/// GCC error.
+pub const SCE_ERR_GCC: i32 = 2;
+/// Microsoft error.
+pub const SCE_ERR_MS: i32 = 3;
+/// Command or return status.
+pub const SCE_ERR_CMD: i32 = 4;
+/// Borland error and warning messages.
+pub const SCE_ERR_BORLAND: i32 = 5;
+/// Perl error and warning messages.
+pub const SCE_ERR_PERL: i32 = 6;
+/// .NET traceback.
+pub const SCE_ERR_NET: i32 = 7;
+/// Lua error and warning messages.
+pub const SCE_ERR_LUA: i32 = 8;
+/// ctags.
+pub const SCE_ERR_CTAG: i32 = 9;
+/// Diff changed.
+pub const SCE_ERR_DIFF_CHANGED: i32 = 10;
+/// Diff addition.
+pub const SCE_ERR_DIFF_ADDITION: i32 = 11;
+/// Diff deletion.
+pub const SCE_ERR_DIFF_DELETION: i32 = 12;
+/// Diff message.
+pub const SCE_ERR_DIFF_MESSAGE: i32 = 13;
+/// PHP error.
+pub const SCE_ERR_PHP: i32 = 14;
+/// Essential Lahey Fortran 90 error.
+pub const SCE_ERR_ELF: i32 = 15;
+/// Intel Fortran Compiler error.
+pub const SCE_ERR_IFC: i32 = 16;
+/// Intel Fortran Compiler v8.0 error/warning.
+pub const SCE_ERR_IFORT: i32 = 17;
+/// Absoft Pro Fortran 90/95 v8.2 error or warning.
+pub const SCE_ERR_ABSF: i32 = 18;
+/// HTML Tidy.
+pub const SCE_ERR_TIDY: i32 = 19;
+/// Java runtime stack trace.
+pub const SCE_ERR_JAVA_STACK: i32 = 20;
+/// Text matched with find in files and message part of GCC errors.
+pub const SCE_ERR_VALUE: i32 = 21;
+/// GCC showing include path to following error.
+pub const SCE_ERR_GCC_INCLUDED_FROM: i32 = 22;
+/// Escape sequence.
+pub const SCE_ERR_ESCSEQ: i32 = 23;
+/// Unknown escape sequence.
+pub const SCE_ERR_ESCSEQ_UNKNOWN: i32 = 24;
+/// GCC showing excerpt of code with pointer.
+pub const SCE_ERR_GCC_EXCERPT: i32 = 25;
+/// Bash diagnostic.
+pub const SCE_ERR_BASH: i32 = 26;
+/// GCC-style escape sequence styling: black.
+pub const SCE_ERR_ES_BLACK: i32 = 40;
+/// Red.
+pub const SCE_ERR_ES_RED: i32 = 41;
+/// Green.
+pub const SCE_ERR_ES_GREEN: i32 = 42;
+/// Brown.
+pub const SCE_ERR_ES_BROWN: i32 = 43;
+/// Blue.
+pub const SCE_ERR_ES_BLUE: i32 = 44;
+/// Magenta.
+pub const SCE_ERR_ES_MAGENTA: i32 = 45;
+/// Cyan.
+pub const SCE_ERR_ES_CYAN: i32 = 46;
+/// Gray.
+pub const SCE_ERR_ES_GRAY: i32 = 47;
+/// Dark gray.
+pub const SCE_ERR_ES_DARK_GRAY: i32 = 48;
+/// Bright red.
+pub const SCE_ERR_ES_BRIGHT_RED: i32 = 49;
+/// Bright green.
+pub const SCE_ERR_ES_BRIGHT_GREEN: i32 = 50;
+/// Yellow.
+pub const SCE_ERR_ES_YELLOW: i32 = 51;
+/// Bright blue.
+pub const SCE_ERR_ES_BRIGHT_BLUE: i32 = 52;
+/// Bright magenta.
+pub const SCE_ERR_ES_BRIGHT_MAGENTA: i32 = 53;
+/// Bright cyan.
+pub const SCE_ERR_ES_BRIGHT_CYAN: i32 = 54;
+/// White.
+pub const SCE_ERR_ES_WHITE: i32 = 55;
+
+/// `SCLEX_LATEX` — LaTeX.
+pub const SCLEX_LATEX: i32 = 14;
+/// White space.
+pub const SCE_L_DEFAULT: i32 = 0;
+/// Command.
+pub const SCE_L_COMMAND: i32 = 1;
+/// Tag.
+pub const SCE_L_TAG: i32 = 2;
+/// Math.
+pub const SCE_L_MATH: i32 = 3;
+/// Comment.
+pub const SCE_L_COMMENT: i32 = 4;
+/// Closing tag.
+pub const SCE_L_TAG2: i32 = 5;
+/// Math block.
+pub const SCE_L_MATH2: i32 = 6;
+/// Comment block.
+pub const SCE_L_COMMENT2: i32 = 7;
+/// Verbatim block.
+pub const SCE_L_VERBATIM: i32 = 8;
+/// Short command.
+pub const SCE_L_SHORTCMD: i32 = 9;
+/// Special.
+pub const SCE_L_SPECIAL: i32 = 10;
+/// Command optional argument.
+pub const SCE_L_CMDOPT: i32 = 11;
+/// Error.
+pub const SCE_L_ERROR: i32 = 12;
+
+/// `SCLEX_MYSQL` — MySQL.
+pub const SCLEX_MYSQL: i32 = 89;
+/// White space.
+pub const SCE_MYSQL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MYSQL_COMMENT: i32 = 1;
+/// Line Comment.
+pub const SCE_MYSQL_COMMENTLINE: i32 = 2;
+/// User variable @name.
+pub const SCE_MYSQL_VARIABLE: i32 = 3;
+/// System variable @@name.
+pub const SCE_MYSQL_SYSTEMVARIABLE: i32 = 4;
+/// Known system variable.
+pub const SCE_MYSQL_KNOWNSYSTEMVARIABLE: i32 = 5;
+/// Number.
+pub const SCE_MYSQL_NUMBER: i32 = 6;
+/// Major keywords.
+pub const SCE_MYSQL_MAJORKEYWORD: i32 = 7;
+/// Minor keywords.
+pub const SCE_MYSQL_KEYWORD: i32 = 8;
+/// Database objects.
+pub const SCE_MYSQL_DATABASEOBJECT: i32 = 9;
+/// Procedure keywords.
+pub const SCE_MYSQL_PROCEDUREKEYWORD: i32 = 10;
+/// String.
+pub const SCE_MYSQL_STRING: i32 = 11;
+/// Single quoted string.
+pub const SCE_MYSQL_SQSTRING: i32 = 12;
+/// Double quoted string.
+pub const SCE_MYSQL_DQSTRING: i32 = 13;
+/// Operators.
+pub const SCE_MYSQL_OPERATOR: i32 = 14;
+/// Functions.
+pub const SCE_MYSQL_FUNCTION: i32 = 15;
+/// Identifier.
+pub const SCE_MYSQL_IDENTIFIER: i32 = 16;
+/// Quoted identifier.
+pub const SCE_MYSQL_QUOTEDIDENTIFIER: i32 = 17;
+/// User keywords 1.
+pub const SCE_MYSQL_USER1: i32 = 18;
+/// User keywords 2.
+pub const SCE_MYSQL_USER2: i32 = 19;
+/// User keywords 3.
+pub const SCE_MYSQL_USER3: i32 = 20;
+/// Hidden command.
+pub const SCE_MYSQL_HIDDENCOMMAND: i32 = 21;
+/// Placeholder.
+pub const SCE_MYSQL_PLACEHOLDER: i32 = 22;
+
+/// `SCLEX_OSCRIPT` — OScript.
+pub const SCLEX_OSCRIPT: i32 = 106;
+/// White space.
+pub const SCE_OSCRIPT_DEFAULT: i32 = 0;
+/// Line comment.
+pub const SCE_OSCRIPT_LINE_COMMENT: i32 = 1;
+/// Block comment.
+pub const SCE_OSCRIPT_BLOCK_COMMENT: i32 = 2;
+/// Doc comment.
+pub const SCE_OSCRIPT_DOC_COMMENT: i32 = 3;
+/// Preprocessor.
+pub const SCE_OSCRIPT_PREPROCESSOR: i32 = 4;
+/// Number.
+pub const SCE_OSCRIPT_NUMBER: i32 = 5;
+/// Single-quoted string.
+pub const SCE_OSCRIPT_SINGLEQUOTE_STRING: i32 = 6;
+/// Double-quoted string.
+pub const SCE_OSCRIPT_DOUBLEQUOTE_STRING: i32 = 7;
+/// Literal constant.
+pub const SCE_OSCRIPT_CONSTANT: i32 = 8;
+/// Identifier.
+pub const SCE_OSCRIPT_IDENTIFIER: i32 = 9;
+/// Global.
+pub const SCE_OSCRIPT_GLOBAL: i32 = 10;
+/// Keyword.
+pub const SCE_OSCRIPT_KEYWORD: i32 = 11;
+/// Operator.
+pub const SCE_OSCRIPT_OPERATOR: i32 = 12;
+/// Label.
+pub const SCE_OSCRIPT_LABEL: i32 = 13;
+/// Value type.
+pub const SCE_OSCRIPT_TYPE: i32 = 14;
+/// Function.
+pub const SCE_OSCRIPT_FUNCTION: i32 = 15;
+/// Object.
+pub const SCE_OSCRIPT_OBJECT: i32 = 16;
+/// Property.
+pub const SCE_OSCRIPT_PROPERTY: i32 = 17;
+/// Method.
+pub const SCE_OSCRIPT_METHOD: i32 = 18;

@@ -1455,6 +1455,96 @@ NIX_KW3 = ("abort add addDrvOutputDependencies all any attrNames attrValues base
            "zipAttrsWith")
 NIX_KW4 = "runCommand"
 
+# MySQL keyword lists (the Notepad++ host configuration ships no dedicated
+# mysql language, so these lists are crafted for the lexer's nine slots;
+# slot 8 "User Keywords 3" cannot be set through the fixture harness).
+MYSQL_KW_MAJOR = ("accessible account action add after against all alter analyze and as asc asensitive "
+                  "before begin between bigint binary blob both by call cascade case change char character "
+                  "check collate column condition constraint continue convert create cross current_date "
+                  "current_time current_timestamp current_user cursor database databases day_hour day_minute "
+                  "day_second declare default delayed delete desc describe distinct distinctrow div double "
+                  "drop dual each else elseif enclosed escaped exists exit explain false fetch float float4 "
+                  "float8 for force foreign from fulltext grant group having high_priority hour_minute "
+                  "hour_second if ignore in index infile inner inout insensitive insert int int1 int2 int3 "
+                  "int4 int8 integer interval into is iterate join key keys kill leading leave left limit "
+                  "linear lines load localtime localtimestamp lock longblob longtext loop low_priority "
+                  "match maxvalue mediumblob mediumint mediumtext middleint minute_second mod modifies natural "
+                  "not no_write_to_binlog null numeric on optimize option optionally or order out outer outfile "
+                  "precision primary procedure purge range read reads read_write real references regexp release "
+                  "rename repeat replace require resignal restrict return revoke right rlike schema schemas "
+                  "select sensitive separator set show signal smallint spatial specific sql sql_big_result "
+                  "sql_calc_found_rows sql_small_result ssl starting straight_join terminated then tinyblob "
+                  "tinyint tinytext to trailing trigger true undo union unique unlock unsigned update usage "
+                  "use utc_date utc_time utc_timestamp values varbinary varchar varcharacter varying when "
+                  "where while with write year_month zerofill")
+MYSQL_KW_KEYWORDS = ("ascii auto_increment bdb berkeleydb btree charset check collation column_format "
+                     "comment compressed connection data directory disable discard do dumpfile enable "
+                     "end engine exchange exists fields first fixed flush found_rows global hash heap "
+                     "host hosts identify insert_method install last less local logs master max_rows "
+                     "min_rows no none offset one partition partitions password persistent plugins "
+                     "port privileges process profile profiles query quick rebuild recovery rename "
+                     "repair restore row_format rows schema session shutdown socket soname status table "
+                     "tables temporary terminator than truncate type uncommitted uninstall upgrade "
+                     "user value variables view warnings without work wrapper xa x509")
+MYSQL_KW_OBJECTS = ("column columns constraint database databases event events foreign function functions "
+                    "index indexes key keys procedure procedures schema schemas sequence table tables "
+                    "trigger triggers view views")
+MYSQL_KW_FUNCTIONS = ("abs acos adddate addtime aes_decrypt aes_encrypt any_value ascii asin atan atan2 avg "
+                      "bin bin_to_uuid cast ceil ceiling char_length character_length coalesce coercibility "
+                      "compress concat concat_ws conv convert_tz cos cot count crc32 curdate current_date "
+                      "current_time current_timestamp current_user curtime date date_add date_format "
+                      "date_sub datediff day dayname dayofmonth dayofweek dayofyear degrees elt exp "
+                      "export_set extract field find_in_set floor format found_rows from_base64 from_days "
+                      "from_unixtime get_format greatest group_concat hex hour if ifnull inet_aton "
+                      "inet_ntoa insert instr is_free_lock is_used_lock last_day last_insert_id lcase least "
+                      "left length ln load_file localtimestamp locate log log10 log2 lower lpad ltrim "
+                      "make_set makedate maketime max md5 microsecond mid min minute month monthname now "
+                      "nullif oct octet_length ord period_add period_diff pi position pow power quarter "
+                      "quote radians rand random_bytes release_all_locks release_lock repeat replace "
+                      "reverse right roles round row_count rpad rtrim schema sec_to_time second session_user "
+                      "sha1 sha2 sign sin sleep soundex space sqrt st_astext st_area st_contains st_distance "
+                      "st_geometryfromtext st_x st_y str_to_date strcmp subdate substr substring "
+                      "substring_index subtime sum sysdate system_user tan time time_format time_to_sec "
+                      "timediff timestampadd timestampdiff to_base64 to_days to_seconds to_unixtime trim "
+                      "truncate ucase uncompress uncompressed_length unhex unix_timestamp upper user utc_date "
+                      "utc_time utc_timestamp uuid uuid_short uuid_to_bin values var_pop var_samp variance "
+                      "version wait_for_executed_gtid_set weekday weekofyear weight_string year yearweek")
+MYSQL_KW_SYSVARS = ("autocommit character_set_client character_set_connection character_set_database "
+                    "character_set_results character_set_server collation_connection collation_server "
+                    "completion_type foreign_key_checks group_concat_max_len have_innodb init_connect "
+                    "interactive_timeout last_insert_id license lower_case_table_names max_allowed_packet "
+                    "max_connections max_join_size max_user_connections sql_auto_is_null sql_big_selects "
+                    "sql_buffer_result sql_log_bin sql_mode sql_notes sql_quote_show_create sql_safe_updates "
+                    "sql_warnings storage_engine system_time_zone time_zone transaction_isolation "
+                    "tx_isolation unique_checks version wait_timeout warning_count")
+MYSQL_KW_PROC = ("asensitive before binary blob call case character condition contains continue cursor "
+                 "declare deterministic do drop each elseif exit fetch float for found from grant group "
+                 "handler if in inner inout insensitive int integer iterate join key leave left limit "
+                 "loop open order out outer procedure reads ref returns rollback rollup schema select "
+                 "sensitive specific sqlcode sqlstate sqlexception sqlwarning table then to undo union "
+                 "until update usage using values view when where while with")
+MYSQL_KW_USER1 = ("berkeleydb blackhole csv federated heap innodb memory merge myisam ndb performance_schema")
+MYSQL_KW_USER2 = ("audit_admin binlog_admin connection_admin replication_applier replication_client "
+                 "replication_slave set_user_id shutdown_admin super system_user")
+
+# OScript keyword lists from the bundled Notepad++ `oscript` host language.
+OSCRIPT_KW = ("break breakif by case continue continueif default downto else elseif end for goto if in "
+              "repeat switch to until while function return void dll inbyref inout linked nodebug super "
+              "this xcmd xfcn")
+OSCRIPT_CONSTANTS = ("false true undefined booleantype bytestype datatype dynamictype errortype externtype "
+                     "integertype listtype longtype objecttype objreftype pointtype realtype scripttype "
+                     "stringtype undefinedtype voidtype")
+OSCRIPT_OPERATORS = "and eq ge gt le lt ne not or xor"
+OSCRIPT_TYPES = ("assoc boolean bytes date dynamic error extern file integer list long object point real "
+                 "recarray record script string")
+OSCRIPT_FUNCTIONS = ("datatypename echo echodebug echoerror echoinfo echostamp echowarn getfeatures "
+                     "isdefined iserror isfeature isinvokable isnoterror isnotset isobject isset "
+                     "isundefined length nparameters parameters pointh pointv type")
+OSCRIPT_OBJECTS = ("cachetree capiconnect capierr capilog capilogin compiler dapisession dapinode "
+                   "dapiversion dapistream filecopy fileprefs frame javaobject mailmessage pop3session "
+                   "smtpsession ssloptions patfind patchange regex socket sqlconnection sqlcursor "
+                   "uapisession uapiuser wapisession wapimap wapimaptask wapiwork")
+
 
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
@@ -7436,6 +7526,331 @@ FIXTURES = [
      b"  '';\n"
      b"  nested = { x = { y = 1; }; };\n"
      b"}\n"),
+
+    # ------------------------------------------------------------------
+    # ABAQUS (abaqus)
+    # ------------------------------------------------------------------
+    ("abaqus", "basic", ["-", "-", "-", "-"], "-",
+     b"** header comment\n"
+     b"*HEADING\n"
+     b"   model title line\n"
+     b"*NODE, NSET=ALL\n"
+     b"1, 0.0, 0.0, 0.0\n"
+     b"2, 1.0, 0., 1.\n"
+     b"*ELEMENT, TYPE=C3D8, ELSET=BLOCK\n"
+     b"1, 1, 2, 3, 4\n"
+     b"** a bad keyword character flags the rest of the line\n"
+     b"*STEP; NLGEOM=ON\n"
+     b"*MATERIAL, NAME=STEEL\n"
+     b"*ELASTIC, TYPE=ISOTROPIC\n"
+     b"2.1E5, 0.3\n"
+     b"-1.5, +2.5e-3\n"
+     b"*BOUNDARY\n"
+     b"node_set, 1, 3, 1.0\n"
+     b"'set name'\n"
+     b"\"data string\"\n"
+     b"plain words without commas\n"),
+
+    ("abaqus", "folding", ["-", "-", "-", "-"], "fold=1;fold.compact=1",
+     b"** input deck\n"
+     b"*STEP\n"
+     b"*STATIC\n"
+     b"1, 1.0\n"
+     b"*BOUNDARY\n"
+     b"node, 1, 1, 1.0\n"
+     b"*END STEP\n"
+     b"** standalone comment\n"
+     b"*PART, NAME=PART-1\n"
+     b"*NODE\n"
+     b"1, 0., 0., 0.\n"
+     b"*END PART\n"
+     b"*ASSEMBLY\n"
+     b"*END ASSEMBLY\n"
+     b"*INSTANCE, NAME=I1\n"
+     b"*END INSTANCE\n"),
+
+    # ------------------------------------------------------------------
+    # Error list (errorlist)
+    # ------------------------------------------------------------------
+    ("errorlist", "basic", ["-", "-", "-", "-"], "-",
+     b"Default 0 text\n"
+     b"  File \"x.err\", line 2\n"
+     b"ScintillaGTKAccessible.cxx:153:13: warning: Deprecated pre-processor symbol, replace with\n"
+     b"LexErrorList.cxx(15): fatal error C1083: Cannot open include file: 'ILexer.h'\n"
+     b"PlatQt.obj : error LNK2019: unresolved external symbol referenced in function\n"
+     b"NMAKE : fatal error U1077: 'link.EXE' : return code '0x460'\n"
+     b"packerunitPas.pas(22) Error: Unknown directive: 'functixon'\n"
+     b">pwd\n"
+     b"Error E2378 oddEven.c 16: For statement missing ; in function main()\n"
+     b"Bareword found where operator expected at LexMMIXAL.cxx line 1, near \"// Scintilla\"\n"
+     b"   at ExceptionTrace.Program.f4() in C:\\Ivan\\dev\\Program.cs:line 18\n"
+     b"last token read: `result' at line 40 in file `Test.lua'\n"
+     b"IsAWordChar\tLexMMIXAL.cxx\t/^static inline bool IsAWordChar(const int ch) {$/;\"\tf\tfile:\n"
+     b"!\t\tGdkColor white = { 0, 0xFFFF, 0xFFFF, 0xFFFF};\n"
+     b"+    <PlatformToolset>v142</PlatformToolset>\n"
+     b"-    <PlatformToolset>v141</PlatformToolset>\n"
+     b"--- a/win32/SciTE.vcxproj\tFri Jan 31 12:23:51 2020 +1100\n"
+     b"Fatal error: Call to undefined function: foo() in example.php on line 11\n"
+     b"Line 11, file c:\\fortran90\\codigo\\demo.f90\n"
+     b"Error 71 at (17:teste.f90) : The program unit has no name\n"
+     b"fortcom: Error: shf.f90, line 5602: This name does not have ...\n"
+     b"cf90-113 f90fe: ERROR SHF3D, File = shf.f90, Line = 1101, Column = 19\n"
+     b"line 8 column 1 - Error: unexpected </head> in <meta>\n"
+     b"\tat MethodName>(FileName.java:33)\n"
+     b"In file included from /usr/include/gtk-2.0/gtk/gtkobject.h:37,\n"
+     b"echoer153.sh: line 22: [: missing `]'\n"
+     b"  236 | void            gtk_type_init   (GTypeDebugFlags    debug_flags);\n"
+     b"      |                                                                ^\n"
+     b"c:\\mydir\\file.txt: 12: message here\n"),
+
+    ("errorlist", "value_separate",
+     ["-", "-", "-", "-"], "lexer.errorlist.value.separate=1",
+     b"ScintillaGTKAccessible.cxx:153:13: warning: Deprecated pre-processor symbol\n"
+     b"test.c:42: undefined reference to `foo'\n"
+     b"src/lex.cpp:9: error: expected ';' before '}' token\n"
+     b"D:\\proj\\main.c(7): warning C4996: 'strcpy'\n"
+     b"not a gcc line at all\n"),
+
+    ("errorlist", "escape_sequences",
+     ["-", "-", "-", "-"], "lexer.errorlist.escape.sequences=1",
+     b"Escape Sequence 23\n"
+     b"\x1b[K\n"
+     b"Escape Sequence Unknown 24\n"
+     b"\x1b[1n\n"
+     b"Escape Sequence Colour 40\n"
+     b"Colour 0 is 40\n"
+     b"\x1b[32m\n"
+     b"Colour 32 (Green)\x1b[0m\n"
+     b"\x1b[1;32m\n"
+     b"Colour 32 (Green) + Bold\x1b[0m\n"
+     b"\x1b[92m\n"
+     b"Colour 92 (Bright Green)\x1b[0m\n"
+     b"\x1b[1;36m\n"
+     b"Colour 36 (Cyan) + Bold\x1b[0m\n"
+     b"Check short reset after colour\n"
+     b"41\x1b[0m\n"),
+
+    # ------------------------------------------------------------------
+    # LaTeX (latex)
+    # ------------------------------------------------------------------
+    ("latex", "basic", ["-", "-", "-", "-"], "-",
+     b"% plain comment\n"
+     b"\\documentclass[12pt]{article}\n"
+     b"\\usepackage{amsmath}\n"
+     b"\\begin{document}\n"
+     b"Text with \\emph{emphasis} and \\textbf{bold}.\n"
+     b"Inline math $a + b = c$ continues.\n"
+     b"\\begin{equation}\n"
+     b"  E = mc^2\n"
+     b"\\end{equation}\n"
+     b"$$\n"
+     b"old display math\n"
+     b"$$\n"
+     b"\\[\n"
+     b"bracket display\n"
+     b"\\]\n"
+     b"Inline paren \\(x + y\\) ends here.\n"
+     b"\\newcommand{\\foo}{bar}\n"
+     b"\\begin{verbatim}\n"
+     b"raw \\text $dollar %pct\n"
+     b"\\end{verbatim}\n"
+     b"\\verb|raw pipe \\backslash|\n"
+     b"\\begin{comment}\n"
+     b"a comment env\n"
+     b"\\end{comment}\n"
+     b"\\begin{math}\n"
+     b"mathenv mode content\n"
+     b"\\end{math}\n"
+     b"\\begin{align}\n"
+     b"aligned\n"
+     b"\\end{align}\n"
+     b"Escaped specials \\% \\& \\_ \\# and math \\$ end.\n"
+     b"backslash at end \\",
+     ),
+
+    ("latex", "bad_tags_and_math",
+     ["-", "-", "-", "-"], "-",
+     b"good \\begin{itemize} tag\n"
+     b"bad tag \\begin{oops\n"
+     b"after bad tag\n"
+     b"\\begin{equation}\n"
+     b"\\end{equation}\n"
+     b"$ \\text{$a$} mixed $\n"
+     b"\\end{unknown}\n"
+     b"\\begin{lstlisting}\n"
+     b"code lines\n"
+     b"\\end{lstlisting}\n"
+     b"\\verb*star delim*\n"
+     b"trailing percent % comment to eol\n"),
+
+    ("latex", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"\\part{One}\n"
+     b"\\section{Intro}\n"
+     b"\\begin{itemize}\n"
+     b"\\item a\n"
+     b"\\end{itemize}\n"
+     b"\\subsection{Sub}\n"
+     b"\\begin{center}\n"
+     b"\\chapter{C}\n"
+     b"\\begin{quote}\n"
+     b"text\n"
+     b"\\end{quote}\n"
+     b"\\end{center}\n"
+     b"\\section{Second}\n"
+     b"\\begin{verbatim}\n"
+     b"no fold here\n"
+     b"\\end{verbatim}\n"),
+
+    # ------------------------------------------------------------------
+    # MySQL (mysql)
+    # ------------------------------------------------------------------
+    ("mysql", "basic",
+     [MYSQL_KW_MAJOR, MYSQL_KW_KEYWORDS, MYSQL_KW_OBJECTS, MYSQL_KW_FUNCTIONS,
+      MYSQL_KW_SYSVARS, MYSQL_KW_PROC, MYSQL_KW_USER1, MYSQL_KW_USER2], "-",
+     b"-- line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"SELECT id, `name`, COUNT(*) AS total FROM `orders`\n"
+     b"  WHERE created > NOW() - INTERVAL 7 DAY AND status IN ('new', 'paid')\n"
+     b"  GROUP BY id HAVING COUNT(*) > 5 ORDER BY total DESC LIMIT 10;\n"
+     b"# hash comment\n"
+     b"SET @@sql_mode = 'STRICT_TRANS_TABLES';\n"
+     b"SET @user_var = 42;\n"
+     b"SELECT @@autocommit;\n"
+     b"SELECT @@unknown_variable FROM DUAL;\n"
+     b"CREATE TABLE IF NOT EXISTS `items` (\n"
+     b"  id INT PRIMARY KEY AUTO_INCREMENT,\n"
+     b"  price DECIMAL(10,2) NOT NULL DEFAULT 0.00\n"
+     b") ENGINE=InnoDB;\n"
+     b"SELECT database(), schema(), version();\n"
+     b"INSERT INTO items (id, price) VALUES (1, 9.99), (2, .5);\n"
+     b"SELECT 1.5e10, 0x1F, -3.2E-4;\n"
+     b"SELECT 'it''s quoted', \"double \"\"quoted\"\"\", 'escaped \\' quote';\n"
+     b"CALL do_stuff(10, 'x');\n"
+     b"DECLARE cur CURSOR FOR SELECT id FROM t;\n"
+     b"SELECT columns, constraints, events, triggers, views FROM information_schema;\n"
+     b"DECLARE CONTINUE HANDLER FOR SQLEXCEPTION SET @x = 1;\n"
+     b"SELECT connection_admin, binlog_admin, super FROM privs;\n"
+     b"SELECT <{placeholder}> FROM t;\n"
+     b"SELECT a <=> b, x !, y := 1;\n"),
+
+    ("mysql", "hidden_commands",
+     [MYSQL_KW_MAJOR, MYSQL_KW_KEYWORDS, MYSQL_KW_OBJECTS, MYSQL_KW_FUNCTIONS,
+      MYSQL_KW_SYSVARS, MYSQL_KW_PROC, MYSQL_KW_USER1, MYSQL_KW_USER2], "-",
+     b"/*!40101 SET @saved_cs_client = @@character_set_client */;\n"
+     b"/*!40103 SET TIME_ZONE='+00:00' */;\n"
+     b"SELECT /* normal comment */ 1;\n"
+     b"/*!50705 select hidden from inside */;\n"
+     b"SELECT 1 /* trailing hidden\n"
+     b"still hidden! */;\n"
+     b"/*!40101 SET character_set_client = utf8 */;\n"),
+
+    ("mysql", "folding",
+     [MYSQL_KW_MAJOR, MYSQL_KW_KEYWORDS, MYSQL_KW_OBJECTS, MYSQL_KW_FUNCTIONS,
+      MYSQL_KW_SYSVARS, MYSQL_KW_PROC, MYSQL_KW_USER1, MYSQL_KW_USER2],
+     "fold=1;fold.compact=1;fold.comment=1",
+     b"-- {\n"
+     b"CREATE PROCEDURE p()\n"
+     b"BEGIN\n"
+     b"  DECLARE i INT;\n"
+     b"  IF i > 0 THEN\n"
+     b"    SELECT i;\n"
+     b"  ELSEIF i < 0 THEN\n"
+     b"    SET i = 0;\n"
+     b"  END IF;\n"
+     b"  WHILE i < 10 DO\n"
+     b"    SET i = i + 1;\n"
+     b"  END WHILE;\n"
+     b"  CASE i\n"
+     b"    WHEN 1 THEN SELECT 'one';\n"
+     b"    ELSE SELECT 'other';\n"
+     b"  END CASE;\n"
+     b"END\n"
+     b"-- }\n"
+     b"SELECT (1 + 2) * 3;\n"
+     b"-- fold comment without braces\n"
+     b"/*! hidden command folds too */\n"
+     b"/* multi\n"
+     b"   line comment */\n"),
+
+    # ------------------------------------------------------------------
+    # OScript (oscript)
+    # ------------------------------------------------------------------
+    ("oscript", "basic",
+     [OSCRIPT_KW, OSCRIPT_CONSTANTS, OSCRIPT_OPERATORS, OSCRIPT_TYPES,
+      OSCRIPT_FUNCTIONS, OSCRIPT_OBJECTS], "-",
+     b"// line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"#ifdef DOC\n"
+     b"this is a doc comment\n"
+     b"#endif\n"
+     b"function Integer add(Integer a, Integer b)\n"
+     b"    return a + b\n"
+     b"end\n"
+     b"String s = 'it''s quoted'\n"
+     b"String t = \"doub\"\"le\"\n"
+     b"Integer n = 1.23E+4\n"
+     b"Integer m = -5e-3\n"
+     b"Float pi = 3.14\n"
+     b"$globalVar = 1\n"
+     b"$$threadGlobal = 2\n"
+     b"if x eq 1 and y ge 2 or z ne 3\n"
+     b"    echo(\"hello\")\n"
+     b"end\n"
+     b"switch value\n"
+     b"    case 1:\n"
+     b"        break\n"
+     b"    default:\n"
+     b"        break\n"
+     b"end\n"
+     b"repeat\n"
+     b"    n = n + 1\n"
+     b"until n gt 10\n"
+     b"label:\n"
+     b"goto label\n"
+     b"Date d = Capilog.Something\n"
+     b"Object o = noobject.Member\n"
+     b"String u = undefined\n"
+     b"Boolean b = true\n"
+     b"Datatype dt = datatypename(o)\n"
+     b"#ifdef FEATURE\n"
+     b"Integer hidden = 0\n"
+     b"#endif\n"),
+
+    ("oscript", "folding",
+     [OSCRIPT_KW, OSCRIPT_CONSTANTS, OSCRIPT_OPERATORS, OSCRIPT_TYPES,
+      OSCRIPT_FUNCTIONS, OSCRIPT_OBJECTS],
+     "fold=1;fold.compact=1;fold.comment=1;fold.preprocessor=1",
+     b"// comment\n"
+     b"/* block comment\n"
+     b"   spanning lines */\n"
+     b"function outer(Integer a)\n"
+     b"    if a gt 0\n"
+     b"        for i = 1, 10\n"
+     b"            echo(i)\n"
+     b"        end\n"
+     b"    else\n"
+     b"        while a lt 10\n"
+     b"            a = a + 1\n"
+     b"        end\n"
+     b"    end\n"
+     b"end\n"
+     b"repeat\n"
+     b"    a = a - 1\n"
+     b"until a eq 0\n"
+     b"switch a\n"
+     b"    case 1:\n"
+     b"        break\n"
+     b"end\n"
+     b"#ifdef OUTER\n"
+     b"#ifdef INNER\n"
+     b"#endif\n"
+     b"#endif\n"
+     b"// comment run one\n"
+     b"// comment run two\n"
+     b"// comment run three\n"
+     b"end\n"),
 ]
 
 

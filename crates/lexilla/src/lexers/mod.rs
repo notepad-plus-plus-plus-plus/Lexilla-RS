@@ -1,6 +1,7 @@
 //! Language lexers.
 
 pub mod a68k;
+pub mod abaqus;
 pub mod ada;
 pub mod apdl;
 pub mod asciidoc;
@@ -30,6 +31,7 @@ pub mod ecl;
 pub mod edifact;
 pub mod eiffel;
 pub mod erlang;
+pub mod errorlist;
 pub mod escript;
 pub mod escseq;
 pub mod flagship;
@@ -45,6 +47,7 @@ pub mod inno;
 pub mod json;
 pub mod kix;
 pub mod kvirc;
+pub mod latex;
 pub mod lisp;
 pub mod lout;
 pub mod lua;
@@ -56,11 +59,13 @@ pub mod maxima;
 pub mod metapost;
 pub mod mmixal;
 pub mod mssql;
+pub mod mysql;
 pub mod nix;
 pub mod nncrontab;
 pub mod nsis;
 pub mod null;
 pub mod opal;
+pub mod oscript;
 pub mod pascal;
 pub mod pb;
 pub mod perl;

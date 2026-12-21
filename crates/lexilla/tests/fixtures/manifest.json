@@ -6213,5 +6213,190 @@
   "props": "fold=1",
   "text_file": "nix_folding.txt",
   "expected_file": "nix_folding.expected"
+ },
+ {
+  "lexer": "abaqus",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "abaqus_basic.txt",
+  "expected_file": "abaqus_basic.expected"
+ },
+ {
+  "lexer": "abaqus",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "abaqus_folding.txt",
+  "expected_file": "abaqus_folding.expected"
+ },
+ {
+  "lexer": "errorlist",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "errorlist_basic.txt",
+  "expected_file": "errorlist_basic.expected"
+ },
+ {
+  "lexer": "errorlist",
+  "name": "value_separate",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.errorlist.value.separate=1",
+  "text_file": "errorlist_value_separate.txt",
+  "expected_file": "errorlist_value_separate.expected"
+ },
+ {
+  "lexer": "errorlist",
+  "name": "escape_sequences",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.errorlist.escape.sequences=1",
+  "text_file": "errorlist_escape_sequences.txt",
+  "expected_file": "errorlist_escape_sequences.expected"
+ },
+ {
+  "lexer": "latex",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "latex_basic.txt",
+  "expected_file": "latex_basic.expected"
+ },
+ {
+  "lexer": "latex",
+  "name": "bad_tags_and_math",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "latex_bad_tags_and_math.txt",
+  "expected_file": "latex_bad_tags_and_math.expected"
+ },
+ {
+  "lexer": "latex",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "latex_folding.txt",
+  "expected_file": "latex_folding.expected"
+ },
+ {
+  "lexer": "mysql",
+  "name": "basic",
+  "keywords": [
+   "accessible account action add after against all alter analyze and as asc asensitive before begin between bigint binary blob both by call cascade case change char character check collate column condition constraint continue convert create cross current_date current_time current_timestamp current_user cursor database databases day_hour day_minute day_second declare default delayed delete desc describe distinct distinctrow div double drop dual each else elseif enclosed escaped exists exit explain false fetch float float4 float8 for force foreign from fulltext grant group having high_priority hour_minute hour_second if ignore in index infile inner inout insensitive insert int int1 int2 int3 int4 int8 integer interval into is iterate join key keys kill leading leave left limit linear lines load localtime localtimestamp lock longblob longtext loop low_priority match maxvalue mediumblob mediumint mediumtext middleint minute_second mod modifies natural not no_write_to_binlog null numeric on optimize option optionally or order out outer outfile precision primary procedure purge range read reads read_write real references regexp release rename repeat replace require resignal restrict return revoke right rlike schema schemas select sensitive separator set show signal smallint spatial specific sql sql_big_result sql_calc_found_rows sql_small_result ssl starting straight_join terminated then tinyblob tinyint tinytext to trailing trigger true undo union unique unlock unsigned update usage use utc_date utc_time utc_timestamp values varbinary varchar varcharacter varying when where while with write year_month zerofill",
+   "ascii auto_increment bdb berkeleydb btree charset check collation column_format comment compressed connection data directory disable discard do dumpfile enable end engine exchange exists fields first fixed flush found_rows global hash heap host hosts identify insert_method install last less local logs master max_rows min_rows no none offset one partition partitions password persistent plugins port privileges process profile profiles query quick rebuild recovery rename repair restore row_format rows schema session shutdown socket soname status table tables temporary terminator than truncate type uncommitted uninstall upgrade user value variables view warnings without work wrapper xa x509",
+   "column columns constraint database databases event events foreign function functions index indexes key keys procedure procedures schema schemas sequence table tables trigger triggers view views",
+   "abs acos adddate addtime aes_decrypt aes_encrypt any_value ascii asin atan atan2 avg bin bin_to_uuid cast ceil ceiling char_length character_length coalesce coercibility compress concat concat_ws conv convert_tz cos cot count crc32 curdate current_date current_time current_timestamp current_user curtime date date_add date_format date_sub datediff day dayname dayofmonth dayofweek dayofyear degrees elt exp export_set extract field find_in_set floor format found_rows from_base64 from_days from_unixtime get_format greatest group_concat hex hour if ifnull inet_aton inet_ntoa insert instr is_free_lock is_used_lock last_day last_insert_id lcase least left length ln load_file localtimestamp locate log log10 log2 lower lpad ltrim make_set makedate maketime max md5 microsecond mid min minute month monthname now nullif oct octet_length ord period_add period_diff pi position pow power quarter quote radians rand random_bytes release_all_locks release_lock repeat replace reverse right roles round row_count rpad rtrim schema sec_to_time second session_user sha1 sha2 sign sin sleep soundex space sqrt st_astext st_area st_contains st_distance st_geometryfromtext st_x st_y str_to_date strcmp subdate substr substring substring_index subtime sum sysdate system_user tan time time_format time_to_sec timediff timestampadd timestampdiff to_base64 to_days to_seconds to_unixtime trim truncate ucase uncompress uncompressed_length unhex unix_timestamp upper user utc_date utc_time utc_timestamp uuid uuid_short uuid_to_bin values var_pop var_samp variance version wait_for_executed_gtid_set weekday weekofyear weight_string year yearweek",
+   "autocommit character_set_client character_set_connection character_set_database character_set_results character_set_server collation_connection collation_server completion_type foreign_key_checks group_concat_max_len have_innodb init_connect interactive_timeout last_insert_id license lower_case_table_names max_allowed_packet max_connections max_join_size max_user_connections sql_auto_is_null sql_big_selects sql_buffer_result sql_log_bin sql_mode sql_notes sql_quote_show_create sql_safe_updates sql_warnings storage_engine system_time_zone time_zone transaction_isolation tx_isolation unique_checks version wait_timeout warning_count",
+   "asensitive before binary blob call case character condition contains continue cursor declare deterministic do drop each elseif exit fetch float for found from grant group handler if in inner inout insensitive int integer iterate join key leave left limit loop open order out outer procedure reads ref returns rollback rollup schema select sensitive specific sqlcode sqlstate sqlexception sqlwarning table then to undo union until update usage using values view when where while with",
+   "berkeleydb blackhole csv federated heap innodb memory merge myisam ndb performance_schema",
+   "audit_admin binlog_admin connection_admin replication_applier replication_client replication_slave set_user_id shutdown_admin super system_user"
+  ],
+  "props": "-",
+  "text_file": "mysql_basic.txt",
+  "expected_file": "mysql_basic.expected"
+ },
+ {
+  "lexer": "mysql",
+  "name": "hidden_commands",
+  "keywords": [
+   "accessible account action add after against all alter analyze and as asc asensitive before begin between bigint binary blob both by call cascade case change char character check collate column condition constraint continue convert create cross current_date current_time current_timestamp current_user cursor database databases day_hour day_minute day_second declare default delayed delete desc describe distinct distinctrow div double drop dual each else elseif enclosed escaped exists exit explain false fetch float float4 float8 for force foreign from fulltext grant group having high_priority hour_minute hour_second if ignore in index infile inner inout insensitive insert int int1 int2 int3 int4 int8 integer interval into is iterate join key keys kill leading leave left limit linear lines load localtime localtimestamp lock longblob longtext loop low_priority match maxvalue mediumblob mediumint mediumtext middleint minute_second mod modifies natural not no_write_to_binlog null numeric on optimize option optionally or order out outer outfile precision primary procedure purge range read reads read_write real references regexp release rename repeat replace require resignal restrict return revoke right rlike schema schemas select sensitive separator set show signal smallint spatial specific sql sql_big_result sql_calc_found_rows sql_small_result ssl starting straight_join terminated then tinyblob tinyint tinytext to trailing trigger true undo union unique unlock unsigned update usage use utc_date utc_time utc_timestamp values varbinary varchar varcharacter varying when where while with write year_month zerofill",
+   "ascii auto_increment bdb berkeleydb btree charset check collation column_format comment compressed connection data directory disable discard do dumpfile enable end engine exchange exists fields first fixed flush found_rows global hash heap host hosts identify insert_method install last less local logs master max_rows min_rows no none offset one partition partitions password persistent plugins port privileges process profile profiles query quick rebuild recovery rename repair restore row_format rows schema session shutdown socket soname status table tables temporary terminator than truncate type uncommitted uninstall upgrade user value variables view warnings without work wrapper xa x509",
+   "column columns constraint database databases event events foreign function functions index indexes key keys procedure procedures schema schemas sequence table tables trigger triggers view views",
+   "abs acos adddate addtime aes_decrypt aes_encrypt any_value ascii asin atan atan2 avg bin bin_to_uuid cast ceil ceiling char_length character_length coalesce coercibility compress concat concat_ws conv convert_tz cos cot count crc32 curdate current_date current_time current_timestamp current_user curtime date date_add date_format date_sub datediff day dayname dayofmonth dayofweek dayofyear degrees elt exp export_set extract field find_in_set floor format found_rows from_base64 from_days from_unixtime get_format greatest group_concat hex hour if ifnull inet_aton inet_ntoa insert instr is_free_lock is_used_lock last_day last_insert_id lcase least left length ln load_file localtimestamp locate log log10 log2 lower lpad ltrim make_set makedate maketime max md5 microsecond mid min minute month monthname now nullif oct octet_length ord period_add period_diff pi position pow power quarter quote radians rand random_bytes release_all_locks release_lock repeat replace reverse right roles round row_count rpad rtrim schema sec_to_time second session_user sha1 sha2 sign sin sleep soundex space sqrt st_astext st_area st_contains st_distance st_geometryfromtext st_x st_y str_to_date strcmp subdate substr substring substring_index subtime sum sysdate system_user tan time time_format time_to_sec timediff timestampadd timestampdiff to_base64 to_days to_seconds to_unixtime trim truncate ucase uncompress uncompressed_length unhex unix_timestamp upper user utc_date utc_time utc_timestamp uuid uuid_short uuid_to_bin values var_pop var_samp variance version wait_for_executed_gtid_set weekday weekofyear weight_string year yearweek",
+   "autocommit character_set_client character_set_connection character_set_database character_set_results character_set_server collation_connection collation_server completion_type foreign_key_checks group_concat_max_len have_innodb init_connect interactive_timeout last_insert_id license lower_case_table_names max_allowed_packet max_connections max_join_size max_user_connections sql_auto_is_null sql_big_selects sql_buffer_result sql_log_bin sql_mode sql_notes sql_quote_show_create sql_safe_updates sql_warnings storage_engine system_time_zone time_zone transaction_isolation tx_isolation unique_checks version wait_timeout warning_count",
+   "asensitive before binary blob call case character condition contains continue cursor declare deterministic do drop each elseif exit fetch float for found from grant group handler if in inner inout insensitive int integer iterate join key leave left limit loop open order out outer procedure reads ref returns rollback rollup schema select sensitive specific sqlcode sqlstate sqlexception sqlwarning table then to undo union until update usage using values view when where while with",
+   "berkeleydb blackhole csv federated heap innodb memory merge myisam ndb performance_schema",
+   "audit_admin binlog_admin connection_admin replication_applier replication_client replication_slave set_user_id shutdown_admin super system_user"
+  ],
+  "props": "-",
+  "text_file": "mysql_hidden_commands.txt",
+  "expected_file": "mysql_hidden_commands.expected"
+ },
+ {
+  "lexer": "mysql",
+  "name": "folding",
+  "keywords": [
+   "accessible account action add after against all alter analyze and as asc asensitive before begin between bigint binary blob both by call cascade case change char character check collate column condition constraint continue convert create cross current_date current_time current_timestamp current_user cursor database databases day_hour day_minute day_second declare default delayed delete desc describe distinct distinctrow div double drop dual each else elseif enclosed escaped exists exit explain false fetch float float4 float8 for force foreign from fulltext grant group having high_priority hour_minute hour_second if ignore in index infile inner inout insensitive insert int int1 int2 int3 int4 int8 integer interval into is iterate join key keys kill leading leave left limit linear lines load localtime localtimestamp lock longblob longtext loop low_priority match maxvalue mediumblob mediumint mediumtext middleint minute_second mod modifies natural not no_write_to_binlog null numeric on optimize option optionally or order out outer outfile precision primary procedure purge range read reads read_write real references regexp release rename repeat replace require resignal restrict return revoke right rlike schema schemas select sensitive separator set show signal smallint spatial specific sql sql_big_result sql_calc_found_rows sql_small_result ssl starting straight_join terminated then tinyblob tinyint tinytext to trailing trigger true undo union unique unlock unsigned update usage use utc_date utc_time utc_timestamp values varbinary varchar varcharacter varying when where while with write year_month zerofill",
+   "ascii auto_increment bdb berkeleydb btree charset check collation column_format comment compressed connection data directory disable discard do dumpfile enable end engine exchange exists fields first fixed flush found_rows global hash heap host hosts identify insert_method install last less local logs master max_rows min_rows no none offset one partition partitions password persistent plugins port privileges process profile profiles query quick rebuild recovery rename repair restore row_format rows schema session shutdown socket soname status table tables temporary terminator than truncate type uncommitted uninstall upgrade user value variables view warnings without work wrapper xa x509",
+   "column columns constraint database databases event events foreign function functions index indexes key keys procedure procedures schema schemas sequence table tables trigger triggers view views",
+   "abs acos adddate addtime aes_decrypt aes_encrypt any_value ascii asin atan atan2 avg bin bin_to_uuid cast ceil ceiling char_length character_length coalesce coercibility compress concat concat_ws conv convert_tz cos cot count crc32 curdate current_date current_time current_timestamp current_user curtime date date_add date_format date_sub datediff day dayname dayofmonth dayofweek dayofyear degrees elt exp export_set extract field find_in_set floor format found_rows from_base64 from_days from_unixtime get_format greatest group_concat hex hour if ifnull inet_aton inet_ntoa insert instr is_free_lock is_used_lock last_day last_insert_id lcase least left length ln load_file localtimestamp locate log log10 log2 lower lpad ltrim make_set makedate maketime max md5 microsecond mid min minute month monthname now nullif oct octet_length ord period_add period_diff pi position pow power quarter quote radians rand random_bytes release_all_locks release_lock repeat replace reverse right roles round row_count rpad rtrim schema sec_to_time second session_user sha1 sha2 sign sin sleep soundex space sqrt st_astext st_area st_contains st_distance st_geometryfromtext st_x st_y str_to_date strcmp subdate substr substring substring_index subtime sum sysdate system_user tan time time_format time_to_sec timediff timestampadd timestampdiff to_base64 to_days to_seconds to_unixtime trim truncate ucase uncompress uncompressed_length unhex unix_timestamp upper user utc_date utc_time utc_timestamp uuid uuid_short uuid_to_bin values var_pop var_samp variance version wait_for_executed_gtid_set weekday weekofyear weight_string year yearweek",
+   "autocommit character_set_client character_set_connection character_set_database character_set_results character_set_server collation_connection collation_server completion_type foreign_key_checks group_concat_max_len have_innodb init_connect interactive_timeout last_insert_id license lower_case_table_names max_allowed_packet max_connections max_join_size max_user_connections sql_auto_is_null sql_big_selects sql_buffer_result sql_log_bin sql_mode sql_notes sql_quote_show_create sql_safe_updates sql_warnings storage_engine system_time_zone time_zone transaction_isolation tx_isolation unique_checks version wait_timeout warning_count",
+   "asensitive before binary blob call case character condition contains continue cursor declare deterministic do drop each elseif exit fetch float for found from grant group handler if in inner inout insensitive int integer iterate join key leave left limit loop open order out outer procedure reads ref returns rollback rollup schema select sensitive specific sqlcode sqlstate sqlexception sqlwarning table then to undo union until update usage using values view when where while with",
+   "berkeleydb blackhole csv federated heap innodb memory merge myisam ndb performance_schema",
+   "audit_admin binlog_admin connection_admin replication_applier replication_client replication_slave set_user_id shutdown_admin super system_user"
+  ],
+  "props": "fold=1;fold.compact=1;fold.comment=1",
+  "text_file": "mysql_folding.txt",
+  "expected_file": "mysql_folding.expected"
+ },
+ {
+  "lexer": "oscript",
+  "name": "basic",
+  "keywords": [
+   "break breakif by case continue continueif default downto else elseif end for goto if in repeat switch to until while function return void dll inbyref inout linked nodebug super this xcmd xfcn",
+   "false true undefined booleantype bytestype datatype dynamictype errortype externtype integertype listtype longtype objecttype objreftype pointtype realtype scripttype stringtype undefinedtype voidtype",
+   "and eq ge gt le lt ne not or xor",
+   "assoc boolean bytes date dynamic error extern file integer list long object point real recarray record script string",
+   "datatypename echo echodebug echoerror echoinfo echostamp echowarn getfeatures isdefined iserror isfeature isinvokable isnoterror isnotset isobject isset isundefined length nparameters parameters pointh pointv type",
+   "cachetree capiconnect capierr capilog capilogin compiler dapisession dapinode dapiversion dapistream filecopy fileprefs frame javaobject mailmessage pop3session smtpsession ssloptions patfind patchange regex socket sqlconnection sqlcursor uapisession uapiuser wapisession wapimap wapimaptask wapiwork"
+  ],
+  "props": "-",
+  "text_file": "oscript_basic.txt",
+  "expected_file": "oscript_basic.expected"
+ },
+ {
+  "lexer": "oscript",
+  "name": "folding",
+  "keywords": [
+   "break breakif by case continue continueif default downto else elseif end for goto if in repeat switch to until while function return void dll inbyref inout linked nodebug super this xcmd xfcn",
+   "false true undefined booleantype bytestype datatype dynamictype errortype externtype integertype listtype longtype objecttype objreftype pointtype realtype scripttype stringtype undefinedtype voidtype",
+   "and eq ge gt le lt ne not or xor",
+   "assoc boolean bytes date dynamic error extern file integer list long object point real recarray record script string",
+   "datatypename echo echodebug echoerror echoinfo echostamp echowarn getfeatures isdefined iserror isfeature isinvokable isnoterror isnotset isobject isset isundefined length nparameters parameters pointh pointv type",
+   "cachetree capiconnect capierr capilog capilogin compiler dapisession dapinode dapiversion dapistream filecopy fileprefs frame javaobject mailmessage pop3session smtpsession ssloptions patfind patchange regex socket sqlconnection sqlcursor uapisession uapiuser wapisession wapimap wapimaptask wapiwork"
+  ],
+  "props": "fold=1;fold.compact=1;fold.comment=1;fold.preprocessor=1",
+  "text_file": "oscript_folding.txt",
+  "expected_file": "oscript_folding.expected"
  }
 ]
