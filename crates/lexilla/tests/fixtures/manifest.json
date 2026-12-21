@@ -4335,6 +4335,30 @@
   "expected_file": "asn1_basic.expected"
  },
  {
+  "lexer": "caml",
+  "name": "basic",
+  "keywords": [
+   "and as assert asr begin class constraint do done downto else end exception external false for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new object of open or private rec sig struct then to true try type val virtual when while with",
+   "option Some None ignore ref lnot succ pred",
+   "array bool char float int list string unit"
+  ],
+  "props": "-",
+  "text_file": "caml_basic.txt",
+  "expected_file": "caml_basic.expected"
+ },
+ {
+  "lexer": "caml",
+  "name": "magic_comment",
+  "keywords": [
+   "and as assert asr begin class constraint do done downto else end exception external false for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new object of open or private rec sig struct then to true try type val virtual when while with",
+   "-",
+   "-"
+  ],
+  "props": "lexer.caml.magic=1",
+  "text_file": "caml_magic_comment.txt",
+  "expected_file": "caml_magic_comment.expected"
+ },
+ {
   "lexer": "csound",
   "name": "basic",
   "keywords": [

@@ -2281,3 +2281,38 @@ pub const SCE_EIFFEL_OPERATOR: i32 = 6;
 pub const SCE_EIFFEL_IDENTIFIER: i32 = 7;
 /// End-of-line string error.
 pub const SCE_EIFFEL_STRINGEOL: i32 = 8;
+
+/// `SCLEX_CAML` — Objective Caml.
+pub const SCLEX_CAML: i32 = 65;
+/// Default.
+pub const SCE_CAML_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_CAML_IDENTIFIER: i32 = 1;
+/// Tag name.
+pub const SCE_CAML_TAGNAME: i32 = 2;
+/// Keyword.
+pub const SCE_CAML_KEYWORD: i32 = 3;
+/// Keyword2.
+pub const SCE_CAML_KEYWORD2: i32 = 4;
+/// Keyword3.
+pub const SCE_CAML_KEYWORD3: i32 = 5;
+/// Linenum directive.
+pub const SCE_CAML_LINENUM: i32 = 6;
+/// Operator.
+pub const SCE_CAML_OPERATOR: i32 = 7;
+/// Number.
+pub const SCE_CAML_NUMBER: i32 = 8;
+/// Char literal.
+pub const SCE_CAML_CHAR: i32 = 9;
+/// White (SML embedded whitespace).
+pub const SCE_CAML_WHITE: i32 = 10;
+/// String literal.
+pub const SCE_CAML_STRING: i32 = 11;
+/// Comment.
+pub const SCE_CAML_COMMENT: i32 = 12;
+/// Comment 1.
+pub const SCE_CAML_COMMENT1: i32 = 13;
+/// Comment 2.
+pub const SCE_CAML_COMMENT2: i32 = 14;
+/// Comment 3.
+pub const SCE_CAML_COMMENT3: i32 = 15;

@@ -6,6 +6,7 @@ pub mod asn1;
 pub mod avs;
 pub mod bash;
 pub mod batch;
+pub mod caml;
 pub mod cmake;
 pub mod cobol;
 pub mod cpp;
