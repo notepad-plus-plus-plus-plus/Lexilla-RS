@@ -6,7 +6,7 @@
 //! operators classified against the delimiter list, and `@Begin`/`@End`
 //! plus brace folding.
 
-#![allow(clippy::manual_range_contains)]
+#![allow(clippy::collapsible_if, clippy::collapsible_else_if, clippy::manual_range_contains)]
 
 use crate::character_set::{
     is_a_digit, is_a_space, is_ascii_char, is_upper_or_lower_case, isspacechar,
@@ -290,10 +290,8 @@ impl Lexer5 for LexerLout {
 
     fn word_list_set(&mut self, n: i32, wl: &[u8]) -> isize {
         let mut first_modification = -1;
-        if (n as usize) < self.keywords.len() {
-            if self.keywords[n as usize].set(wl, false) {
-                first_modification = 0;
-            }
+        if (n as usize) < self.keywords.len() && self.keywords[n as usize].set(wl, false) {
+            first_modification = 0;
         }
         first_modification
     }
