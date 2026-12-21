@@ -8,9 +8,9 @@
 use std::fs;
 use std::path::PathBuf;
 
-use lexilla::constants::*;
-use lexilla::document::Document;
-use lexilla::test_support::TestDocument;
+use notepadrust_syntax::constants::*;
+use notepadrust_syntax::document::Document;
+use notepadrust_syntax::test_support::TestDocument;
 
 #[derive(serde::Deserialize)]
 struct FixtureEntry {
@@ -67,7 +67,7 @@ fn run_fixture(entry: &FixtureEntry) {
     let text = fs::read(dir.join(&entry.text_file)).expect("fixture text");
     let expected = fs::read_to_string(dir.join(&entry.expected_file)).expect("fixture expected");
 
-    let mut lexer = lexilla::create_lexer(&entry.lexer)
+    let mut lexer = notepadrust_syntax::create_lexer(&entry.lexer)
         .unwrap_or_else(|| panic!("unknown lexer {}", entry.lexer));
 
     for (n, kw) in entry.keywords.iter().take(8).enumerate() {

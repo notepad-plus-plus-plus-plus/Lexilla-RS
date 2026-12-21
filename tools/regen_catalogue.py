@@ -143,7 +143,7 @@ def ported_names():
     `AddLexerModules` order), so names like `bib`, `COBOL` and `SML` are
     exact.
     """
-    lexers_dir = ROOT / "crates" / "lexilla" / "src" / "lexers"
+    lexers_dir = ROOT / "crates" / "syntax" / "src" / "lexers"
     existing = {p.stem for p in lexers_dir.glob("*.rs")}
     names_file = UPSTREAM.parent / "catalogue_names.txt"
     result = []
@@ -172,7 +172,7 @@ def main():
     names = ported_names()
     n = len(names)
 
-    lib = ROOT / "crates" / "lexilla" / "src" / "lib.rs"
+    lib = ROOT / "crates" / "syntax" / "src" / "lib.rs"
     s = lib.read_text()
     body = catalogue_body(names)
     s = re.sub(
@@ -193,7 +193,7 @@ def main():
     )
     lib.write_text(s)
 
-    abi = ROOT / "crates" / "lexilla-cabi" / "src" / "abi_tests.rs"
+    abi = ROOT / "crates" / "syntax-cabi" / "src" / "abi_tests.rs"
     s = abi.read_text()
     s = re.sub(r"assert_eq!\(count, \d+\);", f"assert_eq!(count, {n});", s, count=1)
     abi_lines = []

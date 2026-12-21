@@ -1,22 +1,23 @@
 <div align="center">
 
-# Lexilla-RS
+# Syntax
 
-**Rust implementation of the Lexilla lexer library for Notepad++++.**
+**Syntax is a standalone Rust lexical analysis and syntax-highlighting engine designed to work with Edit.**
 
-Language lexers, styling infrastructure, and the Lexilla compatible C ABI —
-ported from the C++ Lexilla reference with behavioural parity as the goal.
+Language lexers, styling infrastructure, and a Lexilla-compatible C ABI —
+built for byte-exact behavioural parity with the classic lexer-library
+interface conventions.
 
-[![CI](https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS/actions/workflows/ci.yml)
+[![CI](https://github.com/notepadrust/Syntax/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/notepadrust/Syntax/actions/workflows/ci.yml)
 
 </div>
 
-Lexilla is the lexer library of the Scintilla editor ecosystem: it turns
-document text into styled tokens through language lexers, driven by Scintilla
-(or any host implementing its document interface). This repository is the
-Notepad++++ project's Rust implementation of that library. The C++ Lexilla
-sources bundled with the main project are the behavioural reference; this
-crate is an independent Rust implementation of the same observable behaviour.
+Syntax is a standalone Rust lexical analysis and syntax-highlighting engine
+designed to work with Edit: it turns document text into styled tokens
+through language lexers, driven by Edit (or any host implementing the
+document interface). Lexer names, `SCLEX_*` identifiers, style numbers, word
+list slots, and property names follow the classic lexer-library conventions
+so existing host configuration ports over unchanged.
 
 ## Status
 
@@ -27,7 +28,7 @@ reference byte-for-byte. Verification runs on three independent layers:
 1. **Differential fixtures** (1109 fixture pairs): self-authored documents
    run through both the Rust port and the compiled C++ reference; style
    bytes and fold levels must match exactly.
-2. **Upstream TestLexers corpus** (`tests/upstream-examples/`, 231 documents
+2. **Upstream TestLexers corpus** (`crates/syntax/tests/upstream-examples/`, 231 documents
    in 60 language directories): the reference project's own black-box
    regression suite — historical bug reports with `.styled`/`.folded`
    expected outputs — run three ways (whole document, per line, and with
@@ -175,7 +176,7 @@ reference byte-for-byte. Verification runs on three independent layers:
 | Catalogue completeness | Every upstream catalogue lexer is ported except BibTeX, which is documented unportable (the reference crashes on all input — see the upstream-quirks notes) |
 
 The catalogue registers lexers with the same names and `SCLEX_*` identifiers
-as upstream Lexilla, so a Notepad++++-compatible host configures them exactly
+as upstream Lexilla, so a classic-host-compatible configuration ports over exactly
 like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
 `lexer.cpp.*` properties, and the same `SCE_*` style numbers.
 
@@ -188,7 +189,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
    original C++ lexers (via a `reference_dump.cpp` harness kept next to the
    reference checkout), lexes a battery of 274 documents with configured
    keywords and properties, and stores the style bytes and fold levels under
-   `crates/lexilla/tests/fixtures/`. The Rust port must reproduce those
+   `crates/syntax/tests/fixtures/`. The Rust port must reproduce those
    outputs byte for byte; the fixtures are committed so `cargo test` needs
    no C++ toolchain.
 3. **ABI round trip.** The C ABI tests fabricate a host `IDocument` object
@@ -200,7 +201,7 @@ like the C++ library: `CreateLexer("cpp")`, keyword lists by slot,
 | Platform | Status |
 | --- | --- |
 | Linux x64 | Development and testing platform; cdylib builds |
-| Windows x64 | Delivery target (with Notepad++++); builds are exercised in CI, `Lexilla.dll` runtime verification against a Scintilla host is pending |
+| Windows x64 | Delivery target (with Notepad); builds are exercised in CI, `Lexilla.dll` runtime verification against a C++ host is pending |
 
 ## Building
 
@@ -209,7 +210,7 @@ and clippy components are used by CI).
 
 ```sh
 cargo build                 # library
-cargo build -p lexilla-cabi # also produces liblexilla.so / Lexilla.dll
+cargo build -p notepadrust-syntax-cabi # also produces liblexilla.so / Lexilla.dll
 cargo test --workspace
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
@@ -218,7 +219,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 ## Repository layout
 
 ```
-crates/lexilla/          the lexer library
+crates/syntax/           the lexer library
   src/constants.rs       SCLEX_*/SCE_* protocol constants
   src/document.rs        Document trait (the host side of the interface)
   src/lex_accessor.rs    buffered document access, styling, IndentAmount
@@ -227,7 +228,7 @@ crates/lexilla/          the lexer library
   src/lexers/            the language lexers
   tests/fixtures/        differential fixtures from the C++ reference
   tests/differential.rs  byte-for-byte comparison against those fixtures
-crates/lexilla-cabi/     Lexilla.h compatible C ABI (Lexilla.dll)
+crates/syntax-cabi/      Lexilla.h compatible C ABI (Lexilla.dll)
 tools/                   fixture and table generators
 ```
 
@@ -245,9 +246,11 @@ without a C++ toolchain.
 
 ## Project relationship
 
-Lexilla-RS is an independent implementation for the Notepad++++ project.
-Lexilla is a product reference only; this repository is not affiliated with
-or endorsed by the Lexilla, Scintilla, or Notepad++ projects. The upstream
-Lexilla sources are Copyright 1998-2021 by Neil Hodgson and distributed
-under their own license; their behaviour, interface names, and constant
-values are referenced here with attribution.
+Syntax is a first-party, independently developed engine of the notepadrust
+ecosystem, designed to work with Edit. Behavioural parity with the classic
+lexer-library conventions is verified by differential testing; the repository
+is affiliated with no other project. The upstream Lexilla sources are
+Copyright 1998-2021 by Neil Hodgson and distributed under their own license;
+the vendored black-box regression corpus under
+`crates/syntax/tests/upstream-examples/` carries that license
+(`LICENSE-upstream.txt` alongside it).

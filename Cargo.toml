@@ -1,16 +1,16 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/lexilla",
-    "crates/lexilla-cabi",
+    "crates/syntax",
+    "crates/syntax-cabi",
 ]
-default-members = ["crates/lexilla"]
+default-members = ["crates/syntax"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-authors = ["Notepad++++ contributors"]
-repository = "https://github.com/notepad-plus-plus-plus-plus/Lexilla-RS"
+authors = ["notepadrust contributors"]
+repository = "https://github.com/notepadrust/Syntax"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

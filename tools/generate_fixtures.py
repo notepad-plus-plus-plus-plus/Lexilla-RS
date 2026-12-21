@@ -7,7 +7,7 @@ documents, and write the expected style/level output into the repository so
 Usage:
     generate_fixtures.py <lexilla-reference-dir> <scintilla-include-dir> <repo-root>
 
-The reference sources are the bundled Notepad++++ reference snapshots.
+The reference sources are the bundled reference snapshots of the classic C++ lexer library.
 """
 
 import os

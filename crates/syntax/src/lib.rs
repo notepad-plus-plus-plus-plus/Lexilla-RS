@@ -1,9 +1,10 @@
-//! Lexilla-RS: Rust implementation of the Lexilla lexer library.
+//! Syntax: a standalone Rust lexical analysis and syntax-highlighting
+//! engine designed to work with Edit.
 //!
-//! Lexilla is the lexer library of the Scintilla editor ecosystem: it turns
-//! document text into styled tokens through language lexers. This crate is
-//! the Notepad++++ project's Rust implementation of that library, ported
-//! from the C++ Lexilla reference with behavioural parity as the goal.
+//! Syntax turns document text into styled tokens through language lexers.
+//! It is a first-party engine of the notepadrust ecosystem; lexer names,
+//! identifiers and observable behaviour follow the classic lexer-library
+//! conventions so hosts can drive it with familiar configuration.
 //!
 //! # Structure
 //!
@@ -27,9 +28,9 @@
 //!
 //! Lexer names, `SCLEX_*` identifiers, style numbers, word list slots,
 //! property names and their semantics are identical to upstream Lexilla so
-//! the Notepad++++ application (and Notepad++-compatible hosts) can configure
-//! lexers exactly as they do with the C++ library. The `lexilla-cabi` crate
-//! additionally exposes the C ABI entry points of `Lexilla.h`.
+//! hosts can configure lexers exactly as they do with the C++ library.
+//! The `notepadrust-syntax-cabi` crate additionally exposes the classic
+//! C ABI entry points of `Lexilla.h`.
 
 pub mod character_category;
 pub mod character_set;
@@ -220,7 +221,9 @@ pub fn lexer_name_from_id(identifier: i32) -> Option<&'static str> {
         .map(|lm| lm.language_name)
 }
 
-/// Default namespace of the library (`GetNameSpace`).
+/// Default namespace of the library (`GetNameSpace`). The value is part of
+/// the observable C ABI surface (`GetNameSpace` returns it), so it is kept
+/// stable for hosts that consume it.
 pub const NAMESPACE: &str = "lexilla";
 
 #[cfg(test)]

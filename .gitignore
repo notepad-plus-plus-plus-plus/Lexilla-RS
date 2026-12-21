@@ -1,3 +1,7 @@
 /target
 Cargo.lock.bak
 *.pdb
+
+# Python bytecode caches must never be committed.
+__pycache__/
+*.pyc

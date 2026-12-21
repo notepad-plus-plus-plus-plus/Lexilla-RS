@@ -22,7 +22,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
-use lexilla::constants::{SC_TYPE_BOOLEAN, SC_TYPE_INTEGER, SC_TYPE_STRING};
+use notepadrust_syntax::constants::{SC_TYPE_BOOLEAN, SC_TYPE_INTEGER, SC_TYPE_STRING};
 
 #[derive(Debug, Default, Clone)]
 struct PropertyDef {
@@ -214,7 +214,7 @@ fn metadata_conformance() {
         .map(String::as_str)
         .filter(|n| *n != "bib")
         .collect();
-    let ours: Vec<String> = lexilla::catalogue()
+    let ours: Vec<String> = notepadrust_syntax::catalogue()
         .modules()
         .iter()
         .map(|m| m.language_name.to_string())
@@ -231,7 +231,7 @@ fn metadata_conformance() {
             continue;
         }
         let def = &lexers[name];
-        let Some(mut lexer) = lexilla::create_lexer(name) else {
+        let Some(mut lexer) = notepadrust_syntax::create_lexer(name) else {
             failures.push(format!("{name}: missing lexer"));
             continue;
         };

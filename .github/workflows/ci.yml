@@ -38,7 +38,7 @@ jobs:
         run: cargo test --workspace
 
       - name: Build the Lexilla shared library
-        run: cargo build -p lexilla-cabi
+        run: cargo build -p notepadrust-syntax-cabi
 
       - name: Verify Lexilla exports
         run: |
@@ -69,7 +69,7 @@ jobs:
         run: cargo test --workspace
 
       - name: Build Lexilla.dll
-        run: cargo build -p lexilla-cabi
+        run: cargo build -p notepadrust-syntax-cabi
 
       - name: Verify Lexilla.dll is produced
         shell: pwsh

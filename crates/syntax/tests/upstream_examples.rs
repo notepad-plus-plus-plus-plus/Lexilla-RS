@@ -20,9 +20,9 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use lexilla::document::Document;
-use lexilla::lexer_module::Lexer5;
-use lexilla::test_support::{TestDocument, utf32_from_utf8};
+use notepadrust_syntax::document::Document;
+use notepadrust_syntax::lexer_module::Lexer5;
+use notepadrust_syntax::test_support::{TestDocument, utf32_from_utf8};
 
 const BOM: &[u8] = b"\xEF\xBB\xBF";
 
@@ -624,7 +624,7 @@ fn test_crlf(
     let text_unix = text_buf.clone();
     unix_to_windows(&mut text_buf);
 
-    let mut lexer = match lexilla::create_lexer(language) {
+    let mut lexer = match notepadrust_syntax::create_lexer(language) {
         Some(l) => l,
         None => {
             failures.push(format!("{rel_path}: no lexer for CRLF test"));
@@ -657,7 +657,7 @@ fn test_crlf(
     }
 
     // Lex and fold with \n line ends then check result is same.
-    let mut lexer_unix = match lexilla::create_lexer(language) {
+    let mut lexer_unix = match notepadrust_syntax::create_lexer(language) {
         Some(l) => l,
         None => return,
     };
@@ -689,7 +689,7 @@ fn test_crlf(
 
     // Test line by line lexing/folding with Unix \n line ends.
     if !disable_per_line_tests && !original_is_unix {
-        let mut lexer_per_line = match lexilla::create_lexer(language) {
+        let mut lexer_per_line = match notepadrust_syntax::create_lexer(language) {
             Some(l) => l,
             None => return,
         };
@@ -729,7 +729,7 @@ fn test_file(path: &Path, rel_path: &str, property_map: &PropertyMap) -> Vec<Str
     let Some(language) = property_map.get_property_for_file("lexer.*", &file_name) else {
         return vec![format!("{rel_path}:1: has no language")];
     };
-    let Some(mut lexer) = lexilla::create_lexer(&language) else {
+    let Some(mut lexer) = notepadrust_syntax::create_lexer(&language) else {
         return vec![format!("{rel_path}:1: has no lexer for {language}")];
     };
 
@@ -790,7 +790,7 @@ fn test_file(path: &Path, rel_path: &str, property_map: &PropertyMap) -> Vec<Str
 
     // Test line by line lexing/folding.
     if failures.is_empty() && !disable_per_line_tests {
-        let Some(mut lexer_per_line) = lexilla::create_lexer(&language) else {
+        let Some(mut lexer_per_line) = notepadrust_syntax::create_lexer(&language) else {
             failures.push(format!(
                 "{rel_path}:1: has no lexer for per-line {language}"
             ));
