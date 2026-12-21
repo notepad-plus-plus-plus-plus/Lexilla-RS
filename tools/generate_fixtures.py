@@ -173,6 +173,15 @@ PURE_PP = ("compilercase compilerdefault compilerelse compilerendif compilerends
 FREE_KW = ("append as asc asin asm atan2 atn beep bin binary bit bitreset bitset bload bsave byref byte byval call callocate case cbyte cdbl cdecl chain chdir chr cint circle clear clng clngint close cls color command common cons const continue cos cshort csign csng csrlin cubyte cuint culngint cunsg curdir cushort custom cvd cvi cvl cvlongint cvs cvshort data date deallocate declare defbyte defdbl defined defint deflng deflngint defshort defsng defstr defubyte defuint defulngint defushort dim dir do double draw dylibload dylibsymbol else elseif end enum environ environ$ eof eqv " "erase err error exec exepath exit exp export extern field fix flip for fre freefile function get getjoystick getkey getmouse gosub goto hex hibyte hiword if iif imagecreate imagedestroy imp inkey inp input instr int integer is kill lbound lcase left len let lib line lobyte loc local locate lock lof log long longint loop loword lset ltrim mid mkd mkdir mki mkl mklongint mks mkshort mod multikey mutexcreate mutexdestroy mutexlock mutexunlock name next not oct on once open option or out output overload paint palette pascal pcopy peek peeki " "peeks pipe pmap point pointer poke pokei pokes pos preserve preset print private procptr pset ptr public put random randomize read reallocate redim rem reset restore resume resume next return rgb rgba right rmdir rnd rset rtrim run sadd screen screencopy screeninfo screenlock screenptr screenres screenset screensync screenunlock seek statement seek function selectcase setdate setenviron setmouse settime sgn shared shell shl short shr sin single sizeof sleep space spc sqr static stdcall step stop str string string strptr sub swap system tab tan then threadcreate threadwait time time timer to ""trans trim type ubound ubyte ucase uinteger ulongint union unlock unsigned until ushort using va_arg va_first va_next val val64 valint varptr view viewprint wait wend while width window windowtitle with write xor zstring")
 FREE_PP = ("#define #dynamic #else #endif #error #if #ifdef #ifndef #inclib #include #print #static #undef")
 
+# Apache config keywords (bundled Notepad++ langs.model.xml "apache" language
+# served by the conf lexer).
+CONF_DIRECTIVES = ("serverroot listen loadmodule user group serveradmin servername"
+                  "documentroot directoryoptions directorymatch ifmodule ifdefine"
+                  "virtualhost errorlog loglevel customlog")
+CONF_PARAMS = ("options indexOptions order allow deny from require accessfilename"
+               "authname authtype authuserfile errordocument addtype addhandler")
+
+
 # SAS host keywords (bundled Notepad++ langs.model.xml "sas" language).
 SAS_KW1 = ("abs addrlong airy allcomb allcombi allperm anyalnum anyalpha anycntrl anydigit anyfirst anygraph anylower anyname anyprint anypunct anyspace anyupper anyxdigit arcos arcosh arsin arsinh artanh atan atan2 attrc attrn band beta betainv bhamming_32 bhamming_hex blackclprc blackptprc blkshclprc blkshptprc blshift bnot bor brshift bxor byte call cat catq cats catt catx cdf ceil ceilz cexist char choosec choosen cinv clibexist close cmiss cnonct coalesce coalescec collate comb compare compbl compcost compfuzz compfuzz_miss compged complev compound compress compsrv_oval compsrv_unquote2 constant convx convxp cos cosh cot count countc countw csc css cumipmt cumprinc curobs " "cv daccdb daccdbsl daccsl daccsyd dacctab dairy datdif date datejul datepart datetime day dclose dcreate depdb depdbsl depsl depsyd deptab dequote deviance dhms dif digamma dim dinfo divide dlgcdir dnum dopen doptname doptnum dosubl dread dropnote dsname dur durp effrate envlen erf erfc euclid execute exist exp expm1 fact fappend fclose fcol fcopy fdelete fetch fetchobs fexist fget fileexist filename fileref finance find findc findw finfo finv fipname fipnamel fipstate first floor floorz fmtinfo fnonct fnote fopen foptname foptnum fpoint fpos fput fread frewind frlen fsep fuzz fwrite gaminv gamma " "garkhclprc garkhptprc gcd geodist geomean geomeanz getcasurl getlcaslib getlsessref getltag getoption getsessopt getvarc getvarn gitfn_clone gitfn_commit gitfn_commitfree gitfn_commit_get gitfn_commit_log gitfn_co_branch gitfn_del_branch gitfn_del_repo gitfn_diff gitfn_diff_free gitfn_diff_get gitfn_diff_idx_f gitfn_idx_add gitfn_idx_remove gitfn_mrg_branch gitfn_new_branch gitfn_pull gitfn_push gitfn_reset gitfn_reset_file gitfn_status gitfn_statusfree gitfn_status_get gitfn_version git_branch_chkout git_branch_delete git_branch_merge git_branch_new git_clone git_commit git_commit_free git_commit_get git_commit_log git_delete_repo git_diff git_diff_file_idx git_diff_free git_diff_get git_diff_to_file git_fetch git_index_add git_index_remove git_init_repo git_pull git_push git_rebase git_rebase_op git_ref_free git_ref_get git_ref_list git_reset git_reset_file git_set_url git_stash git_stash_apply git_stash_drop git_stash_pop git_status git_status_free git_status_get git_version graycode harmean harmeanz hashing hashing_file hashing_hmac hashing_hmac_file hashing_hmac_init hashing_init hashing_part hashing_term hash_fast_hex hash_xx_hex hbound hms " "holiday holidayck holidaycount holidayname holidaynx holidayny holidaytest hour htmldecode htmlencode ibessel ifc ifn index indexc indexw input inputc inputn int intcindex intck intcycle intfit intfmt intget intindex intnx intrr intseas intshift inttest intz iorcmsg ipmt iqr irr is8601_convert jbessel jsonpp juldate juldate7 kurtosis label lag largest lbound lcm lcomb left length lengthc lengthm lengthn lexcomb lexcombi lexperk lexperm lfact lgamma libname libref log log10 log1px log2 logbeta logcdf logistic logpdf logsdf lowcase lperm lpnorm mad margrclprc margrptprc max md5 mdy mean median min minute missing mod modexist module modulec modulen " "modz month mopen mort msplint mvalid n netpv nliteral nmiss nomrate normal notalnum notalpha notcntrl notdigit note notfirst notgraph notlower notname notprint notpunct notspace notupper notxdigit npv nvalid nwkdom open ordinal pathname pctl pdf peekclong peeklong perm pmt point poisson pokelong ppmt probbeta probbnml probbnrm probchi probf probgam probhypr probit probmc probmed probnegb probnorm probt propcase prxchange prxdebug prxfree prxmatch prxnext prxparen prxparse prxposn prxsubstr ptrlongadd put putc putn pvp qtr quantile quote ranbin rancau rancomb rand randperm ranexp rangam range rank rannor ranperk ranperm ranpoi rantbl rantri ranuni rename " "repeat resolve reverse rewind right rms round rounde roundz saving savings scan sdf sec second sessbusy sessfound set sha256 sha256hex sha256hmachex sign sin sinh skewness sleep smallest softmax sort sortc sortn soundex spedis sqrt squantile std stderr stdize stfips stname stnamel stream streaminit streamrewind strip subpad substr substrn sum sumabs symexist symget symglobl symlocal symput symputx sysexist sysget sysmsg sysparm sysprocessid sysprocessname sysprod sysrc system tan tanh time timepart timevalue tinv tnonct today translate transtrn tranwrd trigamma trim trimn trunc tslvl typeof tzoneid tzonename tzoneoff tzones2u tzoneu2s uniform upcase urldecode ""urlencode uss uuidgen var varfmt varinfmt varlabel varlen varname varnum varray varrayx vartype verify vformat vformatd vformatdx vformatn vformatnx vformatw vformatwx vformatx vinarray vinarrayx vinformat vinformatd vinformatdx vinformatn vinformatnx vinformatw vinformatwx vinformatx vlabel vlabelx vlength vlengthx vname vnamex vnext vtype vtypex vvalue vvaluex week weekday whichc whichn year yieldp yrdif yyq zipcity zipcitydistance zipfips zipname zipnamel zipstate")
 SAS_KW2 = ("%abort %by %copy %display %do %do %else %end %global %goto %if %if %input %let %local %macro %mend %put %return %symdel %syscall %sysexec %syslput %sysmacdelete %sysmstoreclear %sysrput %then %to %until %while %window")
@@ -4264,6 +4273,46 @@ FIXTURES = [
      b"'{ explicit\n"
      b"y = 2\n"
      b"'}\n"),
+
+    ("conf", "basic",
+     [CONF_DIRECTIVES, CONF_PARAMS], "-",
+     b"# Apache configuration\n"
+     b"ServerRoot \"/etc/apache2\"\n"
+     b"Listen 80\n"
+     b"ServerName example.com\n"
+     b"\n"
+     b"<VirtualHost *:80>\n"
+     b"  DocumentRoot /var/www/html\n"
+     b"  ServerAdmin webmaster@example.com\n"
+     b"  ErrorLog \"/var/log/error.log\"\n"
+     b"</VirtualHost>\n"
+     b"\n"
+     b"# a comment line\n"
+     b"<FilesMatch \".+\\.php$\">\n"
+     b"  SetHandler application/x-httpd-php\n"
+     b"</FilesMatch>\n"
+     b".htaccess section\n"
+     b"127.0.0.1 localhost\n"
+     b"192.168.1.10 internal\n"
+     b"MaxKeepAliveRequests 100\n"
+     b"Timeout 300\n"
+     b"value = \"unterminated\n"),
+
+    ("null", "basic",
+     ["-", "-", "-", "-"], "-",
+     b"just some plain text\n"
+     b"with no styling at all\n"
+     b"123 and symbols !@#\n"),
+
+    ("indent", "folding",
+     ["-", "-", "-", "-"], "fold=1",
+     b"line one\n"
+     b"  line two indented\n"
+     b"    deeper\n"
+     b"  back to two\n"
+     b"line one again\n"
+     b"\n"
+     b"    deep after blank\n"),
 
     ("caml", "basic",
      [CAML_KW, CAML_KW2, CAML_KW3], "-",

@@ -2360,3 +2360,29 @@ pub const SCLEX_BLITZBASIC: i32 = 66;
 pub const SCLEX_PUREBASIC: i32 = 67;
 /// `SCLEX_FREEBASIC` — FreeBasic.
 pub const SCLEX_FREEBASIC: i32 = 75;
+
+/// `SCLEX_CONF` — Apache-style configuration.
+pub const SCLEX_CONF: i32 = 17;
+/// Default.
+pub const SCE_CONF_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_CONF_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_CONF_NUMBER: i32 = 2;
+/// Identifier.
+pub const SCE_CONF_IDENTIFIER: i32 = 3;
+/// Extension.
+pub const SCE_CONF_EXTENSION: i32 = 4;
+/// Parameter.
+pub const SCE_CONF_PARAMETER: i32 = 5;
+/// String.
+pub const SCE_CONF_STRING: i32 = 6;
+/// Operator.
+pub const SCE_CONF_OPERATOR: i32 = 7;
+/// IP address.
+pub const SCE_CONF_IP: i32 = 8;
+/// Directive.
+pub const SCE_CONF_DIRECTIVE: i32 = 9;
+
+/// `SCLEX_INDENT` — indentation folding of plain files.
+pub const SCLEX_INDENT: i32 = 122;

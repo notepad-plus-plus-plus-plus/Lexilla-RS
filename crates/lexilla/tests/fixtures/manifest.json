@@ -4387,6 +4387,43 @@
   "expected_file": "freebasic_folding.expected"
  },
  {
+  "lexer": "conf",
+  "name": "basic",
+  "keywords": [
+   "serverroot listen loadmodule user group serveradmin servernamedocumentroot directoryoptions directorymatch ifmodule ifdefinevirtualhost errorlog loglevel customlog",
+   "options indexOptions order allow deny from require accessfilenameauthname authtype authuserfile errordocument addtype addhandler"
+  ],
+  "props": "-",
+  "text_file": "conf_basic.txt",
+  "expected_file": "conf_basic.expected"
+ },
+ {
+  "lexer": "null",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "null_basic.txt",
+  "expected_file": "null_basic.expected"
+ },
+ {
+  "lexer": "indent",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "indent_folding.txt",
+  "expected_file": "indent_folding.expected"
+ },
+ {
   "lexer": "caml",
   "name": "basic",
   "keywords": [
