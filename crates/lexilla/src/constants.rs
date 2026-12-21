@@ -2113,3 +2113,115 @@ pub const SCE_ASN1_DESCRIPTOR: i32 = 8;
 pub const SCE_ASN1_TYPE: i32 = 9;
 /// Operator.
 pub const SCE_ASN1_OPERATOR: i32 = 10;
+
+/// `SCLEX_SPICE` — Spice.
+pub const SCLEX_SPICE: i32 = 78;
+/// Default.
+pub const SCE_SPICE_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_SPICE_IDENTIFIER: i32 = 1;
+/// Keyword.
+pub const SCE_SPICE_KEYWORD: i32 = 2;
+/// Keyword2.
+pub const SCE_SPICE_KEYWORD2: i32 = 3;
+/// Keyword3.
+pub const SCE_SPICE_KEYWORD3: i32 = 4;
+/// Number.
+pub const SCE_SPICE_NUMBER: i32 = 5;
+/// Delimiter.
+pub const SCE_SPICE_DELIMITER: i32 = 6;
+/// Value.
+pub const SCE_SPICE_VALUE: i32 = 7;
+/// Comment.
+pub const SCE_SPICE_COMMENTLINE: i32 = 8;
+
+/// `SCLEX_MMIXAL` — MMIX Assembler.
+pub const SCLEX_MMIXAL: i32 = 44;
+/// Leading whitespace.
+pub const SCE_MMIXAL_LEADWS: i32 = 0;
+/// Comment.
+pub const SCE_MMIXAL_COMMENT: i32 = 1;
+/// Label.
+pub const SCE_MMIXAL_LABEL: i32 = 2;
+/// Opcode pre.
+pub const SCE_MMIXAL_OPCODE: i32 = 3;
+/// Opcode pre.
+pub const SCE_MMIXAL_OPCODE_PRE: i32 = 4;
+/// Valid opcode.
+pub const SCE_MMIXAL_OPCODE_VALID: i32 = 5;
+/// Unknown opcode.
+pub const SCE_MMIXAL_OPCODE_UNKNOWN: i32 = 6;
+/// Opcode post.
+pub const SCE_MMIXAL_OPCODE_POST: i32 = 7;
+/// Operands.
+pub const SCE_MMIXAL_OPERANDS: i32 = 8;
+/// Number.
+pub const SCE_MMIXAL_NUMBER: i32 = 9;
+/// Reference.
+pub const SCE_MMIXAL_REF: i32 = 10;
+/// Character.
+pub const SCE_MMIXAL_CHAR: i32 = 11;
+/// String.
+pub const SCE_MMIXAL_STRING: i32 = 12;
+/// Register.
+pub const SCE_MMIXAL_REGISTER: i32 = 13;
+/// Hex.
+pub const SCE_MMIXAL_HEX: i32 = 14;
+/// Operator.
+pub const SCE_MMIXAL_OPERATOR: i32 = 15;
+/// Symbol.
+pub const SCE_MMIXAL_SYMBOL: i32 = 16;
+/// Include.
+pub const SCE_MMIXAL_INCLUDE: i32 = 17;
+
+/// `SCLEX_KIX` — KiXtart.
+pub const SCLEX_KIX: i32 = 57;
+/// Default.
+pub const SCE_KIX_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_KIX_COMMENT: i32 = 1;
+/// String1.
+pub const SCE_KIX_STRING1: i32 = 2;
+/// String2.
+pub const SCE_KIX_STRING2: i32 = 3;
+/// Number.
+pub const SCE_KIX_NUMBER: i32 = 4;
+/// Var.
+pub const SCE_KIX_VAR: i32 = 5;
+/// Macro.
+pub const SCE_KIX_MACRO: i32 = 6;
+/// Keyword.
+pub const SCE_KIX_KEYWORD: i32 = 7;
+/// Functions.
+pub const SCE_KIX_FUNCTIONS: i32 = 8;
+/// Operator.
+pub const SCE_KIX_OPERATOR: i32 = 9;
+/// Comment stream.
+pub const SCE_KIX_COMMENTSTREAM: i32 = 10;
+/// Identifier.
+pub const SCE_KIX_IDENTIFIER: i32 = 31;
+
+/// `SCLEX_NNCRONTAB` — nnCrontab.
+pub const SCLEX_NNCRONTAB: i32 = 26;
+/// Default.
+pub const SCE_NNCRONTAB_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_NNCRONTAB_COMMENT: i32 = 1;
+/// Task.
+pub const SCE_NNCRONTAB_TASK: i32 = 2;
+/// Section.
+pub const SCE_NNCRONTAB_SECTION: i32 = 3;
+/// Keyword.
+pub const SCE_NNCRONTAB_KEYWORD: i32 = 4;
+/// Modifier.
+pub const SCE_NNCRONTAB_MODIFIER: i32 = 5;
+/// Asterisk.
+pub const SCE_NNCRONTAB_ASTERISK: i32 = 6;
+/// Number.
+pub const SCE_NNCRONTAB_NUMBER: i32 = 7;
+/// String.
+pub const SCE_NNCRONTAB_STRING: i32 = 8;
+/// Environment.
+pub const SCE_NNCRONTAB_ENVIRONMENT: i32 = 9;
+/// Identifier.
+pub const SCE_NNCRONTAB_IDENTIFIER: i32 = 10;

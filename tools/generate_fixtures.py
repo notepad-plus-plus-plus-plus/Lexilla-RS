@@ -111,6 +111,21 @@ ASN1_ATTR = ("accessible create current deprecated for mandatory not notify not-
 ASN1_DESC = ("ABSENT ANY APPLICATION BIT BOOLEAN BY COMPONENT COMPONENTS DEFAULT DEFINED ENUMERATED EXPLICIT EXTERNAL IMPLICIT INIFINITY MAX MIN MINUS OPTIONAL PRESENT PRIVATE REAL SET TAGS TRUE")
 ASN1_TYPES = ("Counter Counter32 Counter64 DisplayString Gauge Gauge32 IDENTIFIER INTEGER Integer32 IpAddress NetworkAddress NsapAddress OBJECT OCTET Opaque PhysAddress STRING TimeTicks UInteger32 UNITS Unsigned32")
 
+
+# Spice / MMIXAL / KiXtart / nnCrontab host keywords (bundled N++ langs.model.xml).
+SPICE_KW = ("ac alias alter alterparam append askvalues assertvalid autoscale break compose copy copytodoc dc delete destroy destroyvec diff display disto dowhile echo else end errorstop fftinit filter foreach fourier freqtotime function functionundef goto homecursors if isdisplayed label let linearize listing load loadaccumulator makelabel movelabel makesmithplot movecursorleft movecursorright msgbox nameplot newplot nextparam noise nopoints op plot plotf plotref poly print printcursors printevent printname printplot printstatus printtext printtol printunits printval printvector pwl pz quit removesmithplot rename repeat resume rotate runs rusage save sendplot sendscript sens set setcursor setdoc setlabel setlabeltype setmargins setnthtrigger setunits ""setvec setparam setplot setquery setscaletype settracecolor settracestyle setsource settrigger setvec setxlimits setylimits show showmod sort status step stop switch tf timetofreq timetowave tran unalias unlet unset unalterparam update version view wavefilter wavetotime where while write")
+SPICE_KW2 = ("abs askvalue atan average ceil cos db differentiate differentiatex exp finalvalue floor getcursorx getcursory getcursory0 getcursory1 getparam im ln initialvalue integrate integratex interpolate isdef isdisplayed j log length mag, max maxscale mean meanpts min minscale nextplot nextvector norm operatingpoint ph phase phaseextend pk_pk pos pulse re rms rmspts rnd sameplot sin sqrt stddev stddevpts tan tfall tolerance trise unitvec vector")
+SPICE_KW3 = ("param nodeset include options dcconv subckt ends model")
+MMIX_OPS = ("2ADDU 4ADDU 8ADDU 16ADDU ADD ADDU AND ANDNH ANDNL ANDNMH ANDNML BDIF BEV BN BNN BNP BNZ BOD BP BSPEC BYTE BZ CMP CMPU CSEV CSN CSNN CSNP CSNZ CSOD CSP CSWAP CSZ DIV DIVU ESPEC EXPR FADD FCMP FCMPE FDIV FEQL FEQLE FIX FIXU FLOT FLOTU FMUL FREM FSQRT FSUB FUN FUNE GET GETA GO GREG I_BIT INCH INCL INCMH INCML IS JMP LDA LDB LDBU LDHT LDO LDOU LDSF LDT LDTU LDUNC LDVTS LDW LDWU LOC LOCAL MOR MUL MULU MUX MXOR NAND NEG NEGU NNIX NOR NXOR ""O_BIT OCTA ODIF OR ORH ORL ORMH ORML ORN PBEV PBN PBNN PBNP PBNZ PBOD PBP PBZ POP PREFIX PREGO PRELD PREST PUSHGO PUSHJ PUT RESUME SAVE SET SETH SETL SETMH SETML SFLOT SFLOTU SL SLU SR SRU STB STBU STCO STHT STO STOU STSF STT STTU STUNC STW STWU SUB SUBU SWYM SYNC SYNCD TDIF TETRA TRAP TRIP UNSAVE WDIF WYDEXOR ZSEV ZSN ZSNN ZSNP ZSNZ ZSOD ZSP ZSZ")
+MMIX_REGS = ("rA rB rC rD rE rF rG rH rI rJ rK rL rM rN rO rP rQ rR rS rT rU rV rW rX rY rZ rBB rTT rWW rXX rYY rZZ")
+MMIX_SYMS = ("@ Text_Segment Data_Segment Pool_Segment Stack_Segment StdErr StdIn StdOut Fopen Fclose Fread Fwrite Fgets Fputs Fgetws Fputws Ftell Fseek TextRead TextWrite BinaryRead BinaryWrite BinaryReadWrite")
+KIX_KW = ("? and beep big break call cd cls color cookie1 copy debug del dim display do until exit flushkb for each next function endfunction get gets global go gosub goto if else endif md or password play quit rd redim return run select case endselect set setl setm settime shell sleep small use while loop")
+KIX_FUNCS = ("abs addkey addprinterconnection addprogramgroup addprogramitem asc ascan at backupeventlog box cdbl chr cint cleareventlog close comparefiletimes createobject cstr dectohex delkey delprinterconnection delprogramgroup delprogramitem deltree delvalue dir enumgroup enumipinfo enumkey enumlocalgroup enumvalue execute exist existkey expandenvironmentvars fix formatnumber freefilehandle getdiskspace getfileattr getfilesize getfiletime getfileversion getobject iif ingroup instr instrrev int isdeclared join kbhit keyexist lcase left len loadhive loadkey logevent logoff ltrim memorysize messagebox open readline readprofilestring readtype readvalue redirectoutput right rnd round rtrim savekey sendkeys sendmessage setascii setconsole setdefaultprinter setfileattr setfocus setoption setsystemstate settitle setwallpaper showprogramgroup shutdown sidtoname split srnd ""substr trim ubound ucase unloadhive val vartype vartypename writeline writeprofilestring writevalue")
+KIX_MACROS = ("address build color comment cpu crlf csd curdir date day domain dos error fullname homedir homedrive homeshr hostname inwin ipaddress0 ipaddress1 ipaddress2 ipaddress3 kix lanroot ldomain ldrive lm logonmode longhomedir lserver maxpwage mdayno mhz monthno month msecs pid primarygroup priv productsuite producttype pwage ras result rserver scriptdir scriptexe scriptname serror sid site startdir syslang ticks time userid userlang wdayno wksta wuserid ydayno year")
+NCRON_SECT = ("AGAIN ALLOT AND Action BEGIN CASE COMPARE CONSTANT CREATE DO Days ELSE ENDCASE ENDOF EVAL-SUBST EVALUATE FALSE Hours I IF LEAVE LOOP Minutes Months NOT OF OFF ON OR PAD REPEAT Rule SET THEN TRUE Time UNTIL VALUE VARIABLE WHILE WeekDays Years")
+NCRON_KW = ("</JScript> </SCRIPT> </VBScript> <JScript> <VBScript> ACCESS-DATE BEEP CALL_DIAL CALL_HANGUP CHAR CLIPBOARD CONSOLE CREATION-DATE CUR-DATE DATE- DATE-INTERVAL DELAY DIAL DIR-CREATE DIR-DELETE DIR-EMPTY DIR-SIZE Day@ Domain ERR-MSG EXIST FILE-ACCESS-DATE FILE-APPEND FILE-COPY FILE-CREATE FILE-CREATION-DATE FILE-CROP FILE-DATE FILE-DELETE FILE-EMPTY FILE-EXIST FILE-MOVE FILE-RENAME FILE-SIZE FILE-WRITE FILE-WRITE-DATE FOR-CHILD-WINDOWS FOR-FILES FOR-WINDOWS FREE-SPACE GET-CUR-TIME GET-REG GET-VER GetTickCount HANGUP HIDE-ICON HINT HINT-OFF HINT-POS HINT-SIZE HINTW HOST-EXIST Hour@ IDLE INTERVAL IS-ARCHIVE IS-DIR IS-HIDDEN IS-READONLY IS-SYSTEM KILL LAUNCH LOG LOGGEDON LOGOFF LogonBatch LogonInteractive LogonNetwork MOUSE-LBCLK MOUSE-LBDCLK MOUSE-LBDN MOUSE-LBUP MOUSE-MOVE MOUSE-MOVER MOUSE-MOVEW MOUSE-RBCLK MOUSE-RBDCLK MOUSE-RBDN MOUSE-RBUP MSG Min@ Mon@ MonitorResponseTime NHOST-EXIST No ""ONLINE PAUSE PLAY-SOUND PLAY-SOUNDW POP3-CHECK POWEROFF PROC-EXIST PROC-TIME PURGE-OLD PURGE-OLDA PURGE-OLDW Password QSTART-APP QSTART-APPW QUERY QUIT RASDomain RASError RASPassword RASPhone RASSecPassword RASUser RE-ALL RE-MATCH REBOOT REG-DELETE-KEY REG-DELETE-VALUE REG-DWORD REG-SZ REMINDER RUN SEND-KEYS SEND-KEYS-DELAY SHOW-ICON SHUTDOWN START-APP START-APPW START-QUIT START-TIME Sec@ SecPassword THINT THINTW TimeSec@ TMSG TQUERY User WDay@ WIN-ACTIVATE WIN-ACTIVE WIN-CLICK WIN-CLOSE WIN-EXIST WIN-HIDE WIN-HWND WIN-MAXIMIZE WIN-MINIMIZE WIN-MOVE WIN-MOVER WIN-RESTORE WIN-SEND-KEYS WIN-SHOW WIN-TERMINATE WIN-TOPMOST WIN-VER WIN-WAIT WINAPI WRITE-DATE WatchClipboard WatchConnect WatchDir WatchDisconnect WatchDriveInsert WatchDriveRemove WatchFile WatchProc WatchProcStop WatchWinActivate WatchWinCreate WatchWinDestroy WatchWindow WinNT Year@ Yes")
+NCRON_MOD = ("ALL AboveNormalPriority AsService BelowNormalPriority FILESONLY HighPriority IdlePriority LoadProfile NoActive NoDel NoLog NoRunAs NormalPriority OnceADay OnceAHour OnceAMonth OnceAWeek RECURSIVE RealtimePriority RunOnce SWHide ShowMaximized ShowMinimized ShowNoActivate ShowNormal StartIn StartPos StartSize TODEPTH WATCH-CHANGE-ATTRIBUTES WATCH-CHANGE-DIR-NAME WATCH-CHANGE-FILE-NAME WATCH-CHANGE-LAST-WRITE WATCH-CHANGE-SECURITY WATCH-CHANGE-SIZE WaitFor WatchSubtree WithoutProfile")
+
 # SAS host keywords (bundled Notepad++ langs.model.xml "sas" language).
 SAS_KW1 = ("abs addrlong airy allcomb allcombi allperm anyalnum anyalpha anycntrl anydigit anyfirst anygraph anylower anyname anyprint anypunct anyspace anyupper anyxdigit arcos arcosh arsin arsinh artanh atan atan2 attrc attrn band beta betainv bhamming_32 bhamming_hex blackclprc blackptprc blkshclprc blkshptprc blshift bnot bor brshift bxor byte call cat catq cats catt catx cdf ceil ceilz cexist char choosec choosen cinv clibexist close cmiss cnonct coalesce coalescec collate comb compare compbl compcost compfuzz compfuzz_miss compged complev compound compress compsrv_oval compsrv_unquote2 constant convx convxp cos cosh cot count countc countw csc css cumipmt cumprinc curobs " "cv daccdb daccdbsl daccsl daccsyd dacctab dairy datdif date datejul datepart datetime day dclose dcreate depdb depdbsl depsl depsyd deptab dequote deviance dhms dif digamma dim dinfo divide dlgcdir dnum dopen doptname doptnum dosubl dread dropnote dsname dur durp effrate envlen erf erfc euclid execute exist exp expm1 fact fappend fclose fcol fcopy fdelete fetch fetchobs fexist fget fileexist filename fileref finance find findc findw finfo finv fipname fipnamel fipstate first floor floorz fmtinfo fnonct fnote fopen foptname foptnum fpoint fpos fput fread frewind frlen fsep fuzz fwrite gaminv gamma " "garkhclprc garkhptprc gcd geodist geomean geomeanz getcasurl getlcaslib getlsessref getltag getoption getsessopt getvarc getvarn gitfn_clone gitfn_commit gitfn_commitfree gitfn_commit_get gitfn_commit_log gitfn_co_branch gitfn_del_branch gitfn_del_repo gitfn_diff gitfn_diff_free gitfn_diff_get gitfn_diff_idx_f gitfn_idx_add gitfn_idx_remove gitfn_mrg_branch gitfn_new_branch gitfn_pull gitfn_push gitfn_reset gitfn_reset_file gitfn_status gitfn_statusfree gitfn_status_get gitfn_version git_branch_chkout git_branch_delete git_branch_merge git_branch_new git_clone git_commit git_commit_free git_commit_get git_commit_log git_delete_repo git_diff git_diff_file_idx git_diff_free git_diff_get git_diff_to_file git_fetch git_index_add git_index_remove git_init_repo git_pull git_push git_rebase git_rebase_op git_ref_free git_ref_get git_ref_list git_reset git_reset_file git_set_url git_stash git_stash_apply git_stash_drop git_stash_pop git_status git_status_free git_status_get git_version graycode harmean harmeanz hashing hashing_file hashing_hmac hashing_hmac_file hashing_hmac_init hashing_init hashing_part hashing_term hash_fast_hex hash_xx_hex hbound hms " "holiday holidayck holidaycount holidayname holidaynx holidayny holidaytest hour htmldecode htmlencode ibessel ifc ifn index indexc indexw input inputc inputn int intcindex intck intcycle intfit intfmt intget intindex intnx intrr intseas intshift inttest intz iorcmsg ipmt iqr irr is8601_convert jbessel jsonpp juldate juldate7 kurtosis label lag largest lbound lcm lcomb left length lengthc lengthm lengthn lexcomb lexcombi lexperk lexperm lfact lgamma libname libref log log10 log1px log2 logbeta logcdf logistic logpdf logsdf lowcase lperm lpnorm mad margrclprc margrptprc max md5 mdy mean median min minute missing mod modexist module modulec modulen " "modz month mopen mort msplint mvalid n netpv nliteral nmiss nomrate normal notalnum notalpha notcntrl notdigit note notfirst notgraph notlower notname notprint notpunct notspace notupper notxdigit npv nvalid nwkdom open ordinal pathname pctl pdf peekclong peeklong perm pmt point poisson pokelong ppmt probbeta probbnml probbnrm probchi probf probgam probhypr probit probmc probmed probnegb probnorm probt propcase prxchange prxdebug prxfree prxmatch prxnext prxparen prxparse prxposn prxsubstr ptrlongadd put putc putn pvp qtr quantile quote ranbin rancau rancomb rand randperm ranexp rangam range rank rannor ranperk ranperm ranpoi rantbl rantri ranuni rename " "repeat resolve reverse rewind right rms round rounde roundz saving savings scan sdf sec second sessbusy sessfound set sha256 sha256hex sha256hmachex sign sin sinh skewness sleep smallest softmax sort sortc sortn soundex spedis sqrt squantile std stderr stdize stfips stname stnamel stream streaminit streamrewind strip subpad substr substrn sum sumabs symexist symget symglobl symlocal symput symputx sysexist sysget sysmsg sysparm sysprocessid sysprocessname sysprod sysrc system tan tanh time timepart timevalue tinv tnonct today translate transtrn tranwrd trigamma trim trimn trunc tslvl typeof tzoneid tzonename tzoneoff tzones2u tzoneu2s uniform upcase urldecode ""urlencode uss uuidgen var varfmt varinfmt varlabel varlen varname varnum varray varrayx vartype verify vformat vformatd vformatdx vformatn vformatnx vformatw vformatwx vformatx vinarray vinarrayx vinformat vinformatd vinformatdx vinformatn vinformatnx vinformatw vinformatwx vinformatx vlabel vlabelx vlength vlengthx vname vnamex vnext vtype vtypex vvalue vvaluex week weekday whichc whichn year yieldp yrdif yyq zipcity zipcitydistance zipfips zipname zipnamel zipstate")
 SAS_KW2 = ("%abort %by %copy %display %do %do %else %end %global %goto %if %if %input %let %local %macro %mend %put %return %symdel %syscall %sysexec %syslput %sysmacdelete %sysmstoreclear %sysrput %then %to %until %while %window")
@@ -4143,6 +4158,71 @@ FIXTURES = [
      b"    a2 = a1 * 2\n"
      b"  endif\n"
      b"endin\n"),
+
+    ("spice", "basic",
+     [SPICE_KW, SPICE_KW2, SPICE_KW3], "-",
+     b"* a leading comment line\n"
+     b".title test circuit\n"
+     b"*~ alternative comment\n"
+     b"V1 in 0 DC 5\n"
+     b"R1 in out 1k\n"
+     b"C1 out 0 10u\n"
+     b".model NMOS nmos level=2\n"
+     b".include 'other.cir'\n"
+     b"x = 1.5e-3 + 2.7E+2\n"
+     b"y = 3..5\n"
+     b"tran 1n 100n\n"
+     b"print v(out)\n"
+     b"foo@bar param:$value\n"),
+
+    ("mmixal", "basic",
+     [MMIX_OPS, MMIX_REGS, MMIX_SYMS], "-",
+     b" @include file.mms\n"
+     b" LOC  #100\n"
+     b"label ADDU  $1,$2,$3\n"
+     b"      2ADDU $4,$5,rG\n"
+     b"      SET    $5,Text_Segment\n"
+     b"unknown_op $6,$7\n"
+     b"      JMP    @F\n"
+     b"      SL     $8,#FF\n"
+     b"      STR    \"text\",'A'\n"
+     b"      st     $9\n"
+     b"commented line with ; symbols\n"
+     b"      %char\n"),
+
+    ("kix", "basic",
+     [KIX_KW, KIX_FUNCS, KIX_MACROS], "-",
+     b"; kixtart script\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"break on\n"
+     b"$var = 1 + 2 * 3\n"
+     b"dim $arr[10]\n"
+     b"if @error = 0 and $var > 0\n"
+     b"  ? \"value: \" + $var\n"
+     b"  ? 'single quoted'\n"
+     b"  $n = &h2F\n"
+     b"  $f = .5\n"
+     b"  sleep 1\n"
+     b"endif\n"
+     b"exit @ERROR\n"
+     b"unterminated \"string\n"),
+
+    ("nncrontab", "basic",
+     [NCRON_SECT, NCRON_KW, NCRON_MOD], "-",
+     b"#( test_task\n"
+     b"Every 10 MINUTES\n"
+     b"Action:\n"
+     b"  START-APP: notepad.exe\n"
+     b")#\n"
+     b"\ some extended comment\n"
+     b"# a plain comment\n"
+     b"* * * * *\n"
+     b"0 12 * * 1-5\n"
+     b"<% HOME %>\n"
+     b"MSG: \"hello %USERNAME% and <%PATH%> again\"\n"
+     b"VARIABLE-123\n"
+     b"\"quoted\"\n"),
 
     ("sas", "basic",
      [SAS_KW1, SAS_KW2, SAS_KW3, SAS_KW4], "-",
