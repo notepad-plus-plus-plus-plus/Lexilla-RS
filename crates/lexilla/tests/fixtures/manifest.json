@@ -4481,6 +4481,40 @@
   "expected_file": "nncrontab_basic.expected"
  },
  {
+  "lexer": "pov",
+  "name": "basic",
+  "keywords": [
+   "declare local macro end if else elseif while switch case range break version include fopen fclose read write default ifdef ifndef undef render statistics warning error debug ifopen",
+   "sphere box cylinder cone torus plane union intersection difference merge object camera light_source background texture pigment normal finish interior material light_group clipped_by bounded_by blob lathe prism sphere_sweep sor text isosurface parametric julia_fractal polygon triangle mesh mesh2 height_field rainbow sky_sphere fog global_settings composite",
+   "rgb rgbf rgbt rgbft color vector transform rotate scale translate matrix location look_at direction up right angle sky perspective orthographic fisheye panoramic diffuse ambient specular roughness reflection refraction brilliance phong phong_size agate bozo checker granite marble wood gradient spiral1 spiral2 wrinkled bumps dents ripples waves turbulence octaves lambda omega",
+   "x y z t u v pi Red Green Blue Cyan Magenta Yellow White Black Orange Blue Red Gray Clear yes no on off true false clock clock_delta clock_on final_frame final_clock image_width image_height frame_number version",
+   "sin cos tan asin acos atan atan2 sqrt abs ceil floor min max pow exp log ln radians degrees mod div vlength vnormalize vdot vcross vrotate select concat str strlen substr asc chr val",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "pov_basic.txt",
+  "expected_file": "pov_basic.expected"
+ },
+ {
+  "lexer": "pov",
+  "name": "folding",
+  "keywords": [
+   "declare local macro end if else elseif while switch case range break version include fopen fclose read write default ifdef ifndef undef render statistics warning error debug ifopen",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1;fold.directive=1",
+  "text_file": "pov_folding.txt",
+  "expected_file": "pov_folding.expected"
+ },
+ {
   "lexer": "sas",
   "name": "basic",
   "keywords": [

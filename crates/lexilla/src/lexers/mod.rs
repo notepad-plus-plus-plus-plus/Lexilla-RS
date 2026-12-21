@@ -34,6 +34,7 @@ pub mod nncrontab;
 pub mod nsis;
 pub mod pascal;
 pub mod perl;
+pub mod pov;
 pub mod powershell;
 pub mod props;
 pub mod ps;

@@ -142,6 +142,29 @@ CAML_KW = ("and as assert asr begin class constraint do done downto else end exc
 CAML_KW2 = ("option Some None ignore ref lnot succ pred")
 CAML_KW3 = ("array bool char float int list string unit")
 
+# POV-Ray 3.7 scene language keywords (no host config in Notepad++'s
+# langs.model.xml; taken from the language reference the lexer encodes).
+POV_KW1 = ("declare local macro end if else elseif while switch case range break version include "
+           "fopen fclose read write default ifdef ifndef undef render statistics warning error "
+           "debug ifopen")
+POV_KW2 = ("sphere box cylinder cone torus plane union intersection difference merge object camera "
+           "light_source background texture pigment normal finish interior material light_group "
+           "clipped_by bounded_by blob lathe prism sphere_sweep sor text isosurface parametric "
+           "julia_fractal polygon triangle mesh mesh2 height_field rainbow sky_sphere fog "
+           "global_settings composite")
+POV_KW3 = ("rgb rgbf rgbt rgbft color vector transform rotate scale translate matrix location "
+           "look_at direction up right angle sky perspective orthographic fisheye panoramic "
+           "diffuse ambient specular roughness reflection refraction brilliance phong phong_size "
+           "agate bozo checker granite marble wood gradient spiral1 spiral2 wrinkled bumps dents "
+           "ripples waves turbulence octaves lambda omega")
+POV_KW4 = ("x y z t u v pi Red Green Blue Cyan Magenta Yellow White Black Orange Blue Red Gray "
+           "Clear yes no on off true false clock clock_delta clock_on final_frame final_clock "
+           "image_width image_height frame_number version")
+POV_KW5 = ("sin cos tan asin acos atan atan2 sqrt abs ceil floor min max pow exp log ln radians "
+           "degrees mod div vlength vnormalize vdot vcross vrotate select concat str strlen "
+           "substr asc chr val")
+
+
 # SAS host keywords (bundled Notepad++ langs.model.xml "sas" language).
 SAS_KW1 = ("abs addrlong airy allcomb allcombi allperm anyalnum anyalpha anycntrl anydigit anyfirst anygraph anylower anyname anyprint anypunct anyspace anyupper anyxdigit arcos arcosh arsin arsinh artanh atan atan2 attrc attrn band beta betainv bhamming_32 bhamming_hex blackclprc blackptprc blkshclprc blkshptprc blshift bnot bor brshift bxor byte call cat catq cats catt catx cdf ceil ceilz cexist char choosec choosen cinv clibexist close cmiss cnonct coalesce coalescec collate comb compare compbl compcost compfuzz compfuzz_miss compged complev compound compress compsrv_oval compsrv_unquote2 constant convx convxp cos cosh cot count countc countw csc css cumipmt cumprinc curobs " "cv daccdb daccdbsl daccsl daccsyd dacctab dairy datdif date datejul datepart datetime day dclose dcreate depdb depdbsl depsl depsyd deptab dequote deviance dhms dif digamma dim dinfo divide dlgcdir dnum dopen doptname doptnum dosubl dread dropnote dsname dur durp effrate envlen erf erfc euclid execute exist exp expm1 fact fappend fclose fcol fcopy fdelete fetch fetchobs fexist fget fileexist filename fileref finance find findc findw finfo finv fipname fipnamel fipstate first floor floorz fmtinfo fnonct fnote fopen foptname foptnum fpoint fpos fput fread frewind frlen fsep fuzz fwrite gaminv gamma " "garkhclprc garkhptprc gcd geodist geomean geomeanz getcasurl getlcaslib getlsessref getltag getoption getsessopt getvarc getvarn gitfn_clone gitfn_commit gitfn_commitfree gitfn_commit_get gitfn_commit_log gitfn_co_branch gitfn_del_branch gitfn_del_repo gitfn_diff gitfn_diff_free gitfn_diff_get gitfn_diff_idx_f gitfn_idx_add gitfn_idx_remove gitfn_mrg_branch gitfn_new_branch gitfn_pull gitfn_push gitfn_reset gitfn_reset_file gitfn_status gitfn_statusfree gitfn_status_get gitfn_version git_branch_chkout git_branch_delete git_branch_merge git_branch_new git_clone git_commit git_commit_free git_commit_get git_commit_log git_delete_repo git_diff git_diff_file_idx git_diff_free git_diff_get git_diff_to_file git_fetch git_index_add git_index_remove git_init_repo git_pull git_push git_rebase git_rebase_op git_ref_free git_ref_get git_ref_list git_reset git_reset_file git_set_url git_stash git_stash_apply git_stash_drop git_stash_pop git_status git_status_free git_status_get git_version graycode harmean harmeanz hashing hashing_file hashing_hmac hashing_hmac_file hashing_hmac_init hashing_init hashing_part hashing_term hash_fast_hex hash_xx_hex hbound hms " "holiday holidayck holidaycount holidayname holidaynx holidayny holidaytest hour htmldecode htmlencode ibessel ifc ifn index indexc indexw input inputc inputn int intcindex intck intcycle intfit intfmt intget intindex intnx intrr intseas intshift inttest intz iorcmsg ipmt iqr irr is8601_convert jbessel jsonpp juldate juldate7 kurtosis label lag largest lbound lcm lcomb left length lengthc lengthm lengthn lexcomb lexcombi lexperk lexperm lfact lgamma libname libref log log10 log1px log2 logbeta logcdf logistic logpdf logsdf lowcase lperm lpnorm mad margrclprc margrptprc max md5 mdy mean median min minute missing mod modexist module modulec modulen " "modz month mopen mort msplint mvalid n netpv nliteral nmiss nomrate normal notalnum notalpha notcntrl notdigit note notfirst notgraph notlower notname notprint notpunct notspace notupper notxdigit npv nvalid nwkdom open ordinal pathname pctl pdf peekclong peeklong perm pmt point poisson pokelong ppmt probbeta probbnml probbnrm probchi probf probgam probhypr probit probmc probmed probnegb probnorm probt propcase prxchange prxdebug prxfree prxmatch prxnext prxparen prxparse prxposn prxsubstr ptrlongadd put putc putn pvp qtr quantile quote ranbin rancau rancomb rand randperm ranexp rangam range rank rannor ranperk ranperm ranpoi rantbl rantri ranuni rename " "repeat resolve reverse rewind right rms round rounde roundz saving savings scan sdf sec second sessbusy sessfound set sha256 sha256hex sha256hmachex sign sin sinh skewness sleep smallest softmax sort sortc sortn soundex spedis sqrt squantile std stderr stdize stfips stname stnamel stream streaminit streamrewind strip subpad substr substrn sum sumabs symexist symget symglobl symlocal symput symputx sysexist sysget sysmsg sysparm sysprocessid sysprocessname sysprod sysrc system tan tanh time timepart timevalue tinv tnonct today translate transtrn tranwrd trigamma trim trimn trunc tslvl typeof tzoneid tzonename tzoneoff tzones2u tzoneu2s uniform upcase urldecode ""urlencode uss uuidgen var varfmt varinfmt varlabel varlen varname varnum varray varrayx vartype verify vformat vformatd vformatdx vformatn vformatnx vformatw vformatwx vformatx vinarray vinarrayx vinformat vinformatd vinformatdx vinformatn vinformatnx vinformatw vinformatwx vinformatx vlabel vlabelx vlength vlengthx vname vnamex vnext vtype vtypex vvalue vvaluex week weekday whichc whichn year yieldp yrdif yyq zipcity zipcitydistance zipfips zipname zipnamel zipstate")
 SAS_KW2 = ("%abort %by %copy %display %do %do %else %end %global %goto %if %if %input %let %local %macro %mend %put %return %symdel %syscall %sysexec %syslput %sysmacdelete %sysmstoreclear %sysrput %then %to %until %while %window")
@@ -4368,6 +4391,55 @@ FIXTURES = [
      b"MSG: \"hello %USERNAME% and <%PATH%> again\"\n"
      b"VARIABLE-123\n"
      b"\"quoted\"\n"),
+
+    ("pov", "basic",
+     [POV_KW1, POV_KW2, POV_KW3, POV_KW4, POV_KW5, "-", "-", "-"], "-",
+     b"// POV-Ray scene\n"
+     b"#version 3.7;\n"
+     b"#declare Count = 0;\n"
+     b"# declare Spaced = 1;\n"
+     b"#bad_directive\n"
+     b"\n"
+     b"/* a block comment\n"
+     b"   /* nested */ still inside\n"
+     b"*/\n"
+     b"\n"
+     b"camera {\n"
+     b"  location <0, 1, -5>\n"
+     b"  look_at <0, 0, 0>\n"
+     b"}\n"
+     b"\n"
+     b"light_source {\n"
+     b"  <10, 10, -10>\n"
+     b"  color rgb <1, 1, 1>\n"
+     b"}\n"
+     b"\n"
+     b"sphere {\n"
+     b"  <0, 0, 0>, 1\n"
+     b"  texture { pigment { color Red } }\n"
+     b"}\n"
+     b"\n"
+     b"#declare S = \"a \\\"q\\\" str\";\n"
+     b"#declare U = \"oops\n"
+     b"#declare L = \"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\n"
+     b"\n"
+     b"object { sphere }\n"
+     b"finish { phong 1.0 }\n"
+     b"translate 2.5e-3\n"),
+
+    ("pov", "folding",
+     [POV_KW1, "-", "-", "-", "-", "-", "-", "-"], "fold=1;fold.comment=1;fold.directive=1",
+     b"union {\n"
+     b"  sphere { <0,0,0>, 1 }\n"
+     b"  //{ explicit fold\n"
+     b"  box { <-1,-1,-1>, <1,1,1> }\n"
+     b"  //}\n"
+     b"}\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"#macro M()\n"
+     b"  cylinder { <0,0,0>, <0,1,0>, 0.5 }\n"
+     b"#end\n"),
 
     ("sas", "basic",
      [SAS_KW1, SAS_KW2, SAS_KW3, SAS_KW4], "-",

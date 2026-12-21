@@ -2316,3 +2316,40 @@ pub const SCE_CAML_COMMENT1: i32 = 13;
 pub const SCE_CAML_COMMENT2: i32 = 14;
 /// Comment 3.
 pub const SCE_CAML_COMMENT3: i32 = 15;
+
+/// `SCLEX_POV` — POV-Ray SDL.
+pub const SCLEX_POV: i32 = 39;
+/// Default.
+pub const SCE_POV_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_POV_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_POV_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_POV_NUMBER: i32 = 3;
+/// Operator.
+pub const SCE_POV_OPERATOR: i32 = 4;
+/// Identifier.
+pub const SCE_POV_IDENTIFIER: i32 = 5;
+/// String.
+pub const SCE_POV_STRING: i32 = 6;
+/// String end-of-line error.
+pub const SCE_POV_STRINGEOL: i32 = 7;
+/// Directive.
+pub const SCE_POV_DIRECTIVE: i32 = 8;
+/// Bad directive.
+pub const SCE_POV_BADDIRECTIVE: i32 = 9;
+/// Word 2.
+pub const SCE_POV_WORD2: i32 = 10;
+/// Word 3.
+pub const SCE_POV_WORD3: i32 = 11;
+/// Word 4.
+pub const SCE_POV_WORD4: i32 = 12;
+/// Word 5.
+pub const SCE_POV_WORD5: i32 = 13;
+/// Word 6.
+pub const SCE_POV_WORD6: i32 = 14;
+/// Word 7.
+pub const SCE_POV_WORD7: i32 = 15;
+/// Word 8.
+pub const SCE_POV_WORD8: i32 = 16;
