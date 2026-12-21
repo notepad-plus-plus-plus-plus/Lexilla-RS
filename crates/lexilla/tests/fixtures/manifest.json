@@ -5296,5 +5296,113 @@
   "props": "fold=1",
   "text_file": "a68k_folding.txt",
   "expected_file": "a68k_folding.expected"
+ },
+ {
+  "lexer": "sorcins",
+  "name": "basic",
+  "keywords": [
+   "OPEN LOAD SETUP",
+   "PARAM1 PARAM2 LEVEL",
+   "MAX MIN TRUE"
+  ],
+  "props": "-",
+  "text_file": "sorcins_basic.txt",
+  "expected_file": "sorcins_basic.expected"
+ },
+ {
+  "lexer": "flagship",
+  "name": "basic",
+  "keywords": [
+   "function procedure return local private if else endif do while for next",
+   "strtran alltrim len substr upper lower",
+   "field var",
+   "class method data",
+   "param return brief"
+  ],
+  "props": "-",
+  "text_file": "flagship_basic.txt",
+  "expected_file": "flagship_basic.expected"
+ },
+ {
+  "lexer": "flagship",
+  "name": "disabled_code",
+  "keywords": [
+   "function procedure return",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "flagship_disabled_code.txt",
+  "expected_file": "flagship_disabled_code.expected"
+ },
+ {
+  "lexer": "flagship",
+  "name": "folding",
+  "keywords": [
+   "function procedure if endif",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "flagship_folding.txt",
+  "expected_file": "flagship_folding.expected"
+ },
+ {
+  "lexer": "powerbasic",
+  "name": "basic",
+  "keywords": [
+   "function sub end if then else dim as long integer string rem asm macro"
+  ],
+  "props": "fold=1",
+  "text_file": "powerbasic_basic.txt",
+  "expected_file": "powerbasic_basic.expected"
+ },
+ {
+  "lexer": "powerbasic",
+  "name": "folding",
+  "keywords": [
+   "function sub end",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "powerbasic_folding.txt",
+  "expected_file": "powerbasic_folding.expected"
+ },
+ {
+  "lexer": "DMIS",
+  "name": "basic",
+  "keywords": [
+   "DMISMN IF THEN GOTO",
+   "X Y Z",
+   "DEPRECATED",
+   "OLD",
+   "EXTERNINS",
+   "ENDMES"
+  ],
+  "props": "-",
+  "text_file": "DMIS_basic.txt",
+  "expected_file": "DMIS_basic.expected"
+ },
+ {
+  "lexer": "DMIS",
+  "name": "folding",
+  "keywords": [
+   "DMISMN IF THEN",
+   "-",
+   "-",
+   "-",
+   "EXTERNINS FINPOS",
+   "ENDMES FINPOS"
+  ],
+  "props": "fold=1",
+  "text_file": "DMIS_folding.txt",
+  "expected_file": "DMIS_folding.expected"
  }
 ]

@@ -5533,6 +5533,148 @@ FIXTURES = [
      b"start:  move.l d0,d1\n"
      b"        jmp end\n"
      b"end:    rts\n"),
+    # ------------------------------------------------------------------
+    # SORCUS installation (sorcins)
+    # ------------------------------------------------------------------
+    ("sorcins", "basic",
+     ["OPEN LOAD SETUP", "PARAM1 PARAM2 LEVEL", "MAX MIN TRUE"], "-",
+     b"OPEN FILE1\n"
+     b"PARAM1 = 5\n"
+     b"PARAM2 = MAX\n"
+     b"M12 = 7\n"
+     b"; comment line\n"
+     b"' other comment\n"
+     b"LOAD \"filename\"\n"
+     b"LEVEL 10 20\n"
+     b"UNMAPPED\n"),
+
+    # ------------------------------------------------------------------
+    # FlagShip / Harbour (flagship)
+    # ------------------------------------------------------------------
+    ("flagship", "basic",
+     ["function procedure return local private if else endif do while for next",
+      "strtran alltrim len substr upper lower",
+      "field var",
+      "class method data",
+      "param return brief"], "-",
+     b"function main()\n"
+     b"  local x := 5\n"
+     b"  local y := .t.\n"
+     b"  local z := .f.\n"
+     b"  local w := .and.\n"
+     b"  if x .and. y .or. z\n"
+     b"    x := strtran(\"hi\")\n"
+     b"    ? alltrim(\" text \")\n"
+     b"  endif\n"
+     b"  x = 1.5e3\n"
+     b"  y = 0x10 && comment\n"
+     b"  // doc comment\n"
+     b"  /* block */\n"
+     b"  date = {^2024-01-15}\n"
+     b"  brace = {1, 2}\n"
+     b"  #include \"file.ch\"\n"
+     b"  #include <stdio.ch>\n"
+     b"  #define CONST 42\n"
+     b"return nil\n"),
+
+    ("flagship", "disabled_code",
+     ["function procedure return", "-", "-", "-", "-"], "-",
+     b"#pragma begindump\n"
+     b"this is disabled C code\n"
+     b"still disabled\n"
+     b"#pragma enddump\n"
+     b"local x := 1\n"),
+
+    ("flagship", "folding",
+     ["function procedure if endif", "-", "-", "-", "-"], "fold=1",
+     b"function a()\n"
+     b"  local x := 1\n"
+     b"  if x\n"
+     b"    x := 2\n"
+     b"  endif\n"
+     b"return\n"
+     b"\n"
+     b"procedure b()\n"
+     b"  local y := 2\n"
+     b"return\n"),
+
+    # ------------------------------------------------------------------
+    # PowerBasic (powerbasic)
+    # ------------------------------------------------------------------
+    ("powerbasic", "basic",
+     ["function sub end if then else dim as long integer string rem asm macro"], "fold=1",
+     b"#DIM ALL\n"
+     b"FUNCTION PbMain() AS LONG\n"
+     b"  DIM x AS INTEGER\n"
+     b"  x = &HFF\n"
+     b"  y = &B1010\n"
+     b"  z = &O777\n"
+     b"  w = 1.5\n"
+     b"  %CONSTANT = 5\n"
+     b"  $STRINGCONST = \"hi\"\n"
+     b"  #INCLUDE \"win32api.inc\"\n"
+     b"  REM this is a comment\n"
+     b"  asm int 21h\n"
+     b"  ! mov eax, 5\n"
+     b"  s$ = \"text\" + \"more\"\n"
+     b"  ' quote comment\n"
+     b"  IF x > 5 THEN\n"
+     b"    y = 2\n"
+     b"  ELSE\n"
+     b"    y = 3\n"
+     b"  END IF\n"
+     b"END FUNCTION\n"),
+
+    ("powerbasic", "folding",
+     ["function sub end", "-", "-", "-", "-"], "fold=1",
+     b"FUNCTION A()\n"
+     b"  x = 1\n"
+     b"END FUNCTION\n"
+     b"STATIC FUNCTION B()\n"
+     b"  y = 2\n"
+     b"END FUNCTION\n"
+     b"SUB C()\n"
+     b"  z = 3\n"
+     b"END SUB\n"
+     b"STATIC SUB D()\n"
+     b"  w = 4\n"
+     b"END SUB\n"
+     b"CALLBACK FUNCTION E()\n"
+     b"  v = 5\n"
+     b"END FUNCTION\n"
+     b"MACRO F = 1\n"
+     b"MACRO G(x) = x + 1\n"
+     b"MACRO H multiline\n"
+     b"  a = 1\n"
+     b"END MACRO\n"),
+
+    # ------------------------------------------------------------------
+    # DMIS (DMIS)
+    # ------------------------------------------------------------------
+    ("DMIS", "basic",
+     ["DMISMN IF THEN GOTO", "X Y Z", "DEPRECATED", "OLD", "EXTERNINS", "ENDMES"], "-",
+     b"DMISMN/'example'\n"
+     b"$$ full line comment\n"
+     b"FEDAT/SEQNE, 1.5, -2\n"
+     b"'string value'\n"
+     b"(LABLEXAMPLE) = DATDEF\n"
+     b"IF (X .GT. 5) THEN\n"
+     b"  (NOTALABEL) = 1\n"
+     b"ENDIF\n"
+     b"2POINT = FEATURE\n"
+     b"-5.5e2 VARIANCE\n"),
+
+    ("DMIS", "folding",
+     ["DMISMN IF THEN", "-", "-", "-", "EXTERNINS FINPOS", "ENDMES FINPOS"],
+     "fold=1",
+     b"DMISMN/'folding'\n"
+     b"EXTERNINS/START\n"
+     b"  X = 1\n"
+     b"ENDMES\n"
+     b"EXTERNINS/MID\n"
+     b"  Y = 2\n"
+     b"ENDMES\n"
+     b"FINAL = 3\n"),
 ]
 
 

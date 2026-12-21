@@ -2843,3 +2843,119 @@ pub const SCE_A68K_COMMENT_WORD: i32 = 16;
 pub const SCE_A68K_COMMENT_SPECIAL: i32 = 17;
 /// Doxygen comment.
 pub const SCE_A68K_COMMENT_DOXYGEN: i32 = 18;
+
+/// `SCLEX_SORCUS` — SORCUS installation.
+pub const SCLEX_SORCUS: i32 = 94;
+/// Default.
+pub const SCE_SORCUS_DEFAULT: i32 = 0;
+/// Command.
+pub const SCE_SORCUS_COMMAND: i32 = 1;
+/// Parameter.
+pub const SCE_SORCUS_PARAMETER: i32 = 2;
+/// Line comment.
+pub const SCE_SORCUS_COMMENTLINE: i32 = 3;
+/// String.
+pub const SCE_SORCUS_STRING: i32 = 4;
+/// String end-of-line error.
+pub const SCE_SORCUS_STRINGEOL: i32 = 5;
+/// Identifier.
+pub const SCE_SORCUS_IDENTIFIER: i32 = 6;
+/// Operator.
+pub const SCE_SORCUS_OPERATOR: i32 = 7;
+/// Number.
+pub const SCE_SORCUS_NUMBER: i32 = 8;
+/// Constant.
+pub const SCE_SORCUS_CONSTANT: i32 = 9;
+
+/// `SCLEX_FLAGSHIP` — FlagShip / Harbour.
+pub const SCLEX_FLAGSHIP: i32 = 73;
+/// Default.
+pub const SCE_FS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_FS_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_FS_COMMENTLINE: i32 = 2;
+/// Doc comment.
+pub const SCE_FS_COMMENTDOC: i32 = 3;
+/// Doc line comment.
+pub const SCE_FS_COMMENTLINEDOC: i32 = 4;
+/// Comment doc keyword.
+pub const SCE_FS_COMMENTDOCKEYWORD: i32 = 5;
+/// Comment doc keyword error.
+pub const SCE_FS_COMMENTDOCKEYWORDERROR: i32 = 6;
+/// Keyword.
+pub const SCE_FS_KEYWORD: i32 = 7;
+/// Keyword 2.
+pub const SCE_FS_KEYWORD2: i32 = 8;
+/// Keyword 3.
+pub const SCE_FS_KEYWORD3: i32 = 9;
+/// Keyword 4.
+pub const SCE_FS_KEYWORD4: i32 = 10;
+/// Number.
+pub const SCE_FS_NUMBER: i32 = 11;
+/// String.
+pub const SCE_FS_STRING: i32 = 12;
+/// Preprocessor.
+pub const SCE_FS_PREPROCESSOR: i32 = 13;
+/// Operator.
+pub const SCE_FS_OPERATOR: i32 = 14;
+/// Identifier.
+pub const SCE_FS_IDENTIFIER: i32 = 15;
+/// Date.
+pub const SCE_FS_DATE: i32 = 16;
+/// String end-of-line error.
+pub const SCE_FS_STRINGEOL: i32 = 17;
+/// Constant.
+pub const SCE_FS_CONSTANT: i32 = 18;
+/// Word operator.
+pub const SCE_FS_WORDOPERATOR: i32 = 19;
+/// Disabled code.
+pub const SCE_FS_DISABLEDCODE: i32 = 20;
+/// Default (inactive).
+pub const SCE_FS_DEFAULT_C: i32 = 21;
+/// Doc comment (inactive).
+pub const SCE_FS_COMMENTDOC_C: i32 = 22;
+/// Doc line comment (inactive).
+pub const SCE_FS_COMMENTLINEDOC_C: i32 = 23;
+/// Keyword (inactive).
+pub const SCE_FS_KEYWORD_C: i32 = 24;
+/// Keyword 2 (inactive).
+pub const SCE_FS_KEYWORD2_C: i32 = 25;
+/// Number (inactive).
+pub const SCE_FS_NUMBER_C: i32 = 26;
+/// String (inactive).
+pub const SCE_FS_STRING_C: i32 = 27;
+/// Preprocessor (inactive).
+pub const SCE_FS_PREPROCESSOR_C: i32 = 28;
+/// Operator (inactive).
+pub const SCE_FS_OPERATOR_C: i32 = 29;
+/// Identifier (inactive).
+pub const SCE_FS_IDENTIFIER_C: i32 = 30;
+/// String end-of-line error (inactive).
+pub const SCE_FS_STRINGEOL_C: i32 = 31;
+
+/// `SCLEX_POWERBASIC` — PowerBasic.
+pub const SCLEX_POWERBASIC: i32 = 51;
+
+/// `SCLEX_DMIS` — DMIS.
+pub const SCLEX_DMIS: i32 = 114;
+/// Default.
+pub const SCE_DMIS_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_DMIS_COMMENT: i32 = 1;
+/// String.
+pub const SCE_DMIS_STRING: i32 = 2;
+/// Number.
+pub const SCE_DMIS_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_DMIS_KEYWORD: i32 = 4;
+/// Major word.
+pub const SCE_DMIS_MAJORWORD: i32 = 5;
+/// Minor word.
+pub const SCE_DMIS_MINORWORD: i32 = 6;
+/// Unsupported major.
+pub const SCE_DMIS_UNSUPPORTED_MAJOR: i32 = 7;
+/// Unsupported minor.
+pub const SCE_DMIS_UNSUPPORTED_MINOR: i32 = 8;
+/// Label.
+pub const SCE_DMIS_LABEL: i32 = 9;
