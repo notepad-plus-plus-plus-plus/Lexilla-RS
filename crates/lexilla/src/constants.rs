@@ -1818,3 +1818,30 @@ pub const SCE_V_OUTPUT: i32 = 22;
 pub const SCE_V_INOUT: i32 = 23;
 /// Port connect.
 pub const SCE_V_PORT_CONNECT: i32 = 24;
+
+/// `SCLEX_GAP` — GAP.
+pub const SCLEX_GAP: i32 = 81;
+/// Default.
+pub const SCE_GAP_DEFAULT: i32 = 0;
+/// Identifier.
+pub const SCE_GAP_IDENTIFIER: i32 = 1;
+/// Keyword.
+pub const SCE_GAP_KEYWORD: i32 = 2;
+/// Keyword 2.
+pub const SCE_GAP_KEYWORD2: i32 = 3;
+/// Keyword 3 (unused).
+pub const SCE_GAP_KEYWORD3: i32 = 4;
+/// Keyword 4 (unused).
+pub const SCE_GAP_KEYWORD4: i32 = 5;
+/// String.
+pub const SCE_GAP_STRING: i32 = 6;
+/// Char.
+pub const SCE_GAP_CHAR: i32 = 7;
+/// Operator.
+pub const SCE_GAP_OPERATOR: i32 = 8;
+/// Comment.
+pub const SCE_GAP_COMMENT: i32 = 9;
+/// Number.
+pub const SCE_GAP_NUMBER: i32 = 10;
+/// String (end of line).
+pub const SCE_GAP_STRINGEOL: i32 = 11;

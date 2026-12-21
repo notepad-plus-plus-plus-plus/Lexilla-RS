@@ -3979,6 +3979,32 @@
   "expected_file": "verilog_folding.expected"
  },
  {
+  "lexer": "gap",
+  "name": "basic",
+  "keywords": [
+   "and break continue do elif else end fi for function if in mod not od or repeat return until while",
+   "Add ABSENCE ASYMMETRY ASP Association",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "gap_basic.txt",
+  "expected_file": "gap_basic.expected"
+ },
+ {
+  "lexer": "gap",
+  "name": "folding",
+  "keywords": [
+   "and break continue do elif else end fi for function if in mod not od or repeat return until while",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "gap_folding.txt",
+  "expected_file": "gap_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [

@@ -70,6 +70,10 @@ INNO_PASCAL = ("and begin break case const continue div do downto else end exit 
                "shl shr string then to true try until uses var while with")
 INNO_USER = "initializewizard curstepchanged setupclose nextbuttonclick cancelbuttonclick shouldskippage deactivateprevpage activatepage"
 
+# GAP host keywords (bundled Notepad++ langs.model.xml "gap" language).
+GAP_KW1 = "and break continue do elif else end fi for function if in mod not od or repeat return until while"
+GAP_KW2 = "Add ABSENCE ASYMMETRY ASP Association"
+
 # Verilog host keywords (bundled Notepad++ langs.model.xml "verilog" language).
 VLOG_KW1 = ("accept_on alias always always_comb always_ff always_latch and assert assign "
 "assume attribute automatic before begin bind bins binsof bit break buf bufif0 bufif1 byte "
@@ -3581,6 +3585,47 @@ FIXTURES = [
      b"  wire u;\n"
      b"`endif\n"
      b"endmodule\n"),
+    ("gap", "basic",
+     [GAP_KW1, GAP_KW2, "-", "-"], "-",
+     b"# GAP session example\n"
+     b"myfunc := function(n)\n"
+     b"  local total, i;\n"
+     b"  total := 0;\n"
+     b"  for i in [1..n] do\n"
+     b"    if i mod 2 = 0 then\n"
+     b"      total := total + i;\n"
+     b"    fi;\n"
+     b"  od;\n"
+     b"  return total;\n"
+     b"end;\n"
+     b"\n"
+     b"repeat\n"
+     b"  n := n - 1;\n"
+     b"until n = 0;\n"
+     b"\n"
+     b"str := \"a \\\"quoted\\\" string\";\n"
+     b"ch := 'x';\n"
+     b"unterminated := \"oops\n"
+     b"number := 123;\n"
+     b"ident := _ok$var~;\n"
+     b"AddGroup := ABSENCE;\n"
+     b"op := (1 + 2 * 3 ^ 4) - [1, 2]{3};\n"),
+
+    ("gap", "folding",
+     [GAP_KW1, "-", "-", "-"], "fold=1",
+     b"function big(n)\n"
+     b"  if n > 0 then\n"
+     b"    do\n"
+     b"      n := n - 1;\n"
+     b"    od;\n"
+     b"  fi;\n"
+     b"  return n;\n"
+     b"end;\n"
+     b"\n"
+     b"repeat\n"
+     b"  x := 1;\n"
+     b"until true;\n"),
+
 
 
 
