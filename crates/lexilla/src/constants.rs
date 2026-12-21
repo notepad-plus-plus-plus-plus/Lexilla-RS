@@ -3820,3 +3820,180 @@ pub const SCE_ZIG_KW_TYPE: i32 = 16;
 pub const SCE_ZIG_IDENTIFIER_STRING: i32 = 17;
 /// End of line where string is not closed.
 pub const SCE_ZIG_STRINGEOL: i32 = 18;
+
+/// `SCLEX_TCMD` — Take Command / TCC batch scripts.
+pub const SCLEX_TCMD: i32 = 103;
+/// White space.
+pub const SCE_TCMD_DEFAULT: i32 = 0;
+/// Comment: :: or REM.
+pub const SCE_TCMD_COMMENT: i32 = 1;
+/// Internal command.
+pub const SCE_TCMD_WORD: i32 = 2;
+/// Label line.
+pub const SCE_TCMD_LABEL: i32 = 3;
+/// Hide command (@).
+pub const SCE_TCMD_HIDE: i32 = 4;
+/// External command / program (unused).
+pub const SCE_TCMD_COMMAND: i32 = 5;
+/// Argument, modifier or local variable.
+pub const SCE_TCMD_IDENTIFIER: i32 = 6;
+/// Operator.
+pub const SCE_TCMD_OPERATOR: i32 = 7;
+/// Environment variable.
+pub const SCE_TCMD_ENVIRONMENT: i32 = 8;
+/// Delayed expansion variable.
+pub const SCE_TCMD_EXPANSION: i32 = 9;
+/// Label in text.
+pub const SCE_TCMD_CLABEL: i32 = 10;
+
+/// `SCLEX_HOLLYWOOD` — Hollywood.
+pub const SCLEX_HOLLYWOOD: i32 = 130;
+/// White space.
+pub const SCE_HOLLYWOOD_DEFAULT: i32 = 0;
+/// Comment: ;.
+pub const SCE_HOLLYWOOD_COMMENT: i32 = 1;
+/// Comment block (`/* ... */`).
+pub const SCE_HOLLYWOOD_COMMENTBLOCK: i32 = 2;
+/// Number.
+pub const SCE_HOLLYWOOD_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_HOLLYWOOD_KEYWORD: i32 = 4;
+/// Standard API function.
+pub const SCE_HOLLYWOOD_STDAPI: i32 = 5;
+/// Plugin API function.
+pub const SCE_HOLLYWOOD_PLUGINAPI: i32 = 6;
+/// Plugin method.
+pub const SCE_HOLLYWOOD_PLUGINMETHOD: i32 = 7;
+/// Double quoted string.
+pub const SCE_HOLLYWOOD_STRING: i32 = 8;
+/// String block ([[...]]).
+pub const SCE_HOLLYWOOD_STRINGBLOCK: i32 = 9;
+/// Preprocessor (@).
+pub const SCE_HOLLYWOOD_PREPROCESSOR: i32 = 10;
+/// Operator.
+pub const SCE_HOLLYWOOD_OPERATOR: i32 = 11;
+/// Identifier.
+pub const SCE_HOLLYWOOD_IDENTIFIER: i32 = 12;
+/// Constant (#).
+pub const SCE_HOLLYWOOD_CONSTANT: i32 = 13;
+/// Hexadecimal number ($ or 0x).
+pub const SCE_HOLLYWOOD_HEXNUMBER: i32 = 14;
+
+/// `SCLEX_ECL` — ECL.
+pub const SCLEX_ECL: i32 = 105;
+/// White space.
+pub const SCE_ECL_DEFAULT: i32 = 0;
+/// Comment: /* */.
+pub const SCE_ECL_COMMENT: i32 = 1;
+/// Comment: //.
+pub const SCE_ECL_COMMENTLINE: i32 = 2;
+/// Number.
+pub const SCE_ECL_NUMBER: i32 = 3;
+/// Double quoted string.
+pub const SCE_ECL_STRING: i32 = 4;
+/// Keyword list 0.
+pub const SCE_ECL_WORD0: i32 = 5;
+/// Operator.
+pub const SCE_ECL_OPERATOR: i32 = 6;
+/// Single quoted character.
+pub const SCE_ECL_CHARACTER: i32 = 7;
+/// UUID (after uuid keyword).
+pub const SCE_ECL_UUID: i32 = 8;
+/// Preprocessor (#).
+pub const SCE_ECL_PREPROCESSOR: i32 = 9;
+/// Unknown style (unused).
+pub const SCE_ECL_UNKNOWN: i32 = 10;
+/// Identifier.
+pub const SCE_ECL_IDENTIFIER: i32 = 11;
+/// End of line where string is not closed.
+pub const SCE_ECL_STRINGEOL: i32 = 12;
+/// Verbatim string (@"").
+pub const SCE_ECL_VERBATIM: i32 = 13;
+/// Regular expression.
+pub const SCE_ECL_REGEX: i32 = 14;
+/// Comment: ///.
+pub const SCE_ECL_COMMENTLINEDOC: i32 = 15;
+/// Keyword list 1.
+pub const SCE_ECL_WORD1: i32 = 16;
+/// Comment keyword (@keyword in doc comment).
+pub const SCE_ECL_COMMENTDOCKEYWORD: i32 = 17;
+/// Comment keyword in wrong place.
+pub const SCE_ECL_COMMENTDOCKEYWORDERROR: i32 = 18;
+/// Keyword list 2.
+pub const SCE_ECL_WORD2: i32 = 19;
+/// Keyword list 3 (value types).
+pub const SCE_ECL_WORD3: i32 = 20;
+/// Keyword list 4.
+pub const SCE_ECL_WORD4: i32 = 21;
+/// Keyword list 5.
+pub const SCE_ECL_WORD5: i32 = 22;
+/// Doc comment: /**.
+pub const SCE_ECL_COMMENTDOC: i32 = 23;
+/// Line added to change set.
+pub const SCE_ECL_ADDED: i32 = 24;
+/// Line deleted from change set.
+pub const SCE_ECL_DELETED: i32 = 25;
+/// Line changed in change set.
+pub const SCE_ECL_CHANGED: i32 = 26;
+/// Line moved in change set.
+pub const SCE_ECL_MOVED: i32 = 27;
+
+/// `SCLEX_OPAL` — OPAL.
+pub const SCLEX_OPAL: i32 = 77;
+/// White space.
+pub const SCE_OPAL_SPACE: i32 = 0;
+/// Comment block: /* */.
+pub const SCE_OPAL_COMMENT_BLOCK: i32 = 1;
+/// Comment line: --.
+pub const SCE_OPAL_COMMENT_LINE: i32 = 2;
+/// Integer.
+pub const SCE_OPAL_INTEGER: i32 = 3;
+/// Keyword.
+pub const SCE_OPAL_KEYWORD: i32 = 4;
+/// Sort.
+pub const SCE_OPAL_SORT: i32 = 5;
+/// String.
+pub const SCE_OPAL_STRING: i32 = 6;
+/// Parenthesis.
+pub const SCE_OPAL_PAR: i32 = 7;
+/// Boolean constant (true/false).
+pub const SCE_OPAL_BOOL_CONST: i32 = 8;
+/// Default style (value 32).
+pub const SCE_OPAL_DEFAULT: i32 = 32;
+
+/// `SCLEX_NIX` — Nix.
+pub const SCLEX_NIX: i32 = 140;
+/// White space.
+pub const SCE_NIX_DEFAULT: i32 = 0;
+/// Comment: #.
+pub const SCE_NIX_COMMENTLINE: i32 = 1;
+/// Comment: /* */.
+pub const SCE_NIX_COMMENTBLOCK: i32 = 2;
+/// Double quoted string.
+pub const SCE_NIX_STRING: i32 = 3;
+/// Single quoted multiline string.
+pub const SCE_NIX_STRING_MULTILINE: i32 = 4;
+/// Escape sequence.
+pub const SCE_NIX_ESCAPECHAR: i32 = 5;
+/// Identifier.
+pub const SCE_NIX_IDENTIFIER: i32 = 6;
+/// Operator.
+pub const SCE_NIX_OPERATOR: i32 = 7;
+/// Braces following $ inside string.
+pub const SCE_NIX_OPERATOR_STRING: i32 = 8;
+/// Number.
+pub const SCE_NIX_NUMBER: i32 = 9;
+/// Keys preceding '='.
+pub const SCE_NIX_KEY: i32 = 10;
+/// Path literal.
+pub const SCE_NIX_PATH: i32 = 11;
+/// Primary keywords.
+pub const SCE_NIX_KEYWORD1: i32 = 12;
+/// Keywords 2.
+pub const SCE_NIX_KEYWORD2: i32 = 13;
+/// Keywords 3.
+pub const SCE_NIX_KEYWORD3: i32 = 14;
+/// Keywords 4.
+pub const SCE_NIX_KEYWORD4: i32 = 15;
+/// End of line where string is not closed.
+pub const SCE_NIX_STRINGEOL: i32 = 16;
