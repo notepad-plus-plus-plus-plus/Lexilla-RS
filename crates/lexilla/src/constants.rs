@@ -2440,3 +2440,28 @@ pub const SCE_PO_MSGSTR_TEXT_EOL: i32 = 13;
 pub const SCE_PO_MSGCTXT_TEXT_EOL: i32 = 14;
 /// Error.
 pub const SCE_PO_ERROR: i32 = 15;
+
+/// `SCLEX_LOUT` — Lout.
+pub const SCLEX_LOUT: i32 = 40;
+/// Default.
+pub const SCE_LOUT_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_LOUT_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_LOUT_NUMBER: i32 = 2;
+/// Keyword.
+pub const SCE_LOUT_WORD: i32 = 3;
+/// Keyword 2.
+pub const SCE_LOUT_WORD2: i32 = 4;
+/// Keyword 3.
+pub const SCE_LOUT_WORD3: i32 = 5;
+/// Keyword 4.
+pub const SCE_LOUT_WORD4: i32 = 6;
+/// String.
+pub const SCE_LOUT_STRING: i32 = 7;
+/// Operator.
+pub const SCE_LOUT_OPERATOR: i32 = 8;
+/// Identifier.
+pub const SCE_LOUT_IDENTIFIER: i32 = 9;
+/// String end-of-line error.
+pub const SCE_LOUT_STRINGEOL: i32 = 10;

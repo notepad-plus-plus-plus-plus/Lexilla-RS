@@ -4570,6 +4570,30 @@
   "expected_file": "nncrontab_basic.expected"
  },
  {
+  "lexer": "lout",
+  "name": "basic",
+  "keywords": [
+   "@FilterFrom @FilterTo @FilterInto @InitialFont @InitialBreak @InitialLanguage @PageHeaders @ListIntervals",
+   "&& ^^ || == => <= >= -> << >> <<>> ||| ...",
+   "def lang @Use @SetUpDoc IncludeInsert"
+  ],
+  "props": "-",
+  "text_file": "lout_basic.txt",
+  "expected_file": "lout_basic.expected"
+ },
+ {
+  "lexer": "lout",
+  "name": "folding",
+  "keywords": [
+   "@FilterFrom @FilterTo @FilterInto @InitialFont @InitialBreak @InitialLanguage @PageHeaders @ListIntervals",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "lout_folding.txt",
+  "expected_file": "lout_folding.expected"
+ },
+ {
   "lexer": "maxima",
   "name": "basic",
   "keywords": [

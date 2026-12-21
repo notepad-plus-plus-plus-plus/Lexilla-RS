@@ -27,6 +27,7 @@ pub mod inno;
 pub mod json;
 pub mod kix;
 pub mod lisp;
+pub mod lout;
 pub mod lua;
 pub mod makefile;
 pub mod markdown;

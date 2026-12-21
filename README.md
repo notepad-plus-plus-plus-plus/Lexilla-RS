@@ -53,6 +53,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `json` (`SCLEX_JSON`)
 | `kix` (`SCLEX_KIX`) | Implemented, differentially verified against the C++ reference (`;` and `/* */` comments, `@macro` classification, `$variables`, keyword/function lists, numbers) | | Implemented, differentially verified against the C++ reference |
 | `lisp` (`SCLEX_LISP`) | Implemented, differentially verified against the C++ reference (two keyword slots, `;` and `#| |#` comments, `#` macro dispatch with radix literals and character literals, quoted symbols, `*special*` variables, operator-based parenthesis folding) |
+| `lout` (`SCLEX_LOUT`) | Implemented, differentially verified against the C++ reference (Lout: `@`-leading identifier classification, first-word-in-line keywords, delimiter operators, `@Begin`/`@End` and brace folding) |
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `matlab` / `octave` (`SCLEX_MATLAB` / `SCLEX_OCTAVE`) | Implemented, differentially verified against the C++ reference (transpose-vs-string apostrophe tracking, `end` keyword/number by bracket depth, `!` commands, `...` continuation, nested block comments with line-state depth, `arguments` blocks and classdef scopes, keyword folding) |
