@@ -112,6 +112,16 @@ ASN1_DESC = ("ABSENT ANY APPLICATION BIT BOOLEAN BY COMPONENT COMPONENTS DEFAULT
 ASN1_TYPES = ("Counter Counter32 Counter64 DisplayString Gauge Gauge32 IDENTIFIER INTEGER Integer32 IpAddress NetworkAddress NsapAddress OBJECT OCTET Opaque PhysAddress STRING TimeTicks UInteger32 UNITS Unsigned32")
 
 
+
+# AviSynth host keywords (bundled Notepad++ langs.model.xml "avs" language) and Eiffel keywords.
+AVS_KW = ("true false return global")
+AVS_FILTERS = ("addborders alignedsplice amplify amplifydb animate applyrange assumebff assumefieldbased assumefps assumeframebased assumesamplerate assumescaledfps assumetff audiodub audiodubex avifilesource avisource bicubicresize bilinearresize blackmanresize blackness blankclip blur bob cache changefps colorbars colorkeymask coloryuv compare complementparity conditionalfilter conditionalreader convertaudio convertaudioto16bit convertaudioto24bit convertaudioto32bit convertaudioto8bit convertaudiotofloat convertbacktoyuy2 convertfps converttobackyuy2 converttomono converttorgb converttorgb24 converttorgb32 converttoy8 converttoyv16 converttoyv24 converttoyv411 converttoyuy2 converttoyv12 crop cropbottom delayaudio deleteframe dissolve distributor doubleweave duplicateframe ensurevbrmp3sync fadein fadein0 fadein2 fadeio fadeio0 fadeio2 fadeout fadeout0 fadeout2 fixbrokenchromaupsampling fixluminance fliphorizontal flipvertical frameevaluate freezeframe gaussresize generalconvolution getchannel getchannels getmtmode getparity grayscale greyscale histogram horizontalreduceby2 imagereader imagesource imagewriter info " "interleave internalcache internalcachemt invert killaudio killvideo lanczos4resize lanczosresize layer letterbox levels limiter loop mask maskhs max merge mergeargb mergechannels mergechroma mergeluma mergergb messageclip min mixaudio monotostereo normalize null opendmlsource overlay peculiarblend pointresize pulldown reduceby2 resampleaudio resetmask reverse rgbadjust scriptclip segmentedavisource segmenteddirectshowsource selecteven selectevery selectodd selectrangeevery separatefields setmtmode sharpen showalpha showblue showfiveversions showframenumber showgreen showred showsmpte showtime sincresize skewrows spatialsoften spline16resize spline36resize spline64resize ssrc stackhorizontal stackvertical subtitle subtract supereq swapfields swapuv temporalsoften timestretch tone trim turn180 turnleft turnright tweak unalignedsplice utoy utoy8 version verticalreduceby2 vtoy vtoy8 wavsource weave writefile writefileend writefileif ""writefilestart ytouv")
+AVS_PLUGINS = ("addgrain addgrainc agc_hdragc analyzelogo animeivtc asharp audiograph autocrop autoyuy2 avsrecursion awarpsharp bassaudiosource bicublinresize bifrost binarize blendfields blindpp blockbuster bordercontrol cfielddiff cframediff chromashift cnr2 colormatrix combmask contra convolution3d convolution3dyv12 dctfilter ddcc deblendlogo deblock deblock_qed decimate decomb dedup deen deflate degrainmedian depan depanestimate depaninterleave depanscenes depanstabilize descratch despot dfttest dgbob dgsource directshowsource distancefunction dss2 dup dupmc edeen edgemask ediupsizer eedi2 eedi3 eedi3_rpow2 expand faerydust fastbicubicresize fastbilinearresize fastediupsizer dedgemask fdecimate ffaudiosource ffdshow ffindex ffmpegsource ffmpegsource2 fft3dfilter fft3dgpu ffvideosource fielddeinterlace fielddiff fillmargins fity2uv fity2u fity2v fitu2y fitv2y fluxsmooth fluxsmoothst fluxsmootht framediff framenumber frfun3b frfun7 " "gicocu golddust gradfun2db grapesmoother greedyhma grid guavacomb hqdn3d hybridfupp hysteresymask ibob improvesceneswitch inflate inpand inpaintlogo interframe interlacedresize interlacedwarpedresize interleaved2planar iscombed iscombedt iscombedtivtc kerneldeint leakkernelbob leakkerneldeint limitedsharpen limitedsharpenfaster logic lsfmod lumafilter lumayv12 manalyse maskeddeinterlace maskedmerge maskedmix mblockfps mcompensate mctemporaldenoise mctemporaldenoisepp mdegrain1 mdegrain2 mdegrain3 mdepan medianblur mergehints mflow mflowblur mflowfps mflowinter minblur mipsmooth mmask moderatesharpen monitorfilter motionmask mpasource mpeg2source mrecalculate mscdetection msharpen mshow msmooth msu_fieldshiftfixer msu_frc msuper mt mt_adddiff mt_average mt_binarize mt_circle mt_clamp mt_convolution mt_deflate mt_diamond mt_edge mt_ellipse mt_expand mt_freeellipse mt_freelosange mt_freerectangle mt_hysteresis mt_infix mt_inflate mt_inpand mt_invert mt_logic mt_losange mt_lut mt_lutf mt_luts " "mt_lutspa mt_lutsx mt_lutxy mt_lutxyz mt_makediff mt_mappedblur mt_merge mt_motion mt_polish mt_rectangle mt_square mti mtsource multidecimate mvanalyse mvblockfps mvchangecompensate mvcompensate mvdegrain1 mvdegrain2 mvdegrain3 mvdenoise mvdepan mvflow mvflowblur mvflowfps mvflowfps2 mvflowinter mvincrease mvmask mvrecalculate mvscdetection mvshow nicac3source nicdtssource niclpcmsource nicmpasource nicmpg123source nnedi nnedi2 nnedi2_rpow2 nnedi3 nnedi3_rpow2 nomosmooth overlaymask peachsmoother pixiedust planar2interleaved qtgmc qtinput rawavsource rawsource reduceflicker reinterpolate411 removedirt removedust removegrain removegrainhd removetemporalgrain repair requestlinear reversefielddominance rgb3dlut rgdeinterlace rgsdeinterlace rgblut rotate sangnom seesaw sharpen2 showchannels showcombedtivtc smartdecimate smartdeinterlace smdegrain smoothdeinterlace smoothuv soothess soxfilter spacedust sshiq ssim ssiq stmedianfilter t3dlut tanisotropic tbilateral tcanny tcomb tcombmask ""tcpserver tcpsource tdecimate tdeint tedgemask telecide temporalcleaner temporalrepair temporalsmoother tfieldblank tfm tisophote tivtc tmaskblank tmaskedmerge tmaskedmerge3 tmm tmonitor tnlmeans tomsmocomp toon textsub ttempsmooth ttempsmoothf tunsharp unblock uncomb undot unfilter unsharpmask vaguedenoiser variableblur verticalcleaner videoscope vinverse vobsub vqmcalc warpedresize warpsharp xsharpen yadif yadifmod yuy2lut yv12convolution yv12interlacedreduceby2 yv12interlacedselecttopfields yv12layer yv12lut yv12lutxy yv12substract yv12torgb24 yv12toyuy2")
+AVS_FUNCS = ("abs apply assert bool ceil chr clip continueddenominator continuednumerator cos default defined eval averagechromau averagechromav averageluma chromaudifference chromavdifference lumadifference exist exp findstr float floor frac hexvalue import int isbool isclip isfloat isint isstring lcase leftstr load_stdcall_plugin loadcplugin loadplugin loadvfapiplugin loadvirtualdubplugin log midstr muldiv nop opt_allowfloataudio opt_avipadscanlines opt_dwchannelmask opt_usewaveextensible opt_vdubplanarhack pi pow rand revstr rightstr round scriptdir scriptfile scriptname select setmemorymax setplanarlegacyalignment rgbdifference rgbdifferencefromprevious rgbdifferencetonext udifferencefromprevious udifferencetonext setworkingdir sign sin spline sqrt string strlen time ucase undefined value versionnumber versionstring uplanemax uplanemedian uplanemin uplaneminmaxdifference vdifferencefromprevious vdifferencetonext vplanemax vplanemedian vplanemin vplaneminmaxdifference ydifferencefromprevious ""ydifferencetonext yplanemax yplanemedian yplanemin yplaneminmaxdifference")
+AVS_CLIPPROPS = ("audiobits audiochannels audiolength audiolengthf audiorate framecount framerate frameratedenominator frameratenumerator getleftchannel getrightchannel hasaudio hasvideo height isaudiofloat isaudioint isfieldbased isframebased isinterleaved isplanar isrgb isrgb24 isrgb32 isyuv isyuy2 isyv12 width")
+AVS_USER = ("myfilter myfunc")
+EIFFEL_KW1 = ("agent alias all and as assign check class convert create debug deferred detachable do else elseif end ensure expanded export extended feature from frozen if implies inspect invariant like local loop not note obsolete old once or precursor redefinition rename require rescue retry select separate some then tuple undefine unique until variant xor Void Result Current")
+
 # Spice / MMIXAL / KiXtart / nnCrontab host keywords (bundled N++ langs.model.xml).
 SPICE_KW = ("ac alias alter alterparam append askvalues assertvalid autoscale break compose copy copytodoc dc delete destroy destroyvec diff display disto dowhile echo else end errorstop fftinit filter foreach fourier freqtotime function functionundef goto homecursors if isdisplayed label let linearize listing load loadaccumulator makelabel movelabel makesmithplot movecursorleft movecursorright msgbox nameplot newplot nextparam noise nopoints op plot plotf plotref poly print printcursors printevent printname printplot printstatus printtext printtol printunits printval printvector pwl pz quit removesmithplot rename repeat resume rotate runs rusage save sendplot sendscript sens set setcursor setdoc setlabel setlabeltype setmargins setnthtrigger setunits ""setvec setparam setplot setquery setscaletype settracecolor settracestyle setsource settrigger setvec setxlimits setylimits show showmod sort status step stop switch tf timetofreq timetowave tran unalias unlet unset unalterparam update version view wavefilter wavetotime where while write")
 SPICE_KW2 = ("abs askvalue atan average ceil cos db differentiate differentiatex exp finalvalue floor getcursorx getcursory getcursory0 getcursory1 getparam im ln initialvalue integrate integratex interpolate isdef isdisplayed j log length mag, max maxscale mean meanpts min minscale nextplot nextvector norm operatingpoint ph phase phaseextend pk_pk pos pulse re rms rmspts rnd sameplot sin sqrt stddev stddevpts tan tfall tolerance trise unitvec vector")
@@ -4158,6 +4168,97 @@ FIXTURES = [
      b"    a2 = a1 * 2\n"
      b"  endif\n"
      b"endin\n"),
+
+    ("avs", "basic",
+     [AVS_KW, AVS_FILTERS, AVS_PLUGINS, AVS_FUNCS, AVS_CLIPPROPS, AVS_USER], "-",
+     b"# AviSynth script\n"
+     b"Version()\n"
+     b"\n"
+     b"/* a block comment\n"
+     b"   /* nested */ still inside\n"
+     b"*/\n"
+     b"[* alternative block\n"
+     b"   [* nested *] tail\n"
+     b"*]\n"
+     b"\n"
+     b"src = AviSource(\"clip.avi\")\n"
+     b"global g = true\n"
+     b"clip = src.addborders(10, 10, 10, 10)\n"
+     b"amplify(2.5)\n"
+     b"audiochannels(clip)\n"
+     b"myfilter(clip, 1)\n"
+     b"s = \"\"\"a triple\nquoted string\"\"\"\n"
+     b"n = 3.14159\n"
+     b"neg = -7\n"
+     b"x = 1,5\n"
+     b"z = ,5\n"
+     b"return clip\n"),
+
+    ("avs", "folding",
+     [AVS_KW, "-", "-", "-", "-", "-"], "fold=1;fold.comment=1",
+     b"a = 1\n"
+     b"/* block\n"
+     b"comment */\n"
+     b"if a then\n"
+     b"{\n"
+     b"  b = 2\n"
+     b"}\n"
+     b"end\n"),
+
+    ("eiffel", "basic",
+     [EIFFEL_KW1], "-",
+     b"class APPLICATION\n"
+     b"inherit\n"
+     b"  ARGUMENTS\n"
+     b"create\n"
+     b"  make\n"
+     b"feature\n"
+     b"  make\n"
+     b"    local\n"
+     b"      n: INTEGER\n"
+     b"    do\n"
+     b"      -- create the object\n"
+     b"      n := 42\n"
+     b"      if n > 0 then\n"
+     b"        print (n.out + \"%N ok\")\n"
+     b"      elseif n < 0 then\n"
+     b"        print ('-')\n"
+     b"      else\n"
+     b"        print ('0')\n"
+     b"      end\n"
+     b"    rescue\n"
+     b"      retry\n"
+     b"    end\n"
+     b"feature {NONE}\n"
+     b"  helper (a: STRING): STRING\n"
+     b"    deferred\n"
+     b"    end\n"
+     b"end -- class APPLICATION\n"
+     b"\n"
+     b"note\n"
+     b"  copyright: \"(c) 2026\"\n"
+     b"x'\n"),
+
+    ("eiffelkw", "folding",
+     [EIFFEL_KW1], "fold=1",
+     b"class A\n"
+     b"feature\n"
+     b"  foo is\n"
+     b"    do\n"
+     b"      if x then\n"
+     b"        from\n"
+     b"        until y\n"
+     b"        loop\n"
+     b"        end\n"
+     b"      end\n"
+     b"    end\n"
+     b"  bar is\n"
+     b"    deferred\n"
+     b"    end\n"
+     b"end\n"
+     b"class B\n"
+     b"  check c: True end\n"
+     b"end\n"),
 
     ("spice", "basic",
      [SPICE_KW, SPICE_KW2, SPICE_KW3], "-",

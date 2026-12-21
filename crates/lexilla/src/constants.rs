@@ -2225,3 +2225,59 @@ pub const SCE_NNCRONTAB_STRING: i32 = 8;
 pub const SCE_NNCRONTAB_ENVIRONMENT: i32 = 9;
 /// Identifier.
 pub const SCE_NNCRONTAB_IDENTIFIER: i32 = 10;
+
+/// `SCLEX_AVS` — AviSynth.
+pub const SCLEX_AVS: i32 = 104;
+/// Default.
+pub const SCE_AVS_DEFAULT: i32 = 0;
+/// Comment block.
+pub const SCE_AVS_COMMENTBLOCK: i32 = 1;
+/// Nested comment block.
+pub const SCE_AVS_COMMENTBLOCKN: i32 = 2;
+/// Comment line.
+pub const SCE_AVS_COMMENTLINE: i32 = 3;
+/// Number.
+pub const SCE_AVS_NUMBER: i32 = 4;
+/// Operator.
+pub const SCE_AVS_OPERATOR: i32 = 5;
+/// Identifier.
+pub const SCE_AVS_IDENTIFIER: i32 = 6;
+/// String.
+pub const SCE_AVS_STRING: i32 = 7;
+/// Triple-quoted string.
+pub const SCE_AVS_TRIPLESTRING: i32 = 8;
+/// Keyword.
+pub const SCE_AVS_KEYWORD: i32 = 9;
+/// Filter.
+pub const SCE_AVS_FILTER: i32 = 10;
+/// Plugin.
+pub const SCE_AVS_PLUGIN: i32 = 11;
+/// Function.
+pub const SCE_AVS_FUNCTION: i32 = 12;
+/// Clip property.
+pub const SCE_AVS_CLIPPROP: i32 = 13;
+/// User-defined function.
+pub const SCE_AVS_USERDFN: i32 = 14;
+
+/// `SCLEX_EIFFEL` — Eiffel (indentation folding).
+pub const SCLEX_EIFFEL: i32 = 23;
+/// `SCLEX_EIFFELKW` — Eiffel (keyword folding).
+pub const SCLEX_EIFFELKW: i32 = 24;
+/// Default.
+pub const SCE_EIFFEL_DEFAULT: i32 = 0;
+/// Comment line.
+pub const SCE_EIFFEL_COMMENTLINE: i32 = 1;
+/// Number.
+pub const SCE_EIFFEL_NUMBER: i32 = 2;
+/// Keyword.
+pub const SCE_EIFFEL_WORD: i32 = 3;
+/// String.
+pub const SCE_EIFFEL_STRING: i32 = 4;
+/// Character.
+pub const SCE_EIFFEL_CHARACTER: i32 = 5;
+/// Operator.
+pub const SCE_EIFFEL_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_EIFFEL_IDENTIFIER: i32 = 7;
+/// End-of-line string error.
+pub const SCE_EIFFEL_STRINGEOL: i32 = 8;

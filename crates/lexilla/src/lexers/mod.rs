@@ -3,6 +3,7 @@
 pub mod ada;
 pub mod asm;
 pub mod asn1;
+pub mod avs;
 pub mod bash;
 pub mod batch;
 pub mod cmake;
@@ -12,6 +13,7 @@ pub mod csound;
 pub mod css;
 pub mod d;
 pub mod diff;
+pub mod eiffel;
 pub mod erlang;
 pub mod forth;
 pub mod fortran;
