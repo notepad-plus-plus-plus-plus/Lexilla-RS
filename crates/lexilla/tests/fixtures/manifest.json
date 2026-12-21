@@ -7033,5 +7033,107 @@
   "props": "fold=1",
   "text_file": "troff_ignore_and_endmac.txt",
   "expected_file": "troff_ignore_and_endmac.expected"
+ },
+ {
+  "lexer": "au3",
+  "name": "basic",
+  "keywords": [
+   "continuecase continueloop default dim do until enum exit exitloop for next func endfunc global if else elseif endif local redim return select case endselect static step switch endswitch then to wend while with endwith",
+   "abs acos adlibregister ascii atan bitand bitnot bitor bitshift call ceil chr clipget clipput",
+   "@error @extended @scriptdir @cr @crlf @tab @desktopdir @username @autoitversion",
+   "{enter} {esc} {tab} {f5} {up} {down} {space} {bs}",
+   "#include #include-once #region #endregion #forceref #pragma",
+   "true false and or not",
+   "stdoutread stderrread",
+   "_arrayadd _guictrlcreateedit _ispressed"
+  ],
+  "props": "-",
+  "text_file": "au3_basic.txt",
+  "expected_file": "au3_basic.expected"
+ },
+ {
+  "lexer": "au3",
+  "name": "sendkeys_and_continuation",
+  "keywords": [
+   "continuecase continueloop default dim do until enum exit exitloop for next func endfunc global if else elseif endif local redim return select case endselect static step switch endswitch then to wend while with endwith",
+   "abs acos adlibregister ascii atan bitand bitnot bitor bitshift call ceil chr clipget clipput",
+   "@error @extended @scriptdir @cr @crlf @tab @desktopdir @username @autoitversion",
+   "{enter} {esc} {tab} {f5} {up} {down} {space} {bs}",
+   "#include #include-once #region #endregion #forceref #pragma",
+   "true false and or not",
+   "stdoutread stderrread",
+   "_arrayadd _guictrlcreateedit _ispressed"
+  ],
+  "props": "-",
+  "text_file": "au3_sendkeys_and_continuation.txt",
+  "expected_file": "au3_sendkeys_and_continuation.expected"
+ },
+ {
+  "lexer": "au3",
+  "name": "folding",
+  "keywords": [
+   "continuecase continueloop default dim do until enum exit exitloop for next func endfunc global if else elseif endif local redim return select case endselect static step switch endswitch then to wend while with endwith",
+   "abs acos adlibregister ascii atan bitand bitnot bitor bitshift call ceil chr clipget clipput",
+   "@error @extended @scriptdir @cr @crlf @tab @desktopdir @username @autoitversion",
+   "{enter} {esc} {tab} {f5} {up} {down} {space} {bs}",
+   "#include #include-once #region #endregion #forceref #pragma",
+   "true false and or not",
+   "stdoutread stderrread",
+   "_arrayadd _guictrlcreateedit _ispressed"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "au3_folding.txt",
+  "expected_file": "au3_folding.expected"
+ },
+ {
+  "lexer": "baan",
+  "name": "basic",
+  "keywords": [
+   "as at base based before begin between boolean break by call case check clear const continue declare default double else empty end endcase endfor endforloop endif endwhile enum exit export extern fixed for from function goto global if import in include long on other package pointer print ref repeat return select set shared skip static step stop string subcase then throw to transaction until void when where while",
+   "abort.io attribute.code attr.code$ bms.add",
+   "seq.open* chart* abort*",
+   "before.program functions form main.menu.table selection.section",
+   "after.form before.form init.form on.input",
+   "e.* fg.* tty.*",
+   "title text",
+   "enum.field"
+  ],
+  "props": "-",
+  "text_file": "baan_basic.txt",
+  "expected_file": "baan_basic.expected"
+ },
+ {
+  "lexer": "baan",
+  "name": "sections_and_preprocessor",
+  "keywords": [
+   "as at base based before begin between boolean break by call case check clear const continue declare default double else empty end endcase endfor endforloop endif endwhile enum exit export extern fixed for from function goto global if import in include long on other package pointer print ref repeat return select set shared skip static step stop string subcase then throw to transaction until void when where while",
+   "abort.io attribute.code attr.code$ bms.add",
+   "seq.open* chart* abort*",
+   "before.program functions form main.menu.table selection.section",
+   "after.form before.form init.form on.input",
+   "e.* fg.* tty.*",
+   "title text",
+   "enum.field"
+  ],
+  "props": "-",
+  "text_file": "baan_sections_and_preprocessor.txt",
+  "expected_file": "baan_sections_and_preprocessor.expected"
+ },
+ {
+  "lexer": "baan",
+  "name": "folding",
+  "keywords": [
+   "as at base based before begin between boolean break by call case check clear const continue declare default double else empty end endcase endfor endforloop endif endwhile enum exit export extern fixed for from function goto global if import in include long on other package pointer print ref repeat return select set shared skip static step stop string subcase then throw to transaction until void when where while",
+   "abort.io attribute.code attr.code$ bms.add",
+   "seq.open* chart* abort*",
+   "before.program functions form main.menu.table selection.section",
+   "after.form before.form init.form on.input",
+   "e.* fg.* tty.*",
+   "title text",
+   "enum.field"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "baan_folding.txt",
+  "expected_file": "baan_folding.expected"
  }
 ]

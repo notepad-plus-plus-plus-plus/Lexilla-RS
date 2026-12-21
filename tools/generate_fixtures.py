@@ -1817,6 +1817,28 @@ TROFF_IGNORE_BLOCKS = "ig"
 TROFF_ENDMAC_BLOCKS = "am am1 de de1"
 
 
+# AutoIt3 host keywords (crafted; the lexer uses eight keyword slots).
+AU3_KW = "continuecase continueloop default dim do until enum exit exitloop for next func endfunc global if else elseif endif local redim return select case endselect static step switch endswitch then to wend while with endwith"
+AU3_FUNC = "abs acos adlibregister ascii atan bitand bitnot bitor bitshift call ceil chr clipget clipput"
+AU3_MACRO = "@error @extended @scriptdir @cr @crlf @tab @desktopdir @username @autoitversion"
+AU3_SENTKEYS = "{enter} {esc} {tab} {f5} {up} {down} {space} {bs}"
+AU3_PP = "#include #include-once #region #endregion #forceref #pragma"
+AU3_SPECIAL = "true false and or not"
+AU3_EXPAND = "stdoutread stderrread"
+AU3_UDF = "_arrayadd _guictrlcreateedit _ispressed"
+
+# Baan 3GL/4GL keywords (crafted; the lexer uses nine slots, the ninth
+# stays unset in fixtures — both implementations see identical input).
+BAAN_KW = "as at base based before begin between boolean break by call case check clear const continue declare default double else empty end endcase endfor endforloop endif endwhile enum exit export extern fixed for from function goto global if import in include long on other package pointer print ref repeat return select set shared skip static step stop string subcase then throw to transaction until void when where while"
+BAAN_STD = "abort.io attribute.code attr.code$ bms.add"
+BAAN_ABRIDGED = "seq.open* chart* abort*"
+BAAN_MAIN_SEC = "before.program functions form main.menu.table selection.section"
+BAAN_SUB_SEC = "after.form before.form init.form on.input"
+BAAN_PREDEF = "e.* fg.* tty.*"
+BAAN_ATTR = "title text"
+BAAN_ENUMS = "enum.field"
+
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -9095,7 +9117,126 @@ FIXTURES = [
      b".TAIL\n"
      b".\n"
      b"Text after a lone dot.\n"),
+
+    # ------------------------------------------------------------------
+    # AutoIt3 (au3)
+    # ------------------------------------------------------------------
+    ("au3", "basic",
+     [AU3_KW, AU3_FUNC, AU3_MACRO, AU3_SENTKEYS, AU3_PP, AU3_SPECIAL,
+      AU3_EXPAND, AU3_UDF],
+     "-",
+     b"; line comment\n"
+     b"#include <FileConstants.au3>\n"
+     b"#comments-start\n"
+     b"block comment line\n"
+     b"#comments-end\n"
+     b"Global $gVar = 10\n"
+     b"Local $result = Abs($gVar) + 0x1F\n"
+     b"If @error Or $gVar = 2.5e3 Then\n"
+     b'    MsgBox(0, "Title", "text with ""inner"" quotes")\n'
+     b"EndIf\n"
+     b'Send("{enter 2}")\n'
+     b"Local $b = True And Not False\n"
+     b"ConsoleWrite(_ArrayAdd($a, 1) & @CRLF)\n"
+     b"$obj.Item.Value = 5\n"),
+    ("au3", "sendkeys_and_continuation",
+     [AU3_KW, AU3_FUNC, AU3_MACRO, AU3_SENTKEYS, AU3_PP, AU3_SPECIAL,
+      AU3_EXPAND, AU3_UDF],
+     "-",
+     b'Send("{TAB}{DOWN 3}{UP}{f5}")\n'
+     b"Local $x = 1 + _\n"
+     b"    2 + _\n"
+     b"    3\n"
+     b'Send("raw { brace")\n'
+     b"Switch $x\n"
+     b"Case 1\n"
+     b"    ContinueCase\n"
+     b"Case 2\n"
+     b"    ExitLoop\n"
+     b"EndSwitch\n"
+     b"Select\n"
+     b"Case $x = 1\n"
+     b"    $x += 1\n"
+     b"EndSelect\n"),
+    ("au3", "folding",
+     [AU3_KW, AU3_FUNC, AU3_MACRO, AU3_SENTKEYS, AU3_PP, AU3_SPECIAL,
+      AU3_EXPAND, AU3_UDF],
+     "fold=1;fold.compact=1",
+     b"#region main\n"
+     b"Func Test($a)\n"
+     b"    If $a Then\n"
+     b"        $a = 0\n"
+     b"    Else\n"
+     b"        $a = 1\n"
+     b"    EndIf\n"
+     b"EndFunc\n"
+     b"#endregion main\n"
+     b"; comment run one\n"
+     b"; comment run two\n"),
+
+    # ------------------------------------------------------------------
+    # Baan 3GL/4GL (baan)
+    # ------------------------------------------------------------------
+    ("baan", "basic",
+     [BAAN_KW, BAAN_STD, BAAN_ABRIDGED, BAAN_MAIN_SEC, BAAN_SUB_SEC,
+      BAAN_PREDEF, BAAN_ATTR, BAAN_ENUMS],
+     "-",
+     b"| line comment\n"
+     b"|* documentation comment\n"
+     b"long i\n"
+     b"string name(20)\n"
+     b"i = 10\n"
+     b"i = -0x1F\n"
+     b"i = 2.5e3\n"
+     b"if i > 5 then\n"
+     b'    name = "quoted string"\n'
+     b"endif\n"
+     b"select tccom001.*\n"
+     b"from tccom001\n"
+     b"where tccom001._index1 = {:name}\n"
+     b"selectdo\n"
+     b"    name = tccom001.nama\n"
+     b"endselect\n"
+     b'seq.open("file", "r")\n'
+     b"e = chart.add(1)\n"),
+    ("baan", "sections_and_preprocessor",
+     [BAAN_KW, BAAN_STD, BAAN_ABRIDGED, BAAN_MAIN_SEC, BAAN_SUB_SEC,
+      BAAN_PREDEF, BAAN_ATTR, BAAN_ENUMS],
+     "-",
+     b"before.program:\n"
+     b"    long i\n"
+     b"functions:\n"
+     b"function long test()\n"
+     b"    return 0\n"
+     b"end\n"
+     b"form.1:\n"
+     b"init.form:\n"
+     b"    on.input:\n"
+     b"#pragma asm\n"
+     b"#include 1 \n"
+     b"#unknown directive\n"
+     b"#context_off\n"
+     b"dllusage\n"
+     b"docs line\n"
+     b"enddllusage\n"),
+    ("baan", "folding",
+     [BAAN_KW, BAAN_STD, BAAN_ABRIDGED, BAAN_MAIN_SEC, BAAN_SUB_SEC,
+      BAAN_PREDEF, BAAN_ATTR, BAAN_ENUMS],
+     "fold=1;fold.comment=1",
+     b"before.program:\n"
+     b"    if true then\n"
+     b"        long i\n"
+     b"    endif\n"
+     b"functions:\n"
+     b"function test()\n"
+     b"    for i = 1 to 10\n"
+     b"        | body\n"
+     b"    endfor\n"
+     b"end\n"
+     b"| comment run\n"
+     b"| continues\n"),
 ]
+
 
 
 

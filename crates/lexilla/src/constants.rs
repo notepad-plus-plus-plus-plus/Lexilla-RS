@@ -4755,3 +4755,91 @@ pub const SCE_TROFF_ESCAPE_VSPACING: i32 = 25;
 pub const SCE_TROFF_ESCAPE_DEVICE: i32 = 26;
 /// Format without movement escape.
 pub const SCE_TROFF_ESCAPE_NOMOVE: i32 = 27;
+
+/// `SCLEX_AU3` — AutoIt.
+pub const SCLEX_AU3: i32 = 60;
+/// Default.
+pub const SCE_AU3_DEFAULT: i32 = 0;
+/// Line comment.
+pub const SCE_AU3_COMMENT: i32 = 1;
+/// Block comment.
+pub const SCE_AU3_COMMENTBLOCK: i32 = 2;
+/// Number.
+pub const SCE_AU3_NUMBER: i32 = 3;
+/// Function.
+pub const SCE_AU3_FUNCTION: i32 = 4;
+/// Keyword.
+pub const SCE_AU3_KEYWORD: i32 = 5;
+/// Macro.
+pub const SCE_AU3_MACRO: i32 = 6;
+/// String.
+pub const SCE_AU3_STRING: i32 = 7;
+/// Operator.
+pub const SCE_AU3_OPERATOR: i32 = 8;
+/// Variable.
+pub const SCE_AU3_VARIABLE: i32 = 9;
+/// Send key in string.
+pub const SCE_AU3_SENT: i32 = 10;
+/// Preprocessor.
+pub const SCE_AU3_PREPROCESSOR: i32 = 11;
+/// Special.
+pub const SCE_AU3_SPECIAL: i32 = 12;
+/// Expandable abbreviation.
+pub const SCE_AU3_EXPAND: i32 = 13;
+/// COM object.
+pub const SCE_AU3_COMOBJ: i32 = 14;
+/// Standard UDF.
+pub const SCE_AU3_UDF: i32 = 15;
+
+/// `SCLEX_BAAN` — Baan.
+pub const SCLEX_BAAN: i32 = 31;
+/// Default.
+pub const SCE_BAAN_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_BAAN_COMMENT: i32 = 1;
+/// Doc comment.
+pub const SCE_BAAN_COMMENTDOC: i32 = 2;
+/// Number.
+pub const SCE_BAAN_NUMBER: i32 = 3;
+/// Keyword.
+pub const SCE_BAAN_WORD: i32 = 4;
+/// String.
+pub const SCE_BAAN_STRING: i32 = 5;
+/// Preprocessor.
+pub const SCE_BAAN_PREPROCESSOR: i32 = 6;
+/// Operator.
+pub const SCE_BAAN_OPERATOR: i32 = 7;
+/// Identifier.
+pub const SCE_BAAN_IDENTIFIER: i32 = 8;
+/// End-of-line string error.
+pub const SCE_BAAN_STRINGEOL: i32 = 9;
+/// Keyword 2.
+pub const SCE_BAAN_WORD2: i32 = 10;
+/// Keyword 3.
+pub const SCE_BAAN_WORD3: i32 = 11;
+/// Keyword 4.
+pub const SCE_BAAN_WORD4: i32 = 12;
+/// Keyword 5.
+pub const SCE_BAAN_WORD5: i32 = 13;
+/// Keyword 6.
+pub const SCE_BAAN_WORD6: i32 = 14;
+/// Keyword 7.
+pub const SCE_BAAN_WORD7: i32 = 15;
+/// Keyword 8.
+pub const SCE_BAAN_WORD8: i32 = 16;
+/// Keyword 9.
+pub const SCE_BAAN_WORD9: i32 = 17;
+/// Table definition.
+pub const SCE_BAAN_TABLEDEF: i32 = 18;
+/// SQL table field.
+pub const SCE_BAAN_TABLESQL: i32 = 19;
+/// Library function.
+pub const SCE_BAAN_FUNCTION: i32 = 20;
+/// Domain definition.
+pub const SCE_BAAN_DOMDEF: i32 = 21;
+/// Function definition.
+pub const SCE_BAAN_FUNCDEF: i32 = 22;
+/// Object definition.
+pub const SCE_BAAN_OBJECTDEF: i32 = 23;
+/// Define definition.
+pub const SCE_BAAN_DEFINEDEF: i32 = 24;
