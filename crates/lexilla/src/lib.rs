@@ -82,9 +82,9 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::csound::LM_CSOUND);
         catalogue.add(&lexers::css::LM_CSS);
         catalogue.add(&lexers::d::LM_D);
+        catalogue.add(&lexers::diff::LM_DIFF);
         catalogue.add(&lexers::dmap::LM_DMAP);
         catalogue.add(&lexers::dmis::LM_DMIS);
-        catalogue.add(&lexers::diff::LM_DIFF);
         catalogue.add(&lexers::edifact::LM_EDIFACT);
         catalogue.add(&lexers::eiffel::LM_EIFFEL);
         catalogue.add(&lexers::eiffel::LM_EIFFELKW);
@@ -93,8 +93,8 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::fortran::LM_F77);
         catalogue.add(&lexers::flagship::LM_FLAGSHIP);
         catalogue.add(&lexers::forth::LM_FORTH);
-        catalogue.add(&lexers::basic::LM_FREEBASIC);
         catalogue.add(&lexers::fortran::LM_FORTRAN);
+        catalogue.add(&lexers::basic::LM_FREEBASIC);
         catalogue.add(&lexers::gap::LM_GAP);
         catalogue.add(&lexers::gui4cli::LM_GUI4CLI);
         catalogue.add(&lexers::html::LM_HYPERTEXT);
@@ -214,9 +214,9 @@ mod tests {
         assert_eq!(cat.name(20), "csound");
         assert_eq!(cat.name(21), "css");
         assert_eq!(cat.name(22), "d");
-        assert_eq!(cat.name(23), "DMAP");
-        assert_eq!(cat.name(24), "DMIS");
-        assert_eq!(cat.name(25), "diff");
+        assert_eq!(cat.name(23), "diff");
+        assert_eq!(cat.name(24), "DMAP");
+        assert_eq!(cat.name(25), "DMIS");
         assert_eq!(cat.name(26), "edifact");
         assert_eq!(cat.name(27), "eiffel");
         assert_eq!(cat.name(28), "eiffelkw");
@@ -225,8 +225,8 @@ mod tests {
         assert_eq!(cat.name(31), "f77");
         assert_eq!(cat.name(32), "flagship");
         assert_eq!(cat.name(33), "forth");
-        assert_eq!(cat.name(34), "freebasic");
-        assert_eq!(cat.name(35), "fortran");
+        assert_eq!(cat.name(34), "fortran");
+        assert_eq!(cat.name(35), "freebasic");
         assert_eq!(cat.name(36), "gap");
         assert_eq!(cat.name(37), "gui4cli");
         assert_eq!(cat.name(38), "hypertext");
