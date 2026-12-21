@@ -79,6 +79,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `matlab` / `octave` (`SCLEX_MATLAB` / `SCLEX_OCTAVE`) | Implemented, differentially verified against the C++ reference (transpose-vs-string apostrophe tracking, `end` keyword/number by bracket depth, `!` commands, `...` continuation, nested block comments with line-state depth, `arguments` blocks and classdef scopes, keyword folding) |
+| `opal` (`SCLEX_OPAL`) | Implemented, differentially verified against the C++ reference (hand-rolled scanner: `-` opens a comment only when followed by dash+space/tab, `/* */` blocks, `"` strings denying multi-line with backslash parity tracking, `_`/`-`-carrying case-sensitive words against Keywords and Sorts lists, `true`/`false` boolean constants) |
 | `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
 | `maxima` (`SCLEX_MAXIMA`) | Implemented, differentially verified against the C++ reference (comment backtrack on resume, operators, `$`/`;` command endings, exponent-sign numbers, function-vs-variable classification by following `(`) |
 | `perl` (`SCLEX_PERL`) | Implemented, differentially verified against the C++ reference (quote-like operators, regex disambiguation, here-docs incl. indented, POD, formats, sub prototypes, interpolated variable segments, POD/package/comment/heredoc folding) |
