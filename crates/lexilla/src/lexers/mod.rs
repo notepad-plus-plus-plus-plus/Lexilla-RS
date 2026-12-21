@@ -10,6 +10,7 @@ pub mod css;
 pub mod diff;
 pub mod erlang;
 pub mod forth;
+pub mod fortran;
 pub mod gap;
 pub mod html;
 pub mod inno;

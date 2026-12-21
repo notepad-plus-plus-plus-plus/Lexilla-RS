@@ -1895,3 +1895,38 @@ pub const SCE_METAPOST_COMMAND: i32 = 4;
 pub const SCE_METAPOST_TEXT: i32 = 5;
 /// Extra.
 pub const SCE_METAPOST_EXTRA: i32 = 6;
+
+/// `SCLEX_FORTRAN` — Fortran (free format).
+pub const SCLEX_FORTRAN: i32 = 36;
+/// `SCLEX_F77` — Fortran (fixed format, FORTRAN 77).
+pub const SCLEX_F77: i32 = 37;
+/// Default.
+pub const SCE_F_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_F_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_F_NUMBER: i32 = 2;
+/// Single quoted string.
+pub const SCE_F_STRING1: i32 = 3;
+/// Double quoted string.
+pub const SCE_F_STRING2: i32 = 4;
+/// String end-of-line error.
+pub const SCE_F_STRINGEOL: i32 = 5;
+/// Operator.
+pub const SCE_F_OPERATOR: i32 = 6;
+/// Identifier.
+pub const SCE_F_IDENTIFIER: i32 = 7;
+/// Keyword (primary).
+pub const SCE_F_WORD: i32 = 8;
+/// Keyword 2 (intrinsic functions).
+pub const SCE_F_WORD2: i32 = 9;
+/// Keyword 3 (extended and user defined functions).
+pub const SCE_F_WORD3: i32 = 10;
+/// Preprocessor.
+pub const SCE_F_PREPROCESSOR: i32 = 11;
+/// Operator 2 (`.eq.` style operators).
+pub const SCE_F_OPERATOR2: i32 = 12;
+/// Label.
+pub const SCE_F_LABEL: i32 = 13;
+/// Continuation.
+pub const SCE_F_CONTINUATION: i32 = 14;
