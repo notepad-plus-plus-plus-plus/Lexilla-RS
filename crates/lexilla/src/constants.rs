@@ -3603,3 +3603,220 @@ pub const SCE_ESCSEQ_BOLD_WHITE_WHITE: i32 = 170;
 pub const SCE_ESCSEQ_IDENTIFIER: i32 = 171;
 /// Sequence Unknown.
 pub const SCE_ESCSEQ_UNKNOWN: i32 = 172;
+
+/// `SCLEX_MAGIK` — GE Smallworld MagikSF.
+pub const SCLEX_MAGIK: i32 = 87;
+/// Default.
+pub const SCE_MAGIK_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MAGIK_COMMENT: i32 = 1;
+/// String.
+pub const SCE_MAGIK_STRING: i32 = 2;
+/// Character.
+pub const SCE_MAGIK_CHARACTER: i32 = 3;
+/// Number.
+pub const SCE_MAGIK_NUMBER: i32 = 4;
+/// Identifier.
+pub const SCE_MAGIK_IDENTIFIER: i32 = 5;
+/// Operator.
+pub const SCE_MAGIK_OPERATOR: i32 = 6;
+/// Flow keyword.
+pub const SCE_MAGIK_FLOW: i32 = 7;
+/// Container keyword.
+pub const SCE_MAGIK_CONTAINER: i32 = 8;
+/// Bracket block.
+pub const SCE_MAGIK_BRACKET_BLOCK: i32 = 9;
+/// Brace block.
+pub const SCE_MAGIK_BRACE_BLOCK: i32 = 10;
+/// Square bracket block.
+pub const SCE_MAGIK_SQBRACKET_BLOCK: i32 = 11;
+/// Unknown keyword.
+pub const SCE_MAGIK_UNKNOWN_KEYWORD: i32 = 12;
+/// Keyword.
+pub const SCE_MAGIK_KEYWORD: i32 = 13;
+/// Pragma.
+pub const SCE_MAGIK_PRAGMA: i32 = 14;
+/// Symbol.
+pub const SCE_MAGIK_SYMBOL: i32 = 15;
+/// Hyper comment.
+pub const SCE_MAGIK_HYPER_COMMENT: i32 = 16;
+
+/// `SCLEX_TXT2TAGS` — Txt2tags.
+pub const SCLEX_TXT2TAGS: i32 = 99;
+/// Default.
+pub const SCE_TXT2TAGS_DEFAULT: i32 = 0;
+/// Line begin.
+pub const SCE_TXT2TAGS_LINE_BEGIN: i32 = 1;
+/// Strong emphasis (single).
+pub const SCE_TXT2TAGS_STRONG1: i32 = 2;
+/// Strong emphasis.
+pub const SCE_TXT2TAGS_STRONG2: i32 = 3;
+/// Emphasis (single).
+pub const SCE_TXT2TAGS_EM1: i32 = 4;
+/// Emphasis.
+pub const SCE_TXT2TAGS_EM2: i32 = 5;
+/// Header level 1.
+pub const SCE_TXT2TAGS_HEADER1: i32 = 6;
+/// Header level 2.
+pub const SCE_TXT2TAGS_HEADER2: i32 = 7;
+/// Header level 3.
+pub const SCE_TXT2TAGS_HEADER3: i32 = 8;
+/// Header level 4.
+pub const SCE_TXT2TAGS_HEADER4: i32 = 9;
+/// Header level 5.
+pub const SCE_TXT2TAGS_HEADER5: i32 = 10;
+/// Header level 6.
+pub const SCE_TXT2TAGS_HEADER6: i32 = 11;
+/// Pre-char.
+pub const SCE_TXT2TAGS_PRECHAR: i32 = 12;
+/// Unordered list item.
+pub const SCE_TXT2TAGS_ULIST_ITEM: i32 = 13;
+/// Ordered list item.
+pub const SCE_TXT2TAGS_OLIST_ITEM: i32 = 14;
+/// Block quote.
+pub const SCE_TXT2TAGS_BLOCKQUOTE: i32 = 15;
+/// Strikeout.
+pub const SCE_TXT2TAGS_STRIKEOUT: i32 = 16;
+/// Horizontal rule.
+pub const SCE_TXT2TAGS_HRULE: i32 = 17;
+/// Link.
+pub const SCE_TXT2TAGS_LINK: i32 = 18;
+/// Code (table).
+pub const SCE_TXT2TAGS_CODE: i32 = 19;
+/// Code (inline).
+pub const SCE_TXT2TAGS_CODE2: i32 = 20;
+/// Code block.
+pub const SCE_TXT2TAGS_CODEBK: i32 = 21;
+/// Comment.
+pub const SCE_TXT2TAGS_COMMENT: i32 = 22;
+/// Option.
+pub const SCE_TXT2TAGS_OPTION: i32 = 23;
+/// Preproc.
+pub const SCE_TXT2TAGS_PREPROC: i32 = 24;
+/// Postproc.
+pub const SCE_TXT2TAGS_POSTPROC: i32 = 25;
+
+/// `SCLEX_COFFEESCRIPT` — CoffeeScript.
+pub const SCLEX_COFFEESCRIPT: i32 = 102;
+/// Default.
+pub const SCE_COFFEESCRIPT_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_COFFEESCRIPT_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_COFFEESCRIPT_COMMENTLINE: i32 = 2;
+/// Doc comment.
+pub const SCE_COFFEESCRIPT_COMMENTDOC: i32 = 3;
+/// Number.
+pub const SCE_COFFEESCRIPT_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_COFFEESCRIPT_WORD: i32 = 5;
+/// String.
+pub const SCE_COFFEESCRIPT_STRING: i32 = 6;
+/// Character.
+pub const SCE_COFFEESCRIPT_CHARACTER: i32 = 7;
+/// UUID.
+pub const SCE_COFFEESCRIPT_UUID: i32 = 8;
+/// Preprocessor.
+pub const SCE_COFFEESCRIPT_PREPROCESSOR: i32 = 9;
+/// Operator.
+pub const SCE_COFFEESCRIPT_OPERATOR: i32 = 10;
+/// Identifier.
+pub const SCE_COFFEESCRIPT_IDENTIFIER: i32 = 11;
+/// String end-of-line error.
+pub const SCE_COFFEESCRIPT_STRINGEOL: i32 = 12;
+/// Verbatim string.
+pub const SCE_COFFEESCRIPT_VERBATIM: i32 = 13;
+/// Regular expression.
+pub const SCE_COFFEESCRIPT_REGEX: i32 = 14;
+/// Doc comment line.
+pub const SCE_COFFEESCRIPT_COMMENTLINEDOC: i32 = 15;
+/// Keyword 2.
+pub const SCE_COFFEESCRIPT_WORD2: i32 = 16;
+/// Doc comment keyword.
+pub const SCE_COFFEESCRIPT_COMMENTDOCKEYWORD: i32 = 17;
+/// Doc comment keyword error.
+pub const SCE_COFFEESCRIPT_COMMENTDOCKEYWORDERROR: i32 = 18;
+/// Global class.
+pub const SCE_COFFEESCRIPT_GLOBALCLASS: i32 = 19;
+/// Raw string.
+pub const SCE_COFFEESCRIPT_STRINGRAW: i32 = 20;
+/// Triple-quoted verbatim string.
+pub const SCE_COFFEESCRIPT_TRIPLEVERBATIM: i32 = 21;
+/// Block comment.
+pub const SCE_COFFEESCRIPT_COMMENTBLOCK: i32 = 22;
+/// Verbose regular expression.
+pub const SCE_COFFEESCRIPT_VERBOSE_REGEX: i32 = 23;
+/// Verbose regular expression comment.
+pub const SCE_COFFEESCRIPT_VERBOSE_REGEX_COMMENT: i32 = 24;
+/// Instance property.
+pub const SCE_COFFEESCRIPT_INSTANCEPROPERTY: i32 = 25;
+
+/// `SCLEX_KVIRC` — KVIrc script.
+pub const SCLEX_KVIRC: i32 = 110;
+/// Default.
+pub const SCE_KVIRC_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_KVIRC_COMMENT: i32 = 1;
+/// Comment block.
+pub const SCE_KVIRC_COMMENTBLOCK: i32 = 2;
+/// String.
+pub const SCE_KVIRC_STRING: i32 = 3;
+/// Word.
+pub const SCE_KVIRC_WORD: i32 = 4;
+/// Keyword.
+pub const SCE_KVIRC_KEYWORD: i32 = 5;
+/// Function keyword.
+pub const SCE_KVIRC_FUNCTION_KEYWORD: i32 = 6;
+/// Function.
+pub const SCE_KVIRC_FUNCTION: i32 = 7;
+/// Variable.
+pub const SCE_KVIRC_VARIABLE: i32 = 8;
+/// Number.
+pub const SCE_KVIRC_NUMBER: i32 = 9;
+/// Operator.
+pub const SCE_KVIRC_OPERATOR: i32 = 10;
+/// String function.
+pub const SCE_KVIRC_STRING_FUNCTION: i32 = 11;
+/// String variable.
+pub const SCE_KVIRC_STRING_VARIABLE: i32 = 12;
+
+/// `SCLEX_ZIG` — Zig.
+pub const SCLEX_ZIG: i32 = 139;
+/// White space.
+pub const SCE_ZIG_DEFAULT: i32 = 0;
+/// Comment: //.
+pub const SCE_ZIG_COMMENTLINE: i32 = 1;
+/// Comment: ///.
+pub const SCE_ZIG_COMMENTLINEDOC: i32 = 2;
+/// Comment: //!.
+pub const SCE_ZIG_COMMENTLINETOP: i32 = 3;
+/// Number.
+pub const SCE_ZIG_NUMBER: i32 = 4;
+/// Operator.
+pub const SCE_ZIG_OPERATOR: i32 = 5;
+/// Single quoted string.
+pub const SCE_ZIG_CHARACTER: i32 = 6;
+/// Double quoted string.
+pub const SCE_ZIG_STRING: i32 = 7;
+/// Multiline string introduced by two backslashes.
+pub const SCE_ZIG_MULTISTRING: i32 = 8;
+/// Escape sequence.
+pub const SCE_ZIG_ESCAPECHAR: i32 = 9;
+/// Identifier.
+pub const SCE_ZIG_IDENTIFIER: i32 = 10;
+/// Function definition.
+pub const SCE_ZIG_FUNCTION: i32 = 11;
+/// Builtin function.
+pub const SCE_ZIG_BUILTIN_FUNCTION: i32 = 12;
+/// Primary keywords.
+pub const SCE_ZIG_KW_PRIMARY: i32 = 13;
+/// Secondary keywords.
+pub const SCE_ZIG_KW_SECONDARY: i32 = 14;
+/// Tertiary keywords.
+pub const SCE_ZIG_KW_TERTIARY: i32 = 15;
+/// Global types.
+pub const SCE_ZIG_KW_TYPE: i32 = 16;
+/// Identifier using @"" syntax.
+pub const SCE_ZIG_IDENTIFIER_STRING: i32 = 17;
+/// End of line where string is not closed.
+pub const SCE_ZIG_STRINGEOL: i32 = 18;

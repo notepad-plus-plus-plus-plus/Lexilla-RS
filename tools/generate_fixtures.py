@@ -779,6 +779,48 @@ OBJC_HOST_TYPE = ("void struct union enum char short int long double float signe
                   "const static extern auto register volatile id Class SEL IMP BOOL")
 OBJC_HOST_TYPE2 = "oneway in out inout bycopy byref"
 
+# CoffeeScript host keywords (langs.model.xml "coffeescript" language).
+CS_COFFEE_KW = ("new instanceof do return break continue throw for while until loop if else "
+                "unless switch when then and or not is isnt in of by typeof delete where try "
+                "catch finally prototype jQuery case default function var void with const let "
+                "enum export import native class extends super constructor __hasProp __extends "
+                "__slice __bind __indexOf")
+CS_COFFEE_KW2 = ("false true yes no on off undefined null NaN Infinity")
+CS_COFFEE_GLOBAL = ("Object Number Boolean Array String RegExp Function Date Math eval "
+                    "setInterval clearInterval setTimeout clearTimeout isFinite isNaN "
+                    "parseFloat parseInt escape unescape console encodeURI encodeURIComponent "
+                    "decodeURI decodeURIComponent window document navigator location history "
+                    "screen alert prompt process GLOBAL require exports")
+# Zig keywords (lexilla test/examples/zig/SciTE.properties).
+ZIG_KW = ("False None True _ and as assert async await break case class continue def del elif "
+          "else except finally for from global if import in is lambda match nonlocal not or "
+          "pass raise return try while with yield addrspace align allowzero and anyframe "
+          "anytype asm async await break callconv catch comptime const continue defer else "
+          "enum errdefer error export extern false fn for if inline linksection noalias "
+          "noinline nosuspend null opaque or orelse packed pub resume return struct suspend "
+          "switch test threadlocal true try undefined union unreachable usingnamespace var "
+          "volatile while")
+ZIG_KW_TYPES = ("anyerror anyopaque bool f128 f16 f32 f64 f80 i128 i16 i32 i64 i8 isize "
+                "noreturn type u128 u16 u32 u64 u8 usize void")
+ZIG_KW_TERTIARY = "Timestamp"
+ZIG_KW_GLOBAL_TYPES = "Vec3"
+# Magik SF keywords (crafted from the LexMagik.cxx word list descriptions;
+# keywords are matched without the leading underscore, and the fold needs
+# the end-words styled as containers/flow).
+MAGIK_ACCESSORS = "self super thisthread global local"
+MAGIK_PRAGMATICS = "pragma private"
+MAGIK_CONTAINERS = "method endmethod block endblock proc endproc loop endloop"
+MAGIK_FLOW = "if then elif else endif"
+MAGIK_CHARACTERS = "space tab newline return"
+MAGIK_FOLD_CONTAINERS = "method proc block if loop"
+# KVIrc script keywords (crafted from the LexKVIrc.cxx word list
+# descriptions; the primary list includes module words with '.' and
+# alias namespaces with ':').
+KVIRC_KW = ("if while foreach for switch case default break continue return echo eval halt "
+            "try catch function alias set unset file.copy system::exec")
+KVIRC_FUNCTION_KW = ("length lowercase uppercase substring find replace count keys values "
+                     "array.size str.find")
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -6185,6 +6227,280 @@ FIXTURES = [
      b"\x1b[100m back 100\n"
      b"\x1b[K then default\n"
      b"\x1b[1m one \x1b[31m two \x1b[0m three\n"),
+
+    # ------------------------------------------------------------------
+    # Magik SF (magiksf)
+    # ------------------------------------------------------------------
+    ("magiksf", "basic",
+     [MAGIK_ACCESSORS, MAGIK_PRAGMATICS, MAGIK_CONTAINERS, MAGIK_FLOW,
+      MAGIK_CHARACTERS, MAGIK_FOLD_CONTAINERS],
+     "-",
+     b"## hyper comment line\n"
+     b"# plain comment line\n"
+     b"_method demo.example _self\n"
+     b"    _pragma private\n"
+     b"    x << _global\n"
+     b"    write(\"hello %space world\", :symbolic_expr|with|pipe)\n"
+     b"    %newline %tab %unknownchar %7\n"
+     b"    _if x _is 1 _then 2 _else 3 _endif\n"
+     b"    label @label1 @2bad\n"
+     b"    (brace) {bracket} [sqbracket]\n"
+     b"    > < . , + - / * ~ $ =\n"
+     b"    _self %_ %! %? %_x\n"
+     b"_endmethod\n"),
+
+    ("magiksf", "quirks",
+     [MAGIK_ACCESSORS, MAGIK_PRAGMATICS, MAGIK_CONTAINERS, MAGIK_FLOW,
+      MAGIK_CHARACTERS, MAGIK_FOLD_CONTAINERS],
+     "-",
+     b"_method# comment starts mid keyword\n"
+     b"_self\"string\" _then tail\n"
+     b":symbol\"str\" after\n"
+     b"@label \"str\" tail\n"
+     b"_self %\"quoted\"\n"
+     b"unterminated \"string\n"
+     b"still string at doc end\n"
+     b"_loop\n"
+     b"body\n"
+     b"_endloop\n"),
+
+    ("magiksf", "folding",
+     [MAGIK_ACCESSORS, MAGIK_PRAGMATICS, MAGIK_CONTAINERS, MAGIK_FLOW,
+      MAGIK_CHARACTERS, MAGIK_FOLD_CONTAINERS],
+     "fold=1;fold.compact=1",
+     b"_method outer\n"
+     b"    _if flag\n"
+     b"    _then\n"
+     b"        _block\n"
+     b"            inner\n"
+     b"        _endblock\n"
+     b"    _endif\n"
+     b"    {\n"
+     b"        bracketed\n"
+     b"    }\n"
+     b"    [array]\n"
+     b"_endmethod\n"
+     b"_proc p\n"
+     b"    _loop\n"
+     b"        body\n"
+     b"    _endloop\n"
+     b"_endproc\n"),
+
+    # ------------------------------------------------------------------
+    # Zig (zig)
+    # ------------------------------------------------------------------
+    ("zig", "basic",
+     [ZIG_KW, ZIG_KW_TYPES, ZIG_KW_TERTIARY, ZIG_KW_GLOBAL_TYPES],
+     "-",
+     b"//! top-level doc comment\n"
+     b"const std = @import(\"std\");\n"
+     b"/// a doc comment\n"
+     b"// a plain comment\n"
+     b"const Timestamp = struct {\n"
+     b"    seconds: i64,\n"
+     b"    pub fn unixEpoch() Timestamp {\n"
+     b"        return Timestamp{\n"
+     b"            .seconds = 0,\n"
+     b"        };\n"
+     b"    }\n"
+     b"};\n"
+     b"fn main() !void {\n"
+     b"    const Vec3 = struct { x: f32, y: f32 };\n"
+     b"    var buf: [10]u8 = undefined;\n"
+     b"    const ok: bool = true and false;\n"
+     b"    const decimal_int = 98222;\n"
+     b"    const hex_int = 0xff;\n"
+     b"    const binary_int = 0b11110000;\n"
+     b"    const float_val = 123.0E+77;\n"
+     b"    @import(\"std\").debug.print(\"hi\", .{});\n"
+     b"    x += 1;\n"
+     b"}\n"),
+
+    ("zig", "escapes_multiline",
+     [ZIG_KW, ZIG_KW_TYPES, ZIG_KW_TERTIARY, ZIG_KW_GLOBAL_TYPES],
+     "-",
+     b"const bytes = \"hello\\u{12345678}\";\n"
+     b"const short = \"tab\\t and \\x41 hex\";\n"
+     b"const c1 = '\\x65';\n"
+     b"const c2 = '\\u{1f4a9}';\n"
+     b"const c3 = '\\n';\n"
+     b"const s = @\"identifier with spaces\";\n"
+     b"const bad = \"unterminated\n"
+     b"next line\n"
+     b"const ch = '\n"
+     b"also unterminated\n"
+     b"const ml =\n"
+     b"    \\\\#include <stdio.h>\n"
+     b"    \\\\\n"
+     b"    \\\\int main() { return 0; }\n"
+     b";\n"
+     b"after\n"),
+
+    ("zig", "folding",
+     [ZIG_KW, ZIG_KW_TYPES, ZIG_KW_TERTIARY, ZIG_KW_GLOBAL_TYPES],
+     "fold=1",
+     b"//! top\n"
+     b"const A = struct {\n"
+     b"    fn f() void {\n"
+     b"        if (x) {\n"
+     b"            y();\n"
+     b"        }\n"
+     b"    }\n"
+     b"};\n"
+     b"// comment run one\n"
+     b"// comment run two\n"
+     b"// comment run three\n"
+     b"const ml =\n"
+     b"    \\\\line1\n"
+     b"    \\\\line2\n"
+     b";\n"
+     b"const B = [2]u8{1, 2};\n"),
+
+    # ------------------------------------------------------------------
+    # KVIrc script (kvirc)
+    # ------------------------------------------------------------------
+    ("kvirc", "basic",
+     [KVIRC_KW, KVIRC_FUNCTION_KW], "-",
+     b"# full-line comment\n"
+     b"echo \"hello $nick and %chan\"\n"
+     b"if (%count > 0) {\n"
+     b"    file.copy src dst\n"
+     b"    system::exec ls\n"
+     b"    echo eval halt notakeyword\n"
+     b"    x = $length(%name) + 42\n"
+     b"    y = %array[] + 1.5\n"
+     b"    join(#kvirc)\n"
+     b"    foreach (%i; $array.size)\n"
+     b"        length lowercase substring\n"
+     b"}\n"
+     b"/* block comment\n"
+     b"   still comment */ after\n"
+     b"\"unterminated string\n"
+     b"next line\n"),
+
+    ("kvirc", "strings",
+     [KVIRC_KW, KVIRC_FUNCTION_KW], "-",
+     b"echo \"plain $func %var text\"\n"
+     b"echo \"escaped \\\" quote and \\$func and \\%var\"\n"
+     b"echo \"multi $str.length %chan[x] middle\" tail\n"
+     b"x = \"escaped newline at end \\\n"
+     b"still string\"\n"
+     b"y = \"ends abruptly\n"
+     b"next line\n"),
+
+    ("kvirc", "folding",
+     [KVIRC_KW, KVIRC_FUNCTION_KW], "fold=1",
+     b"if (%x) {\n"
+     b"    echo a\n"
+     b"    if (%y) {\n"
+     b"        echo b\n"
+     b"    }\n"
+     b"    /* comment with { and } braces */\n"
+     b"    echo c\n"
+     b"}\n"
+     b"while (1) {\n"
+     b"    echo d\n"
+     b"}\n"),
+
+    # ------------------------------------------------------------------
+    # CoffeeScript (coffeescript)
+    # ------------------------------------------------------------------
+    ("coffeescript", "basic",
+     [CS_COFFEE_KW, CS_COFFEE_KW2, "-", CS_COFFEE_GLOBAL], "-",
+     b"# a line comment\n"
+     b"###\n"
+     b"block comment\n"
+     b"###\n"
+     b"class Foo extends Bar\n"
+     b"  constructor: (@name) ->\n"
+     b"    console.log \"hello #{name} and #{1 + 2}\"\n"
+     b"  add: (x, y) -> x + y\n"
+     b"  @instance = 42\n"
+     b"  value = if ok then true else false\n"
+     b"  nums = [1, 2.5, 0x1f, 1e-3]\n"
+     b"  Object.keys window.document\n"
+     b"  'single quoted'\n"
+     b"  \"double #{'nested'} quoted\"\n"),
+
+    ("coffeescript", "regex_verbose",
+     [CS_COFFEE_KW, CS_COFFEE_KW2, "-", CS_COFFEE_GLOBAL], "-",
+     b"pattern = /ab+c/gi\n"
+     b"after = x+++/ptn/\n"
+     b"ok = return /kw regex/\n"
+     b"a = b / c / d\n"
+     b"verbose = /// comment\n"
+     b"  # a comment line\n"
+     b"  [a-z]+\n"
+     b"/// tail\n"
+     b"z = yes and no or on or off\n"
+     b"unless undefined then null\n"),
+
+    ("coffeescript", "folding",
+     [CS_COFFEE_KW, CS_COFFEE_KW2, "-", CS_COFFEE_GLOBAL],
+     "fold=1;fold.coffeescript.comment=1",
+     b"class Outer\n"
+     b"  constructor: ->\n"
+     b"    if x\n"
+     b"      a()\n"
+     b"    else\n"
+     b"      b()\n"
+     b"  # comment line one\n"
+     b"  # comment line two\n"
+     b"  # comment line three\n"
+     b"  method: ->\n"
+     b"    c()\n"
+     b"\n"
+     b"plain = 1\n"),
+
+    # ------------------------------------------------------------------
+    # Txt2tags (txt2tags)
+    # ------------------------------------------------------------------
+    ("txt2tags", "basic", ["-", "-", "-", "-"], "-",
+     b"= Header 1 =\n"
+     b"== Header 2 ==\n"
+     b"=== Header 3 ===\n"
+     b"==== Header 4 ====\n"
+     b"===== Header 5 =====\n"
+     b"====== Header 6 ======\n"
+     b"+ Numbered title 1 +\n"
+     b"++ Numbered title 2 ++\n"
+     b"plain text with **bold**, //italic//, __underline__ and --strikeout--\n"
+     b"also ``code`` and |table| cells\n"
+     b"escaped \\* not bold\n"
+     b"% a comment line\n"
+     b"%! option line\n"
+     b"%!preproc a preproc line\n"
+     b"%!postproc a postproc line\n"),
+
+    ("txt2tags", "lists_blocks", ["-", "-", "-", "-"], "-",
+     b"- unordered item\n"
+     b"- another\n"
+     b"1. ordered one\n"
+     b"12. ordered twelve\n"
+     b"1.x not ordered\n"
+     b": definition list\n"
+     b"=. special numbered title\n"
+     b"+ plus list item\n"
+     b"  +  indented alt ordered\n"
+     b"\"\"\"blockquote line\n"
+     b"more text after the quote\n"
+     b"\n"
+     b"----------------------------------------\n"
+     b"----\n"
+     b"\n"
+     b"```\n"
+     b"code block\n"
+     b"* not a list\n"
+     b"```\n"
+     b"after block\n"),
+
+    ("txt2tags", "links", ["-", "-", "-", "-"], "-",
+     b"[link text]\n"
+     b"[link with url](http://example.com)\n"
+     b"[reference][ref] and ![inline image](x.png)\n"
+     b"[first] then (second) parens\n"
+     b"[unterminated link\n"
+     b"no link here] tail\n"),
 
 ]
 

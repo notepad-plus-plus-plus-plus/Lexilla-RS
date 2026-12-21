@@ -5768,5 +5768,200 @@
   "props": "lexer.escseq.colour.text=1",
   "text_file": "escseq_colour_text.txt",
   "expected_file": "escseq_colour_text.expected"
+ },
+ {
+  "lexer": "magiksf",
+  "name": "basic",
+  "keywords": [
+   "self super thisthread global local",
+   "pragma private",
+   "method endmethod block endblock proc endproc loop endloop",
+   "if then elif else endif",
+   "space tab newline return",
+   "method proc block if loop"
+  ],
+  "props": "-",
+  "text_file": "magiksf_basic.txt",
+  "expected_file": "magiksf_basic.expected"
+ },
+ {
+  "lexer": "magiksf",
+  "name": "quirks",
+  "keywords": [
+   "self super thisthread global local",
+   "pragma private",
+   "method endmethod block endblock proc endproc loop endloop",
+   "if then elif else endif",
+   "space tab newline return",
+   "method proc block if loop"
+  ],
+  "props": "-",
+  "text_file": "magiksf_quirks.txt",
+  "expected_file": "magiksf_quirks.expected"
+ },
+ {
+  "lexer": "magiksf",
+  "name": "folding",
+  "keywords": [
+   "self super thisthread global local",
+   "pragma private",
+   "method endmethod block endblock proc endproc loop endloop",
+   "if then elif else endif",
+   "space tab newline return",
+   "method proc block if loop"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "magiksf_folding.txt",
+  "expected_file": "magiksf_folding.expected"
+ },
+ {
+  "lexer": "zig",
+  "name": "basic",
+  "keywords": [
+   "False None True _ and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern false fn for if inline linksection noalias noinline nosuspend null opaque or orelse packed pub resume return struct suspend switch test threadlocal true try undefined union unreachable usingnamespace var volatile while",
+   "anyerror anyopaque bool f128 f16 f32 f64 f80 i128 i16 i32 i64 i8 isize noreturn type u128 u16 u32 u64 u8 usize void",
+   "Timestamp",
+   "Vec3"
+  ],
+  "props": "-",
+  "text_file": "zig_basic.txt",
+  "expected_file": "zig_basic.expected"
+ },
+ {
+  "lexer": "zig",
+  "name": "escapes_multiline",
+  "keywords": [
+   "False None True _ and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern false fn for if inline linksection noalias noinline nosuspend null opaque or orelse packed pub resume return struct suspend switch test threadlocal true try undefined union unreachable usingnamespace var volatile while",
+   "anyerror anyopaque bool f128 f16 f32 f64 f80 i128 i16 i32 i64 i8 isize noreturn type u128 u16 u32 u64 u8 usize void",
+   "Timestamp",
+   "Vec3"
+  ],
+  "props": "-",
+  "text_file": "zig_escapes_multiline.txt",
+  "expected_file": "zig_escapes_multiline.expected"
+ },
+ {
+  "lexer": "zig",
+  "name": "folding",
+  "keywords": [
+   "False None True _ and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern false fn for if inline linksection noalias noinline nosuspend null opaque or orelse packed pub resume return struct suspend switch test threadlocal true try undefined union unreachable usingnamespace var volatile while",
+   "anyerror anyopaque bool f128 f16 f32 f64 f80 i128 i16 i32 i64 i8 isize noreturn type u128 u16 u32 u64 u8 usize void",
+   "Timestamp",
+   "Vec3"
+  ],
+  "props": "fold=1",
+  "text_file": "zig_folding.txt",
+  "expected_file": "zig_folding.expected"
+ },
+ {
+  "lexer": "kvirc",
+  "name": "basic",
+  "keywords": [
+   "if while foreach for switch case default break continue return echo eval halt try catch function alias set unset file.copy system::exec",
+   "length lowercase uppercase substring find replace count keys values array.size str.find"
+  ],
+  "props": "-",
+  "text_file": "kvirc_basic.txt",
+  "expected_file": "kvirc_basic.expected"
+ },
+ {
+  "lexer": "kvirc",
+  "name": "strings",
+  "keywords": [
+   "if while foreach for switch case default break continue return echo eval halt try catch function alias set unset file.copy system::exec",
+   "length lowercase uppercase substring find replace count keys values array.size str.find"
+  ],
+  "props": "-",
+  "text_file": "kvirc_strings.txt",
+  "expected_file": "kvirc_strings.expected"
+ },
+ {
+  "lexer": "kvirc",
+  "name": "folding",
+  "keywords": [
+   "if while foreach for switch case default break continue return echo eval halt try catch function alias set unset file.copy system::exec",
+   "length lowercase uppercase substring find replace count keys values array.size str.find"
+  ],
+  "props": "fold=1",
+  "text_file": "kvirc_folding.txt",
+  "expected_file": "kvirc_folding.expected"
+ },
+ {
+  "lexer": "coffeescript",
+  "name": "basic",
+  "keywords": [
+   "new instanceof do return break continue throw for while until loop if else unless switch when then and or not is isnt in of by typeof delete where try catch finally prototype jQuery case default function var void with const let enum export import native class extends super constructor __hasProp __extends __slice __bind __indexOf",
+   "false true yes no on off undefined null NaN Infinity",
+   "-",
+   "Object Number Boolean Array String RegExp Function Date Math eval setInterval clearInterval setTimeout clearTimeout isFinite isNaN parseFloat parseInt escape unescape console encodeURI encodeURIComponent decodeURI decodeURIComponent window document navigator location history screen alert prompt process GLOBAL require exports"
+  ],
+  "props": "-",
+  "text_file": "coffeescript_basic.txt",
+  "expected_file": "coffeescript_basic.expected"
+ },
+ {
+  "lexer": "coffeescript",
+  "name": "regex_verbose",
+  "keywords": [
+   "new instanceof do return break continue throw for while until loop if else unless switch when then and or not is isnt in of by typeof delete where try catch finally prototype jQuery case default function var void with const let enum export import native class extends super constructor __hasProp __extends __slice __bind __indexOf",
+   "false true yes no on off undefined null NaN Infinity",
+   "-",
+   "Object Number Boolean Array String RegExp Function Date Math eval setInterval clearInterval setTimeout clearTimeout isFinite isNaN parseFloat parseInt escape unescape console encodeURI encodeURIComponent decodeURI decodeURIComponent window document navigator location history screen alert prompt process GLOBAL require exports"
+  ],
+  "props": "-",
+  "text_file": "coffeescript_regex_verbose.txt",
+  "expected_file": "coffeescript_regex_verbose.expected"
+ },
+ {
+  "lexer": "coffeescript",
+  "name": "folding",
+  "keywords": [
+   "new instanceof do return break continue throw for while until loop if else unless switch when then and or not is isnt in of by typeof delete where try catch finally prototype jQuery case default function var void with const let enum export import native class extends super constructor __hasProp __extends __slice __bind __indexOf",
+   "false true yes no on off undefined null NaN Infinity",
+   "-",
+   "Object Number Boolean Array String RegExp Function Date Math eval setInterval clearInterval setTimeout clearTimeout isFinite isNaN parseFloat parseInt escape unescape console encodeURI encodeURIComponent decodeURI decodeURIComponent window document navigator location history screen alert prompt process GLOBAL require exports"
+  ],
+  "props": "fold=1;fold.coffeescript.comment=1",
+  "text_file": "coffeescript_folding.txt",
+  "expected_file": "coffeescript_folding.expected"
+ },
+ {
+  "lexer": "txt2tags",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "txt2tags_basic.txt",
+  "expected_file": "txt2tags_basic.expected"
+ },
+ {
+  "lexer": "txt2tags",
+  "name": "lists_blocks",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "txt2tags_lists_blocks.txt",
+  "expected_file": "txt2tags_lists_blocks.expected"
+ },
+ {
+  "lexer": "txt2tags",
+  "name": "links",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "txt2tags_links.txt",
+  "expected_file": "txt2tags_links.expected"
  }
 ]
