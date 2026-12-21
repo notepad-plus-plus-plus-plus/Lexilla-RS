@@ -577,3 +577,253 @@ pub static LM_METAPOST: LexerModule = LexerModule {
     lex_classes: LEXICAL_CLASSES,
     factory: || Box::new(LexerMetapost::new()),
 };
+
+// ---------------------------------------------------------------------------
+// MPT LOT (lmLot, also registered by the reference LexMPT.cxx)
+// ---------------------------------------------------------------------------
+
+/// `GetLotLineState`.
+fn get_lot_line_state(line: &[u8]) -> i32 {
+    if !line.is_empty() {
+        // Most of the time the first non-blank character in line determines
+        // that line's type.
+        let mut i = 0usize;
+        while i < line.len() {
+            if !(crate::character_set::is_ascii_char(i32::from(line[i]))
+                && crate::character_set::is_a_space(i32::from(line[i])))
+            {
+                break;
+            }
+            i += 1;
+        }
+
+        // Checks if it was a blank line
+        if i == line.len() {
+            return SCE_LOT_DEFAULT;
+        }
+
+        match line[i] {
+            b'*' => SCE_LOT_FAIL,
+            b'+' | b'|' => SCE_LOT_HEADER,
+            b':' => SCE_LOT_SET,
+            b'-' => SCE_LOT_BREAK,
+            _ => {
+                // Checks for message at the end of lot file
+                if find_sub(line, b"PASSED") {
+                    SCE_LOT_PASS
+                } else if find_sub(line, b"FAILED") {
+                    SCE_LOT_FAIL
+                } else if find_sub(line, b"ABORTED") {
+                    SCE_LOT_ABORT
+                } else if i != 0 {
+                    SCE_LOT_PASS
+                } else {
+                    SCE_LOT_DEFAULT
+                }
+            }
+        }
+    } else {
+        SCE_LOT_DEFAULT
+    }
+}
+
+/// `std::string::find(...) != npos`.
+fn find_sub(haystack: &[u8], needle: &[u8]) -> bool {
+    haystack.windows(needle.len()).any(|w| w == needle)
+}
+
+/// The MPT LOT test-result lexer (`lot`).
+pub struct LexerLot {
+    props: crate::prop_set::PropSet,
+}
+
+impl Default for LexerLot {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl LexerLot {
+    pub fn new() -> Self {
+        Self {
+            props: crate::prop_set::PropSet::new(),
+        }
+    }
+
+    /// `ColourizeLotDoc`.
+    fn colourise(
+        &mut self,
+        start_pos: usize,
+        length: isize,
+        _init_style: i32,
+        doc: &mut dyn Document,
+    ) {
+        let mut styler = LexAccessor::new(doc);
+        styler.start_at(start_pos);
+        styler.start_segment(start_pos);
+        let mut at_line_start = true; // Arms the 'at line start' flag
+        let mut ch_next = styler.safe_get_char_at(start_pos as isize, b'\0');
+        let mut line: Vec<u8> = Vec::with_capacity(256);
+
+        // Styles LOT document
+        let end = start_pos as isize + length;
+        let mut i = start_pos as isize;
+        while i < end {
+            let ch = ch_next;
+            ch_next = styler.safe_get_char_at(i + 1, b'\0');
+            line.push(ch);
+            at_line_start = false;
+
+            // LOT files are only used on the Win32 platform, thus EOL == CR+LF
+            if ch == b'\r' && ch_next == b'\n' {
+                line.push(ch_next); // Gets the '\n'
+                i += 1; // Advances past the '\n'
+                ch_next = styler.safe_get_char_at(i + 1, b'\0');
+                let state = get_lot_line_state(&line);
+                styler.colour_to(i as usize, state);
+                line.clear();
+                at_line_start = true; // Arms flag for next line
+            }
+            i += 1;
+        }
+
+        // Last line may not have a line ending
+        if !at_line_start {
+            let state = get_lot_line_state(&line);
+            styler.colour_to((i - 1) as usize, state);
+        }
+        styler.flush();
+    }
+
+    /// `FoldLotDoc`.
+    fn fold(&mut self, start_pos: usize, length: isize, _init_style: i32, doc: &mut dyn Document) {
+        let mut styler = LexAccessor::new(doc);
+        let fold_compact = self.props.get_int("fold.compact", 0) != 0;
+        let end_pos = start_pos as isize + length;
+        let mut visible_chars = 0;
+        let mut line_current = styler.get_line(start_pos as isize);
+
+        let mut ch_next = styler.safe_get_char_at(start_pos as isize, b'\0');
+        let mut style = SCE_LOT_DEFAULT;
+        let mut style_next = i32::from(styler.style_at(start_pos as isize));
+        let mut lev = SC_FOLDLEVELBASE;
+
+        // Gets style of previous line if not at the beginning of the document
+        if start_pos > 1 {
+            style = i32::from(styler.style_at(start_pos as isize - 2));
+        }
+
+        let mut i = start_pos as isize;
+        while i < end_pos {
+            let ch = ch_next;
+            ch_next = styler.safe_get_char_at(i + 1, b'\0');
+
+            if ch == b'\r' && ch_next == b'\n' {
+                let style_prev = style;
+                style = style_next;
+                style_next = i32::from(styler.style_at(i + 2));
+
+                match style {
+                    SCE_LOT_FAIL => {
+                        lev = SC_FOLDLEVELBASE;
+                    }
+                    _ => {
+                        if line_current == 0 || style_prev == SCE_LOT_FAIL {
+                            lev = SC_FOLDLEVELBASE | SC_FOLDLEVELHEADERFLAG;
+                        } else {
+                            lev = SC_FOLDLEVELBASE + 1;
+                        }
+
+                        if visible_chars == 0 && fold_compact {
+                            lev |= SC_FOLDLEVELWHITEFLAG;
+                        }
+                    }
+                }
+
+                if lev != styler.level_at(line_current) {
+                    styler.set_level(line_current, lev);
+                }
+
+                line_current += 1;
+                visible_chars = 0;
+            }
+
+            if !crate::character_set::isspacechar(i32::from(ch)) {
+                visible_chars += 1;
+            }
+            i += 1;
+        }
+
+        let flags_next = styler.level_at(line_current) & !SC_FOLDLEVELNUMBERMASK;
+        styler.set_level(line_current, lev | flags_next);
+    }
+}
+
+impl Lexer5 for LexerLot {
+    fn fold(
+        &mut self,
+        start_pos: usize,
+        length_doc: isize,
+        init_style: i32,
+        doc: &mut dyn Document,
+    ) {
+        self.fold(start_pos, length_doc, init_style, doc);
+    }
+
+    fn property_names(&mut self) -> String {
+        // The reference lexer registers no OptionSet.
+        String::new()
+    }
+
+    fn property_type(&mut self, _name: &str) -> i32 {
+        SC_TYPE_BOOLEAN
+    }
+
+    fn describe_property(&mut self, _name: &str) -> String {
+        String::new()
+    }
+
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize {
+        if self.props.set(key, val) { 0 } else { -1 }
+    }
+
+    fn property_get(&mut self, key: &str) -> Vec<u8> {
+        self.props.get(key).to_vec()
+    }
+
+    fn describe_word_list_sets(&mut self) -> String {
+        // The reference module declares no word list descriptions.
+        String::new()
+    }
+
+    fn word_list_set(&mut self, _n: i32, _wl: &[u8]) -> isize {
+        -1
+    }
+
+    fn lex(
+        &mut self,
+        start_pos: usize,
+        length_doc: isize,
+        init_style: i32,
+        doc: &mut dyn Document,
+    ) {
+        self.colourise(start_pos, length_doc, init_style, doc);
+    }
+
+    fn get_name(&mut self) -> String {
+        "lot".to_string()
+    }
+
+    fn get_identifier(&mut self) -> i32 {
+        SCLEX_LOT
+    }
+}
+
+/// Module descriptor for the `lot` lexer.
+pub static LM_LOT: LexerModule = LexerModule {
+    language: SCLEX_LOT,
+    language_name: "lot",
+    word_list_descriptions: None,
+    lex_classes: &[],
+    factory: || Box::new(LexerLot::new()),
+};

@@ -68,6 +68,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `json` (`SCLEX_JSON`) | Implemented, differentially verified against the C++ reference |
 | `kix` (`SCLEX_KIX`) | Implemented, differentially verified against the C++ reference (`;` and `/* */` comments, `@macro` classification, `$variables`, keyword/function lists, numbers) |
 | `lisp` (`SCLEX_LISP`) | Implemented, differentially verified against the C++ reference (two keyword slots, `;` and `#| |#` comments, `#` macro dispatch with radix literals and character literals, quoted symbols, `*special*` variables, operator-based parenthesis folding) |
+| `lot` (`SCLEX_LOT`) | Implemented, differentially verified against the C++ reference (MPT LOT test-result transcripts: line-type detection from the first non-blank character, PASSED/FAILED/ABORTED end-of-lot messages, CR+LF-only record handling, pass/fail run folding) |
 | `lout` (`SCLEX_LOUT`) | Implemented, differentially verified against the C++ reference (Lout: `@`-leading identifier classification, first-word-in-line keywords, delimiter operators, `@Begin`/`@End` and brace folding) |
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |

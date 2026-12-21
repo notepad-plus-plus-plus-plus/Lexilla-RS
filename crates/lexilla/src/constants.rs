@@ -3071,3 +3071,20 @@ pub const SCE_X12_SEGMENTEND: i32 = 6;
 pub const SCE_X12_SEP_ELEMENT: i32 = 7;
 /// Sub-element separator.
 pub const SCE_X12_SEP_SUBELEMENT: i32 = 8;
+
+/// `SCLEX_LOT` — MPT LOT.
+pub const SCLEX_LOT: i32 = 47;
+/// Default.
+pub const SCE_LOT_DEFAULT: i32 = 0;
+/// Header.
+pub const SCE_LOT_HEADER: i32 = 1;
+/// Break.
+pub const SCE_LOT_BREAK: i32 = 2;
+/// Set.
+pub const SCE_LOT_SET: i32 = 3;
+/// Pass.
+pub const SCE_LOT_PASS: i32 = 4;
+/// Fail.
+pub const SCE_LOT_FAIL: i32 = 5;
+/// Abort.
+pub const SCE_LOT_ABORT: i32 = 6;
