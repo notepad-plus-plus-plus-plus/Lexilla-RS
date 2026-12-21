@@ -1585,6 +1585,100 @@ CLW_ATTRIBUTES = "BIND PROTECTED PRIVATE"
 CLW_STANDARD_EQUATES = "EQU: OPT:"
 CLW_RESERVED_LABELS = "APPLICATION CHAIN"
 
+# Visual Prolog keywords (from the upstream
+# test/examples/visualprolog/SciTE.properties).
+VP_MAJOR_KW = ("goal namespace interface class implement open inherits supports resolve "
+               "delegate monitor constants domains predicates constructors properties "
+               "clauses facts string_lower atom_codes sort")
+VP_MINOR_KW = ("any binary binaryNonAtomic boolean char compareResult factDB guard handle "
+              "integer64 integerNative language null pointer real real32 stdcall string8 "
+              "symbol apicall c thiscall prolog digits if then elseif else endif foreach "
+              "do try catch finally erroneous failure procedure determ multi nondeterm "
+              "anyflow and or externally from div mod rem quot in orelse otherwise "
+              "unsigned unsigned64 unsignedNative")
+VP_DIRECTIVE_KW = "include bininclude requires orrequires error message export externally options"
+VP_DOC_KW = "short detail end exception withdomain"
+
+# Dart keywords (from the upstream test/examples/dart/SciTE.properties).
+DART_PRIMARY_KW = ("abstract as assert async await base break case catch class const "
+                   "continue covariant default deferred do else enum export extends "
+                   "extension external factory false final finally for get hide if "
+                   "implements import in interface is late library mixin native new "
+                   "null of on operator part required rethrow return sealed set show "
+                   "static super switch sync this throw true try type typedef var when "
+                   "while with yield")
+DART_SECONDARY_KW = "Function Never bool double dynamic int num void"
+DART_TERTIARY_KW = ("fBigInt Comparable Comparator Completer DateTime Deprecated Directory "
+                    "DoubleLinkedQueue Duration Enum Error Exception Expando File FileLock "
+                    "FileMode FileStat FileSystemEntity FileSystemEvent Future FutureOr "
+                    "HashMap HashSet IOException Invocation Iterable IterableBase "
+                    "IterableMixin Iterator LinkedHashMap LinkedHashSet LinkedList "
+                    "LinkedListEntry List ListBase ListMixin ListQueue Map MapBase MapEntry "
+                    "MapMixin MapView Match Null OSError Object Pattern Platform Point "
+                    "Process Queue Random RawSocket RawSocketEvent Record Rectangle RegExp "
+                    "RegExpMatch RuneIterator Runes ServerSocket Set SetBase SetMixin Sink "
+                    "Socket SocketException SplayTreeMap SplayTreeSet StackTrace Stopwatch "
+                    "Stream String StringBuffer StringSink Symbol SystemHash Timer Type Uri "
+                    "UriData WeakReference")
+DART_TYPES_KW = "Spacecraft Widget Container BuildContext"
+
+# Modula-2/3 keywords (from the upstream test/examples/modula/SciTE.properties).
+MODULA_KEYWORDS = ("AND ANY ARRAY AS BEGIN BITS BRANDED BY CASE CONST DIV DO ELSE ELSIF "
+                   "END EVAL EXCEPT EXCEPTION EXIT EXPORTS FINALLY FOR FROM GENERIC IF "
+                   "IMPORT IN INTERFACE LOCK LOOP METHODS MOD MODULE NOT OBJECT OF OR "
+                   "OVERRIDES PROCEDURE RAISE RAISES READONLY RECORD REF REPEAT RETURN "
+                   "REVEAL ROOT SET THEN TO TRY TYPE TYPECASE UNSAFE UNTIL UNTRACED VALUE "
+                   "VAR WHILE WITH")
+MODULA_RESERVED = ("ABS ADDRESS ADR ADRSIZE BITSIZE BOOLEAN BYTESIZE CARDINAL CEILING CHAR "
+                   "DEC DISPOSE EXTENDED FALSE FIRST FLOAT FLOOR INC INTEGER ISTYPE LAST "
+                   "LONGINT LONGREAL LOOPHOLE MAX MIN MUTEX NARROW NEW NIL NULL NUMBER ORD "
+                   "REAL REFANY ROUND SUBARRAY TEXT TRUE TRUNC TYPECODE VAL WIDECHAR")
+MODULA_OPERATORS = ("+ < # = ; .. : - > { } | := <: * <= ( ) ^ , => / >= [ ] . &")
+MODULA_PRAGMA_KEYS = "EXTERNAL INLINE ASSERT TRACE FATAL UNUSED OBSOLETE NOWARN LINE PRAGMA"
+MODULA_ESCAPE_CODES = "f n r t \\ \" '"
+MODULA_DOXYGENE_KEYS = "author authors file brief date proc param result"
+
+# F# keywords (from the upstream test/examples/fsharp/SciTE.properties).
+FS_KEYWORDS = ("async task backgroundTask abstract and as assert base begin class default "
+               "delegate do done downcast downto elif else end exception extern false "
+               "finally fixed for fun function global if in inherit inline interface "
+               "internal lazy let let! match match! member module mutable namespace new "
+               "null of open or override private public rec return return! select static "
+               "struct then to true try type upcast use use! val void when while with "
+               "yield yield! atomic break checked component const constraint constructor "
+               "continue eager event external fixed functor global include method mixin "
+               "object parallel process protected pure sealed tailcall trait virtual "
+               "volatile")
+FS_FUNCTIONS = ("asr land lor lsl lsr lxor mod sig abs acos add allPairs append asin atan "
+                "atan2 average averageBy base1 base2 blit cache cast ceil choose "
+                "chunkBySize collect compareWith concat contains containsKey copy cos cosh "
+                "count countBy create createBased delay difference distinct distinctBy "
+                "empty eprintf except exists exists2 exactlyOne failwith fill filter find "
+                "findBack findIndex findIndexBack findKey floor fold fold2 foldBack "
+                "foldBack2 forall forall2 fprintf fst get groupBy head ignore indexed init "
+                "initBased initInfinite intersect intersectMany invalidArg isEmpty "
+                "isProperSubset isProperSuperset isSubset isSuperset item iter iter2 iteri "
+                "iteri2 last length map map2 map3 mapFold mapFoldBack mapi mapi2 max maxBy "
+                "maxElement min minBy minElement nameof not ofArray ofList ofSeq pairwise "
+                "partition permute pick pown printf printfn raise readonly rebase reduce "
+                "reduceBack remove replicate rev round scan scanBack seq set sin sinh "
+                "singleton skip skipWhile snd sort sortBy sortByDescending sortDescending "
+                "sortInPlace sortInPlaceBy sortInPlaceWith sortWith splitAt splitInto "
+                "sprintf sqrt sub sum sumBy tail take takeWhile tan tanh toArray toList "
+                "toSeq transpose truncate tryExactlyOne tryFind tryFindBack tryFindIndex "
+                "tryFindIndexBack tryHead tryItem tryFindKey tryLast tryPick typeof unfold "
+                "union unionMany unzip unzip3 where windowed zeroCreate zeroCreateBased zip "
+                "zip3")
+FS_TYPES = ("ArgumentException Array Array2D Array3D Array4D BigInteger Boolean Byte Char "
+            "Collections Core CultureInfo DateTime Decimal Double Environment Expr Float "
+            "FSharp Globalization Int16 Int32 Int64 IntPtr IO Linq List Map Math Microsoft "
+            "NumberStyles Object Parallel Printf Random ResizeArray SByte Seq Set Single "
+            "String System UInt16 UInt32 UInt64 UIntPtr array bigint bool byte byref char "
+            "comparison decimal double enum equality Error Exception exn float float32 "
+            "inref int int8 int16 int32 int64 list nativeint nativeptr None obj Ok option "
+            "Option outref ref Result sbyte Some single string unmanaged unativeint uint "
+            "uint8 uint16 uint32 uint64 unit void voidptr voption")
+
 
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
@@ -8164,6 +8258,286 @@ FIXTURES = [
      b"    window window1\n"
      b"    end\n"
      b"  end\n"),
+
+    # --- Visual Prolog (visualprolog) ---
+
+    ("visualprolog", "basic",
+     [VP_MAJOR_KW, VP_MINOR_KW, VP_DIRECTIVE_KW, VP_DOC_KW],
+     "-",
+     b"implement main\n"
+     b"\n"
+     b"#include \"vipincludes.pack\"\n"
+     b"#unknowndirective\n"
+     b"\n"
+     b"constants\n"
+     b"    version = \"1.0\".\n"
+     b"\n"
+     b"clauses\n"
+     b"    run() :-\n"
+     b"        stdio::write(\"Hello\\n\"),\n"
+     b"        X = 42,\n"
+     b"        Y = 0x1F,\n"
+     b"        Z = _Anon,\n"
+     b"        try catchSomething() catch _ do fail end try.\n"
+     b"\n"
+     b"end implement main\n"),
+
+    ("visualprolog", "comments_and_docs",
+     [VP_MAJOR_KW, VP_MINOR_KW, VP_DIRECTIVE_KW, VP_DOC_KW],
+     "-",
+     b"% @short this is the short description\n"
+     b"% @detail and the details here\n"
+     b"% @unknown is not a doc keyword\n"
+     b"% plain line comment\n"
+     b"\n"
+     b"/* block comment\n"
+     b"   with nesting /* inner */ still going\n"
+     b"*/\n"
+     b"% after the block\n"),
+
+    ("visualprolog", "strings_and_verbatim",
+     [VP_MAJOR_KW, VP_MINOR_KW, VP_DIRECTIVE_KW, VP_DOC_KW],
+     "-",
+     b"S = \"quoted with \\n and \\t escapes\",\n"
+     b"B = \"bad \\q escape\",\n"
+     b"U = \"unicode \\u0041 and bad \\uZZ\",\n"
+     b"V = @\"verbatim \"\"quoted\"\" text\",\n"
+     b"W = @<tagged <content> here>,\n"
+     b"E = \"unterminated\n"
+     b"next line default\n"),
+
+    ("visualprolog", "embedded_and_fold",
+     [VP_MAJOR_KW, VP_MINOR_KW, VP_DIRECTIVE_KW, VP_DOC_KW],
+     "fold=1",
+     b"domains\n"
+     b"    dom = {alpha,\n"
+     b"           beta,\n"
+     b"           gamma}.\n"
+     b"\n"
+     b"clauses\n"
+     b"    run() :-\n"
+     b"        D = [| string |],\n"
+     b"        N = {| placeholder |}:name,\n"
+     b"        write(D, N).\n"),
+
+    # --- Dart (dart) ---
+
+    ("dart", "basic",
+     [DART_PRIMARY_KW, DART_SECONDARY_KW, DART_TERTIARY_KW, DART_TYPES_KW],
+     "-",
+     b"// A comment\n"
+     b"/// A doc comment\n"
+     b"class Greeter {\n"
+     b"  final String name;\n"
+     b"  Greeter(this.name);\n"
+     b"  greet() => 'Hello, world!';\n"
+     b"}\n"
+     b"\n"
+     b"void main() {\n"
+     b"  var count = 42;\n"
+     b"  double ratio = 3.14;\n"
+     b"  int hex = 0x1F;\n"
+     b"  print(\"count: ${count + 1}\");\n"
+     b"}\n"),
+
+    ("dart", "strings_and_interpolation",
+     [DART_PRIMARY_KW, DART_SECONDARY_KW, DART_TERTIARY_KW, DART_TYPES_KW],
+     "-",
+     b"const a = 'single';\n"
+     b"const b = \"double\";\n"
+     b"const r = r'raw \\n string';\n"
+     b"const rt = r'''raw\n"
+     b"multiline''';\n"
+     b"const t = \"\"\"triple\n"
+     b"line\"\"\";\n"
+     b"const e = 'escapes: \\x41\\u{1F600}\\n';\n"
+     b"const name = 'world';\n"
+     b"const i = 'hello $name and ${name.length} chars';\n"
+     b"const bad = 'unterminated\n"
+     b"const err = 'cost: $ ';\n"),
+
+    ("dart", "symbols_and_metadata",
+     [DART_PRIMARY_KW, DART_SECONDARY_KW, DART_TERTIARY_KW, DART_TYPES_KW],
+     "-",
+     b"@override\n"
+     b"Widget build(BuildContext context) {\n"
+     b"  return Container();\n"
+     b"}\n"
+     b"\n"
+     b"@Deprecated('use new')\n"
+     b"void old() {}\n"
+     b"\n"
+     b"const s = #symbol;\n"
+     b"const op = #+;\n"
+     b"final m = {'a': 1, 'b': 2};\n"
+     b"f({int? x}) => x;\n"
+     b"#!/usr/bin/env dart\n"
+     b"main() {}\n"),
+
+    ("dart", "folding",
+     [DART_PRIMARY_KW, DART_SECONDARY_KW, DART_TERTIARY_KW, DART_TYPES_KW],
+     "fold=1",
+     b"import 'a.dart';\n"
+     b"import 'b.dart';\n"
+     b"\n"
+     b"// comment group\n"
+     b"// more comment\n"
+     b"\n"
+     b"void f() {\n"
+     b"  /* block\n"
+     b"     comment */\n"
+     b"  var x = \"\"\"triple\n"
+     b"  string\"\"\";\n"
+     b"  if (x) {\n"
+     b"    g();\n"
+     b"  }\n"
+     b"}\n"),
+
+    # --- Modula-2/3 (modula) ---
+
+    ("modula", "basic",
+     [MODULA_KEYWORDS, MODULA_RESERVED, MODULA_OPERATORS, MODULA_PRAGMA_KEYS,
+      MODULA_ESCAPE_CODES, MODULA_DOXYGENE_KEYS],
+     "-",
+     b"MODULE Hello;\n"
+     b"\n"
+     b"IMPORT IO;\n"
+     b"\n"
+     b"VAR\n"
+     b"    name : TEXT;\n"
+     b"    count : INTEGER;\n"
+     b"\n"
+     b"BEGIN\n"
+     b"    IO.Put(\"Hello, world!\\n\");\n"
+     b"    count := ABS(1 - 2);\n"
+     b"END Hello.\n"),
+
+    ("modula", "numbers_and_strings",
+     [MODULA_KEYWORDS, MODULA_RESERVED, MODULA_OPERATORS, MODULA_PRAGMA_KEYS,
+      MODULA_ESCAPE_CODES, MODULA_DOXYGENE_KEYS],
+     "-",
+     b"CONST\n"
+     b"    a = 16_FF;\n"
+     b"    b = 2_1010;\n"
+     b"    bad = 1_1;\n"
+     b"    c = 3.14;\n"
+     b"    d = 1.0E+10;\n"
+     b"    e = 10.0D-5;\n"
+     b"    ch = 'A';\n"
+     b"    nl = '\\n';\n"
+     b"    oct = '\\101';\n"
+     b"    badc = 'AB';\n"
+     b"    badoct = '\\1';\n"
+     b"    s = \"with \\t escape\";\n"
+     b"    bads = \"\\z\";\n"),
+
+    ("modula", "pragmas_and_doxygen",
+     [MODULA_KEYWORDS, MODULA_RESERVED, MODULA_OPERATORS, MODULA_PRAGMA_KEYS,
+      MODULA_ESCAPE_CODES, MODULA_DOXYGENE_KEYS],
+     "-",
+     b"<* INLINE *> PROCEDURE P();\n"
+     b"BEGIN\n"
+     b"    <* ASSERT TRUE *>\n"
+     b"END P;\n"
+     b"\n"
+     b"(** @brief Does things.\n"
+     b" *  @param x the value\n"
+     b" *  @unknown not a doxygen key\n"
+     b" *)\n"),
+
+    ("modula", "folding",
+     [MODULA_KEYWORDS, MODULA_RESERVED, MODULA_OPERATORS, MODULA_PRAGMA_KEYS,
+      MODULA_ESCAPE_CODES, MODULA_DOXYGENE_KEYS],
+     "fold=1",
+     b"MODULE M;\n"
+     b"\n"
+     b"PROCEDURE P();\n"
+     b"BEGIN\n"
+     b"    IF TRUE THEN\n"
+     b"        LOCK m DO\n"
+     b"            EVAL 1;\n"
+     b"        END;\n"
+     b"    END;\n"
+     b"END P;\n"
+     b"\n"
+     b"BEGIN\n"
+     b"END M.\n"),
+
+    # --- F# (fsharp) ---
+
+    ("fsharp", "basic",
+     [FS_KEYWORDS, FS_FUNCTIONS, FS_TYPES],
+     "-",
+     b"// F# line comment\n"
+     b"(* stream\n"
+     b"   comment *)\n"
+     b"let x = 42\n"
+     b"let s = \"hello\"\n"
+     b"let c = 'A'\n"
+     b"let f = 3.14\n"
+     b"let hex = 0x1F\n"
+     b"module M =\n"
+     b"    let y = x + 1\n"
+     b"    let fib n =\n"
+     b"        match n with\n"
+     b"        | 0 -> 0\n"
+     b"        | 1 -> 1\n"
+     b"        | _ -> fib (n - 1) + fib (n - 2)\n"
+     b"    do printfn \"%d\" (fib 10)\n"),
+
+    ("fsharp", "strings_and_formats",
+     [FS_KEYWORDS, FS_FUNCTIONS, FS_TYPES],
+     "-",
+     b"let verbatim = @\"C:\\path\\to\\file\"\n"
+     b"let raw = \"\"\"multi\n"
+     b"line\"\"\"\n"
+     b"let name = \"world\"\n"
+     b"let interp = $\"hello {name}\"\n"
+     b"let interpFmt = $\"{name,10}\"\n"
+     b"let printfn1 = sprintf \"%d items %s\" 5 \"x\"\n"
+     b"let fmt = sprintf \"%-10.3f\" 1.0\n"
+     b"let bytearr = \"abc\"B\n"
+     b"let bytechar = 'A'B\n"),
+
+    ("fsharp", "directives_and_operators",
+     [FS_KEYWORDS, FS_FUNCTIONS, FS_TYPES],
+     "-",
+     b"#light\n"
+     b"#line 10 \"file.fs\"\n"
+     b"#if DEBUG\n"
+     b"let dbg = true\n"
+     b"#endif\n"
+     b"#! /usr/bin/env fsx\n"
+     b"[<EntryPoint>]\n"
+     b"let main _ = 0\n"
+     b"let q = <@ x + 1 @>\n"
+     b"let ``quoted ident`` = 1\n"
+     b"let unit1 = ()\n"
+     b"let list1 = []\n"
+     b"let obj1 = System.String('c', 3)\n"),
+
+    ("fsharp", "folding",
+     [FS_KEYWORDS, FS_FUNCTIONS, FS_TYPES],
+     "fold=1;fold.fsharp.preprocessor=1",
+     b"open System\n"
+     b"open System.Text\n"
+     b"\n"
+     b"// grouped comment\n"
+     b"// continued comment\n"
+     b"\n"
+     b"(* multi\n"
+     b"   line\n"
+     b"   comment *)\n"
+     b"\n"
+     b"#if DEBUG\n"
+     b"let dbg = 1\n"
+     b"#endif\n"
+     b"\n"
+     b"let f x =\n"
+     b"    if x then\n"
+     b"        1\n"
+     b"    else\n"
+     b"        0\n"),
 ]
 
 

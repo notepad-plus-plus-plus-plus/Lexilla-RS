@@ -4376,3 +4376,197 @@ pub const SCE_CLW_STANDARD_EQUATE: i32 = 14;
 pub const SCE_CLW_ERROR: i32 = 15;
 /// Deprecated keyword.
 pub const SCE_CLW_DEPRECATED: i32 = 16;
+
+/// `SCLEX_VISUALPROLOG` — Visual Prolog.
+pub const SCLEX_VISUALPROLOG: i32 = 107;
+/// White space.
+pub const SCE_VISUALPROLOG_DEFAULT: i32 = 0;
+/// Major keyword.
+pub const SCE_VISUALPROLOG_KEY_MAJOR: i32 = 1;
+/// Minor keyword.
+pub const SCE_VISUALPROLOG_KEY_MINOR: i32 = 2;
+/// Directive keyword.
+pub const SCE_VISUALPROLOG_KEY_DIRECTIVE: i32 = 3;
+/// Multiline comment `/* */`.
+pub const SCE_VISUALPROLOG_COMMENT_BLOCK: i32 = 4;
+/// Line comment `% ...`.
+pub const SCE_VISUALPROLOG_COMMENT_LINE: i32 = 5;
+/// Doc keyword in comment `% @short ...`.
+pub const SCE_VISUALPROLOG_COMMENT_KEY: i32 = 6;
+/// A non-recognized doc keyword `% @qqq ...`.
+pub const SCE_VISUALPROLOG_COMMENT_KEY_ERROR: i32 = 7;
+/// Identifier.
+pub const SCE_VISUALPROLOG_IDENTIFIER: i32 = 8;
+/// Variable.
+pub const SCE_VISUALPROLOG_VARIABLE: i32 = 9;
+/// Anonymous variable `_XXX`.
+pub const SCE_VISUALPROLOG_ANONYMOUS: i32 = 10;
+/// Number.
+pub const SCE_VISUALPROLOG_NUMBER: i32 = 11;
+/// Operator.
+pub const SCE_VISUALPROLOG_OPERATOR: i32 = 12;
+/// Unused.
+pub const SCE_VISUALPROLOG_UNUSED1: i32 = 13;
+/// Unused.
+pub const SCE_VISUALPROLOG_UNUSED2: i32 = 14;
+/// Unused.
+pub const SCE_VISUALPROLOG_UNUSED3: i32 = 15;
+/// Quotes surrounding string literals.
+pub const SCE_VISUALPROLOG_STRING_QUOTE: i32 = 16;
+/// Escape sequence in string literal.
+pub const SCE_VISUALPROLOG_STRING_ESCAPE: i32 = 17;
+/// Error in escape sequence in string literal.
+pub const SCE_VISUALPROLOG_STRING_ESCAPE_ERROR: i32 = 18;
+/// Unused.
+pub const SCE_VISUALPROLOG_UNUSED4: i32 = 19;
+/// String literal.
+pub const SCE_VISUALPROLOG_STRING: i32 = 20;
+/// Unused.
+pub const SCE_VISUALPROLOG_UNUSED5: i32 = 21;
+/// Verbatim/multiline string literal EOL.
+pub const SCE_VISUALPROLOG_STRING_EOL: i32 = 22;
+/// Embedded syntax `[| ... |]`.
+pub const SCE_VISUALPROLOG_EMBEDDED: i32 = 23;
+/// Syntax place holder `{| ... |}:ident` in embedded syntax.
+pub const SCE_VISUALPROLOG_PLACEHOLDER: i32 = 24;
+
+/// `SCLEX_DART` — Dart.
+pub const SCLEX_DART: i32 = 138;
+/// White space.
+pub const SCE_DART_DEFAULT: i32 = 0;
+/// Comment `//`.
+pub const SCE_DART_COMMENTLINE: i32 = 1;
+/// Comment `///`.
+pub const SCE_DART_COMMENTLINEDOC: i32 = 2;
+/// Comment `/* */`.
+pub const SCE_DART_COMMENTBLOCK: i32 = 3;
+/// Comment `/** */`.
+pub const SCE_DART_COMMENTBLOCKDOC: i32 = 4;
+/// Single quoted string.
+pub const SCE_DART_STRING_SQ: i32 = 5;
+/// Double quoted string.
+pub const SCE_DART_STRING_DQ: i32 = 6;
+/// Single quoted multiline string.
+pub const SCE_DART_TRIPLE_STRING_SQ: i32 = 7;
+/// Double quoted multiline string.
+pub const SCE_DART_TRIPLE_STRING_DQ: i32 = 8;
+/// Single quoted raw string.
+pub const SCE_DART_RAWSTRING_SQ: i32 = 9;
+/// Double quoted raw string.
+pub const SCE_DART_RAWSTRING_DQ: i32 = 10;
+/// Single quoted multiline raw string.
+pub const SCE_DART_TRIPLE_RAWSTRING_SQ: i32 = 11;
+/// Double quoted multiline raw string.
+pub const SCE_DART_TRIPLE_RAWSTRING_DQ: i32 = 12;
+/// Escape sequence.
+pub const SCE_DART_ESCAPECHAR: i32 = 13;
+/// Identifier.
+pub const SCE_DART_IDENTIFIER: i32 = 14;
+/// Identifier following `$` inside strings.
+pub const SCE_DART_IDENTIFIER_STRING: i32 = 15;
+/// Operator.
+pub const SCE_DART_OPERATOR: i32 = 16;
+/// Braces following `$` inside string.
+pub const SCE_DART_OPERATOR_STRING: i32 = 17;
+/// Symbol name introduced by `#`.
+pub const SCE_DART_SYMBOL_IDENTIFIER: i32 = 18;
+/// Operator introduced by `#`.
+pub const SCE_DART_SYMBOL_OPERATOR: i32 = 19;
+/// Number.
+pub const SCE_DART_NUMBER: i32 = 20;
+/// Keys preceding `:` and named parameters.
+pub const SCE_DART_KEY: i32 = 21;
+/// Metadata introduced by `@`.
+pub const SCE_DART_METADATA: i32 = 22;
+/// Primary keywords.
+pub const SCE_DART_KW_PRIMARY: i32 = 23;
+/// Secondary keywords.
+pub const SCE_DART_KW_SECONDARY: i32 = 24;
+/// Tertiary keywords.
+pub const SCE_DART_KW_TERTIARY: i32 = 25;
+/// Global types.
+pub const SCE_DART_KW_TYPE: i32 = 26;
+/// End of line where string is not closed.
+pub const SCE_DART_STRINGEOL: i32 = 27;
+
+/// `SCLEX_MODULA` — Modula-2/3.
+pub const SCLEX_MODULA: i32 = 101;
+/// White space.
+pub const SCE_MODULA_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_MODULA_COMMENT: i32 = 1;
+/// Doxygen comment.
+pub const SCE_MODULA_DOXYCOMM: i32 = 2;
+/// Doxygen keyword.
+pub const SCE_MODULA_DOXYKEY: i32 = 3;
+/// Keyword.
+pub const SCE_MODULA_KEYWORD: i32 = 4;
+/// Reserved keyword.
+pub const SCE_MODULA_RESERVED: i32 = 5;
+/// Number.
+pub const SCE_MODULA_NUMBER: i32 = 6;
+/// Based number.
+pub const SCE_MODULA_BASENUM: i32 = 7;
+/// Float.
+pub const SCE_MODULA_FLOAT: i32 = 8;
+/// String.
+pub const SCE_MODULA_STRING: i32 = 9;
+/// String special character.
+pub const SCE_MODULA_STRSPEC: i32 = 10;
+/// Character.
+pub const SCE_MODULA_CHAR: i32 = 11;
+/// Character special.
+pub const SCE_MODULA_CHARSPEC: i32 = 12;
+/// Procedure.
+pub const SCE_MODULA_PROC: i32 = 13;
+/// Pragma.
+pub const SCE_MODULA_PRAGMA: i32 = 14;
+/// Pragma keyword.
+pub const SCE_MODULA_PRGKEY: i32 = 15;
+/// Operator.
+pub const SCE_MODULA_OPERATOR: i32 = 16;
+/// Bad string.
+pub const SCE_MODULA_BADSTR: i32 = 17;
+
+/// `SCLEX_FSHARP` — F#.
+pub const SCLEX_FSHARP: i32 = 132;
+/// White space.
+pub const SCE_FSHARP_DEFAULT: i32 = 0;
+/// Keyword.
+pub const SCE_FSHARP_KEYWORD: i32 = 1;
+/// Keyword 2.
+pub const SCE_FSHARP_KEYWORD2: i32 = 2;
+/// Keyword 3.
+pub const SCE_FSHARP_KEYWORD3: i32 = 3;
+/// Keyword 4.
+pub const SCE_FSHARP_KEYWORD4: i32 = 4;
+/// Keyword 5.
+pub const SCE_FSHARP_KEYWORD5: i32 = 5;
+/// Identifier.
+pub const SCE_FSHARP_IDENTIFIER: i32 = 6;
+/// Quoted identifier.
+pub const SCE_FSHARP_QUOT_IDENTIFIER: i32 = 7;
+/// Comment.
+pub const SCE_FSHARP_COMMENT: i32 = 8;
+/// Line comment.
+pub const SCE_FSHARP_COMMENTLINE: i32 = 9;
+/// Preprocessor.
+pub const SCE_FSHARP_PREPROCESSOR: i32 = 10;
+/// Line number directive.
+pub const SCE_FSHARP_LINENUM: i32 = 11;
+/// Operator.
+pub const SCE_FSHARP_OPERATOR: i32 = 12;
+/// Number.
+pub const SCE_FSHARP_NUMBER: i32 = 13;
+/// Character.
+pub const SCE_FSHARP_CHARACTER: i32 = 14;
+/// String.
+pub const SCE_FSHARP_STRING: i32 = 15;
+/// Verbatim string.
+pub const SCE_FSHARP_VERBATIM: i32 = 16;
+/// Quotation.
+pub const SCE_FSHARP_QUOTATION: i32 = 17;
+/// Attribute.
+pub const SCE_FSHARP_ATTRIBUTE: i32 = 18;
+/// Format specifier.
+pub const SCE_FSHARP_FORMAT_SPEC: i32 = 19;
