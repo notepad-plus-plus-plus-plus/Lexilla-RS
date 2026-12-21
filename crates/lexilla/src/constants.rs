@@ -2655,3 +2655,77 @@ pub const SCE_ASY_STRINGEOL: i32 = 9;
 pub const SCE_ASY_COMMENTLINEDOC: i32 = 10;
 /// Keyword 2.
 pub const SCE_ASY_WORD2: i32 = 11;
+
+/// `SCLEX_SREC` — Motorola S-Record.
+pub const SCLEX_SREC: i32 = 117;
+/// `SCLEX_IHEX` — Intel HEX.
+pub const SCLEX_IHEX: i32 = 118;
+/// `SCLEX_TEHEX` — Tektronix extended HEX.
+pub const SCLEX_TEHEX: i32 = 119;
+/// Default.
+pub const SCE_HEX_DEFAULT: i32 = 0;
+/// Record start.
+pub const SCE_HEX_RECSTART: i32 = 1;
+/// Record type.
+pub const SCE_HEX_RECTYPE: i32 = 2;
+/// Unknown record type.
+pub const SCE_HEX_RECTYPE_UNKNOWN: i32 = 3;
+/// Byte count.
+pub const SCE_HEX_BYTECOUNT: i32 = 4;
+/// Wrong byte count.
+pub const SCE_HEX_BYTECOUNT_WRONG: i32 = 5;
+/// No address.
+pub const SCE_HEX_NOADDRESS: i32 = 6;
+/// Data address.
+pub const SCE_HEX_DATAADDRESS: i32 = 7;
+/// Record count.
+pub const SCE_HEX_RECCOUNT: i32 = 8;
+/// Start address.
+pub const SCE_HEX_STARTADDRESS: i32 = 9;
+/// Unknown address field.
+pub const SCE_HEX_ADDRESSFIELD_UNKNOWN: i32 = 10;
+/// Extended address.
+pub const SCE_HEX_EXTENDEDADDRESS: i32 = 11;
+/// Odd data.
+pub const SCE_HEX_DATA_ODD: i32 = 12;
+/// Even data.
+pub const SCE_HEX_DATA_EVEN: i32 = 13;
+/// Unknown data.
+pub const SCE_HEX_DATA_UNKNOWN: i32 = 14;
+/// Empty data.
+pub const SCE_HEX_DATA_EMPTY: i32 = 15;
+/// Checksum.
+pub const SCE_HEX_CHECKSUM: i32 = 16;
+/// Wrong checksum.
+pub const SCE_HEX_CHECKSUM_WRONG: i32 = 17;
+/// Garbage after record end.
+pub const SCE_HEX_GARBAGE: i32 = 18;
+
+/// `SCLEX_REGISTRY` — Windows Registry.
+pub const SCLEX_REGISTRY: i32 = 115;
+/// Default.
+pub const SCE_REG_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_REG_COMMENT: i32 = 1;
+/// Value name.
+pub const SCE_REG_VALUENAME: i32 = 2;
+/// String.
+pub const SCE_REG_STRING: i32 = 3;
+/// Hex digit.
+pub const SCE_REG_HEXDIGIT: i32 = 4;
+/// Value type.
+pub const SCE_REG_VALUETYPE: i32 = 5;
+/// Added key.
+pub const SCE_REG_ADDEDKEY: i32 = 6;
+/// Deleted key.
+pub const SCE_REG_DELETEDKEY: i32 = 7;
+/// Escaped.
+pub const SCE_REG_ESCAPED: i32 = 8;
+/// Key path GUID.
+pub const SCE_REG_KEYPATH_GUID: i32 = 9;
+/// String GUID.
+pub const SCE_REG_STRING_GUID: i32 = 10;
+/// Parameter.
+pub const SCE_REG_PARAMETER: i32 = 11;
+/// Operator.
+pub const SCE_REG_OPERATOR: i32 = 12;

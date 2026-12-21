@@ -5297,6 +5297,91 @@ FIXTURES = [
      b"}\n"
      b"draw((5,5));\n"
      b"label(\"z\", (6,6));\n"),
+    # ------------------------------------------------------------------
+    # Intel HEX (ihex)
+    # ------------------------------------------------------------------
+    ("ihex", "basic", ["-", "-", "-", "-"], "-",
+     b":0200000212FEEC\n"
+     b":04010000DEADBEEFC3\n"
+     b":0401040001020304ED\n"
+     b":02000004FFFEFD\n"
+     b":0102000042BB\n"
+     b":00000001FF\n"
+     b":020000051234B5\n"
+     b":00000003FD\n"
+     b":0401080001020304EDFF\n"
+     b"garbage line without colon\n"
+     b":02\n"),
+
+    ("ihex", "folding", ["-", "-", "-", "-"], "fold=1",
+     b":0200000212FEEC\n"
+     b":04010000DEADBEEFC3\n"
+     b":0401040001020304ED\n"
+     b":02000004FFFEFD\n"
+     b":0102000042BB\n"
+     b":0102040042BB\n"
+     b":00000001FF\n"),
+
+    # ------------------------------------------------------------------
+    # Motorola S-Record (srec)
+    # ------------------------------------------------------------------
+    ("srec", "basic", ["-", "-", "-", "-"], "-",
+     b"S00248496C\n"
+     b"S1040010DEAD60\n"
+     b"S205001234DEAD29\n"
+     b"S30600123456DEADD2\n"
+     b"S5020003FA\n"
+     b"S6020003FA\n"
+     b"S704001234565F\n"
+     b"S80312345660\n"
+     b"S9020010ED\n"
+     b"SX020003FF\n"
+     b"S1040010DEAD61\n"
+     b"S1040010DEAD60EE\n"
+     b"S1040010DE\n"),
+
+    # ------------------------------------------------------------------
+    # Tektronix extended HEX (tehex)
+    # ------------------------------------------------------------------
+    ("tehex", "basic", ["-", "-", "-", "-"], "-",
+     b"%12638000000100ABCD\n"
+     b"%126180000001041234\n"
+     b"%0E816000000000\n"
+     b"%0E616000000001\n"
+     b"%12638000000100ABCDFF\n"
+     b"%12628000000100ABCD\n"),
+
+    # ------------------------------------------------------------------
+    # Windows Registry (registry)
+    # ------------------------------------------------------------------
+    ("registry", "basic", ["-", "-", "-", "-"], "-",
+     b"Windows Registry Editor Version 5.00\n"
+     b"; a comment line\n"
+     b"\n"
+     b"[HKEY_LOCAL_MACHINE\\SOFTWARE\\Test]\n"
+     b"\"StringValue\"=\"hello world\"\n"
+     b"\"Name with = sign\"=\"val\"\n"
+     b"\"Dword\"=dword:00000064\n"
+     b"\"Expanded\"=hex(2):25,00,48,00\n"
+     b"\"Default\"=@\n"
+     b"\n"
+     b"[HKEY_CURRENT_USER\\Software\\{B54F3741-5B07-11cf-A4B0-00AA004A55E8}]\n"
+     b"\"GUID\"=\"{D27CDB6E-AE6D-11cf-96B8-444553540000}\"\n"
+     b"\n"
+     b"[-HKEY_LOCAL_MACHINE\\SOFTWARE\\Gone]\n"
+     b"\"Esc\"=\"a\\\"b\\\\c\\\\\"\n"
+     b"\"Param\"=\"use %1 and %*\"\n"),
+
+    ("registry", "folding", ["-", "-", "-", "-"], "fold=1;fold.compact=1",
+     b"[HKEY_LOCAL_MACHINE\\SOFTWARE\\A]\n"
+     b"\"One\"=\"1\"\n"
+     b"\n"
+     b"[HKEY_LOCAL_MACHINE\\SOFTWARE\\A\\Sub]\n"
+     b"\"Two\"=\"2\"\n"
+     b"[-HKEY_LOCAL_MACHINE\\SOFTWARE\\B]\n"
+     b"\"Three\"=\"3\"\n"
+     b"   \n"
+     b"[HKEY_LOCAL_MACHINE\\SOFTWARE\\C]\n"),
 ]
 
 

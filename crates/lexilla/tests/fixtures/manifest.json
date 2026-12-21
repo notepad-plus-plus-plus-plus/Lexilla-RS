@@ -5108,5 +5108,83 @@
   "props": "fold=1;fold.comment=1",
   "text_file": "asy_folding.txt",
   "expected_file": "asy_folding.expected"
+ },
+ {
+  "lexer": "ihex",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "ihex_basic.txt",
+  "expected_file": "ihex_basic.expected"
+ },
+ {
+  "lexer": "ihex",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "ihex_folding.txt",
+  "expected_file": "ihex_folding.expected"
+ },
+ {
+  "lexer": "srec",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "srec_basic.txt",
+  "expected_file": "srec_basic.expected"
+ },
+ {
+  "lexer": "tehex",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "tehex_basic.txt",
+  "expected_file": "tehex_basic.expected"
+ },
+ {
+  "lexer": "registry",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "registry_basic.txt",
+  "expected_file": "registry_basic.expected"
+ },
+ {
+  "lexer": "registry",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "registry_folding.txt",
+  "expected_file": "registry_folding.expected"
  }
 ]
