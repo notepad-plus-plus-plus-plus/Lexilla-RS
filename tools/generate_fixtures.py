@@ -165,6 +165,14 @@ POV_KW5 = ("sin cos tan asin acos atan atan2 sqrt abs ceil floor min max pow exp
            "substr asc chr val")
 
 
+
+# Basic-family host keywords (bundled Notepad++ langs.model.xml).
+BLITZ_KW = ("abs accepttcpstream acos after and apptitle asc asin atan atan2 automidhandle autosuspend availvidmem backbuffer banksize before bin calldll case ceil changedir channelpan channelpitch channelplaying channelvolume chr closedir closefile closemovie closetcpserver closetcpstream closeudpstream cls clscolor color colorblue colorgreen colorred commandline const copybank copyfile copyimage copypixel copypixelfast copyrect copystream cos countgfxdrivers countgfxmodes counthostips createbank createdir createimage createnetplayer createprocess createtcpserver createtimer createudpstream currentdate currentdir currenttime data debuglog default delay delete deletedir deletefile deletenetplayer desktopbuffer dim dottedip drawblock drawblockrect drawimage drawimagerect drawmovie each else else if elseif end end function end if end select " "end type endgraphics endif eof execfile exit exp false field filepos filesize filetype first flip float floor flushjoy flushkeys flushmouse fontheight fontname fontsize fontstyle fontwidth for forever freebank freefont freeimage freesound freetimer frontbuffer function gammablue gammagreen gammared getcolor getenv getkey getmouse gfxdrivername gfxmodedepth gfxmodeexists gfxmodeformat gfxmodeheight gfxmodewidth global gosub goto grabimage graphics graphicsbuffer graphicsdepth graphicsformat graphicsheight graphicswidth handleimage hex hidepointer hostip hostnetgame if imagebuffer imageheight imagerectcollide imagerectoverlap imagescollide imagesoverlap imagewidth imagexhandle imageyhandle include input insert instr int joinnetgame joydown joyhat joyhit joypitch joyroll joytype joyu joyudir joyv joyvdir joyx joyxdir " "joyy joyyaw joyydir joyz joyzdir keydown keyhit keywait last left len line loadanimimage loadbuffer loadfont loadimage loadsound local lockbuffer lockedformat lockedpitch lockedpixels log log10 loopsound lower lset maskimage mid midhandle millisecs mod morefiles mousedown mousehit mousex mousexspeed mousey mouseyspeed mousez mousezspeed movemouse movieheight movieplaying moviewidth netmsgdata netmsgfrom netmsgto netmsgtype netplayerlocal netplayername new next nextfile not null openfile openmovie opentcpstream or origin oval pausechannel pausetimer peekbyte peekfloat peekint peekshort pi playcdtrack playmusic playsound plot pokebyte pokefloat pokeint pokeshort print queryobject rand read readavail readbyte readbytes readdir readfile readfloat readint readline readpixel " "readpixelfast readshort readstring rect rectsoverlap recvnetmsg recvudpmsg repeat replace resettimer resizebank resizeimage restore resumechannel resumetimer return right rnd rndseed rotateimage rset runtimeerror sar savebuffer saveimage scaleimage scanline seedrnd seekfile select sendnetmsg sendudpmsg setbuffer setenv setfont setgamma setgfxdriver sgn shl showpointer shr sin soundpan soundpitch soundvolume sqr startnetgame step stop stopchannel stopnetgame str string stringheight stringwidth systemproperty tan tcpstreamip tcpstreamport tcptimeouts text tformfilter tformimage then tileblock tileimage timerticks to totalvidmem trim true type udpmsgip udpmsgport udpstreamip udpstreamport udptimeouts unlockbuffer until updategamma upper viewport vwait waitkey waitmouse waittimer wend while write writebyte ""writebytes writefile writefloat writeint writeline writepixel writepixelfast writeshort writestring xor")
+PURE_KW = ("and break case continue data datasection declare declarecdll declaredll default deftype dim else elseif end enddatasection endenumeration endif endinterface endprocedure endselect endstructure endstructureunion enumeration extends fakereturn for foreach forever global gosub goto if includebinary includefile includepath interface newlist next or procedure procedurecdll proceduredll procedurereturn protected read repeat restore return select shared static step structure structureunion to until wend while xincludefile")
+PURE_PP = ("compilercase compilerdefault compilerelse compilerendif compilerendselect compilerif compilerselect")
+FREE_KW = ("append as asc asin asm atan2 atn beep bin binary bit bitreset bitset bload bsave byref byte byval call callocate case cbyte cdbl cdecl chain chdir chr cint circle clear clng clngint close cls color command common cons const continue cos cshort csign csng csrlin cubyte cuint culngint cunsg curdir cushort custom cvd cvi cvl cvlongint cvs cvshort data date deallocate declare defbyte defdbl defined defint deflng deflngint defshort defsng defstr defubyte defuint defulngint defushort dim dir do double draw dylibload dylibsymbol else elseif end enum environ environ$ eof eqv " "erase err error exec exepath exit exp export extern field fix flip for fre freefile function get getjoystick getkey getmouse gosub goto hex hibyte hiword if iif imagecreate imagedestroy imp inkey inp input instr int integer is kill lbound lcase left len let lib line lobyte loc local locate lock lof log long longint loop loword lset ltrim mid mkd mkdir mki mkl mklongint mks mkshort mod multikey mutexcreate mutexdestroy mutexlock mutexunlock name next not oct on once open option or out output overload paint palette pascal pcopy peek peeki " "peeks pipe pmap point pointer poke pokei pokes pos preserve preset print private procptr pset ptr public put random randomize read reallocate redim rem reset restore resume resume next return rgb rgba right rmdir rnd rset rtrim run sadd screen screencopy screeninfo screenlock screenptr screenres screenset screensync screenunlock seek statement seek function selectcase setdate setenviron setmouse settime sgn shared shell shl short shr sin single sizeof sleep space spc sqr static stdcall step stop str string string strptr sub swap system tab tan then threadcreate threadwait time time timer to ""trans trim type ubound ubyte ucase uinteger ulongint union unlock unsigned until ushort using va_arg va_first va_next val val64 valint varptr view viewprint wait wend while width window windowtitle with write xor zstring")
+FREE_PP = ("#define #dynamic #else #endif #error #if #ifdef #ifndef #inclib #include #print #static #undef")
+
 # SAS host keywords (bundled Notepad++ langs.model.xml "sas" language).
 SAS_KW1 = ("abs addrlong airy allcomb allcombi allperm anyalnum anyalpha anycntrl anydigit anyfirst anygraph anylower anyname anyprint anypunct anyspace anyupper anyxdigit arcos arcosh arsin arsinh artanh atan atan2 attrc attrn band beta betainv bhamming_32 bhamming_hex blackclprc blackptprc blkshclprc blkshptprc blshift bnot bor brshift bxor byte call cat catq cats catt catx cdf ceil ceilz cexist char choosec choosen cinv clibexist close cmiss cnonct coalesce coalescec collate comb compare compbl compcost compfuzz compfuzz_miss compged complev compound compress compsrv_oval compsrv_unquote2 constant convx convxp cos cosh cot count countc countw csc css cumipmt cumprinc curobs " "cv daccdb daccdbsl daccsl daccsyd dacctab dairy datdif date datejul datepart datetime day dclose dcreate depdb depdbsl depsl depsyd deptab dequote deviance dhms dif digamma dim dinfo divide dlgcdir dnum dopen doptname doptnum dosubl dread dropnote dsname dur durp effrate envlen erf erfc euclid execute exist exp expm1 fact fappend fclose fcol fcopy fdelete fetch fetchobs fexist fget fileexist filename fileref finance find findc findw finfo finv fipname fipnamel fipstate first floor floorz fmtinfo fnonct fnote fopen foptname foptnum fpoint fpos fput fread frewind frlen fsep fuzz fwrite gaminv gamma " "garkhclprc garkhptprc gcd geodist geomean geomeanz getcasurl getlcaslib getlsessref getltag getoption getsessopt getvarc getvarn gitfn_clone gitfn_commit gitfn_commitfree gitfn_commit_get gitfn_commit_log gitfn_co_branch gitfn_del_branch gitfn_del_repo gitfn_diff gitfn_diff_free gitfn_diff_get gitfn_diff_idx_f gitfn_idx_add gitfn_idx_remove gitfn_mrg_branch gitfn_new_branch gitfn_pull gitfn_push gitfn_reset gitfn_reset_file gitfn_status gitfn_statusfree gitfn_status_get gitfn_version git_branch_chkout git_branch_delete git_branch_merge git_branch_new git_clone git_commit git_commit_free git_commit_get git_commit_log git_delete_repo git_diff git_diff_file_idx git_diff_free git_diff_get git_diff_to_file git_fetch git_index_add git_index_remove git_init_repo git_pull git_push git_rebase git_rebase_op git_ref_free git_ref_get git_ref_list git_reset git_reset_file git_set_url git_stash git_stash_apply git_stash_drop git_stash_pop git_status git_status_free git_status_get git_version graycode harmean harmeanz hashing hashing_file hashing_hmac hashing_hmac_file hashing_hmac_init hashing_init hashing_part hashing_term hash_fast_hex hash_xx_hex hbound hms " "holiday holidayck holidaycount holidayname holidaynx holidayny holidaytest hour htmldecode htmlencode ibessel ifc ifn index indexc indexw input inputc inputn int intcindex intck intcycle intfit intfmt intget intindex intnx intrr intseas intshift inttest intz iorcmsg ipmt iqr irr is8601_convert jbessel jsonpp juldate juldate7 kurtosis label lag largest lbound lcm lcomb left length lengthc lengthm lengthn lexcomb lexcombi lexperk lexperm lfact lgamma libname libref log log10 log1px log2 logbeta logcdf logistic logpdf logsdf lowcase lperm lpnorm mad margrclprc margrptprc max md5 mdy mean median min minute missing mod modexist module modulec modulen " "modz month mopen mort msplint mvalid n netpv nliteral nmiss nomrate normal notalnum notalpha notcntrl notdigit note notfirst notgraph notlower notname notprint notpunct notspace notupper notxdigit npv nvalid nwkdom open ordinal pathname pctl pdf peekclong peeklong perm pmt point poisson pokelong ppmt probbeta probbnml probbnrm probchi probf probgam probhypr probit probmc probmed probnegb probnorm probt propcase prxchange prxdebug prxfree prxmatch prxnext prxparen prxparse prxposn prxsubstr ptrlongadd put putc putn pvp qtr quantile quote ranbin rancau rancomb rand randperm ranexp rangam range rank rannor ranperk ranperm ranpoi rantbl rantri ranuni rename " "repeat resolve reverse rewind right rms round rounde roundz saving savings scan sdf sec second sessbusy sessfound set sha256 sha256hex sha256hmachex sign sin sinh skewness sleep smallest softmax sort sortc sortn soundex spedis sqrt squantile std stderr stdize stfips stname stnamel stream streaminit streamrewind strip subpad substr substrn sum sumabs symexist symget symglobl symlocal symput symputx sysexist sysget sysmsg sysparm sysprocessid sysprocessname sysprod sysrc system tan tanh time timepart timevalue tinv tnonct today translate transtrn tranwrd trigamma trim trimn trunc tslvl typeof tzoneid tzonename tzoneoff tzones2u tzoneu2s uniform upcase urldecode ""urlencode uss uuidgen var varfmt varinfmt varlabel varlen varname varnum varray varrayx vartype verify vformat vformatd vformatdx vformatn vformatnx vformatw vformatwx vformatx vinarray vinarrayx vinformat vinformatd vinformatdx vinformatn vinformatnx vinformatw vinformatwx vinformatx vlabel vlabelx vlength vlengthx vname vnamex vnext vtype vtypex vvalue vvaluex week weekday whichc whichn year yieldp yrdif yyq zipcity zipcitydistance zipfips zipname zipnamel zipstate")
 SAS_KW2 = ("%abort %by %copy %display %do %do %else %end %global %goto %if %if %input %let %local %macro %mend %put %return %symdel %syscall %sysexec %syslput %sysmacdelete %sysmstoreclear %sysrput %then %to %until %while %window")
@@ -4163,6 +4171,99 @@ FIXTURES = [
      b"plainidentifier\n"
      b"123 456\n"
      b"END\n"),
+
+    ("blitzbasic", "basic",
+     [BLITZ_KW, "-", "-", "-"], "-",
+     b"; BlitzBasic demo\n"
+     b"Graphics 640, 480\n"
+     b".label\n"
+     b"Local a = 10\n"
+     b"Print \"hello \" + a\n"
+     b"'not a comment in blitz (only ;)\n"
+     b"If a > 5 Then\n"
+     b"  a = a - 1\n"
+     b"EndIf\n"
+     b"Function Add(x, y)\n"
+     b"  Return x + y\n"
+     b"End Function\n"
+     b"Type point\n"
+     b"  Field x\n"
+     b"End Type\n"
+     b";{ explicit fold\n"
+     b"a = 1\n"
+     b";}\n"),
+
+    ("purebasic", "basic",
+     [PURE_KW, PURE_PP, "-", "-"], "-",
+     b"; PureBasic demo\n"
+     b"CompilerIf #PB_Compiler_Debugger\n"
+     b"  Debug \"debug build\"\n"
+     b"CompilerEndIf\n"
+     b"#Constant = 10\n"
+     b"Procedure Add(x, y)\n"
+     b"  ProcedureReturn x + y\n"
+     b"EndProcedure\n"
+     b"Structure vec\n"
+     b"  x.f\n"
+     b"EndStructure\n"
+     b"Enumeration\n"
+     b"  #One\n"
+     b"  #Two\n"
+     b"EndEnumeration\n"
+     b"Define a = $1F + %1010 + &hFF\n"
+     b"s.s = \"str\"\n"
+     b"unterminated = \"oops\n"),
+
+    ("freebasic", "basic",
+     [FREE_KW, FREE_PP, "-", "-"], "-",
+     b"' FreeBasic demo\n"
+     b"'$Include \"header.bi\"\n"
+     b"#define MAX 10\n"
+     b"Dim a As Integer = &h2A\n"
+     b"Dim b As Integer = &b1010\n"
+     b"Dim c As Integer = %1101\n"
+     b"Dim d As Integer = $FF\n"
+     b"Print \"hello\"; a\n"
+     b"Function f(x As Integer) As Integer\n"
+     b"  Return x + 1\n"
+     b"End Function\n"
+     b"Sub s()\n"
+     b"End Sub\n"
+     b"Enum color\n"
+     b"  red\n"
+     b"End Enum\n"
+     b"Type vec\n"
+     b"  x As Integer\n"
+     b"End Type\n"
+     b"/'\n"
+     b"a block\n"
+     b"comment\n"
+     b"more\n"
+     b"'/\n"
+     b"/'* doc block\n"
+     b"  @param x an int\n"
+     b"  \\return the answer\n"
+     b"'/\n"
+     b"'* doc line\n"
+     b"  \\param y another\n"
+     b"'  @param x an int\n"
+     b"Dim bad$ = \"unterminated\n"),
+
+    ("freebasic", "folding",
+     [FREE_KW, "-", "-", "-"], "fold=1;fold.basic.syntax.based=1",
+     b"Function f()\n"
+     b"  If 1 Then\n"
+     b"    x = 1\n"
+     b"  End If\n"
+     b"End Function\n"
+     b"\n"
+     b"Sub s()\n"
+     b"End   Sub\n"
+     b"Type t\n"
+     b"End Type\n"
+     b"'{ explicit\n"
+     b"y = 2\n"
+     b"'}\n"),
 
     ("caml", "basic",
      [CAML_KW, CAML_KW2, CAML_KW3], "-",

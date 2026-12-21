@@ -2353,3 +2353,10 @@ pub const SCE_POV_WORD6: i32 = 14;
 pub const SCE_POV_WORD7: i32 = 15;
 /// Word 8.
 pub const SCE_POV_WORD8: i32 = 16;
+
+/// `SCLEX_BLITZBASIC` — BlitzBasic.
+pub const SCLEX_BLITZBASIC: i32 = 66;
+/// `SCLEX_PUREBASIC` — PureBasic.
+pub const SCLEX_PUREBASIC: i32 = 67;
+/// `SCLEX_FREEBASIC` — FreeBasic.
+pub const SCLEX_FREEBASIC: i32 = 75;
