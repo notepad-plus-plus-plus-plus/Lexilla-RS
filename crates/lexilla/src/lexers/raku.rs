@@ -410,10 +410,10 @@ fn is_q_lang_start_at_sc_pos(
 
 /// `IsRegexStartAtScPos`
 /// - returns true if this is a valid Regex sc position
-///   - ref: https://docs.raku.org/language/regexes
-///   - Regex: (rx/s/m/tr/y) :adverb /:adverb /;
-///   -              regex R :adverb //;
-///   -                     /:adverb /;
+///   ref: https://docs.raku.org/language/regexes
+/// - Regex: (rx/s/m/tr/y) :adverb /:adverb /;
+///   regex R :adverb //;
+///   /:adverb /;
 fn is_regex_start_at_sc_pos(
     sc: &mut StyleContext<'_>,
     type_: &mut i32,
