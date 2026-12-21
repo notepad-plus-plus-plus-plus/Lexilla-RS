@@ -4570,3 +4570,84 @@ pub const SCE_FSHARP_QUOTATION: i32 = 17;
 pub const SCE_FSHARP_ATTRIBUTE: i32 = 18;
 /// Format specifier.
 pub const SCE_FSHARP_FORMAT_SPEC: i32 = 19;
+
+/// `SCLEX_NIM` — Nim.
+pub const SCLEX_NIM: i32 = 126;
+/// White space.
+pub const SCE_NIM_DEFAULT: i32 = 0;
+/// Block comment.
+pub const SCE_NIM_COMMENT: i32 = 1;
+/// Block doc comment.
+pub const SCE_NIM_COMMENTDOC: i32 = 2;
+/// Line comment.
+pub const SCE_NIM_COMMENTLINE: i32 = 3;
+/// Line doc comment.
+pub const SCE_NIM_COMMENTLINEDOC: i32 = 4;
+/// Number.
+pub const SCE_NIM_NUMBER: i32 = 5;
+/// String.
+pub const SCE_NIM_STRING: i32 = 6;
+/// Single quoted string.
+pub const SCE_NIM_CHARACTER: i32 = 7;
+/// Keyword.
+pub const SCE_NIM_WORD: i32 = 8;
+/// Triple quotes.
+pub const SCE_NIM_TRIPLE: i32 = 9;
+/// Triple double quotes.
+pub const SCE_NIM_TRIPLEDOUBLE: i32 = 10;
+/// Operator definition (identifiers in backticks).
+pub const SCE_NIM_BACKTICKS: i32 = 11;
+/// Function name definition.
+pub const SCE_NIM_FUNCNAME: i32 = 12;
+/// String is not closed.
+pub const SCE_NIM_STRINGEOL: i32 = 13;
+/// Numeric format error.
+pub const SCE_NIM_NUMERROR: i32 = 14;
+/// Operators.
+pub const SCE_NIM_OPERATOR: i32 = 15;
+/// Identifiers.
+pub const SCE_NIM_IDENTIFIER: i32 = 16;
+
+/// `SCLEX_NIMROD` — Nimrod (superseded by the `nim` lexer).
+///
+/// The Nimrod lexer reuses the Python styles (`SCE_P_*`) plus
+/// `SCE_C_COMMENTLINEDOC` for doc comments; upstream defines no separate
+/// `SCE_NIMROD_*` constants.
+pub const SCLEX_NIMROD: i32 = 96;
+
+/// `SCLEX_GDSCRIPT` — GDScript.
+pub const SCLEX_GDSCRIPT: i32 = 135;
+/// White space.
+pub const SCE_GD_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_GD_COMMENTLINE: i32 = 1;
+/// Number.
+pub const SCE_GD_NUMBER: i32 = 2;
+/// String.
+pub const SCE_GD_STRING: i32 = 3;
+/// Single quoted string.
+pub const SCE_GD_CHARACTER: i32 = 4;
+/// Keyword.
+pub const SCE_GD_WORD: i32 = 5;
+/// Triple quotes.
+pub const SCE_GD_TRIPLE: i32 = 6;
+/// Triple double quotes.
+pub const SCE_GD_TRIPLEDOUBLE: i32 = 7;
+/// Class name definition.
+pub const SCE_GD_CLASSNAME: i32 = 8;
+/// Function or method name definition.
+pub const SCE_GD_FUNCNAME: i32 = 9;
+/// Operators.
+pub const SCE_GD_OPERATOR: i32 = 10;
+/// Identifiers.
+pub const SCE_GD_IDENTIFIER: i32 = 11;
+/// Comment-blocks.
+pub const SCE_GD_COMMENTBLOCK: i32 = 12;
+/// End of line where string is not closed.
+pub const SCE_GD_STRINGEOL: i32 = 13;
+/// Highlighted identifiers.
+pub const SCE_GD_WORD2: i32 = 14;
+/// Annotations.
+pub const SCE_GD_ANNOTATION: i32 = 15;
+/// Node path.
+pub const SCE_GD_NODEPATH: i32 = 16;

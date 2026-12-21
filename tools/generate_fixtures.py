@@ -1679,6 +1679,104 @@ FS_TYPES = ("ArgumentException Array Array2D Array3D Array4D BigInteger Boolean 
             "Option outref ref Result sbyte Some single string unmanaged unativeint uint "
             "uint8 uint16 uint32 uint64 unit void voidptr voption")
 
+# GDScript keywords (from the Notepad++ langs.model.xml "gdscript" language).
+GD_KW = ("if elif else for while match break continue pass return class class_name "
+         "extends is in as self signal func const enum var breakpoint preload await "
+         "yield assert void PI TAU INF NAN")
+GD_HIGHLIGHT_KW = (
+    "Color8 ColorN abs acos asin assert atan atan2 bytes2var cartesian2polar "
+    "ceil char clamp convert cos cosh db2linear decimals dectime deep_equal "
+    "deg2rad dict2inst ease exp floor fmod fposmod funcref get_stack hash "
+    "inst2dict instance_from_id inverse_lerp is_equal_approx is_inf is_instance_valid is_nan is_zero_approx len lerp "
+    "lerp_angle linear2db load log max min move_toward nearest_po2 ord parse_json "
+    "polar2cartesian posmod pow preload print print_debug print_stack printerr printraw prints "
+    "printt push_error push_warning rad2deg rand_range rand_seed randf randi randomize range "
+    "range_lerp round seed sign sin sinh smoothstep sqrt step_decimals stepify "
+    "str str2var tan tanh to_json type_exists typeof validate_json var2bytes var2str "
+    "weakref wrapf wrapi yield AudioServer CameraServer ClassDB DisplayServer Engine EngineDebugger "
+    "GDExtensionManager Geometry2D Geometry3D GodotSharp IP Input InputMap JavaClassWrapper JavaScriptBridge Marshalls "
+    "NavigationMeshGenerator NavigationServer2D NavigationServer3D OS Performance PhysicsServer2D PhysicsServer2DManager PhysicsServer3D PhysicsServer3DManager ProjectSettings "
+    "RenderingServer ResourceLoader ResourceSaver ResourceUID TextServerManager ThemeDB Time TranslationServer WorkerThreadPool XRServer "
+    "AABB AcceptDialog AESContext AnimatedSprite AnimatedSprite3D AnimatedTexture Animation AnimationNode AnimationNodeAdd2 AnimationNodeAdd3 "
+    "AnimationNodeAnimation AnimationNodeBlend2 AnimationNodeBlend3 AnimationNodeBlendSpace1D AnimationNodeBlendSpace2D AnimationNodeBlendTree AnimationNodeOneShot AnimationNodeOutput AnimationNodeStateMachine AnimationNodeStateMachinePlayback "
+    "AnimationNodeStateMachineTransition AnimationNodeTimeScale AnimationNodeTimeSeek AnimationNodeTransition AnimationPlayer AnimationRootNode AnimationTrackEditPlugin AnimationTree AnimationTreePlayer Area "
+    "Area2D Array ArrayMesh ARVRAnchor ARVRCamera ARVRController ARVRInterface ARVRInterfaceGDNative ARVROrigin ARVRPositionalTracker "
+    "ARVRServer AspectRatioContainer AStar AStar2D AtlasTexture AudioBusLayout AudioEffect AudioEffectAmplify AudioEffectBandLimitFilter AudioEffectBandPassFilter "
+    "AudioEffectCapture AudioEffectChorus AudioEffectCompressor AudioEffectDelay AudioEffectDistortion AudioEffectEQ AudioEffectEQ10 AudioEffectEQ21 AudioEffectEQ6 AudioEffectFilter "
+    "AudioEffectHighPassFilter AudioEffectHighShelfFilter AudioEffectInstance AudioEffectLimiter AudioEffectLowPassFilter AudioEffectLowShelfFilter AudioEffectNotchFilter AudioEffectPanner AudioEffectPhaser AudioEffectPitchShift "
+    "AudioEffectRecord AudioEffectReverb AudioEffectSpectrumAnalyzer AudioEffectSpectrumAnalyzerInstance AudioEffectStereoEnhance AudioServer AudioStream AudioStreamGenerator AudioStreamGeneratorPlayback AudioStreamMicrophone "
+    "AudioStreamMP3 AudioStreamOGGVorbis AudioStreamPlayback AudioStreamPlaybackResampled AudioStreamPlayer AudioStreamPlayer2D AudioStreamPlayer3D AudioStreamRandomPitch AudioStreamSample BackBufferCopy "
+    "BakedLightmap BakedLightmapData BaseButton Basis BitMap BitmapFont Bone2D BoneAttachment bool BoxContainer "
+    "BoxShape Button ButtonGroup CallbackTweener Camera Camera2D CameraFeed CameraServer CameraTexture CanvasItem "
+    "CanvasItemMaterial CanvasLayer CanvasModulate CapsuleMesh CapsuleShape CapsuleShape2D CenterContainer CharFXTransform CheckBox CheckButton "
+    "CircleShape2D ClassDB ClippedCamera CollisionObject CollisionObject2D CollisionPolygon CollisionPolygon2D CollisionShape CollisionShape2D Color "
+    "ColorPicker ColorPickerButton ColorRect ConcavePolygonShape ConcavePolygonShape2D ConeTwistJoint ConfigFile ConfirmationDialog Container Control "
+    "ConvexPolygonShape ConvexPolygonShape2D CPUParticles CPUParticles2D Crypto CryptoKey CSGBox CSGCombiner CSGCylinder CSGMesh "
+    "CSGPolygon CSGPrimitive CSGShape CSGSphere CSGTorus CSharpScript CubeMap CubeMesh CullInstance Curve "
+    "Curve2D Curve3D CurveTexture CylinderMesh CylinderShape DampedSpringJoint2D Dictionary DirectionalLight Directory DTLSServer "
+    "DynamicFont DynamicFontData EditorExportPlugin EditorFeatureProfile EditorFileDialog EditorFileSystem EditorFileSystemDirectory EditorImportPlugin EditorInspector EditorInspectorPlugin "
+    "EditorInterface EditorPlugin EditorProperty EditorResourceConversionPlugin EditorResourcePicker EditorResourcePreview EditorResourcePreviewGenerator EditorSceneImporter EditorSceneImporterFBX EditorSceneImporterGLTF "
+    "EditorScenePostImport EditorScript EditorScriptPicker EditorSelection EditorSettings EditorSpatialGizmo EditorSpatialGizmoPlugin EditorSpinSlider EditorVCSInterface EncodedObjectAsID "
+    "Engine Environment Expression ExternalTexture File FileDialog FileSystemDock float FlowContainer Font "
+    "FuncRef GDNative GDNativeLibrary GDScript GDScriptFunctionState Generic6DOFJoint Geometry GeometryInstance GIProbe GIProbeData "
+    "GLTFAccessor GLTFAnimation GLTFBufferView GLTFCamera GLTFDocument GLTFLight GLTFMesh GLTFNode GLTFSkeleton GLTFSkin "
+    "GLTFSpecGloss GLTFState GLTFTexture GodotSharp Gradient GradientTexture GradientTexture2D GraphEdit GraphNode GridContainer "
+    "GridMap GrooveJoint2D HashingContext HBoxContainer HeightMapShape HFlowContainer HingeJoint HMACContext HScrollBar HSeparator "
+    "HSlider HSplitContainer HTTPClient HTTPRequest Image ImageTexture ImmediateGeometry Input InputEvent InputEventAction "
+    "InputEventGesture InputEventJoypadButton InputEventJoypadMotion InputEventKey InputEventMagnifyGesture InputEventMIDI InputEventMouse InputEventMouseButton InputEventMouseMotion InputEventPanGesture "
+    "InputEventScreenDrag InputEventScreenTouch InputEventWithModifiers InputMap InstancePlaceholder int InterpolatedCamera IntervalTweener IP ItemList "
+    "JavaClass JavaClassWrapper JavaScript JavaScriptObject JNISingleton Joint Joint2D JSON JSONParseResult JSONRPC "
+    "KinematicBody KinematicBody2D KinematicCollision KinematicCollision2D Label Label3D LargeTexture Light Light2D LightOccluder2D "
+    "Line2D LineEdit LineShape2D LinkButton Listener Listener2D MainLoop MarginContainer Marshalls Material "
+    "MenuButton Mesh MeshDataTool MeshInstance MeshInstance2D MeshLibrary MeshTexture MethodTweener MobileVRInterface MultiMesh "
+    "MultiMeshInstance MultiMeshInstance2D MultiplayerAPI MultiplayerPeerGDNative Mutex NativeScript Navigation Navigation2D Navigation2DServer NavigationAgent "
+    "NavigationAgent2D NavigationMesh NavigationMeshGenerator NavigationMeshInstance NavigationObstacle NavigationObstacle2D NavigationPolygon NavigationPolygonInstance NavigationServer NetworkedMultiplayerCustom "
+    "NetworkedMultiplayerENet NetworkedMultiplayerPeer NinePatchRect Node Node2D NodePath NoiseTexture Object Occluder OccluderPolygon2D "
+    "OccluderShape OccluderShapePolygon OccluderShapeSphere OmniLight OpenSimplexNoise OptionButton OS PackedDataContainer PackedDataContainerRef PackedScene "
+    "PackedSceneGLTF PacketPeer PacketPeerDTLS PacketPeerGDNative PacketPeerStream PacketPeerUDP Panel PanelContainer PanoramaSky ParallaxBackground "
+    "ParallaxLayer Particles Particles2D ParticlesMaterial Path Path2D PathFollow PathFollow2D PCKPacker Performance "
+    "PHashTranslation PhysicalBone Physics2DDirectBodyState Physics2DDirectSpaceState Physics2DServer Physics2DShapeQueryParameters Physics2DTestMotionResult PhysicsBody PhysicsBody2D PhysicsDirectBodyState "
+    "PhysicsDirectSpaceState PhysicsMaterial PhysicsServer PhysicsShapeQueryParameters PhysicsTestMotionResult PinJoint PinJoint2D Plane PlaneMesh PlaneShape "
+    "PluginScript PointMesh Polygon2D PolygonPathFinder PoolByteArray PoolColorArray PoolIntArray PoolRealArray PoolStringArray PoolVector2Array "
+    "PoolVector3Array Popup PopupDialog PopupMenu PopupPanel Portal Position2D Position3D PrimitiveMesh PrismMesh "
+    "ProceduralSky ProgressBar ProjectSettings PropertyTweener ProximityGroup ProxyTexture QuadMesh Quat RandomNumberGenerator Range "
+    "RayCast RayCast2D RayShape RayShape2D Rect2 RectangleShape2D Reference ReferenceRect ReflectionProbe RegEx "
+    "RegExMatch RemoteTransform RemoteTransform2D Resource ResourceFormatLoader ResourceFormatSaver ResourceImporter ResourceInteractiveLoader ResourceLoader ResourcePreloader "
+    "ResourceSaver RichTextEffect RichTextLabel RID RigidBody RigidBody2D Room RoomGroup RoomManager RootMotionView "
+    "SceneState SceneTree SceneTreeTimer SceneTreeTween Script ScriptCreateDialog ScriptEditor ScrollBar ScrollContainer SegmentShape2D "
+    "Semaphore Separator Shader ShaderMaterial Shape Shape2D ShapeCast ShapeCast2D ShortCut Skeleton "
+    "Skeleton2D SkeletonIK Skin SkinReference Sky Slider SliderJoint SoftBody Spatial SpatialGizmo "
+    "SpatialMaterial SpatialVelocityTracker SphereMesh SphereShape SpinBox SplitContainer SpotLight SpringArm Sprite Sprite3D "
+    "SpriteBase3D SpriteFrames StaticBody StaticBody2D StreamPeer StreamPeerBuffer StreamPeerGDNative StreamPeerSSL StreamPeerTCP StreamTexture "
+    "String StyleBox StyleBoxEmpty StyleBoxFlat StyleBoxLine StyleBoxTexture SurfaceTool TabContainer Tabs TCP_Server "
+    "TextEdit TextFile TextMesh Texture Texture3D TextureArray TextureButton TextureLayered TextureProgress TextureRect "
+    "Theme Thread TileMap TileSet Time Timer ToolButton TorusMesh TouchScreenButton Transform "
+    "Transform2D Translation TranslationServer Tree TreeItem TriangleMesh Tween Tweener UDPServer UndoRedo "
+    "UPNP UPNPDevice Variant VBoxContainer Vector2 Vector3 VehicleBody VehicleWheel VFlowContainer VideoPlayer "
+    "VideoStream VideoStreamGDNative VideoStreamTheora VideoStreamWebm Viewport ViewportContainer ViewportTexture VisibilityEnabler VisibilityEnabler2D VisibilityNotifier "
+    "VisibilityNotifier2D VisualInstance VisualScript VisualScriptBasicTypeConstant VisualScriptBuiltinFunc VisualScriptClassConstant VisualScriptComment VisualScriptComposeArray VisualScriptCondition VisualScriptConstant "
+    "VisualScriptConstructor VisualScriptCustomNode VisualScriptDeconstruct VisualScriptEditor VisualScriptEmitSignal VisualScriptEngineSingleton VisualScriptExpression VisualScriptFunction VisualScriptFunctionCall VisualScriptFunctionState "
+    "VisualScriptGlobalConstant VisualScriptIndexGet VisualScriptIndexSet VisualScriptInputAction VisualScriptIterator VisualScriptLists VisualScriptLocalVar VisualScriptLocalVarSet VisualScriptMathConstant VisualScriptNode "
+    "VisualScriptOperator VisualScriptPreload VisualScriptPropertyGet VisualScriptPropertySet VisualScriptResourcePath VisualScriptReturn VisualScriptSceneNode VisualScriptSceneTree VisualScriptSelect VisualScriptSelf "
+    "VisualScriptSequence VisualScriptSubCall VisualScriptSwitch VisualScriptTypeCast VisualScriptVariableGet VisualScriptVariableSet VisualScriptWhile VisualScriptYield VisualScriptYieldSignal VisualServer "
+    "VisualShader VisualShaderNode VisualShaderNodeBooleanConstant VisualShaderNodeBooleanUniform VisualShaderNodeColorConstant VisualShaderNodeColorFunc VisualShaderNodeColorOp VisualShaderNodeColorUniform VisualShaderNodeCompare VisualShaderNodeCubeMap "
+    "VisualShaderNodeCubeMapUniform VisualShaderNodeCustom VisualShaderNodeDeterminant VisualShaderNodeDotProduct VisualShaderNodeExpression VisualShaderNodeFaceForward VisualShaderNodeFresnel VisualShaderNodeGlobalExpression VisualShaderNodeGroupBase VisualShaderNodeIf "
+    "VisualShaderNodeInput VisualShaderNodeIs VisualShaderNodeOuterProduct VisualShaderNodeOutput VisualShaderNodeScalarClamp VisualShaderNodeScalarConstant VisualShaderNodeScalarDerivativeFunc VisualShaderNodeScalarFunc VisualShaderNodeScalarInterp VisualShaderNodeScalarOp "
+    "VisualShaderNodeScalarSmoothStep VisualShaderNodeScalarSwitch VisualShaderNodeScalarUniform VisualShaderNodeSwitch VisualShaderNodeTexture VisualShaderNodeTextureUniform VisualShaderNodeTextureUniformTriplanar VisualShaderNodeTransformCompose VisualShaderNodeTransformConstant VisualShaderNodeTransformDecompose "
+    "VisualShaderNodeTransformFunc VisualShaderNodeTransformMult VisualShaderNodeTransformUniform VisualShaderNodeTransformVecMult VisualShaderNodeUniform VisualShaderNodeUniformRef VisualShaderNodeVec3Constant VisualShaderNodeVec3Uniform VisualShaderNodeVectorClamp VisualShaderNodeVectorCompose "
+    "VisualShaderNodeVectorDecompose VisualShaderNodeVectorDerivativeFunc VisualShaderNodeVectorDistance VisualShaderNodeVectorFunc VisualShaderNodeVectorInterp VisualShaderNodeVectorLen VisualShaderNodeVectorOp VisualShaderNodeVectorRefract VisualShaderNodeVectorScalarMix VisualShaderNodeVectorScalarSmoothStep "
+    "VisualShaderNodeVectorScalarStep VisualShaderNodeVectorSmoothStep VScrollBar VSeparator VSlider VSplitContainer WeakRef WebRTCDataChannel WebRTCDataChannelGDNative WebRTCMultiplayer "
+    "WebRTCPeerConnection WebRTCPeerConnectionGDNative WebSocketClient WebSocketMultiplayerPeer WebSocketPeer WebSocketServer WebXRInterface WindowDialog World World2D "
+    "WorldEnvironment X509Certificate XMLParser YSort"
+)
+# Nim keywords (from the Notepad++ langs.model.xml "nim" language; the legacy
+# nimrod lexer shares them, its scanIdent lower-cases and strips '_').
+NIM_KW = ("addr and as asm bind block break case cast concept const continue "
+          "converter defer discard distinct div do elif else end enum except "
+          "export finally for from func if import in include interface is isnot "
+          "iterator let macro method mixin mod nil not notin object of or out "
+          "proc ptr raise ref return shl shr static template try tuple type "
+          "using var when while xor yield")
 
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
@@ -8538,6 +8636,268 @@ FIXTURES = [
      b"        1\n"
      b"    else\n"
      b"        0\n"),
+
+    # --- gdscript ---
+
+    ("gdscript", "basic",
+     [GD_KW, "-", "-", "-"],
+     "-",
+     b"extends Node2D\n"
+     b"class_name Player\n"
+     b"\n"
+     b"# line comment\n"
+     b"## block comment\n"
+     b"var score = 42\n"
+     b"var ratio = 3.14\n"
+     b"var hex = 0x1F\n"
+     b"var bin = 0b1010\n"
+     b"var oct = 0o712\n"
+     b"var exp = 1e-5\n"
+     b"\n"
+     b"class Inner:\n"
+     b"\tpass\n"
+     b"\n"
+     b"func _ready():\n"
+     b"\tprint(\"hello\")\n"
+     b"\tname = 'world'\n"
+     b"\tvar long_text = \"\"\"triple double\"\"\"\n"
+     b"\tvar raw = '''triple'''\n"
+     b"\tvar bad = \"unclosed\n"
+     b"\tscore += 1\n"
+     b"\n"
+     b"@onready var sprite = $Sprite/Body\n"
+     b"%UniqueNode.visible = true\n"),
+
+    ("gdscript", "all_styles",
+     [GD_KW, GD_HIGHLIGHT_KW, "-", "-"],
+     "-",
+     b"# Enumerate all styles\n"
+     b"# comment=1\n"
+     b"\n"
+     b"# whitespace=0\n"
+     b"\t# w\n"
+     b"\n"
+     b"# number=2\n"
+     b"37\n"
+     b"\n"
+     b"# double-quoted-string=3\n"
+     b"\"str\"\n"
+     b"\n"
+     b"# single-quoted-string=4\n"
+     b"'str'\n"
+     b"\n"
+     b"# keyword=5\n"
+     b"pass\n"
+     b"\n"
+     b"# triple-quoted-string=6\n"
+     b"'''str'''\n"
+     b"\n"
+     b"# triple-double-quoted-string=7\n"
+     b"\"\"\"str\"\"\"\n"
+     b"\n"
+     b"# class-name=8\n"
+     b"class ClassName:\n"
+     b"\tpass\n"
+     b"\n"
+     b"# function-name=9\n"
+     b"func function_name():\n"
+     b"\tpass\n"
+     b"\n"
+     b"# operator=10\n"
+     b"1 + 3\n"
+     b"\n"
+     b"# identifier=11\n"
+     b"var identifier = 2\n"
+     b"\n"
+     b"# comment-block=12\n"
+     b"## block\n"
+     b"\n"
+     b"# unclosed-string=13\n"
+     b"\" unclosed\n"
+     b"\n"
+     b"# highlighted-identifier=14\n"
+     b"var node = Node2D.new()\n"
+     b"print(value)\n"
+     b"\n"
+     b"# annotation=15\n"
+     b"@onready\n"
+     b"var a = 3\n"
+     b"@onready var b = 3\n"
+     b"\n"
+     b"# node-identifier=16\n"
+     b"%node\n"
+     b"$node\n"),
+
+    ("gdscript", "options",
+     [GD_KW, "open print sqrt", "-", "-"],
+     "lexer.gdscript.literals.binary=0;"
+     "lexer.gdscript.strings.over.newline=1;"
+     "lexer.gdscript.keywords2.no.sub.identifiers=1",
+     b"var bin = 0b1010\n"
+     b"var oct = 0o712\n"
+     b"var keep = 0x1F\n"
+     b"\n"
+     b"var joined = \"spans\n"
+     b"newline still string\"\n"
+     b"\n"
+     b"foo.open\n"
+     b"var open = 1\n"
+     b"print(sqrt(4))\n"),
+
+    ("gdscript", "folding",
+     [GD_KW, "-", "-", "-"],
+     "fold=1;fold.gdscript.quotes=1;fold.compact=1",
+     b"class_name Player\n"
+     b"extends Node2D\n"
+     b"\n"
+     b"var s = \"\"\"multi\n"
+     b"line\n"
+     b"string\"\"\"\n"
+     b"\n"
+     b"func _ready():\n"
+     b"\tif true:\n"
+     b"\t\tprint(\"x\")\n"
+     b"\telse:\n"
+     b"\t\tprint(\"y\")\n"
+     b"\n"
+     b"# comment\n"),
+
+    # --- nim ---
+
+    ("nim", "basic",
+     [NIM_KW, "-", "-", "-"],
+     "-",
+     b"# Tests for Nim\n"
+     b"let s = \"foobar\"\n"
+     b"## doc line comment\n"
+     b"proc main() =\n"
+     b"  var x: int = 10\n"
+     b"  var ch = 'c'\n"
+     b"  var t = '''triple'''\n"
+     b"  var bad = \"unclosed\n"
+     b"  echo \"hi\"\n"
+     b"  if x > 5:\n"
+     b"    echo \"big\"\n"),
+    ("nim", "numbers",
+     [NIM_KW, "-", "-", "-"],
+     "-",
+     b"10_000\n"
+     b"10__000\n"
+     b"10_\n"
+     b"1....5\n"
+     b"1.ident\n"
+     b"1._ident\n"
+     b"0x1F'u8\n"
+     b"0b1010\n"
+     b"0o777\n"
+     b"0c77\n"
+     b"0b12\n"
+     b"0o8\n"
+     b"1.5\n"
+     b"1.5e10\n"
+     b"1.5E-3\n"
+     b"0x1.8\n"
+     b"0x1.g\n"
+     b"1e10\n"
+     b"100\n"),
+
+    ("nim", "strings_and_comments",
+     [NIM_KW, "-", "-", "-"],
+     "-",
+     b"# Tests for Nim\n"
+     b"let s = \"foobar\"\n"
+     b"\n"
+     b"# Feature #1260\n"
+     b"{.ident.}\n"
+     b"stdin.readLine.split.map(parseInt).max.`$`.echo(\" is the maximum!\")\n"
+     b"\n"
+     b"# Feature #1261\n"
+     b"proc `$` (x: myDataType): string = ...\n"
+     b"if `==`( `+`(3,4),7): echo \"True\"\n"
+     b"\n"
+     b"# Feature #1262\n"
+     b"let standardDoubleLitRawStr = R\"A raw string\\\"\n"
+     b"let standardTripleLitRawStr = R\"\"\"A triple-double raw string\\\"\"\"\"\n"
+     b"let customDoubleLitRawStr = customIdent\"A string\\\"\n"
+     b"let customTripleLitRawStr = customIdent\"\"\"A triple-double raw string\\\"\"\"\"\n"
+     b"\n"
+     b"# Feature #1268\n"
+     b"#[ nested #[ block\n"
+     b"comment ]# still open\n"
+     b"]##\n"
+     b"\n"
+     b"let s2 = \"\"\"triple \"with\" quotes->\"\"\"\"\"\n"
+     b"##[ doc block\n"
+     b"comment ]##\n"),
+
+    ("nim", "folding",
+     [NIM_KW, "-", "-", "-"],
+     "fold=1",
+     b"proc main() =\n"
+     b"  var x = 1\n"
+     b"  if x:\n"
+     b"    echo \"yes\"\n"
+     b"  else:\n"
+     b"    echo \"no\"\n"
+     b"\n"
+     b"#[ block\n"
+     b"comment ]#\n"
+     b"\n"
+     b"while true:\n"
+     b"  echo \"loop\"\n"),
+
+    # --- nimrod ---
+
+    ("nimrod", "basic",
+     [NIM_KW, "-", "-", "-"],
+     "-",
+     b"# comment\n"
+     b"## doc comment\n"
+     b"var x = 10\n"
+     b"let s = \"string\"\n"
+     b"let r = r\"raw\\string\"\n"
+     b"let c = 'A'\n"
+     b"let tri = \"\"\"triple\n"
+     b"quoted\"\"\"\n"
+     b"echo `plus`(1, 2)\n"
+     b"if x == 10: echo true\n"),
+
+    ("nimrod", "numbers_and_idents",
+     [NIM_KW, "-", "-", "-"],
+     "-",
+     b"0b1010\n"
+     b"0o777\n"
+     b"0c21\n"
+     b"0x1F\n"
+     b"1_000_000\n"
+     b"1.5e10\n"
+     b"1.5E-3\n"
+     b"1e10\n"
+     b"1.\n"
+     b"1.5.\n"
+     b"10'i32\n"
+     b"sm\xc3\xb6rg\xc3\xa5s not_in\n"
+     b"is_not\n"
+     b"echo true\n"),
+
+    ("nimrod", "folding",
+     [NIM_KW, "-", "-", "-"],
+     "fold=1;fold.comment.nimrod=1;fold.quotes.nimrod=1",
+     b"var triple = \"\"\"line1\n"
+     b"line2\n"
+     b"line3\"\"\"\n"
+     b"\n"
+     b"proc foo() =\n"
+     b"  if true:\n"
+     b"    echo 1\n"
+     b"  else:\n"
+     b"    echo 2\n"
+     b"\n"
+     b"# comment block\n"
+     b"# continues here\n"
+     b"\n"
+     b"while true:\n"
+     b"  echo \"loop\"\n"),
 ]
 
 
