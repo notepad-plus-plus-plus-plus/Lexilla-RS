@@ -70,7 +70,7 @@ fn run_fixture(entry: &FixtureEntry) {
     let mut lexer = lexilla::create_lexer(&entry.lexer)
         .unwrap_or_else(|| panic!("unknown lexer {}", entry.lexer));
 
-    for (n, kw) in entry.keywords.iter().take(4).enumerate() {
+    for (n, kw) in entry.keywords.iter().take(8).enumerate() {
         if kw != "-" {
             let result = lexer.word_list_set(n as i32, kw.as_bytes());
             assert_eq!(result, 0, "word list {} rejected for {}", n, entry.name);

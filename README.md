@@ -26,7 +26,9 @@ verified; the remaining upstream lexers are ported incrementally.
 | Component | Status |
 | --- | --- |
 | Lexer infrastructure (`LexAccessor`, `StyleContext`, `WordList`, `PropSetSimple`, `OptionSet`, `SubStyles`, `SparseState`, `CharacterSet`, `CharacterCategory`) | Implemented, unit tested against upstream test suites |
-| `ada` (`SCLEX_ADA`) | Implemented, differentially verified against the C++ reference (comments, string/character contexts with EOL error styles, `<<label>>` validity checks, based literals and Ada number validation, identifier validity rules, apostrophe/attribute line state) |
+| `ada` (`SCLEX_ADA`) |
+| `as` (`SCLEX_AS`) | Implemented, differentially verified against the C++ reference (GNU Assembler profile: `#` comments with the `lexer.as.comment.character` override, AT&T-style registers) |
+| `asm` (`SCLEX_ASM`) | Implemented, differentially verified against the C++ reference (MASM/NASM: eight keyword lists, `COMMENT ~…~` directive comments with the `lexer.asm.comment.delimiter` override, three string quote kinds with escapes and EOL errors, syntax-based directive folding plus explicit `;{`/`;}` fold markers and multi-line comment folding) | Implemented, differentially verified against the C++ reference (comments, string/character contexts with EOL error styles, `<<label>>` validity checks, based literals and Ada number validation, identifier validity rules, apostrophe/attribute line state) |
 | `bash` (`SCLEX_BASH`) | Implemented, differentially verified against the C++ reference |
 | `batch` (`SCLEX_BATCH`) | Implemented, differentially verified against the C++ reference |
 | `cmake` (`SCLEX_CMAKE`) | Implemented, differentially verified against the C++ reference |

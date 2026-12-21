@@ -50,10 +50,12 @@ public:
 };
 
 int main(int argc, char *argv[]) {
-        if (argc != 8) {
+        if (argc != 8 && argc != 12) {
                 fprintf(stderr, "usage: %s <lexer> <kw0> <kw1> <kw2> <kw3> <props> <text-file>\n", argv[0]);
+                fprintf(stderr, "   or: %s <lexer> <kw0> ... <kw7> <props> <text-file>\n", argv[0]);
                 return 1;
         }
+        const int wordLists = (argc == 12) ? 8 : 4;
 
         Scintilla::ILexer5 *plexer = CreateLexer(argv[1]);
         if (!plexer) {
@@ -61,13 +63,13 @@ int main(int argc, char *argv[]) {
                 return 1;
         }
 
-        for (int wl = 0; wl < 4; wl++) {
+        for (int wl = 0; wl < wordLists; wl++) {
                 if (strcmp(argv[2 + wl], "-") != 0) {
                         plexer->WordListSet(wl, argv[2 + wl]);
                 }
         }
 
-        const std::string props = argv[6];
+        const std::string props = argv[2 + wordLists];
         if (props != "-") {
                 std::istringstream stream(props);
                 std::string pair;
@@ -83,7 +85,7 @@ int main(int argc, char *argv[]) {
                 }
         }
 
-        std::ifstream textFile(argv[7], std::ios::binary);
+        std::ifstream textFile(argv[3 + wordLists], std::ios::binary);
         std::ostringstream buffer;
         buffer << textFile.rdbuf();
         const std::string text = buffer.str();

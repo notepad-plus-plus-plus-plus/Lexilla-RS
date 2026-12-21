@@ -1930,3 +1930,42 @@ pub const SCE_F_OPERATOR2: i32 = 12;
 pub const SCE_F_LABEL: i32 = 13;
 /// Continuation.
 pub const SCE_F_CONTINUATION: i32 = 14;
+
+/// `SCLEX_ASM` — Assembler (MASM/NASM style).
+pub const SCLEX_ASM: i32 = 34;
+/// `SCLEX_AS` — GNU Assembler.
+pub const SCLEX_AS: i32 = 113;
+/// Default.
+pub const SCE_ASM_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_ASM_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_ASM_NUMBER: i32 = 2;
+/// String.
+pub const SCE_ASM_STRING: i32 = 3;
+/// Operator.
+pub const SCE_ASM_OPERATOR: i32 = 4;
+/// Identifier.
+pub const SCE_ASM_IDENTIFIER: i32 = 5;
+/// CPU instruction.
+pub const SCE_ASM_CPUINSTRUCTION: i32 = 6;
+/// FPU instruction.
+pub const SCE_ASM_MATHINSTRUCTION: i32 = 7;
+/// Register.
+pub const SCE_ASM_REGISTER: i32 = 8;
+/// Directive.
+pub const SCE_ASM_DIRECTIVE: i32 = 9;
+/// Directive operand.
+pub const SCE_ASM_DIRECTIVEOPERAND: i32 = 10;
+/// Comment block.
+pub const SCE_ASM_COMMENTBLOCK: i32 = 11;
+/// Single quoted string.
+pub const SCE_ASM_CHARACTER: i32 = 12;
+/// End of line where string is not closed.
+pub const SCE_ASM_STRINGEOL: i32 = 13;
+/// Extended instruction.
+pub const SCE_ASM_EXTINSTRUCTION: i32 = 14;
+/// Directive comment.
+pub const SCE_ASM_COMMENTDIRECTIVE: i32 = 15;
+/// Back quoted string.
+pub const SCE_ASM_STRINGBACKQUOTE: i32 = 16;
