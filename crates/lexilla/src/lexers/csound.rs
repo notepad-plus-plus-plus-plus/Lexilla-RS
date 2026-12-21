@@ -17,6 +17,7 @@ use crate::constants::*;
 use crate::document::Document;
 use crate::lex_accessor::LexAccessor;
 use crate::lexer_module::{Lexer5, LexerModule};
+use crate::prop_set::PropSet;
 use crate::style_context::StyleContext;
 use crate::word_list::WordList;
 
@@ -73,6 +74,7 @@ fn is_csound_operator(ch: i32) -> bool {
 
 pub struct LexerCsound {
     keywords: Vec<WordList>,
+    props: PropSet,
 }
 
 impl Default for LexerCsound {
@@ -84,6 +86,7 @@ impl Default for LexerCsound {
 impl LexerCsound {
     pub fn new() -> Self {
         Self {
+            props: PropSet::new(),
             keywords: (0..3).map(|_| WordList::new(false)).collect(),
         }
     }
@@ -200,6 +203,14 @@ impl LexerCsound {
 
     /// `FoldCsoundInstruments`.
     fn fold(&mut self, start_pos: usize, length: isize, _init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length) = crate::lexers::shared::fold_rewind_span(doc, start_pos, length);
+
         let mut styler = LexAccessor::new(doc);
         let length_doc = start_pos as isize + length;
         let mut visible_chars = 0;
@@ -275,12 +286,13 @@ impl Lexer5 for LexerCsound {
         String::new()
     }
 
-    fn property_set(&mut self, _key: &str, _val: &[u8]) -> isize {
-        -1
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize {
+        // LexerBase::PropertySet stores every property; 0 when changed.
+        if self.props.set(key, val) { 0 } else { -1 }
     }
 
-    fn property_get(&mut self, _key: &str) -> Vec<u8> {
-        Vec::new()
+    fn property_get(&mut self, key: &str) -> Vec<u8> {
+        self.props.get(key).to_vec()
     }
 
     fn describe_word_list_sets(&mut self) -> String {

@@ -30,12 +30,12 @@ use crate::style_context::{StyleContext, Transform};
 use crate::sub_styles::{SUB_STYLES_AVAILABLE, SUB_STYLES_FIRST, SubStyles};
 use crate::word_list::WordList;
 
-/// C++ `char` semantics: bytes >= 0x80 read through `GetRelativeChar`
-/// (which returns `char`) sign extend to negative values, and
-/// `CharacterSet::Contains(int)` returns false for negative arguments even
-/// when the set allows high bytes via `valueAfter`.
+/// Bytes read through `GetRelativeChar` feed the reference's
+/// `CharacterSet::Contains(char)` overload, which converts to unsigned char:
+/// values >= 0x80 hit the `valueAfter` rule of the Lua word sets (allowing
+/// non-ASCII identifiers) rather than the ASCII ranges.
 fn signed_char(value: u8) -> i32 {
-    value as i8 as i32
+    i32::from(value)
 }
 
 /// Test for [=[ ... ]=] delimiters; returns 0 if it's only a [ or ],

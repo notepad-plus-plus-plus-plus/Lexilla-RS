@@ -271,6 +271,15 @@ impl LexerPov {
 
     /// `FoldPovDoc`.
     fn fold(&mut self, start_pos: usize, length: isize, init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length, init_style) =
+            crate::lexers::shared::fold_rewind_span_with_init(doc, start_pos, length, init_style);
+
         let fold_comment = self.props.get_int("fold.comment", 0) != 0;
         let fold_directive = self.props.get_int("fold.directive", 0) != 0;
         let fold_compact = self.props.get_int("fold.compact", 1) != 0;

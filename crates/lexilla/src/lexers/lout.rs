@@ -317,6 +317,15 @@ impl Lexer5 for LexerLout {
         _init_style: i32,
         doc: &mut dyn Document,
     ) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length_doc) =
+            crate::lexers::shared::fold_rewind_span(doc, start_pos, length_doc);
+
         self.fold(start_pos, length_doc, doc);
     }
 

@@ -395,6 +395,16 @@ impl Lexer5 for LexerScriptol {
         init_style: i32,
         doc: &mut dyn Document,
     ) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length_doc, init_style) = crate::lexers::shared::fold_rewind_span_with_init(
+            doc, start_pos, length_doc, init_style,
+        );
+
         self.fold_sol(start_pos, length_doc, init_style, doc);
     }
 

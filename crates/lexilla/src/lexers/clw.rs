@@ -740,6 +740,10 @@ impl Lexer5 for LexerClw {
         if self.props.get_int("fold", 0) == 0 {
             return;
         }
+        let (start_pos, length_doc, init_style) = crate::lexers::shared::fold_rewind_span_with_init(
+            doc, start_pos, length_doc, init_style,
+        );
+
         self.fold_clarion_doc(start_pos, length_doc, init_style, doc);
     }
 

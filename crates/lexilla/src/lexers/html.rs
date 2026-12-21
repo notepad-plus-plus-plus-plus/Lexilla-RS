@@ -4144,9 +4144,9 @@ impl LexerHtml {
                     {
                         // skip the next char
                         i += 1;
-                    } else if ((ch == i32::from(b'{')) && (ch_next == i32::from(b'$')))
-                        || ((ch == i32::from(b'$')) && (ch_next == i32::from(b'{')))
-                            && is_php_word_start(ch_next2)
+                    } else if (((ch == i32::from(b'{')) && (ch_next == i32::from(b'$')))
+                        || ((ch == i32::from(b'$')) && (ch_next == i32::from(b'{'))))
+                        && is_php_word_start(ch_next2)
                     {
                         styler.colour_to((i - 1) as usize, state_to_print);
                         state = SCE_HPHP_COMPLEX_VARIABLE;

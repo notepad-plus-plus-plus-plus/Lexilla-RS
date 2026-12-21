@@ -668,12 +668,13 @@ impl LexerVerilog {
                 continue;
             }
 
-            // for comment keyword
+            // for comment keyword: `keywords5` is word list index 4, as in
+            // the reference `WordListSet` switch.
             if mask_active(sc.state) == SCE_V_COMMENT_WORD && !is_a_word_char(sc.ch) {
                 let state = line_state & 0xff;
                 let s = sc.current_view().to_vec();
                 let s_str = String::from_utf8_lossy(&s).into_owned();
-                if self.keywords[5].in_list_str(&s_str) {
+                if self.keywords[4].in_list_str(&s_str) {
                     sc.change_state(SCE_V_COMMENT_WORD | activity_set);
                 } else {
                     sc.change_state(state | activity_set);

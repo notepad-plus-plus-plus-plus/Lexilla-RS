@@ -24,6 +24,7 @@ use crate::document::SciPositionU;
 use crate::lex_accessor::LexAccessor;
 use crate::lexer_module::{Lexer5, LexerModule};
 use crate::option_set::join_word_list_descriptions;
+use crate::prop_set::PropSet;
 use crate::word_list::WordList;
 
 // The reference defines these three styles locally in LexLisp.cxx.
@@ -100,6 +101,7 @@ fn classify_word_lisp(
 
 pub struct LexerLisp {
     keywordlists: Vec<WordList>,
+    props: PropSet,
 }
 
 impl Default for LexerLisp {
@@ -111,6 +113,7 @@ impl Default for LexerLisp {
 impl LexerLisp {
     pub fn new() -> Self {
         Self {
+            props: PropSet::new(),
             keywordlists: (0..2).map(|_| WordList::new(false)).collect(),
         }
     }
@@ -305,6 +308,14 @@ impl LexerLisp {
     }
 
     fn fold(&mut self, start_pos: usize, length: isize, _init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length) = crate::lexers::shared::fold_rewind_span(doc, start_pos, length);
+
         let mut styler = LexAccessor::new(doc);
         let length_doc: SciPositionU = start_pos as SciPositionU + length as SciPositionU;
         let mut visible_chars = 0;
@@ -367,12 +378,13 @@ impl Lexer5 for LexerLisp {
         String::new()
     }
 
-    fn property_set(&mut self, _key: &str, _val: &[u8]) -> isize {
-        -1
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize {
+        // LexerBase::PropertySet stores every property; 0 when changed.
+        if self.props.set(key, val) { 0 } else { -1 }
     }
 
-    fn property_get(&mut self, _key: &str) -> Vec<u8> {
-        Vec::new()
+    fn property_get(&mut self, key: &str) -> Vec<u8> {
+        self.props.get(key).to_vec()
     }
 
     fn describe_word_list_sets(&mut self) -> String {

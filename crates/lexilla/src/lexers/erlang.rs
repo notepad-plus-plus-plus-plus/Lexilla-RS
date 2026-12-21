@@ -24,6 +24,7 @@ use crate::constants::*;
 use crate::document::Document;
 use crate::lex_accessor::LexAccessor;
 use crate::lexer_module::{Lexer5, LexerModule};
+use crate::prop_set::PropSet;
 use crate::style_context::StyleContext;
 use crate::word_list::WordList;
 
@@ -248,6 +249,7 @@ fn is_a_word_char(ch: i32) -> bool {
 
 pub struct LexerErlang {
     keywords: Vec<WordList>,
+    props: PropSet,
 }
 
 impl Default for LexerErlang {
@@ -259,6 +261,7 @@ impl Default for LexerErlang {
 impl LexerErlang {
     pub fn new() -> Self {
         Self {
+            props: PropSet::new(),
             keywords: (0..6).map(|_| WordList::new(false)).collect(),
         }
     }
@@ -718,6 +721,15 @@ impl LexerErlang {
 
     /// `FoldErlangDoc`.
     fn fold(&mut self, start_pos: usize, length: isize, init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length, init_style) =
+            crate::lexers::shared::fold_rewind_span_with_init(doc, start_pos, length, init_style);
+
         let mut styler = LexAccessor::new(doc);
         let end_pos = start_pos as isize + length;
         let mut current_line = styler.get_line(start_pos as isize);
@@ -812,12 +824,13 @@ impl Lexer5 for LexerErlang {
         String::new()
     }
 
-    fn property_set(&mut self, _key: &str, _val: &[u8]) -> isize {
-        -1
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize {
+        // LexerBase::PropertySet stores every property; 0 when changed.
+        if self.props.set(key, val) { 0 } else { -1 }
     }
 
-    fn property_get(&mut self, _key: &str) -> Vec<u8> {
-        Vec::new()
+    fn property_get(&mut self, key: &str) -> Vec<u8> {
+        self.props.get(key).to_vec()
     }
 
     fn describe_word_list_sets(&mut self) -> String {

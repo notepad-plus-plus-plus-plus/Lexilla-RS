@@ -196,6 +196,7 @@ impl LexerPb {
         if self.props.get_int("fold", 0) == 0 {
             return;
         }
+        let (start_pos, length) = crate::lexers::shared::fold_rewind_span(doc, start_pos, length);
 
         let mut styler = LexAccessor::new(doc);
         let end_pos = start_pos as isize + length;

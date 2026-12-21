@@ -247,7 +247,12 @@ impl WordList {
 
         let mut j = self.starts[marker as usize];
         if j >= 0 {
-            while self.words[j as usize].first() == Some(&marker) {
+            // The reference reads the sentinel empty word at `words[len]`
+            // (whose first byte, NUL, never equals `marker`) to stop, so the
+            // bounds check belongs in the loop condition here: the
+            // `continue` below must not be able to skip past the end.
+            while (j as usize) < self.words.len() && self.words[j as usize].first() == Some(&marker)
+            {
                 let word = &self.words[j as usize];
                 let a: &[u8] = &word[1..];
                 if a.len() > s.len() {
@@ -259,9 +264,6 @@ impl WordList {
                     return true;
                 }
                 j += 1;
-                if j as usize >= self.words.len() {
-                    break;
-                }
             }
         }
 

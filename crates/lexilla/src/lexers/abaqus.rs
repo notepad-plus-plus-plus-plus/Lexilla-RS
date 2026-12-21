@@ -695,6 +695,9 @@ impl Lexer5 for LexerAbaqus {
         if self.props.get_int("fold", 0) == 0 {
             return;
         }
+        let (start_pos, length_doc) =
+            crate::lexers::shared::fold_rewind_span(doc, start_pos, length_doc);
+
         self.fold_abaqus(start_pos, length_doc, doc);
     }
 

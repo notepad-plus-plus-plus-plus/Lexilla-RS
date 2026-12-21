@@ -265,7 +265,7 @@ const INACTIVE_FLAG: i32 = 0x40;
 /// Track the state of preprocessor conditionals to allow showing active and
 /// inactive code in different styles. Only works up to 31 levels of
 /// conditional nesting (`LinePPState`).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 struct LinePPState {
     // state is a bit mask with 1 bit per level
     // bit is 1 for level if section inactive, so any bits set = inactive style
@@ -279,7 +279,22 @@ struct LinePPState {
 
 impl LinePPState {
     const MAXIMUM_NESTING_LEVEL: i32 = 31;
+}
 
+impl Default for LinePPState {
+    fn default() -> Self {
+        // The reference starts one level below the first `#if` so that stray
+        // `#else`/`#elif` directives are invalid (`ValidLevel` is false) and
+        // take no action.
+        Self {
+            state: 0,
+            if_taken: 0,
+            level: -1,
+        }
+    }
+}
+
+impl LinePPState {
     fn mask_level(&self) -> i32 {
         if self.level >= 0 { 1 << self.level } else { 1 }
     }

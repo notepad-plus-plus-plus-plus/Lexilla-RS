@@ -239,6 +239,14 @@ impl LexerSinex {
 
     /// `FoldSinexDoc`.
     fn fold(&mut self, start_pos: usize, length: isize, _init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length) = crate::lexers::shared::fold_rewind_span(doc, start_pos, length);
+
         let mut styler = LexAccessor::new(doc);
         if at_eol(&mut styler, start_pos as isize) {
             return;

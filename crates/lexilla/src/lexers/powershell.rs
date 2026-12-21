@@ -408,6 +408,9 @@ impl Lexer5 for LexerPowerShell {
     fn fold(&mut self, start_pos: usize, length: isize, init_style: i32, doc: &mut dyn Document) {
         // LexerSimple::Fold gates on the "fold" property from the prop set.
         if self.props.get_int("fold", 0) != 0 {
+            let (start_pos, length, init_style) = crate::lexers::shared::fold_rewind_span_with_init(
+                doc, start_pos, length, init_style,
+            );
             self.fold_doc(start_pos, length, init_style, doc);
         }
     }

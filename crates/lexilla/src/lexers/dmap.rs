@@ -188,6 +188,15 @@ impl LexerDmap {
 
     /// `FoldDMAPDoc`.
     fn fold(&mut self, start_pos: usize, length: isize, init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length, init_style) =
+            crate::lexers::shared::fold_rewind_span_with_init(doc, start_pos, length, init_style);
+
         let mut styler = LexAccessor::new(doc);
         let fold_compact = self.props.get_int("fold.compact", 1) != 0;
         let end_pos = start_pos as isize + length;

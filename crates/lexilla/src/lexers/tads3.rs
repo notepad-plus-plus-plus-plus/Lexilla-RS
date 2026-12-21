@@ -767,6 +767,15 @@ impl LexerTads3 {
     /// `FoldTADS3Doc`.
     #[allow(clippy::too_many_lines)]
     fn fold(&mut self, start_pos: usize, length: isize, init_style: i32, doc: &mut dyn Document) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length, init_style) =
+            crate::lexers::shared::fold_rewind_span_with_init(doc, start_pos, length, init_style);
+
         let mut styler = LexAccessor::new(doc);
         let end_pos = start_pos as SciPosition + length;
         let mut line_current = styler.get_line(start_pos as SciPosition);

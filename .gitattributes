@@ -8,3 +8,9 @@
 crates/lexilla/tests/fixtures/*.txt binary
 crates/lexilla/tests/fixtures/*.expected binary
 crates/lexilla/tests/fixtures/manifest.json text eol=lf
+
+# The upstream TestLexers corpus is byte-exact test data (documents plus
+# .styled/.folded expected outputs) taken from the Lexilla reference;
+# line-ending conversion would change document lengths and break the
+# comparison against the reference expected outputs.
+crates/lexilla/tests/upstream-examples/** binary

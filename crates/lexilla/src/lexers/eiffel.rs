@@ -21,6 +21,7 @@ use crate::document::Document;
 use crate::document::SciPosition;
 use crate::lex_accessor::LexAccessor;
 use crate::lexer_module::{Lexer5, LexerModule};
+use crate::prop_set::PropSet;
 use crate::style_context::StyleContext;
 use crate::word_list::WordList;
 
@@ -78,11 +79,13 @@ pub struct LexerEiffel {
     fold_by_keywords: bool,
     name: &'static str,
     identifier: i32,
+    props: PropSet,
 }
 
 impl LexerEiffel {
     fn new(fold_by_keywords: bool, name: &'static str, identifier: i32) -> Self {
         Self {
+            props: PropSet::new(),
             keywords: WordList::new(false),
             fold_by_keywords,
             name,
@@ -320,12 +323,13 @@ impl Lexer5 for LexerEiffel {
         String::new()
     }
 
-    fn property_set(&mut self, _key: &str, _val: &[u8]) -> isize {
-        -1
+    fn property_set(&mut self, key: &str, val: &[u8]) -> isize {
+        // LexerBase::PropertySet stores every property; 0 when changed.
+        if self.props.set(key, val) { 0 } else { -1 }
     }
 
-    fn property_get(&mut self, _key: &str) -> Vec<u8> {
-        Vec::new()
+    fn property_get(&mut self, key: &str) -> Vec<u8> {
+        self.props.get(key).to_vec()
     }
 
     fn describe_word_list_sets(&mut self) -> String {
@@ -357,6 +361,16 @@ impl Lexer5 for LexerEiffel {
         init_style: i32,
         doc: &mut dyn Document,
     ) {
+        // Upstream LexerSimple::Fold is gated on the `fold` property, and
+        // LexerModule::Fold moves the fold span back one line in case deletion
+        // wrecked the current line's fold state.
+        if self.props.get_int("fold", 0) == 0 {
+            return;
+        }
+        let (start_pos, length_doc, init_style) = crate::lexers::shared::fold_rewind_span_with_init(
+            doc, start_pos, length_doc, init_style,
+        );
+
         if self.fold_by_keywords {
             self.fold_keywords(start_pos, length_doc, init_style, doc);
         } else {

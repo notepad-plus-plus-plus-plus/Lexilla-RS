@@ -185,8 +185,10 @@ fn classify_word_cmake(
         return SCE_CMAKE_VARIABLE;
     }
 
-    // To check for numbers
-    if is_cmake_number(i32::from(word[0])) {
+    // To check for numbers. The reference reads from a zero-initialised
+    // `char word[100]`, so an empty word reads as NUL, which is not a
+    // CMake number digit.
+    if is_cmake_number(i32::from(word.first().copied().unwrap_or(0))) {
         let mut b_has_simple_cmake_number = true;
         let mut j = 1usize;
         while start + j as SciPositionU <= end && j < 99 {
@@ -496,6 +498,7 @@ impl LexerCmake {
         if self.props.get_int("fold", 0) == 0 {
             return;
         }
+        let (start_pos, length) = crate::lexers::shared::fold_rewind_span(doc, start_pos, length);
 
         let fold_at_else = self.props.get_int("fold.at.else", 0) == 1;
 
