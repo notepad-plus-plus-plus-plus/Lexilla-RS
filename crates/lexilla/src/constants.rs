@@ -2959,3 +2959,115 @@ pub const SCE_DMIS_UNSUPPORTED_MAJOR: i32 = 7;
 pub const SCE_DMIS_UNSUPPORTED_MINOR: i32 = 8;
 /// Label.
 pub const SCE_DMIS_LABEL: i32 = 9;
+
+/// `SCLEX_TAL` — TAL.
+pub const SCLEX_TAL: i32 = 91;
+/// `SCLEX_TACL` — TACL.
+pub const SCLEX_TACL: i32 = 93;
+/// `SCLEX_STTXT` — Structured Text.
+pub const SCLEX_STTXT: i32 = 109;
+/// Default.
+pub const SCE_STTXT_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_STTXT_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_STTXT_COMMENTLINE: i32 = 2;
+/// Keyword.
+pub const SCE_STTXT_KEYWORD: i32 = 3;
+/// Type.
+pub const SCE_STTXT_TYPE: i32 = 4;
+/// Function.
+pub const SCE_STTXT_FUNCTION: i32 = 5;
+/// Function block.
+pub const SCE_STTXT_FB: i32 = 6;
+/// Number.
+pub const SCE_STTXT_NUMBER: i32 = 7;
+/// Hex number.
+pub const SCE_STTXT_HEXNUMBER: i32 = 8;
+/// Pragma.
+pub const SCE_STTXT_PRAGMA: i32 = 9;
+/// Operator.
+pub const SCE_STTXT_OPERATOR: i32 = 10;
+/// Character.
+pub const SCE_STTXT_CHARACTER: i32 = 11;
+/// Single-quoted string.
+pub const SCE_STTXT_STRING1: i32 = 12;
+/// Double-quoted string.
+pub const SCE_STTXT_STRING2: i32 = 13;
+/// String end-of-line error.
+pub const SCE_STTXT_STRINGEOL: i32 = 14;
+/// Identifier.
+pub const SCE_STTXT_IDENTIFIER: i32 = 15;
+/// Date/time.
+pub const SCE_STTXT_DATETIME: i32 = 16;
+/// Variables.
+pub const SCE_STTXT_VARS: i32 = 17;
+/// Pragmas.
+pub const SCE_STTXT_PRAGMAS: i32 = 18;
+
+/// `SCLEX_EDIFACT` — EDIFACT.
+pub const SCLEX_EDIFACT: i32 = 121;
+/// Default.
+pub const SCE_EDI_DEFAULT: i32 = 0;
+/// Segment start.
+pub const SCE_EDI_SEGMENTSTART: i32 = 1;
+/// Segment end.
+pub const SCE_EDI_SEGMENTEND: i32 = 2;
+/// Element separator.
+pub const SCE_EDI_SEP_ELEMENT: i32 = 3;
+/// Composite separator.
+pub const SCE_EDI_SEP_COMPOSITE: i32 = 4;
+/// Release separator.
+pub const SCE_EDI_SEP_RELEASE: i32 = 5;
+/// UNA header.
+pub const SCE_EDI_UNA: i32 = 6;
+/// UNH header.
+pub const SCE_EDI_UNH: i32 = 7;
+/// Bad segment.
+pub const SCE_EDI_BADSEGMENT: i32 = 8;
+
+/// `SCLEX_CIL` — CIL / MSIL.
+pub const SCLEX_CIL: i32 = 127;
+/// Default.
+pub const SCE_CIL_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_CIL_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_CIL_COMMENTLINE: i32 = 2;
+/// Keyword.
+pub const SCE_CIL_WORD: i32 = 3;
+/// Keyword 2.
+pub const SCE_CIL_WORD2: i32 = 4;
+/// Keyword 3.
+pub const SCE_CIL_WORD3: i32 = 5;
+/// String.
+pub const SCE_CIL_STRING: i32 = 6;
+/// Label.
+pub const SCE_CIL_LABEL: i32 = 7;
+/// Operator.
+pub const SCE_CIL_OPERATOR: i32 = 8;
+/// Identifier.
+pub const SCE_CIL_IDENTIFIER: i32 = 9;
+/// String end-of-line error.
+pub const SCE_CIL_STRINGEOL: i32 = 10;
+
+/// `SCLEX_X12` — X12.
+pub const SCLEX_X12: i32 = 128;
+/// Default.
+pub const SCE_X12_DEFAULT: i32 = 0;
+/// Bad.
+pub const SCE_X12_BAD: i32 = 1;
+/// Envelope.
+pub const SCE_X12_ENVELOPE: i32 = 2;
+/// Function group.
+pub const SCE_X12_FUNCTIONGROUP: i32 = 3;
+/// Transaction set.
+pub const SCE_X12_TRANSACTIONSET: i32 = 4;
+/// Segment header.
+pub const SCE_X12_SEGMENTHEADER: i32 = 5;
+/// Segment end.
+pub const SCE_X12_SEGMENTEND: i32 = 6;
+/// Element separator.
+pub const SCE_X12_SEP_ELEMENT: i32 = 7;
+/// Sub-element separator.
+pub const SCE_X12_SEP_SUBELEMENT: i32 = 8;

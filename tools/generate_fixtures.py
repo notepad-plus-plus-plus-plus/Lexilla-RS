@@ -5675,6 +5675,203 @@ FIXTURES = [
      b"  Y = 2\n"
      b"ENDMES\n"
      b"FINAL = 3\n"),
+    # ------------------------------------------------------------------
+    # Structured Text (fcST)
+    # ------------------------------------------------------------------
+    ("fcST", "basic",
+     ["function end_var if then else end_if while do end_while for to end_for case of end_case var var_input var_output",
+      "dint int real bool time string", "sqrt abs", "ton tof ctu", "myfb", "x y pragma"], "-",
+     b"FUNCTION_BLOCK Timer\n"
+     b"VAR_INPUT\n"
+     b"  PT : TIME := T#3S;\n"
+     b"END_VAR\n"
+     b"VAR\n"
+     b"  count : INT := 16#FF;\n"
+     b"  when : DINT#3S4MS;\n"
+     b"END_VAR\n"
+     b"IF PT > T#0S THEN\n"
+     b"  count := count + 1;\n"
+     b"END_IF;\n"
+     b"(* block\n"
+     b"   comment *)\n"
+     b"// line comment\n"
+     b"{pragma enable}\n"
+     b"x := 'single$'quoted';\n"
+     b"s := \"double$\"string\";\n"
+     b"n := 3.14159e2;\n"
+     b"h := 16#AB_CD;\n"
+     b"c := #12;\n"
+     b"END_FUNCTION_BLOCK\n"),
+
+    ("fcST", "folding",
+     ["function end_function var end_var if end_if while end_while struct end_struct type end_type",
+      "-", "-", "-", "-", "-"],
+     "fold=1;fold.comment=1;fold.preprocessor=1",
+     b"FUNCTION main\n"
+     b"VAR\n"
+     b"  x : INT;\n"
+     b"END_VAR\n"
+     b"(* multi\n"
+     b"   line comment *)\n"
+     b"IF x THEN\n"
+     b"  x := 1;\n"
+     b"END_IF;\n"
+     b"{pragma one}\n"
+     b"WHILE x DO\n"
+     b"  x := x - 1;\n"
+     b"END_WHILE\n"
+     b"END_FUNCTION\n"),
+
+    # ------------------------------------------------------------------
+    # TAL (TAL)
+    # ------------------------------------------------------------------
+    ("TAL", "basic",
+     ["begin end block asm if then else while for do", "sys builtinfn", "obsolete"], "-",
+     b"?source $system.system.tal\n"
+     b"?section main\n"
+     b"begin\n"
+     b"  integer x;\n"
+     b"  $builtinfn(x);\n"
+     b"  ?assert 1\n"
+     b"  -- line comment\n"
+     b"  ! block comment\n"
+     b"  !* doc comment\n"
+     b"  x := \"string\";\n"
+     b"  if x then\n"
+     b"    x := 12;\n"
+     b"  else\n"
+     b"    x := 0.5;\n"
+     b"  end;\n"
+     b"  asm int 21h;\n"
+     b"end;\n"),
+
+    ("TAL", "folding",
+     ["begin end block section", "-", "-"], "fold=1;fold.comment=1;fold.preprocessor=1",
+     b"?section main\n"
+     b"begin\n"
+     b"  block\n"
+     b"    x := 1;\n"
+     b"  end;\n"
+     b"end;\n"
+     b"?section next\n"
+     b"begin\n"
+     b"end;\n"),
+
+    # ------------------------------------------------------------------
+    # TACL (TACL)
+    # ------------------------------------------------------------------
+    ("TACL", "basic",
+     ["builtinf", "labels", "commands"], "-",
+     b"?section setup\n"
+     b"[label1] some text\n"
+     b"== this is a comment line\n"
+     b"{ block comment }\n"
+     b"{* doc comment *}\n"
+     b"#command1 arg\n"
+     b"|builtinvar|\n"
+     b"comment this is a comment to eol\n"
+     b"variable = \"string value\";\n"
+     b"?\n"
+     b"another command here\n"
+     b"== another comment\n"),
+
+    ("TACL", "folding",
+     ["keyword", "labels", "commands"], "fold=1;fold.comment=1;fold.preprocessor=1",
+     b"?section main\n"
+     b"[one]\n"
+     b"cmd1\n"
+     b"cmd2\n"
+     b"[two]\n"
+     b"cmd3\n"
+     b"=={\n"
+     b"cmd4\n"
+     b"==}\n"),
+
+    # ------------------------------------------------------------------
+    # CIL (cil)
+    # ------------------------------------------------------------------
+    ("cil", "basic",
+     ["assembly class method static void string int32", "custom extends field", "ldstr ldarg add ret call"], "-",
+     b".assembly hello {}\n"
+     b".class public Program extends [mscorlib]System.Object\n"
+     b"{\n"
+     b"  .method static void Main() cil managed\n"
+     b"  {\n"
+     b"    .entrypoint\n"
+     b"    ldstr \"Hello, World\"  // line comment\n"
+     b"    call void [mscorlib]System.Console::WriteLine(string)\n"
+     b"    /* block\n"
+     b"       comment */\n"
+     b"    ret\n"
+     b"  } // end of method\n"
+     b"}\n"
+     b"target:\n"
+     b"ldarg.0\n"
+     b"next: br target\n"),
+
+    ("cil", "folding",
+     ["class method", "field", "ret"], "fold=1;fold.comment=1;fold.compact=1",
+     b".class A\n"
+     b"{\n"
+     b"  .method m1\n"
+     b"  {\n"
+     b"    ret\n"
+     b"  }\n"
+     b"  .method m2\n"
+     b"  {\n"
+     b"    ret\n"
+     b"  }\n"
+     b"}\n"),
+
+    # ------------------------------------------------------------------
+    # EDIFACT (edifact)
+    # ------------------------------------------------------------------
+    ("edifact", "basic", ["-", "-", "-", "-"], "-",
+     b"UNA:+.? '\n"
+     b"UNH+1+INVOIC:D:96A:EN'\n"
+     b"BGM+380+12345+9'\n"
+     b"DTM+137:20240101:102'\n"
+     b"UNS+S'\n"
+     b"UNT+4+1'\n"
+     b"bad segment here\n"
+     b"UNZ+1+1'\n"),
+
+    ("edifact", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"UNA:+.? '\n"
+     b"UNH+1+INVOIC:D:96A:EN'\n"
+     b"BGM+380+12345+9'\n"
+     b"UNS+S'\n"
+     b"UNT+4+1'\n"
+     b"UNZ+1+1'\n"),
+
+    ("edifact", "un_all", ["-", "-", "-", "-"], "fold=1;lexer.edifact.highlight.un.all=1",
+     b"UNA:+.? '\n"
+     b"UNB+UNOC:3+SENDER+RECEIVER+240101:1200+REF1'\n"
+     b"UNH+1+INVOIC'\n"
+     b"UNZ+1+REF1'\n"),
+
+    # ------------------------------------------------------------------
+    # X12 (x12)
+    # ------------------------------------------------------------------
+    ("x12", "envelope", ["-", "-", "-", "-"], "-",
+     b"ISA*00*          *00*          *ZZ*SSSSSSSSSSSSSSS*ZZ*RRRRRRRRRRRRRRR*060915*1149*U*00501*000000001*0*P*:~\n"
+     b"GS*PO*SENDER*RECEIVER*20240101*1200*1*X*005010~\n"
+     b"ST*850*0001~\n"
+     b"BEG*00*SA*ORDER123**20240101*VENDOR123~\n"
+     b"SE*3*0001~\n"
+     b"GE*1*1~\n"
+     b"IEA*1*000000001~"
+),
+
+    ("x12", "folding", ["-", "-", "-", "-"], "fold=1",
+     b"ISA*00*          *00*          *ZZ*SSSSSSSSSSSSSSS*ZZ*RRRRRRRRRRRRRRR*060915*1149*U*00501*000000001*0*P*:~\n"
+     b"GS*PO*SENDER*RECEIVER*20240101*1200*1*X*005010~\n"
+     b"ST*850*0001~\n"
+     b"BEG*00*SA*ORDER123**20240101*VENDOR123~\n"
+     b"SE*3*0001~\n"
+     b"GE*1*1~\n"
+     b"IEA*1*000000001~"
+),
 ]
 
 
