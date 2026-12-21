@@ -10,7 +10,7 @@
 
 use crate::character_set::{
     is_a_digit, is_alpha_numeric, is_ascii_char, is_punctuation, is_upper_or_lower_case,
-    isspacechar, make_lower_case,
+    isspacechar,
 };
 use crate::constants::*;
 use crate::document::Document;
@@ -235,10 +235,8 @@ impl Lexer5 for LexerConf {
 
     fn word_list_set(&mut self, n: i32, wl: &[u8]) -> isize {
         let mut first_modification = -1;
-        if (n as usize) < self.keywords.len() {
-            if self.keywords[n as usize].set(wl, false) {
-                first_modification = 0;
-            }
+        if (n as usize) < self.keywords.len() && self.keywords[n as usize].set(wl, false) {
+            first_modification = 0;
         }
         first_modification
     }
