@@ -3879,6 +3879,67 @@ pub const SCE_HOLLYWOOD_CONSTANT: i32 = 13;
 /// Hexadecimal number ($ or 0x).
 pub const SCE_HOLLYWOOD_HEXNUMBER: i32 = 14;
 
+/// `SCLEX_RAKU` — Raku.
+pub const SCLEX_RAKU: i32 = 131;
+/// White space.
+pub const SCE_RAKU_DEFAULT: i32 = 0;
+/// Error.
+pub const SCE_RAKU_ERROR: i32 = 1;
+/// Line comment.
+pub const SCE_RAKU_COMMENTLINE: i32 = 2;
+/// Embedded comment (`#`(` … `)`).
+pub const SCE_RAKU_COMMENTEMBED: i32 = 3;
+/// POD block.
+pub const SCE_RAKU_POD: i32 = 4;
+/// Character.
+pub const SCE_RAKU_CHARACTER: i32 = 5;
+/// Heredoc (q).
+pub const SCE_RAKU_HEREDOC_Q: i32 = 6;
+/// Heredoc (qq).
+pub const SCE_RAKU_HEREDOC_QQ: i32 = 7;
+/// String.
+pub const SCE_RAKU_STRING: i32 = 8;
+/// String (q).
+pub const SCE_RAKU_STRING_Q: i32 = 9;
+/// String (qq).
+pub const SCE_RAKU_STRING_QQ: i32 = 10;
+/// String (Q lang).
+pub const SCE_RAKU_STRING_Q_LANG: i32 = 11;
+/// String variable.
+pub const SCE_RAKU_STRING_VAR: i32 = 12;
+/// Regex.
+pub const SCE_RAKU_REGEX: i32 = 13;
+/// Regex variable.
+pub const SCE_RAKU_REGEX_VAR: i32 = 14;
+/// Adverb.
+pub const SCE_RAKU_ADVERB: i32 = 15;
+/// Number.
+pub const SCE_RAKU_NUMBER: i32 = 16;
+/// Preprocessor.
+pub const SCE_RAKU_PREPROCESSOR: i32 = 17;
+/// Operator.
+pub const SCE_RAKU_OPERATOR: i32 = 18;
+/// Keyword.
+pub const SCE_RAKU_WORD: i32 = 19;
+/// Function.
+pub const SCE_RAKU_FUNCTION: i32 = 20;
+/// Identifier.
+pub const SCE_RAKU_IDENTIFIER: i32 = 21;
+/// Type definition.
+pub const SCE_RAKU_TYPEDEF: i32 = 22;
+/// Mu variable (scalar `$`).
+pub const SCE_RAKU_MU: i32 = 23;
+/// Positional variable (array `@`).
+pub const SCE_RAKU_POSITIONAL: i32 = 24;
+/// Associative variable (hash `%`).
+pub const SCE_RAKU_ASSOCIATIVE: i32 = 25;
+/// Callable variable (`&`).
+pub const SCE_RAKU_CALLABLE: i32 = 26;
+/// Grammar name.
+pub const SCE_RAKU_GRAMMAR: i32 = 27;
+/// Class name.
+pub const SCE_RAKU_CLASS: i32 = 28;
+
 /// `SCLEX_ECL` — ECL.
 pub const SCLEX_ECL: i32 = 105;
 /// White space.
@@ -4570,6 +4631,53 @@ pub const SCE_FSHARP_QUOTATION: i32 = 17;
 pub const SCE_FSHARP_ATTRIBUTE: i32 = 18;
 /// Format specifier.
 pub const SCE_FSHARP_FORMAT_SPEC: i32 = 19;
+
+/// `SCLEX_JULIA` — Julia.
+pub const SCLEX_JULIA: i32 = 133;
+/// White space.
+pub const SCE_JULIA_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_JULIA_COMMENT: i32 = 1;
+/// Number.
+pub const SCE_JULIA_NUMBER: i32 = 2;
+/// Reserved keywords.
+pub const SCE_JULIA_KEYWORD1: i32 = 3;
+/// Builtin type names.
+pub const SCE_JULIA_KEYWORD2: i32 = 4;
+/// Constants.
+pub const SCE_JULIA_KEYWORD3: i32 = 5;
+/// Single quoted string.
+pub const SCE_JULIA_CHAR: i32 = 6;
+/// Operator.
+pub const SCE_JULIA_OPERATOR: i32 = 7;
+/// Bracket operator.
+pub const SCE_JULIA_BRACKET: i32 = 8;
+/// Identifier.
+pub const SCE_JULIA_IDENTIFIER: i32 = 9;
+/// Double quoted String.
+pub const SCE_JULIA_STRING: i32 = 10;
+/// Symbol.
+pub const SCE_JULIA_SYMBOL: i32 = 11;
+/// Macro.
+pub const SCE_JULIA_MACRO: i32 = 12;
+/// String interpolation.
+pub const SCE_JULIA_STRINGINTERP: i32 = 13;
+/// Docstring.
+pub const SCE_JULIA_DOCSTRING: i32 = 14;
+/// String literal prefix.
+pub const SCE_JULIA_STRINGLITERAL: i32 = 15;
+/// Command.
+pub const SCE_JULIA_COMMAND: i32 = 16;
+/// Command literal prefix.
+pub const SCE_JULIA_COMMANDLITERAL: i32 = 17;
+/// Type annotation identifier.
+pub const SCE_JULIA_TYPEANNOT: i32 = 18;
+/// Lexing error.
+pub const SCE_JULIA_LEXERROR: i32 = 19;
+/// Builtin function names.
+pub const SCE_JULIA_KEYWORD4: i32 = 20;
+/// Type annotation operator.
+pub const SCE_JULIA_TYPEOPERATOR: i32 = 21;
 
 /// `SCLEX_NIM` — Nim.
 pub const SCLEX_NIM: i32 = 126;
