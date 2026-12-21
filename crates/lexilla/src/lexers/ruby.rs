@@ -1379,12 +1379,13 @@ impl LexerRuby {
         os_ruby.define_property_bool(
             "fold.compact",
             |o: &mut OptionsRuby, v| set_option_value_bool(&mut o.fold_compact, v),
-            "Set to 0 for compact folding style",
+            // The reference defines this property without a description.
+            "",
         );
         os_ruby.define_property_bool(
             "fold.comment",
             |o: &mut OptionsRuby, v| set_option_value_bool(&mut o.fold_comment, v),
-            "Fold comment lines",
+            "",
         );
         os_ruby.define_word_list_sets(RUBY_WORD_LIST_DESC);
         Self {

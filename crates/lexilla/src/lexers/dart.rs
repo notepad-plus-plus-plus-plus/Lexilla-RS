@@ -1038,6 +1038,34 @@ impl Lexer5 for LexerDart {
         self.colourise(start_pos, length_doc, init_style, doc);
     }
 
+    fn named_styles(&mut self) -> i32 {
+        DART_LEXICAL_CLASSES.len() as i32
+    }
+
+    fn name_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < DART_LEXICAL_CLASSES.len() {
+            DART_LEXICAL_CLASSES[style as usize].name.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn tags_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < DART_LEXICAL_CLASSES.len() {
+            DART_LEXICAL_CLASSES[style as usize].tags.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn description_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < DART_LEXICAL_CLASSES.len() {
+            DART_LEXICAL_CLASSES[style as usize].description.to_string()
+        } else {
+            String::new()
+        }
+    }
+
     fn get_name(&mut self) -> String {
         "dart".to_string()
     }

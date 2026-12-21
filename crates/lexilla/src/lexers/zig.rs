@@ -15,6 +15,7 @@
     clippy::manual_range_contains,
     clippy::collapsible_match
 )]
+use crate::character_category::LexicalClass;
 use crate::character_set::{
     is_a_digit, is_a_graphic, is_a_hex_digit, is_alpha_numeric, is_upper_or_lower_case, isspacechar,
 };
@@ -470,6 +471,34 @@ impl Lexer5 for LexerZig {
         self.colourise(start_pos, length_doc, init_style, doc);
     }
 
+    fn named_styles(&mut self) -> i32 {
+        LEXICAL_CLASSES.len() as i32
+    }
+
+    fn name_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < LEXICAL_CLASSES.len() {
+            LEXICAL_CLASSES[style as usize].name.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn tags_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < LEXICAL_CLASSES.len() {
+            LEXICAL_CLASSES[style as usize].tags.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn description_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < LEXICAL_CLASSES.len() {
+            LEXICAL_CLASSES[style as usize].description.to_string()
+        } else {
+            String::new()
+        }
+    }
+
     fn get_name(&mut self) -> String {
         "zig".to_string()
     }
@@ -480,10 +509,127 @@ impl Lexer5 for LexerZig {
 }
 
 /// Module descriptor for the `zig` lexer.
+const LEXICAL_CLASSES: &[LexicalClass] = &[
+    LexicalClass {
+        value: 0,
+        name: "SCE_ZIG_DEFAULT",
+        tags: "default",
+        description: "White space",
+    },
+    LexicalClass {
+        value: 1,
+        name: "SCE_ZIG_COMMENTLINE",
+        tags: "comment line",
+        description: "Comment: //",
+    },
+    LexicalClass {
+        value: 2,
+        name: "SCE_ZIG_COMMENTLINEDOC",
+        tags: "comment line documentation",
+        description: "Comment: ///",
+    },
+    LexicalClass {
+        value: 3,
+        name: "SCE_ZIG_COMMENTLINETOP",
+        tags: "comment line documentation",
+        description: "Comment: //!",
+    },
+    LexicalClass {
+        value: 4,
+        name: "SCE_ZIG_NUMBER",
+        tags: "literal numeric",
+        description: "Number",
+    },
+    LexicalClass {
+        value: 5,
+        name: "SCE_ZIG_OPERATOR",
+        tags: "operator",
+        description: "Operator",
+    },
+    LexicalClass {
+        value: 6,
+        name: "SCE_ZIG_CHARACTER",
+        tags: "literal string character",
+        description: "Single quoted string",
+    },
+    LexicalClass {
+        value: 7,
+        name: "SCE_ZIG_STRING",
+        tags: "literal string",
+        description: "Double quoted string",
+    },
+    LexicalClass {
+        value: 8,
+        name: "SCE_ZIG_MULTISTRING",
+        tags: "literal string multiline",
+        description: "Multiline string introduced by two backslashes",
+    },
+    LexicalClass {
+        value: 9,
+        name: "SCE_ZIG_ESCAPECHAR",
+        tags: "literal string escapesequence",
+        description: "Escape sequence",
+    },
+    LexicalClass {
+        value: 10,
+        name: "SCE_ZIG_IDENTIFIER",
+        tags: "identifier",
+        description: "Identifier",
+    },
+    LexicalClass {
+        value: 11,
+        name: "SCE_ZIG_FUNCTION",
+        tags: "identifier",
+        description: "Function definition",
+    },
+    LexicalClass {
+        value: 12,
+        name: "SCE_ZIG_BUILTIN_FUNCTION",
+        tags: "identifier",
+        description: "Builtin function",
+    },
+    LexicalClass {
+        value: 13,
+        name: "SCE_ZIG_KW_PRIMARY",
+        tags: "keyword",
+        description: "Primary keywords",
+    },
+    LexicalClass {
+        value: 14,
+        name: "SCE_ZIG_KW_SECONDARY",
+        tags: "identifier",
+        description: "Secondary keywords",
+    },
+    LexicalClass {
+        value: 15,
+        name: "SCE_ZIG_KW_TERTIARY",
+        tags: "identifier",
+        description: "Tertiary keywords",
+    },
+    LexicalClass {
+        value: 16,
+        name: "SCE_ZIG_KW_TYPE",
+        tags: "identifier",
+        description: "Global types",
+    },
+    LexicalClass {
+        value: 17,
+        name: "SCE_ZIG_IDENTIFIER_STRING",
+        tags: "identifier",
+        description: "Identifier using @\"\" syntax",
+    },
+    LexicalClass {
+        value: 18,
+        name: "SCE_ZIG_STRINGEOL",
+        tags: "error literal string",
+        description: "End of line where string is not closed",
+    },
+];
+
 pub static LM_ZIG: LexerModule = LexerModule {
     language: SCLEX_ZIG,
     language_name: "zig",
     word_list_descriptions: Some(ZIG_WORD_LISTS),
-    lex_classes: &[],
+    lex_classes: LEXICAL_CLASSES,
     factory: || Box::new(LexerZig::new()),
 };

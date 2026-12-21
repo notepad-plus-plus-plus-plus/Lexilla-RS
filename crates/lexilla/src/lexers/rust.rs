@@ -119,7 +119,7 @@ fn make_option_set() -> OptionSet<OptionsRust> {
         |o: &mut OptionsRust, v| set_option_value_bool(&mut o.fold_at_else, v),
         "",
     );
-    os.define_property_string(
+    os.define_property_bool(
         "fold.rust.syntax.based",
         |o: &mut OptionsRust, v| set_option_value_bool(&mut o.fold_syntax_based, v),
         "Set this property to 0 to disable syntax based folding.",

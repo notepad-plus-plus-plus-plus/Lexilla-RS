@@ -499,16 +499,20 @@ impl Lexer5 for LexerX12 {
     }
 
     fn property_names(&mut self) -> String {
-        // The reference lexer registers no OptionSet.
-        String::new()
+        // Hand-written PropertyNames in the reference.
+        "fold".to_string()
     }
 
     fn property_type(&mut self, _name: &str) -> i32 {
         SC_TYPE_BOOLEAN
     }
 
-    fn describe_property(&mut self, _name: &str) -> String {
-        String::new()
+    fn describe_property(&mut self, name: &str) -> String {
+        match name {
+            "fold" => "Whether to apply folding to document or not",
+            _ => "",
+        }
+        .to_string()
     }
 
     fn property_set(&mut self, key: &str, val: &[u8]) -> isize {

@@ -449,6 +449,39 @@ impl Lexer5 for LexerCil {
         self.colourise(start_pos, length_doc, init_style, doc);
     }
 
+    // The reference LexerCIL reports Unicode line ends.
+    fn line_end_types_supported(&mut self) -> i32 {
+        crate::constants::SC_LINE_END_TYPE_UNICODE
+    }
+
+    fn named_styles(&mut self) -> i32 {
+        CIL_LEXICAL_CLASSES.len() as i32
+    }
+
+    fn name_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < CIL_LEXICAL_CLASSES.len() {
+            CIL_LEXICAL_CLASSES[style as usize].name.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn tags_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < CIL_LEXICAL_CLASSES.len() {
+            CIL_LEXICAL_CLASSES[style as usize].tags.to_string()
+        } else {
+            String::new()
+        }
+    }
+
+    fn description_of_style(&mut self, style: i32) -> String {
+        if (style as usize) < CIL_LEXICAL_CLASSES.len() {
+            CIL_LEXICAL_CLASSES[style as usize].description.to_string()
+        } else {
+            String::new()
+        }
+    }
+
     fn get_name(&mut self) -> String {
         "cil".to_string()
     }

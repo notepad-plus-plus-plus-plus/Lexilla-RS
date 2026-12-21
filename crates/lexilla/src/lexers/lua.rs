@@ -799,8 +799,10 @@ impl Lexer5 for LexerLua {
         styler.set_level(line_current, level_prev | flags_next);
     }
 
+    // The reference LexerLua does not override LineEndTypesSupported, so it
+    // reports the default (not Unicode line ends).
     fn line_end_types_supported(&mut self) -> i32 {
-        SC_LINE_END_TYPE_UNICODE
+        SC_LINE_END_TYPE_DEFAULT
     }
 
     fn allocate_sub_styles(&mut self, style_base: i32, number_styles: i32) -> i32 {

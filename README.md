@@ -20,8 +20,24 @@ crate is an independent Rust implementation of the same observable behaviour.
 
 ## Status
 
-Early development. The foundation and the first lexers are complete and
-verified; the remaining upstream lexers are ported incrementally.
+The full upstream catalogue is ported: all 125 upstream lexers (138 catalogue
+entries including aliases) are implemented and verified against the C++
+reference byte-for-byte. Verification runs on three independent layers:
+
+1. **Differential fixtures** (1109 fixture pairs): self-authored documents
+   run through both the Rust port and the compiled C++ reference; style
+   bytes and fold levels must match exactly.
+2. **Upstream TestLexers corpus** (`tests/upstream-examples/`, 231 documents
+   in 60 language directories): the reference project's own black-box
+   regression suite — historical bug reports with `.styled`/`.folded`
+   expected outputs — run three ways (whole document, per line, and with
+   CRLF line endings), all byte-exact.
+3. **Metadata conformance** (`tests/metadata/`): every lexer's style names,
+   tags and descriptions, word list descriptions, properties (names, types,
+   descriptions), sub-style bases, Unicode-line-end capability and the
+   catalogue order itself are checked against the reference
+   `lexerMetadata.txt` (139 upstream lexers minus `bib`, which the reference
+   crashes on for every input).
 
 | Component | Status |
 | --- | --- |

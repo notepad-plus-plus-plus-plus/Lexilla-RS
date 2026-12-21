@@ -34,7 +34,9 @@ const R_WORD_LISTS: &[&str] = &[
     "Functions from Recommended-Priority R Packages",
 ];
 
-const STYLE_SUBABLE: [u8; 2] = [SCE_R_IDENTIFIER as u8, 0];
+// The reference `styleSubable[] = {SCE_R_IDENTIFIER, 0}` is a C string;
+// its consumers stop at the NUL, so the base list is just the identifier.
+const STYLE_SUBABLE: [u8; 1] = [SCE_R_IDENTIFIER as u8];
 
 const LEXICAL_CLASSES: &[LexicalClass] = &[
     // Lexer R SCLEX_R SCE_R_:

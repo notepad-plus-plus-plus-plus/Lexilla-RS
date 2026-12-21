@@ -1215,7 +1215,7 @@ fn make_option_set(is_php_script: bool) -> OptionSet<OptionsHtml> {
             o.allow_php_in_xml = AllowPhp::from_i32(parsed.trim().parse().unwrap_or(0));
             true
         },
-        "Set to 0 to disable PHP in XML, 1 to accept <?php and <?=, 2 to also accept <?. The default is 2.",
+        "Set to 0 to disable PHP in XML, 1 to accept <?php and <?=, 2 to also accept <?.The default is 2.",
     );
     os.define_property_int(
         "lexer.html.allow.php",
@@ -1224,7 +1224,7 @@ fn make_option_set(is_php_script: bool) -> OptionSet<OptionsHtml> {
             o.allow_php_in_html = AllowPhp::from_i32(parsed.trim().parse().unwrap_or(0));
             true
         },
-        "Set to 0 to disable PHP in HTML, 1 to accept <?php and <?=, 2 to also accept <?. The default is 2.",
+        "Set to 0 to disable PHP in HTML, 1 to accept <?php and <?=, 2 to also accept <?.The default is 2.",
     );
     os.define_property_bool(
         "lexer.html.mako",
