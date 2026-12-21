@@ -2386,3 +2386,57 @@ pub const SCE_CONF_DIRECTIVE: i32 = 9;
 
 /// `SCLEX_INDENT` — indentation folding of plain files.
 pub const SCLEX_INDENT: i32 = 122;
+
+/// `SCLEX_MAXIMA` — Maxima.
+pub const SCLEX_MAXIMA: i32 = 123;
+/// Operator.
+pub const SCE_MAXIMA_OPERATOR: i32 = 0;
+/// Command ending.
+pub const SCE_MAXIMA_COMMANDENDING: i32 = 1;
+/// Comment.
+pub const SCE_MAXIMA_COMMENT: i32 = 2;
+/// Number.
+pub const SCE_MAXIMA_NUMBER: i32 = 3;
+/// String.
+pub const SCE_MAXIMA_STRING: i32 = 4;
+/// Command.
+pub const SCE_MAXIMA_COMMAND: i32 = 5;
+/// Variable.
+pub const SCE_MAXIMA_VARIABLE: i32 = 6;
+/// Unknown.
+pub const SCE_MAXIMA_UNKNOWN: i32 = 7;
+
+/// `SCLEX_PO` — Gettext PO.
+pub const SCLEX_PO: i32 = 90;
+/// Default.
+pub const SCE_PO_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_PO_COMMENT: i32 = 1;
+/// msgid.
+pub const SCE_PO_MSGID: i32 = 2;
+/// msgid text.
+pub const SCE_PO_MSGID_TEXT: i32 = 3;
+/// msgstr.
+pub const SCE_PO_MSGSTR: i32 = 4;
+/// msgstr text.
+pub const SCE_PO_MSGSTR_TEXT: i32 = 5;
+/// msgctxt.
+pub const SCE_PO_MSGCTXT: i32 = 6;
+/// msgctxt text.
+pub const SCE_PO_MSGCTXT_TEXT: i32 = 7;
+/// Fuzzy flag.
+pub const SCE_PO_FUZZY: i32 = 8;
+/// Programmer comment.
+pub const SCE_PO_PROGRAMMER_COMMENT: i32 = 9;
+/// Reference.
+pub const SCE_PO_REFERENCE: i32 = 10;
+/// Flags.
+pub const SCE_PO_FLAGS: i32 = 11;
+/// msgid text end-of-line.
+pub const SCE_PO_MSGID_TEXT_EOL: i32 = 12;
+/// msgstr text end-of-line.
+pub const SCE_PO_MSGSTR_TEXT_EOL: i32 = 13;
+/// msgctxt text end-of-line.
+pub const SCE_PO_MSGCTXT_TEXT_EOL: i32 = 14;
+/// Error.
+pub const SCE_PO_ERROR: i32 = 15;

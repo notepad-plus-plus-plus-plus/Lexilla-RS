@@ -4542,6 +4542,55 @@ FIXTURES = [
      b"VARIABLE-123\n"
      b"\"quoted\"\n"),
 
+    ("maxima", "basic",
+     ["-", "-", "-", "-"], "-",
+     b"/* a block comment */\n"
+     b"/* multi-line\n"
+     b"   comment */\n"
+     b"if a then b else c;\n"
+     b"for i:1 thru 10 do print(i)$\n"
+     b"while x > 0 do x: x - 1;\n"
+     b"integrate(x^2, x);\n"
+     b"factor(2^10 + 1);\n"
+     b"x: 1.5e+3 + 2b-101;\n"
+     b"y: 0.12345;\n"
+     b"s: \"a string with \\\"quote\\\" \";\n"
+     b"t: \"unterminated\n"
+     b"z: 42g-5;\n"
+     b"a\\*b\n"),
+
+    ("po", "basic",
+     ["-", "-", "-", "-"], "-",
+     b"# translator comment\n"
+     b"#. programmer comment\n"
+     b"#: src/main.c:42\n"
+     b"#, fuzzy\n"
+     b"msgid \"\"\n"
+     b"msgstr \"\"\n"
+     b"\n"
+     b"msgctxt \"context\"\n"
+     b"msgid \"Hello, world!\"\n"
+     b"msgstr \"Bonjour le monde !\"\n"
+     b"\n"
+     b"msgid \"one file\"\n"
+     b"msgid_plural \"%d files\"\n"
+     b"msgstr[0] \"un fichier\"\n"
+     b"msgstr[1] \"%d fichiers\"\n"
+     b"\n"
+     b"msgid \"broken\n"
+     b"orphan \"text\"\n"),
+
+    ("po", "folding",
+     ["-", "-", "-", "-"], "fold=1;fold.comment=1",
+     b"# translator comment\n"
+     b"# more comments\n"
+     b"\n"
+     b"msgid \"a\"\n"
+     b"msgstr \"b\"\n"
+     b"\n"
+     b"msgid \"c\"\n"
+     b"msgstr \"d\"\n"),
+
     ("pov", "basic",
      [POV_KW1, POV_KW2, POV_KW3, POV_KW4, POV_KW5, "-", "-", "-"], "-",
      b"// POV-Ray scene\n"

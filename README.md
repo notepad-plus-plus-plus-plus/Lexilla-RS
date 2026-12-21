@@ -48,14 +48,16 @@ verified; the remaining upstream lexers are ported incrementally.
 | `forth` (`SCLEX_FORTH`) | Implemented, differentially verified against the C++ reference (six keyword slots, `\\` and `( )` comments, `$hex`/`%binary`/decimal numbers, `: definition` highlighting, `{locale}` blocks) |
 | `hypertext` (`SCLEX_HTML`) | Implemented, differentially verified against the C++ reference (tags, attributes, entities, comments, CDATA, SGML/DTD, embedded JS/VBScript/Python, PHP and ASP pre-processors, heredocs, Mako/Django, folding) |
 | `xml` (`SCLEX_XML`) | Implemented, differentially verified against the C++ reference (XML declaration, processing instructions, CDATA, DTD blocks, folding) |
-| `phpscript` (`SCLEX_PHPSCRIPT`) | Implemented, differentially verified against the C++ reference |
+| `phpscript` (`SCLEX_PHPSCRIPT`)
+| `po` (`SCLEX_PO`) | Implemented, differentially verified against the C++ reference (Gettext catalogs: comment/reference/flags/programmer-comment lines with the `fuzzy` takeover, line-state carried text kinds with escape handling and the three end-of-line error styles, line-state-equality folding) | | Implemented, differentially verified against the C++ reference |
 | `json` (`SCLEX_JSON`)
 | `kix` (`SCLEX_KIX`) | Implemented, differentially verified against the C++ reference (`;` and `/* */` comments, `@macro` classification, `$variables`, keyword/function lists, numbers) | | Implemented, differentially verified against the C++ reference |
 | `lisp` (`SCLEX_LISP`) | Implemented, differentially verified against the C++ reference (two keyword slots, `;` and `#| |#` comments, `#` macro dispatch with radix literals and character literals, quoted symbols, `*special*` variables, operator-based parenthesis folding) |
 | `lua` (`SCLEX_LUA`) | Implemented, differentially verified against the C++ reference |
 | `makefile` (`SCLEX_MAKEFILE`) | Implemented, differentially verified against the C++ reference |
 | `matlab` / `octave` (`SCLEX_MATLAB` / `SCLEX_OCTAVE`) | Implemented, differentially verified against the C++ reference (transpose-vs-string apostrophe tracking, `end` keyword/number by bracket depth, `!` commands, `...` continuation, nested block comments with line-state depth, `arguments` blocks and classdef scopes, keyword folding) |
-| `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
+| `markdown` (`SCLEX_MARKDOWN`)
+| `maxima` (`SCLEX_MAXIMA`) | Implemented, differentially verified against the C++ reference (comment backtrack on resume, operators, `$`/`;` command endings, exponent-sign numbers, function-vs-variable classification by following `(`) | | Implemented, differentially verified against the C++ reference |
 | `perl` (`SCLEX_PERL`) | Implemented, differentially verified against the C++ reference (quote-like operators, regex disambiguation, here-docs incl. indented, POD, formats, sub prototypes, interpolated variable segments, POD/package/comment/heredoc folding) |
 | `pascal` (`SCLEX_PASCAL`, incl. smart highlighting and multiline strings) | Implemented, differentially verified against the C++ reference |
 | `pov` (`SCLEX_POV`) | Implemented, differentially verified against the C++ reference (POV-Ray SDL: eight keyword lists with directive validation and bad-directive styling, nested `/* */` comments per-line, `//{`/`//}` explicit fold points, 256-character string cap, directive/brace/comment folding) |

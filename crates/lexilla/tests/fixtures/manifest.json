@@ -4570,6 +4570,45 @@
   "expected_file": "nncrontab_basic.expected"
  },
  {
+  "lexer": "maxima",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "maxima_basic.txt",
+  "expected_file": "maxima_basic.expected"
+ },
+ {
+  "lexer": "po",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "po_basic.txt",
+  "expected_file": "po_basic.expected"
+ },
+ {
+  "lexer": "po",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "po_folding.txt",
+  "expected_file": "po_folding.expected"
+ },
+ {
   "lexer": "pov",
   "name": "basic",
   "keywords": [
