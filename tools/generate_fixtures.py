@@ -97,6 +97,15 @@ ASM_EXT = ("addpd addps addsd addss andpd andps andnpd andnps cmpeqpd cmpltpd cm
 ASM_FOLDSTART = (".if .switch begin proc")
 ASM_FOLDEND = (".endif .endsw end endp")
 
+
+# D host keywords (bundled Notepad++ langs.model.xml "d" language) and D-doc tags.
+D_KW1 = ("abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent ""uint ulong union unittest ushort version void volatile wchar while with")
+D_DOC = "params returns examples throws"
+D_TYPES = ("string wstring dstring size_t ptrdiff_t Object Exception")
+D_KW5 = ("writeln writefln readf")
+D_KW6 = ("sqrt cosh abs")
+D_KW7 = ("File DirEntry Regex")
+
 # Fortran host keywords (bundled Notepad++ langs.model.xml "fortran" language).
 FORTRAN_KW1 = ("access action advance allocatable allocate apostrophe assign assignment associate "
                "asynchronous backspace bind blank blockdata call case character class close common "
@@ -4148,6 +4157,106 @@ FIXTURES = [
      b"    movb $'a', %bl\n"
      b"    # trailing comment\n"
      b"    jmp *%eax\n"),
+
+    ("d", "basic",
+     [D_KW1, "-", D_DOC, D_TYPES, D_KW5, D_KW6, D_KW7], "-",
+     b"module demo;\n"
+     b"\n"
+     b"import std.stdio;\n"
+     b"\n"
+     b"/** Docs for fn.\n"
+     b" * Params: x = an int\n"
+     b" * Returns: the answer\n"
+     b" */\n"
+     b"int fn(int x) {\n"
+     b"    // line comment\n"
+     b"    /* block comment */\n"
+     b"    /+ nested /+ comment +/ still +/\n"
+     b"    string s = \"a \\\"q\\\" str\";\n"
+     b"    char c = '\\n';\n"
+     b"    auto raw = r\"C:\\\\path\";\n"
+     b"    auto bt = `back tick`;\n"
+     b"    writeln(s);\n"
+     b"    auto r1 = sqrt(2.0);\n"
+     b"    File fh;\n"
+     b"    Object o;\n"
+     b"    double d = 1.5e+10;\n"
+     b"    auto h = 0x1Fp+2;\n"
+     b"    auto bin_ = 0b0101 + 123_456;\n"
+     b"    auto rng = 0 .. 2;\n"
+     b"    foreach (i; 0 .. 3) {\n"
+     b"        writeln(i);\n"
+     b"    }\n"
+     b"    if (x) {\n"
+     b"        return 1;\n"
+     b"    } else {\n"
+     b"        return 0;\n"
+     b"    }\n"
+     b"}\n"
+     b"unittest {\n"
+     b"    assert(fn(1) == 1);\n"
+     b"}\n"),
+
+    ("d", "comments_and_docs",
+     [D_KW1, "-", D_DOC, "-", "-", "-", "-"], "-",
+     b"/// doc line with keyword\n"
+     b"/// @param x the input\n"
+     b"//! bang doc\n"
+     b"//// four slashes not doc\n"
+     b"/** block doc\n"
+     b" * @returns value\n"
+     b" */\n"
+     b"/*! qt style doc\n"
+     b" * @see other\n"
+     b" */\n"
+     b"/+ outer /+ inner +/ tail +/\n"
+     b"/+ unbalanced outer\n"
+     b"still in comment\n"
+     b"+/\n"
+     b"/// @unknownkw bad doc keyword\n"
+     b"int x;\n"),
+
+    ("d", "strings",
+     [D_KW1, "-", "-", "-", "-", "-", "-"], "-",
+     b"auto a = \"plain\";\n"
+     b"auto b = \"esc \\\\ q \\\" w\"c;\n"
+     b"auto c = 'c';\n"
+     b"auto d = 'ab';\n"
+     b"auto e = r\"raw \\\\ not escape\";\n"
+     b"auto f = q{delimited};\n"
+     b"auto g = `backtick`;\n"
+     b"auto h = `bt`d;\n"
+     b"auto i = \"w\"w;\n"
+     b"auto m = x\"hi\";\n"
+     b"auto k = 'open\n"
+     b"auto j = \"unterminated\n"),
+
+    ("d", "folding",
+     [D_KW1, "-", "-", "-", "-", "-", "-"], "fold=1;fold.comment=1",
+     b"void main() {\n"
+     b"    if (true) {\n"
+     b"        //{ explicit\n"
+     b"        int i;\n"
+     b"        //}\n"
+     b"    } else {\n"
+     b"        int j;\n"
+     b"    }\n"
+     b"    /+ nested\n"
+     b"       /+ inner +/\n"
+     b"     +/\n"
+     b"    foreach (x; [1, 2]) {\n"
+     b"    }\n"
+     b"}\n"),
+
+    ("d", "fold_at_else",
+     [D_KW1, "-", "-", "-", "-", "-", "-"], "fold=1;lexer.d.fold.at.else=1",
+     b"int f(int x) {\n"
+     b"    if (x > 0) {\n"
+     b"        return 1;\n"
+     b"    } else {\n"
+     b"        return 2;\n"
+     b"    }\n"
+     b"}\n"),
 
     ("fortran", "basic",
      [FORTRAN_KW1, FORTRAN_KW2, FORTRAN_KW3], "-",

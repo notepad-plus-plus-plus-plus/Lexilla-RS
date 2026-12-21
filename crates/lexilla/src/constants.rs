@@ -1969,3 +1969,52 @@ pub const SCE_ASM_EXTINSTRUCTION: i32 = 14;
 pub const SCE_ASM_COMMENTDIRECTIVE: i32 = 15;
 /// Back quoted string.
 pub const SCE_ASM_STRINGBACKQUOTE: i32 = 16;
+
+/// `SCLEX_D` — D.
+pub const SCLEX_D: i32 = 79;
+/// Default.
+pub const SCE_D_DEFAULT: i32 = 0;
+/// Block comment.
+pub const SCE_D_COMMENT: i32 = 1;
+/// Line comment.
+pub const SCE_D_COMMENTLINE: i32 = 2;
+/// Documentation comment.
+pub const SCE_D_COMMENTDOC: i32 = 3;
+/// Nested comment.
+pub const SCE_D_COMMENTNESTED: i32 = 4;
+/// Number.
+pub const SCE_D_NUMBER: i32 = 5;
+/// Keyword.
+pub const SCE_D_WORD: i32 = 6;
+/// Secondary keyword.
+pub const SCE_D_WORD2: i32 = 7;
+/// Documentation comment keyword.
+pub const SCE_D_WORD3: i32 = 8;
+/// Type definition.
+pub const SCE_D_TYPEDEF: i32 = 9;
+/// String.
+pub const SCE_D_STRING: i32 = 10;
+/// End of line where string is not closed.
+pub const SCE_D_STRINGEOL: i32 = 11;
+/// Character.
+pub const SCE_D_CHARACTER: i32 = 12;
+/// Operator.
+pub const SCE_D_OPERATOR: i32 = 13;
+/// Identifier.
+pub const SCE_D_IDENTIFIER: i32 = 14;
+/// Documentation line comment.
+pub const SCE_D_COMMENTLINEDOC: i32 = 15;
+/// Documentation keyword in comment.
+pub const SCE_D_COMMENTDOCKEYWORD: i32 = 16;
+/// Documentation keyword error in comment.
+pub const SCE_D_COMMENTDOCKEYWORDERROR: i32 = 17;
+/// Back quoted string.
+pub const SCE_D_STRINGB: i32 = 18;
+/// Raw string.
+pub const SCE_D_STRINGR: i32 = 19;
+/// Keyword 5.
+pub const SCE_D_WORD5: i32 = 20;
+/// Keyword 6.
+pub const SCE_D_WORD6: i32 = 21;
+/// Keyword 7.
+pub const SCE_D_WORD7: i32 = 22;

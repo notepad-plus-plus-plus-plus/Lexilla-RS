@@ -8,6 +8,7 @@ pub mod cmake;
 pub mod cobol;
 pub mod cpp;
 pub mod css;
+pub mod d;
 pub mod diff;
 pub mod erlang;
 pub mod forth;

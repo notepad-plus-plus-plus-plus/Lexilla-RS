@@ -4407,6 +4407,86 @@
   "expected_file": "as_gnu_syntax.expected"
  },
  {
+  "lexer": "d",
+  "name": "basic",
+  "keywords": [
+   "abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with",
+   "-",
+   "params returns examples throws",
+   "string wstring dstring size_t ptrdiff_t Object Exception",
+   "writeln writefln readf",
+   "sqrt cosh abs",
+   "File DirEntry Regex"
+  ],
+  "props": "-",
+  "text_file": "d_basic.txt",
+  "expected_file": "d_basic.expected"
+ },
+ {
+  "lexer": "d",
+  "name": "comments_and_docs",
+  "keywords": [
+   "abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with",
+   "-",
+   "params returns examples throws",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "d_comments_and_docs.txt",
+  "expected_file": "d_comments_and_docs.expected"
+ },
+ {
+  "lexer": "d",
+  "name": "strings",
+  "keywords": [
+   "abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "d_strings.txt",
+  "expected_file": "d_strings.expected"
+ },
+ {
+  "lexer": "d",
+  "name": "folding",
+  "keywords": [
+   "abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "d_folding.txt",
+  "expected_file": "d_folding.expected"
+ },
+ {
+  "lexer": "d",
+  "name": "fold_at_else",
+  "keywords": [
+   "abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;lexer.d.fold.at.else=1",
+  "text_file": "d_fold_at_else.txt",
+  "expected_file": "d_fold_at_else.expected"
+ },
+ {
   "lexer": "fortran",
   "name": "basic",
   "keywords": [
