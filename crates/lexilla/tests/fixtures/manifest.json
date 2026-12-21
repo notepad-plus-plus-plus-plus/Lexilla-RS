@@ -5186,5 +5186,115 @@
   "props": "fold=1;fold.compact=1",
   "text_file": "registry_folding.txt",
   "expected_file": "registry_folding.expected"
+ },
+ {
+  "lexer": "sinex",
+  "name": "basic",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "sinex_basic.txt",
+  "expected_file": "sinex_basic.expected"
+ },
+ {
+  "lexer": "sinex",
+  "name": "folding",
+  "keywords": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.comment=1",
+  "text_file": "sinex_folding.txt",
+  "expected_file": "sinex_folding.expected"
+ },
+ {
+  "lexer": "specman",
+  "name": "basic",
+  "keywords": [
+   "struct unit extend when if then else for while repeat until case var",
+   "emit check that expect sys",
+   "method compute",
+   "myuser myevent"
+  ],
+  "props": "-",
+  "text_file": "specman_basic.txt",
+  "expected_file": "specman_basic.expected"
+ },
+ {
+  "lexer": "specman",
+  "name": "folding",
+  "keywords": [
+   "struct unit extend",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "fold=1;fold.at.else=1;fold.comment=1",
+  "text_file": "specman_folding.txt",
+  "expected_file": "specman_folding.expected"
+ },
+ {
+  "lexer": "gui4cli",
+  "name": "basic",
+  "keywords": [
+   "G4C_GLOBAL",
+   "G4C_EVENT",
+   "attribute_name",
+   "button window",
+   "command open quit"
+  ],
+  "props": "-",
+  "text_file": "gui4cli_basic.txt",
+  "expected_file": "gui4cli_basic.expected"
+ },
+ {
+  "lexer": "gui4cli",
+  "name": "folding",
+  "keywords": [
+   "G4C_GLOBAL",
+   "G4C_EVENT",
+   "attribute_name",
+   "button",
+   "command"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "gui4cli_folding.txt",
+  "expected_file": "gui4cli_folding.expected"
+ },
+ {
+  "lexer": "a68k",
+  "name": "basic",
+  "keywords": [
+   "move add lea jmp rts clr",
+   "d0 d1 d2 a0 a1 a7",
+   "org dc ds equ include end",
+   "addq subq pea link",
+   "TODO FIXME BUG",
+   "param return brief"
+  ],
+  "props": "-",
+  "text_file": "a68k_basic.txt",
+  "expected_file": "a68k_basic.expected"
+ },
+ {
+  "lexer": "a68k",
+  "name": "folding",
+  "keywords": [
+   "move jmp rts",
+   "d0 d1",
+   "org dc end",
+   "-",
+   "TODO",
+   "-"
+  ],
+  "props": "fold=1",
+  "text_file": "a68k_folding.txt",
+  "expected_file": "a68k_folding.expected"
  }
 ]

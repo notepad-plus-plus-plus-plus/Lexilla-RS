@@ -5382,6 +5382,157 @@ FIXTURES = [
      b"\"Three\"=\"3\"\n"
      b"   \n"
      b"[HKEY_LOCAL_MACHINE\\SOFTWARE\\C]\n"),
+    # ------------------------------------------------------------------
+    # SINEX (sinex)
+    # ------------------------------------------------------------------
+    ("sinex", "basic", ["-", "-", "-", "-"], "-",
+     b"%=SNX 2.02 IGS 03:001:00000\n"
+     b"*FILE INFORMATION\n"
+     b"+SOLUTION/ESTIMATE\n"
+     b" 1 A  7403 03:001:00000 03:002:00000  1 0.012345 0.000001\n"
+     b" 2 P   7403 03:001:00000 -0.5e-7 12. 3d4\n"
+     b" 3 -1.2E+3 .125 99 -99. 1e\n"
+     b"-SOLUTION/ESTIMATE\n"
+     b"+SOLUTION/APRIORI\n"
+     b"-SOLUTION/APRIORI\n"
+     b"%=ENDSNX\n"),
+
+    ("sinex", "folding", ["-", "-", "-", "-"], "fold=1;fold.comment=1",
+     b"%=SNX 2.02\n"
+     b"*FIRST COMMENT\n"
+     b"*SECOND COMMENT LINE\n"
+     b"*THIRD COMMENT\n"
+     b"+SOLUTION/ESTIMATE\n"
+     b" 1 A 7403 1.0 2.0\n"
+     b" 2 A 7404 1.0 2.0\n"
+     b"-SOLUTION/ESTIMATE\n"
+     b"+SITE/ID\n"
+     b"-SITE/ID\n"
+     b"%=ENDSNX\n"),
+
+    # ------------------------------------------------------------------
+    # Specman E (specman)
+    # ------------------------------------------------------------------
+    ("specman", "basic",
+     ["struct unit extend when if then else for while repeat until case var",
+      "emit check that expect sys",
+      "method compute",
+      "myuser myevent"], "-",
+     b"<'\n"
+     b"struct packet {\n"
+     b"    %field : uint;\n"
+     b"    keep soft field == 5;\n"
+     b"};\n"
+     b"\n"
+     b"unit monitor {\n"
+     b"    event my_event;\n"
+     b"    my_method() @clk is {\n"
+     b"        $1 = 5;\n"
+     b"        $20abc;\n"
+     b"        if field > 3 {\n"
+     b"            emit my_event;\n"
+     b"        } else {\n"
+     b"            out(\"string \\\" esc\")\n"
+     b"        };\n"
+     b"    };\n"
+     b"};\n"
+     b"extend monitor {\n"
+     b"    on my_event {\n"
+     b"        var x : int;\n"
+     b"        x = $2 + 10;\n"
+     b"        signal_name is only;\n"
+     b"        HDL_PATH = <'top.clk'>;\n"
+     b"    };\n"
+     b"};\n"
+     b"'>\n"
+     b"// line comment\n"
+     b"//{ fold comment marker\n"
+     b"--!\n"
+     b"--!\n"),
+
+    ("specman", "folding",
+     ["struct unit extend", "-", "-", "-"], "fold=1;fold.at.else=1;fold.comment=1",
+     b"struct a {\n"
+     b"    if x {\n"
+     b"        y = 1;\n"
+     b"    } else {\n"
+     b"        y = 2;\n"
+     b"    };\n"
+     b"    while z {\n"
+     b"        //{\n"
+     b"        w = 3;\n"
+     b"        //}\n"
+     b"    };\n"
+     b"};\n"),
+
+    # ------------------------------------------------------------------
+    # Gui4Cli (gui4cli)
+    # ------------------------------------------------------------------
+    ("gui4cli", "basic",
+     ["G4C_GLOBAL", "G4C_EVENT", "attribute_name", "button window", "command open quit"],
+     "-", 
+     b"G4C_GLOBAL myglobal\n"
+     b"G4C_EVENT 'myevent'\n"
+     b"command open 'file.txt' ; command quit\n"
+     b"attribute_name = 42\n"
+     b"button 'Click me'\n"
+     b"window 100 200\n"
+     b"unknownword here\n"
+     b"// line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"var = 'single' + \"double\" & 5\n"
+     b"escaped \\\\n text\n"
+     b"cmd1 ; cmd2 ; cmd3\n"),
+
+    ("gui4cli", "folding",
+     ["G4C_GLOBAL", "G4C_EVENT", "attribute_name", "button", "command"],
+     "fold=1;fold.compact=1",
+     b"G4C_GLOBAL first\n"
+     b"command x\n"
+     b"\n"
+     b"G4C_EVENT second\n"
+     b"command y\n"
+     b"G4C_GLOBAL third\n"
+     b"command z\n"),
+
+    # ------------------------------------------------------------------
+    # 68k Assembly (a68k)
+    # ------------------------------------------------------------------
+    ("a68k", "basic",
+     ["move add lea jmp rts clr", "d0 d1 d2 a0 a1 a7", "org dc ds equ include end",
+      "addq subq pea link", "TODO FIXME BUG", "param return brief"],
+     "-",
+     b"        org $1000\n"
+     b"start:  move.l d0,d1\n"
+     b"        add.w  #4,d2\n"
+     b"        lea    table(pc),a0\n"
+     b"        jmp    \\@local\n"
+     b"\\@local:\n"
+     b"        rts\n"
+     b"local:  dc.w   1,2\n"
+     b"        clr.l  d1\n"
+     b"; this is a comment with TODO marker\n"
+     b";\\param a comment doxygen keyword\n"
+     b"        moveq  #10,d0\n"
+     b"        dc.b   'text'\n"
+     b"        dc.b   \"quoted\"\n"
+     b"        shift >> 4\n"
+     b"        shl << 2\n"
+     b"        ds.w   2\n"
+     b"        include 'file.s'\n"
+     b"        %1010\n"
+     b"        $FF0A\n"
+     b"        \\1 macro arg\n"
+     b"        andi.b #255,d0\n"),
+
+    ("a68k", "folding",
+     ["move jmp rts", "d0 d1", "org dc end", "-", "TODO", "-"],
+     "fold=1",
+     b"        org $1000\n"
+     b"start:  move.l d0,d1\n"
+     b"        jmp end\n"
+     b"end:    rts\n"),
 ]
 
 

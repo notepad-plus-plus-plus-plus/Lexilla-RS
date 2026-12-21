@@ -1,5 +1,6 @@
 //! Language lexers.
 
+pub mod a68k;
 pub mod ada;
 pub mod apdl;
 pub mod asm;
@@ -27,6 +28,7 @@ pub mod escript;
 pub mod forth;
 pub mod fortran;
 pub mod gap;
+pub mod gui4cli;
 pub mod hex;
 pub mod html;
 pub mod indent;
@@ -60,8 +62,10 @@ pub mod ruby;
 pub mod rust;
 pub mod sas;
 pub(crate) mod shared;
+pub mod sinex;
 pub mod smalltalk;
 pub mod sml;
+pub mod specman;
 pub mod spice;
 pub mod sql;
 pub mod stata;

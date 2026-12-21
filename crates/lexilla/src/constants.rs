@@ -2729,3 +2729,117 @@ pub const SCE_REG_STRING_GUID: i32 = 10;
 pub const SCE_REG_PARAMETER: i32 = 11;
 /// Operator.
 pub const SCE_REG_OPERATOR: i32 = 12;
+
+/// `SCLEX_SINEX` — SINEX.
+pub const SCLEX_SINEX: i32 = 141;
+/// Default.
+pub const SCE_SINEX_DEFAULT: i32 = 0;
+/// Comment line.
+pub const SCE_SINEX_COMMENTLINE: i32 = 1;
+/// Block start.
+pub const SCE_SINEX_BLOCK_START: i32 = 2;
+/// Block end.
+pub const SCE_SINEX_BLOCK_END: i32 = 3;
+/// Date.
+pub const SCE_SINEX_DATE: i32 = 4;
+/// Number.
+pub const SCE_SINEX_NUMBER: i32 = 5;
+
+/// `SCLEX_SPECMAN` — Specman E.
+pub const SCLEX_SPECMAN: i32 = 59;
+/// Default.
+pub const SCE_SN_DEFAULT: i32 = 0;
+/// Code.
+pub const SCE_SN_CODE: i32 = 1;
+/// Line comment.
+pub const SCE_SN_COMMENTLINE: i32 = 2;
+/// Bang line comment.
+pub const SCE_SN_COMMENTLINEBANG: i32 = 3;
+/// Number.
+pub const SCE_SN_NUMBER: i32 = 4;
+/// Keyword.
+pub const SCE_SN_WORD: i32 = 5;
+/// String.
+pub const SCE_SN_STRING: i32 = 6;
+/// Keyword 2.
+pub const SCE_SN_WORD2: i32 = 7;
+/// Keyword 3.
+pub const SCE_SN_WORD3: i32 = 8;
+/// Preprocessor.
+pub const SCE_SN_PREPROCESSOR: i32 = 9;
+/// Operator.
+pub const SCE_SN_OPERATOR: i32 = 10;
+/// Identifier.
+pub const SCE_SN_IDENTIFIER: i32 = 11;
+/// String end-of-line error.
+pub const SCE_SN_STRINGEOL: i32 = 12;
+/// Regular expression tag.
+pub const SCE_SN_REGEXTAG: i32 = 13;
+/// Signal.
+pub const SCE_SN_SIGNAL: i32 = 14;
+/// User keyword.
+pub const SCE_SN_USER: i32 = 19;
+
+/// `SCLEX_GUI4CLI` — Gui4Cli.
+pub const SCLEX_GUI4CLI: i32 = 58;
+/// Default.
+pub const SCE_GC_DEFAULT: i32 = 0;
+/// Line comment.
+pub const SCE_GC_COMMENTLINE: i32 = 1;
+/// Block comment.
+pub const SCE_GC_COMMENTBLOCK: i32 = 2;
+/// Global.
+pub const SCE_GC_GLOBAL: i32 = 3;
+/// Event.
+pub const SCE_GC_EVENT: i32 = 4;
+/// Attribute.
+pub const SCE_GC_ATTRIBUTE: i32 = 5;
+/// Control.
+pub const SCE_GC_CONTROL: i32 = 6;
+/// Command.
+pub const SCE_GC_COMMAND: i32 = 7;
+/// String.
+pub const SCE_GC_STRING: i32 = 8;
+/// Operator.
+pub const SCE_GC_OPERATOR: i32 = 9;
+
+/// `SCLEX_A68K` — 68k Assembly.
+pub const SCLEX_A68K: i32 = 100;
+/// Default.
+pub const SCE_A68K_DEFAULT: i32 = 0;
+/// Comment.
+pub const SCE_A68K_COMMENT: i32 = 1;
+/// Decimal number.
+pub const SCE_A68K_NUMBER_DEC: i32 = 2;
+/// Binary number.
+pub const SCE_A68K_NUMBER_BIN: i32 = 3;
+/// Hexadecimal number.
+pub const SCE_A68K_NUMBER_HEX: i32 = 4;
+/// Single-quoted string.
+pub const SCE_A68K_STRING1: i32 = 5;
+/// Operator.
+pub const SCE_A68K_OPERATOR: i32 = 6;
+/// CPU instruction.
+pub const SCE_A68K_CPUINSTRUCTION: i32 = 7;
+/// Extended instruction.
+pub const SCE_A68K_EXTINSTRUCTION: i32 = 8;
+/// Register.
+pub const SCE_A68K_REGISTER: i32 = 9;
+/// Directive.
+pub const SCE_A68K_DIRECTIVE: i32 = 10;
+/// Macro argument.
+pub const SCE_A68K_MACRO_ARG: i32 = 11;
+/// Label.
+pub const SCE_A68K_LABEL: i32 = 12;
+/// Double-quoted string.
+pub const SCE_A68K_STRING2: i32 = 13;
+/// Identifier.
+pub const SCE_A68K_IDENTIFIER: i32 = 14;
+/// Macro declaration.
+pub const SCE_A68K_MACRO_DECLARATION: i32 = 15;
+/// Comment word.
+pub const SCE_A68K_COMMENT_WORD: i32 = 16;
+/// Special comment.
+pub const SCE_A68K_COMMENT_SPECIAL: i32 = 17;
+/// Doxygen comment.
+pub const SCE_A68K_COMMENT_DOXYGEN: i32 = 18;
