@@ -56,6 +56,7 @@ verified; the remaining upstream lexers are ported incrementally.
 | `markdown` (`SCLEX_MARKDOWN`) | Implemented, differentially verified against the C++ reference |
 | `perl` (`SCLEX_PERL`) | Implemented, differentially verified against the C++ reference (quote-like operators, regex disambiguation, here-docs incl. indented, POD, formats, sub prototypes, interpolated variable segments, POD/package/comment/heredoc folding) |
 | `pascal` (`SCLEX_PASCAL`, incl. smart highlighting and multiline strings) | Implemented, differentially verified against the C++ reference |
+| `pov` (`SCLEX_POV`) | Implemented, differentially verified against the C++ reference (POV-Ray SDL: eight keyword lists with directive validation and bad-directive styling, nested `/* */` comments per-line, `//{`/`//}` explicit fold points, 256-character string cap, directive/brace/comment folding) |
 | `powershell` (`SCLEX_POWERSHELL`, incl. here-strings and doc comments) | Implemented, differentially verified against the C++ reference |
 | `props` (`SCLEX_PROPERTIES`) | Implemented, differentially verified against the C++ reference |
 | `sql` (`SCLEX_SQL`, incl. PL/SQL folding and SQL*Plus) | Implemented, differentially verified against the C++ reference |

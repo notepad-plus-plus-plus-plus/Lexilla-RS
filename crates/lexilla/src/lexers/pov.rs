@@ -85,7 +85,7 @@ impl LexerPov {
         doc: &mut dyn Document,
     ) {
         let styler = LexAccessor::new(doc);
-        let current_line = styler.get_line(start_pos as isize);
+        let mut current_line = styler.get_line(start_pos as isize);
         // Initialize the block comment /* */ nesting level, if we are inside such a comment.
         let mut block_comment_level = 0;
         let mut init_style = init_style_in;
@@ -101,7 +101,6 @@ impl LexerPov {
         let mut string_len: i16 = 0;
 
         let mut sc = StyleContext::new(start_pos, length, init_style, styler);
-        let mut current_line = current_line;
 
         while sc.more() {
             if sc.at_line_end {
