@@ -424,4 +424,24 @@ mod tests {
         assert_eq!(lexer_name_from_id(constants::SCLEX_PYTHON), Some("python"));
         assert_eq!(lexer_name_from_id(5555), None);
     }
+
+    #[test]
+    fn lexer_simple_property_semantics() {
+        // Port of testLexerSimple.cxx "SetAndGet": PropertySet returns 0
+        // when the value is new or changed and -1 when unchanged, and
+        // PropertyGet round-trips through the property set.
+        let mut lexer = create_lexer("tex").expect("tex lexer");
+        assert_eq!(lexer.get_identifier(), constants::SCLEX_TEX);
+        assert_eq!(lexer.get_name(), "tex");
+        // New setting -> 0
+        assert_eq!(lexer.property_set("lexer.tex.comment.process", b"8"), 0);
+        // Changed setting -> 0
+        assert_eq!(lexer.property_set("lexer.tex.comment.process", b"1"), 0);
+        // Same setting -> -1
+        assert_eq!(lexer.property_set("lexer.tex.comment.process", b"1"), -1);
+        assert_eq!(
+            lexer.property_get("lexer.tex.comment.process"),
+            b"1".to_vec()
+        );
+    }
 }
