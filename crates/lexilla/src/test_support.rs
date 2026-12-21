@@ -233,11 +233,17 @@ impl Document for TestDocument {
     }
 
     fn set_level(&mut self, line: SciPosition, level: i32) -> i32 {
-        if line == self.line_levels.len() as SciPosition {
-            return 0x400;
+        // Out-of-range writes are dropped with the base level, mirroring the
+        // reference harness clamp: upstream lexers like the COBOL folder
+        // write the level of `lineCurrent - 1` at the first line, where the
+        // reference `TestDocument` would throw `std::out_of_range`.
+        match self.line_levels.get_mut(line as usize) {
+            Some(slot) => {
+                *slot = level;
+                level
+            }
+            None => 0x400,
         }
-        self.line_levels[line as usize] = level;
-        level
     }
 
     fn get_line_state(&self, line: SciPosition) -> i32 {

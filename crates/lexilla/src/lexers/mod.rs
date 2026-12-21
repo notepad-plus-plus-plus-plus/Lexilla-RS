@@ -4,6 +4,7 @@ pub mod ada;
 pub mod bash;
 pub mod batch;
 pub mod cmake;
+pub mod cobol;
 pub mod cpp;
 pub mod css;
 pub mod diff;

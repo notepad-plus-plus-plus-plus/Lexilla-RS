@@ -22,6 +22,33 @@
 #include "Lexilla.h"
 #include "TestDocument.h"
 
+#include <stdexcept>
+
+// Out-of-range fold-level accesses fall back to the base fold level, the
+// same value `TestDocument::SetLevel` returns for its own out-of-range
+// guard. Upstream lexers exercise these paths: the Lexilla 5.6.0 BibTeX
+// colouriser reads one line past the document end, and the COBOL folder
+// writes the level of `lineCurrent - 1` at the first line, where the
+// reference `TestDocument` vectors would throw std::out_of_range and abort
+// the harness before any output.
+class BibTeXSafeTestDocument : public TestDocument {
+public:
+        int SCI_METHOD GetLevel(Sci_Position line) const override {
+                try {
+                        return TestDocument::GetLevel(line);
+                } catch (const std::out_of_range&) {
+                        return 0x400;
+                }
+        }
+        int SCI_METHOD SetLevel(Sci_Position line, int level) override {
+                try {
+                        return TestDocument::SetLevel(line, level);
+                } catch (const std::out_of_range&) {
+                        return 0x400;
+                }
+        }
+};
+
 int main(int argc, char *argv[]) {
         if (argc != 8) {
                 fprintf(stderr, "usage: %s <lexer> <kw0> <kw1> <kw2> <kw3> <props> <text-file>\n", argv[0]);
@@ -61,7 +88,7 @@ int main(int argc, char *argv[]) {
         buffer << textFile.rdbuf();
         const std::string text = buffer.str();
 
-        TestDocument document;
+        BibTeXSafeTestDocument document;
         document.Set(text);
 
         plexer->Lex(0, document.Length(), 0, &document);

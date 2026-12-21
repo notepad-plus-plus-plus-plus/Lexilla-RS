@@ -1748,3 +1748,32 @@ pub const SCE_ERLANG_MODULES: i32 = 23;
 pub const SCE_ERLANG_MODULES_ATT: i32 = 24;
 /// Unknown.
 pub const SCE_ERLANG_UNKNOWN: i32 = 31;
+
+/// `SCLEX_COBOL` — COBOL.
+pub const SCLEX_COBOL: i32 = 92;
+/// Default.
+pub const SCE_COBOL_DEFAULT: i32 = 0;
+/// Comment (block).
+pub const SCE_COBOL_COMMENT: i32 = 1;
+/// Comment line.
+pub const SCE_COBOL_COMMENTLINE: i32 = 2;
+/// Comment documentation.
+pub const SCE_COBOL_COMMENTDOC: i32 = 3;
+/// Number.
+pub const SCE_COBOL_NUMBER: i32 = 4;
+/// A keyword.
+pub const SCE_COBOL_WORD: i32 = 5;
+/// String.
+pub const SCE_COBOL_STRING: i32 = 6;
+/// Character.
+pub const SCE_COBOL_CHARACTER: i32 = 7;
+/// Extended keyword.
+pub const SCE_COBOL_WORD3: i32 = 8;
+/// Preprocessor.
+pub const SCE_COBOL_PREPROCESSOR: i32 = 9;
+/// Operator.
+pub const SCE_COBOL_OPERATOR: i32 = 10;
+/// Identifier.
+pub const SCE_COBOL_IDENTIFIER: i32 = 11;
+/// B keyword.
+pub const SCE_COBOL_WORD2: i32 = 16;
