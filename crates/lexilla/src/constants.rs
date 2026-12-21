@@ -1845,3 +1845,53 @@ pub const SCE_GAP_COMMENT: i32 = 9;
 pub const SCE_GAP_NUMBER: i32 = 10;
 /// String (end of line).
 pub const SCE_GAP_STRINGEOL: i32 = 11;
+
+/// `SCLEX_SML` — Standard ML.
+pub const SCLEX_SML: i32 = 97;
+/// Default.
+pub const SCE_SML_DEFAULT: i32 = 0;
+/// Identifiers.
+pub const SCE_SML_IDENTIFIER: i32 = 1;
+/// Tag names.
+pub const SCE_SML_TAGNAME: i32 = 2;
+/// Keywords.
+pub const SCE_SML_KEYWORD: i32 = 3;
+/// Keywords2.
+pub const SCE_SML_KEYWORD2: i32 = 4;
+/// Keywords3.
+pub const SCE_SML_KEYWORD3: i32 = 5;
+/// Line numbers.
+pub const SCE_SML_LINENUM: i32 = 6;
+/// Operators.
+pub const SCE_SML_OPERATOR: i32 = 7;
+/// Numbers.
+pub const SCE_SML_NUMBER: i32 = 8;
+/// Characters.
+pub const SCE_SML_CHAR: i32 = 9;
+/// Strings.
+pub const SCE_SML_STRING: i32 = 11;
+/// Comments.
+pub const SCE_SML_COMMENT: i32 = 12;
+/// Comments level 1.
+pub const SCE_SML_COMMENT1: i32 = 13;
+/// Comments level 2.
+pub const SCE_SML_COMMENT2: i32 = 14;
+/// Comments level 3.
+pub const SCE_SML_COMMENT3: i32 = 15;
+
+/// `SCLEX_METAPOST` — MetaPost / MetaFun.
+pub const SCLEX_METAPOST: i32 = 50;
+/// Default.
+pub const SCE_METAPOST_DEFAULT: i32 = 0;
+/// Special.
+pub const SCE_METAPOST_SPECIAL: i32 = 1;
+/// Group.
+pub const SCE_METAPOST_GROUP: i32 = 2;
+/// Symbol.
+pub const SCE_METAPOST_SYMBOL: i32 = 3;
+/// Command.
+pub const SCE_METAPOST_COMMAND: i32 = 4;
+/// Text.
+pub const SCE_METAPOST_TEXT: i32 = 5;
+/// Extra.
+pub const SCE_METAPOST_EXTRA: i32 = 6;

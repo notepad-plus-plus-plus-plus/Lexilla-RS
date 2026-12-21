@@ -4005,6 +4005,58 @@
   "expected_file": "gap_folding.expected"
  },
  {
+  "lexer": "SML",
+  "name": "basic",
+  "keywords": [
+   "abstype and andalso as case datatype do else end exception fn fun functor handle if in infix infixr let local nonfix of op open orelse raise rec sharing sig signature struct type val while with withtype",
+   "Abs Bool Char Int List Real String TextIO Word",
+   "map foldr app rev",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "SML_basic.txt",
+  "expected_file": "SML_basic.expected"
+ },
+ {
+  "lexer": "SML",
+  "name": "comments_and_magic",
+  "keywords": [
+   "abstype and andalso as case datatype do else end exception fn fun functor handle if in infix infixr let local nonfix of op open orelse raise rec sharing sig signature struct type val while with withtype",
+   "-",
+   "-",
+   "-"
+  ],
+  "props": "lexer.caml.magic=1",
+  "text_file": "SML_comments_and_magic.txt",
+  "expected_file": "SML_comments_and_magic.expected"
+ },
+ {
+  "lexer": "metapost",
+  "name": "basic",
+  "keywords": [
+   "begingroup end def vardef primary secondary tertiarylet if fi else elseif for forsufixes step until endfor forever exitif setup report drawingImage",
+   "loadmodule report drawingImage",
+   "-",
+   "-"
+  ],
+  "props": "-",
+  "text_file": "metapost_basic.txt",
+  "expected_file": "metapost_basic.expected"
+ },
+ {
+  "lexer": "metapost",
+  "name": "folding",
+  "keywords": [
+   "begingroup end def vardef primary secondary tertiarylet if fi else elseif for forsufixes step until endfor forever exitif setup report drawingImage",
+   "-",
+   "begingroup",
+   "endgroup"
+  ],
+  "props": "fold=1;fold.compact=1",
+  "text_file": "metapost_folding.txt",
+  "expected_file": "metapost_folding.expected"
+ },
+ {
   "lexer": "vhdl",
   "name": "basic",
   "keywords": [

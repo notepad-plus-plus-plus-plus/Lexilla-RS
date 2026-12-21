@@ -70,6 +70,18 @@ INNO_PASCAL = ("and begin break case const continue div do downto else end exit 
                "shl shr string then to true try until uses var while with")
 INNO_USER = "initializewizard curstepchanged setupclose nextbuttonclick cancelbuttonclick shouldskippage deactivateprevpage activatepage"
 
+# SML host keywords (bundled Notepad++ langs.model.xml "sml" language).
+SML_KW = "abstype and andalso as case datatype do else end exception fn fun functor handle if in infix infixr let local nonfix of op open orelse raise rec sharing sig signature struct type val while with withtype"
+SML_KW2 = "Abs Bool Char Int List Real String TextIO Word"
+SML_KW3 = "map foldr app rev"
+
+# MetaPost keywords (upstream style configuration; the interface selects
+# which list styles commands and which styles extras).
+MP_KW_METAPOST = ("begingroup end " "def vardef primary secondary tertiarylet "
+                  "if fi else elseif for forsufixes step until endfor forever "
+                  "exitif setup report drawingImage")
+MP_KW_METAFUN = "loadmodule report drawingImage"
+
 # GAP host keywords (bundled Notepad++ langs.model.xml "gap" language).
 GAP_KW1 = "and break continue do elif else end fi for function if in mod not od or repeat return until while"
 GAP_KW2 = "Add ABSENCE ASYMMETRY ASP Association"
@@ -3625,6 +3637,57 @@ FIXTURES = [
      b"repeat\n"
      b"  x := 1;\n"
      b"until true;\n"),
+    ("SML", "basic",
+     [SML_KW, SML_KW2, SML_KW3, "-"], "-",
+     b"(* a comment (* with nesting *) still inside *)\n"
+     b"val x : int = 42;\n"
+     b"fun fold f acc lst =\n"
+     b"  case lst of\n"
+     b"    [] => acc\n"
+     b"  | h :: t => fold f (f (h, acc)) t;\n"
+     b"datatype shape = Circle of real | Square of real;\n"
+     b"#1 line directive\n"
+     b"`tagged value\n"
+     b"#\"a\" char literal\n"
+     b"if x > 0 then 0wx10 else ~1;\n"
+     b"16xFF;\n"
+     b"1.5e3;\n"
+     b"val ls = map (fn x => x + 1) [1, 2, 3];\n"
+     b"val s = \"a \\\"quoted\\\" string\";\n"
+     b"val op+ = Int.+;\n"
+     b"Abs :: Bool :: nil;\n"),
+
+    ("SML", "comments_and_magic",
+     [SML_KW, "-", "-", "-"], "lexer.caml.magic=1",
+     b"(* normal comment *)\n"
+     b"(*@c magic comment level *)\n"
+     b"(* nested (* one *) (* two *) *)\n"
+     b"(* unterminated (* ...\n"
+     b"val after = 1;\n"),
+
+    ("metapost", "basic",
+     [MP_KW_METAPOST, MP_KW_METAFUN, "-", "-"], "-",
+     b"% a metapost figure\n"
+     b"beginfig(1);\n"
+     b"  z0 = (0,0);\n"
+     b"  draw z0--(30,40)..(60,0) withpen pensquare scaled 2;\n"
+     b"  label(btex $E=mc^2$ etex, (0,10));\n"
+     b"  verbatimtex \\begin{document} etex;\n"
+     b"  path p; p := fullcircle scaled 20;\n"
+     b"endfig;\n"
+     b"end.\n"
+     b"% trailing comment\n"),
+
+    ("metapost", "folding",
+     [MP_KW_METAPOST, "-", "begingroup", "endgroup"], "fold=1;fold.compact=1",
+     b"begingroup\n"
+     b"  save x;\n"
+     b"  x := 1;\n"
+     b"  begingroup\n"
+     b"    y := 2;\n"
+     b"  endgroup\n"
+     b"endgroup\n"),
+
 
 
 
