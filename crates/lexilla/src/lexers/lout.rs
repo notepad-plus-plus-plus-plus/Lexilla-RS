@@ -6,7 +6,11 @@
 //! operators classified against the delimiter list, and `@Begin`/`@End`
 //! plus brace folding.
 
-#![allow(clippy::collapsible_if, clippy::collapsible_else_if, clippy::manual_range_contains)]
+#![allow(
+    clippy::collapsible_if,
+    clippy::collapsible_else_if,
+    clippy::manual_range_contains
+)]
 
 use crate::character_set::{
     is_a_digit, is_a_space, is_ascii_char, is_upper_or_lower_case, isspacechar,
