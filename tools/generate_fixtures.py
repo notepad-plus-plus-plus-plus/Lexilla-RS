@@ -1778,6 +1778,45 @@ NIM_KW = ("addr and as asm bind block break case cast concept const continue "
           "proc ptr raise ref return shl shr static template try tuple type "
           "using var when while xor yield")
 
+# TADS3 keywords (the language's reserved words; the lexer ships no default
+# lists, user lists mirror the "User defined 1..3" slots; "thing" appears in
+# both user lists to pin the user2-before-user1 precedence).
+TADS3_KW = ("and break case catch class continue default delete do else enum "
+            "finally for function goto if in is local method new nil not "
+            "object operator or property return self switch template throw "
+            "try while")
+TADS3_USER1 = "thing item room actor"
+TADS3_USER2 = "thing dobj iobj"
+TADS3_USER3 = "silverKey brassLamp"
+
+# Troff keyword lists from the upstream test/examples/troff/SciTE.properties.
+TROFF_REQUESTS = ("ab ad af aln als am am1 ami ami1 as as1 asciify "
+                 "backtrace bd blm box boxa bp br brp break "
+                 "c2 cc ce cf cflags ch char chop class close color composite continue cp cs cu "
+                 "da de de1 defcolor dei dei1 device devicem di do ds ds1 dt "
+                 "ec ecr ecs el em eo ev evc ex "
+                 "fam fc fchar fcolor fi fl fp fschar fspecial ft ftr fzoom "
+                 "gcolor "
+                 "hc hcode hla hlm hpf hpfa hpfcode hw hy hym hys "
+                 "ie if ig . in it itc "
+                 "kern "
+                 "lc length linetabs linetabs lf lg ll lsm ls lt "
+                 "mc mk mso "
+                 "na ne nf nh nm nn nop nr nroff ns nx "
+                 "open opena os output "
+                 "pc pev pi pl pm pn pnr po ps psbb pso ptr pvs pvs "
+                 "rchar rd return rfschar rj rm rn rnn rr rs rt "
+                 "schar shc shift sizes so sp special spreadwarn ss sty substring sv sy "
+                 "ta tc ti tkf tl tm tm1 tmc tr trf trin trnt troff "
+                 "uf ul unformat "
+                 "vpt vs "
+                 "warn warnscale wh while write writec writem")
+TROFF_FLOW_COND = "if ie while"
+TROFF_FLOW_NOCOND = "el nop"
+TROFF_IGNORE_BLOCKS = "ig"
+TROFF_ENDMAC_BLOCKS = "am am1 de de1"
+
+
 FIXTURES = [
     # (lexer, name, keywords0..3, props, text)
     ("cpp", "basic", ["int return void char if else", "-", "-", "-"], "-",
@@ -8898,6 +8937,164 @@ FIXTURES = [
      b"\n"
      b"while true:\n"
      b"  echo \"loop\"\n"),
+
+    # --- tads3 ---
+
+    ("tads3", "basic",
+     [TADS3_KW, TADS3_USER1, TADS3_USER2, TADS3_USER3],
+     "-",
+     b"# TADS3 test\n"
+     b"#charset \"us-ascii\"\n"
+     b"\n"
+     b"// line comment\n"
+     b"/* block\n"
+     b"   comment */\n"
+     b"\n"
+     b"silverKey : Key 'small silver key'\n"
+     b"        \"A small key glints in the sunlight. \"\n"
+     b";\n"
+     b"\n"
+     b"local i = 0x1F + 42;\n"
+     b"local f = 1.5e-10;\n"
+     b"local g = .75;\n"
+     b"\n"
+     b"if (i is in myList) {\n"
+     b"        i = nil;\n"
+     b"}\n"
+     b"x not in otherList;\n"
+     b"y = a is b;\n"
+     b"\n"
+     b"thing dobj iobj silverKey brassLamp\n"
+     b"item room actor\n"
+     b"myIdentifier ... ;\n"),
+
+    ("tads3", "strings",
+     [TADS3_KW, TADS3_USER1, TADS3_USER2, TADS3_USER3],
+     "-",
+     b"\"A {The doctor's/his} coat hangs here. \"\n"
+     b"'The <.p> message parameter'\n"
+     b"'Plain <b>bold</b> text'\n"
+     b"'A tag with an attribute <a href=\"link\">click</a>'\n"
+     b"\"Another <font size='3'>tag</font> here. \"\n"
+     b"'An escaped \\' quote and a \\\\ backslash.'\n"
+     b"\"Also \\\" escaped and \\\\ too. \"\n"
+     b"'a < b comparison'\n"
+     b"\"A <./n> directive and <.code> blocks\"\n"),
+
+    ("tads3", "interpolation",
+     [TADS3_KW, TADS3_USER1, TADS3_USER2, TADS3_USER3],
+     "-",
+     b"\"The value is << x >>. Done. \"\n"
+     b"\"Test << rug.moved ? ' and a hole in the floor. ' : nil >>.\"\n"
+     b"\"Nested << one + << two >> >> here. \"\n"
+     b"'Single quoted strings do not interpolate << x >>'\n"
+     b"\"Outer << a ? \"plain\" : 'q' >> tail. \"\n"
+     b"'<font size=\"<< size >>\">big</font>'\n"
+     b"\"An <em>emphasis << count >> times</em> done. \"\n"),
+
+    ("tads3", "folding",
+     [TADS3_KW, TADS3_USER1, TADS3_USER2, TADS3_USER3],
+     "fold=1",
+     b"silverKey : Key 'small silver key' 'small silver key'\n"
+     b"        \"A small key glints in the sunlight. \"\n"
+     b";\n"
+     b"\n"
+     b"box : Container {\n"
+     b"        'cardboard box'\n"
+     b"        \"It is a box. \"\n"
+     b"        lid : Lid {\n"
+     b"                'the lid'\n"
+     b"                \"Covers the box. \"\n"
+     b"        }\n"
+     b"}\n"
+     b"\n"
+     b"/* A comment\n"
+     b"   spanning lines. */\n"
+     b"\n"
+     b"room : Room 'Start Room'\n"
+     b"        \"You are standing in a room. \"\n"
+     b";\n"
+     b"\n"
+     b"after : object\n"
+     b"    value = 42\n"
+     b";\n"),
+
+    # --- troff ---
+
+    ("troff", "basic",
+     [TROFF_REQUESTS, TROFF_FLOW_COND, TROFF_FLOW_NOCOND, TROFF_IGNORE_BLOCKS,
+      TROFF_ENDMAC_BLOCKS],
+     "-",
+     b".\\\" comment line\n"
+     b".TH TROFF 1 \"2024\"\n"
+     b".SH NAME\n"
+     b"troff \\- format documents\n"
+     b".nf\n"
+     b".sp 1\n"
+     b".ll 3.5c\n"
+     b".ps +3\n"
+     b"Text with \\fBbold\\fP and \\fIitalic\\fP fonts.\n"
+     b"Strings: \\*mystr \\*(my \\*[long name] and macros \\$1 \\$(xy)\n"
+     b"Numbers: \\n(xx \\n+3 \\n-1 \\na and registers \\R'units .95i'\n"
+     b"Env: \\V[user] and \\v'0.5m' \\h'1m'\n"
+     b".nr myreg 12\n"
+     b".MYMACRO \"quoted text\" more\n"
+     b".rr myreg\n"),
+
+    ("troff", "escapes",
+     [TROFF_REQUESTS, TROFF_FLOW_COND, TROFF_FLOW_NOCOND, TROFF_IGNORE_BLOCKS,
+      TROFF_ENDMAC_BLOCKS],
+     "-",
+     b"Escapes: \\*s \\*(xy \\*[long name] \\$1 \\$(xy) \\V[env] \\n(xx \\n+1 \\n-1 \\R'units'\n"
+     b"Fonts: \\fR \\f(BI \\f[C] and colours \\m[red] \\M[bg]\n"
+     b"Sizes: \\s12 \\s+3 \\s-2 \\s'40' \\s(+12 and \\sz\n"
+     b"Glyphs: \\a \\e \\(bs \\[aa] \\C'xx' \\N'45'\n"
+     b"Draw: \\D'l 1i 2i' \\v'0.5m' \\h'1m' \\L'3i' and overstrike \\o'abc'\n"
+     b"Misc: \\H'44' \\S'20' \\w'wide' \\x'0.5m' \\X'ps: x' \\Y[macro] \\Z'still' \\b'xyz'\n"
+     b"Tests: \\A'name' \\B'expr' and suppressions \\O0 \\O2\n"
+     b"Blocks: \\{ nested \\} inline\n"
+     b"Transparent: \\?embedded text\\? continues\n"
+     b"Comment midline \\\" rest is comment\n"
+     b"Final line \\# swallow comment\n"),
+
+    ("troff", "flow_control",
+     [TROFF_REQUESTS, TROFF_FLOW_COND, TROFF_FLOW_NOCOND, TROFF_IGNORE_BLOCKS,
+      TROFF_ENDMAC_BLOCKS],
+     "fold=1",
+     b".if 'foo'bar' .tm \"strings matched\"\n"
+     b".if !'a'b' .tm nope\n"
+     b".if (n >= 3) .tm \"big\"\n"
+     b".nr i 0\n"
+     b".while (i < 3) \\{\\\n"
+     b".nr i +1\\\n"
+     b".\\}\n"
+     b".ie 'x'y' .tm yes\n"
+     b".el .tm \"no\"\n"
+     b".nop\n"
+     b"\\{.tm inside brace\\}\n"),
+
+    ("troff", "ignore_and_endmac",
+     [TROFF_REQUESTS, TROFF_FLOW_COND, TROFF_FLOW_NOCOND, TROFF_IGNORE_BLOCKS,
+      TROFF_ENDMAC_BLOCKS],
+     "fold=1",
+     b".\\\" troff fold test\n"
+     b".de MYMAC\n"
+     b"Body of the macro.\n"
+     b"..\n"
+     b"Not in a block.\n"
+     b".ig\n"
+     b"Ignored text\n"
+     b"another line\n"
+     b"..\n"
+     b"After ignore.\n"
+     b".ig END\n"
+     b"more ignored\n"
+     b".END\n"
+     b".de OTHER TAIL\n"
+     b"other body\n"
+     b".TAIL\n"
+     b".\n"
+     b"Text after a lone dot.\n"),
 ]
 
 

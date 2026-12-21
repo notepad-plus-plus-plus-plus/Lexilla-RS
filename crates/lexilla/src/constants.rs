@@ -4651,3 +4651,107 @@ pub const SCE_GD_WORD2: i32 = 14;
 pub const SCE_GD_ANNOTATION: i32 = 15;
 /// Node path.
 pub const SCE_GD_NODEPATH: i32 = 16;
+
+/// `SCLEX_TADS3` — TADS3.
+pub const SCLEX_TADS3: i32 = 70;
+/// White space.
+pub const SCE_T3_DEFAULT: i32 = 0;
+/// Default in an interpolated expression.
+pub const SCE_T3_X_DEFAULT: i32 = 1;
+/// Preprocessor.
+pub const SCE_T3_PREPROCESSOR: i32 = 2;
+/// Block comment.
+pub const SCE_T3_BLOCK_COMMENT: i32 = 3;
+/// Line comment.
+pub const SCE_T3_LINE_COMMENT: i32 = 4;
+/// Operator.
+pub const SCE_T3_OPERATOR: i32 = 5;
+/// Keyword.
+pub const SCE_T3_KEYWORD: i32 = 6;
+/// Number.
+pub const SCE_T3_NUMBER: i32 = 7;
+/// Identifier.
+pub const SCE_T3_IDENTIFIER: i32 = 8;
+/// Single quoted string.
+pub const SCE_T3_S_STRING: i32 = 9;
+/// Double quoted string.
+pub const SCE_T3_D_STRING: i32 = 10;
+/// String in an interpolated expression.
+pub const SCE_T3_X_STRING: i32 = 11;
+/// Library directive (`<.directive>`).
+pub const SCE_T3_LIB_DIRECTIVE: i32 = 12;
+/// Message parameter (`{The doctor's/his}`).
+pub const SCE_T3_MSG_PARAM: i32 = 13;
+/// HTML tag.
+pub const SCE_T3_HTML_TAG: i32 = 14;
+/// Default in an HTML tag.
+pub const SCE_T3_HTML_DEFAULT: i32 = 15;
+/// String inside an HTML tag.
+pub const SCE_T3_HTML_STRING: i32 = 16;
+/// User defined 1.
+pub const SCE_T3_USER1: i32 = 17;
+/// User defined 2.
+pub const SCE_T3_USER2: i32 = 18;
+/// User defined 3.
+pub const SCE_T3_USER3: i32 = 19;
+/// Brace.
+pub const SCE_T3_BRACE: i32 = 20;
+
+/// `SCLEX_TROFF` — Troff.
+pub const SCLEX_TROFF: i32 = 137;
+/// White space.
+pub const SCE_TROFF_DEFAULT: i32 = 0;
+/// Request.
+pub const SCE_TROFF_REQUEST: i32 = 1;
+/// Command.
+pub const SCE_TROFF_COMMAND: i32 = 2;
+/// Number.
+pub const SCE_TROFF_NUMBER: i32 = 3;
+/// Operator.
+pub const SCE_TROFF_OPERATOR: i32 = 4;
+/// String.
+pub const SCE_TROFF_STRING: i32 = 5;
+/// Comment.
+pub const SCE_TROFF_COMMENT: i32 = 6;
+/// Ignored line (inside an ignore block).
+pub const SCE_TROFF_IGNORE: i32 = 7;
+/// String register escape.
+pub const SCE_TROFF_ESCAPE_STRING: i32 = 8;
+/// Macro parameter escape.
+pub const SCE_TROFF_ESCAPE_MACRO: i32 = 9;
+/// Font change escape.
+pub const SCE_TROFF_ESCAPE_FONT: i32 = 10;
+/// Number register escape.
+pub const SCE_TROFF_ESCAPE_NUMBER: i32 = 11;
+/// Colour change escape.
+pub const SCE_TROFF_ESCAPE_COLOUR: i32 = 12;
+/// Glyph escape.
+pub const SCE_TROFF_ESCAPE_GLYPH: i32 = 13;
+/// Environment variable escape.
+pub const SCE_TROFF_ESCAPE_ENV: i32 = 14;
+/// Nested suppression escape.
+pub const SCE_TROFF_ESCAPE_SUPPRESSION: i32 = 15;
+/// Type size escape.
+pub const SCE_TROFF_ESCAPE_SIZE: i32 = 16;
+/// Transparent embed escape.
+pub const SCE_TROFF_ESCAPE_TRANSPARENT: i32 = 17;
+/// Valid identifier/register test escape.
+pub const SCE_TROFF_ESCAPE_ISVALID: i32 = 18;
+/// Drawing command escape.
+pub const SCE_TROFF_ESCAPE_DRAW: i32 = 19;
+/// Movement escape.
+pub const SCE_TROFF_ESCAPE_MOVE: i32 = 20;
+/// Font height escape.
+pub const SCE_TROFF_ESCAPE_HEIGHT: i32 = 21;
+/// Overstrike escape.
+pub const SCE_TROFF_ESCAPE_OVERSTRIKE: i32 = 22;
+/// Slant escape.
+pub const SCE_TROFF_ESCAPE_SLANT: i32 = 23;
+/// Width escape.
+pub const SCE_TROFF_ESCAPE_WIDTH: i32 = 24;
+/// Vertical spacing escape.
+pub const SCE_TROFF_ESCAPE_VSPACING: i32 = 25;
+/// Device control escape.
+pub const SCE_TROFF_ESCAPE_DEVICE: i32 = 26;
+/// Format without movement escape.
+pub const SCE_TROFF_ESCAPE_NOMOVE: i32 = 27;

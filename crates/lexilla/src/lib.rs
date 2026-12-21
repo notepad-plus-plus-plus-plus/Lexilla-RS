@@ -173,12 +173,14 @@ pub fn catalogue() -> &'static lexer_module::Catalogue {
         catalogue.add(&lexers::stata::LM_STATA);
         catalogue.add(&lexers::sttxt::LM_STTXT);
         catalogue.add(&lexers::tacl::LM_TACL);
+        catalogue.add(&lexers::tads3::LM_TADS3);
         catalogue.add(&lexers::tal::LM_TAL);
         catalogue.add(&lexers::tcl::LM_TCL);
         catalogue.add(&lexers::tcmd::LM_TCMD);
         catalogue.add(&lexers::hex::LM_TEHEX);
         catalogue.add(&lexers::tex::LM_TEX);
         catalogue.add(&lexers::toml::LM_TOML);
+        catalogue.add(&lexers::troff::LM_TROFF);
         catalogue.add(&lexers::txt2tags::LM_TXT2TAGS);
         catalogue.add(&lexers::vb::LM_VB);
         catalogue.add(&lexers::vb::LM_VBSCRIPT);
@@ -222,7 +224,7 @@ mod tests {
     #[test]
     fn catalogue_registration_and_ids() {
         let cat = catalogue();
-        assert_eq!(cat.count(), 130);
+        assert_eq!(cat.count(), 132);
         assert_eq!(cat.name(0), "a68k");
         assert_eq!(cat.name(1), "abaqus");
         assert_eq!(cat.name(2), "ada");
@@ -337,22 +339,24 @@ mod tests {
         assert_eq!(cat.name(111), "stata");
         assert_eq!(cat.name(112), "fcST");
         assert_eq!(cat.name(113), "TACL");
-        assert_eq!(cat.name(114), "TAL");
-        assert_eq!(cat.name(115), "tcl");
-        assert_eq!(cat.name(116), "tcmd");
-        assert_eq!(cat.name(117), "tehex");
-        assert_eq!(cat.name(118), "tex");
-        assert_eq!(cat.name(119), "toml");
-        assert_eq!(cat.name(120), "txt2tags");
-        assert_eq!(cat.name(121), "vb");
-        assert_eq!(cat.name(122), "vbscript");
-        assert_eq!(cat.name(123), "verilog");
-        assert_eq!(cat.name(124), "vhdl");
-        assert_eq!(cat.name(125), "visualprolog");
-        assert_eq!(cat.name(126), "x12");
-        assert_eq!(cat.name(127), "xml");
-        assert_eq!(cat.name(128), "yaml");
-        assert_eq!(cat.name(129), "zig");
+        assert_eq!(cat.name(114), "tads3");
+        assert_eq!(cat.name(115), "TAL");
+        assert_eq!(cat.name(116), "tcl");
+        assert_eq!(cat.name(117), "tcmd");
+        assert_eq!(cat.name(118), "tehex");
+        assert_eq!(cat.name(119), "tex");
+        assert_eq!(cat.name(120), "toml");
+        assert_eq!(cat.name(121), "troff");
+        assert_eq!(cat.name(122), "txt2tags");
+        assert_eq!(cat.name(123), "vb");
+        assert_eq!(cat.name(124), "vbscript");
+        assert_eq!(cat.name(125), "verilog");
+        assert_eq!(cat.name(126), "vhdl");
+        assert_eq!(cat.name(127), "visualprolog");
+        assert_eq!(cat.name(128), "x12");
+        assert_eq!(cat.name(129), "xml");
+        assert_eq!(cat.name(130), "yaml");
+        assert_eq!(cat.name(131), "zig");
         assert_eq!(
             cat.find_by_id(constants::SCLEX_BASH)
                 .map(|lm| lm.language_name),

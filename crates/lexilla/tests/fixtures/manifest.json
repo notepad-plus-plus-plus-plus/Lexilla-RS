@@ -6925,5 +6925,113 @@
   "props": "fold=1;fold.comment.nimrod=1;fold.quotes.nimrod=1",
   "text_file": "nimrod_folding.txt",
   "expected_file": "nimrod_folding.expected"
+ },
+ {
+  "lexer": "tads3",
+  "name": "basic",
+  "keywords": [
+   "and break case catch class continue default delete do else enum finally for function goto if in is local method new nil not object operator or property return self switch template throw try while",
+   "thing item room actor",
+   "thing dobj iobj",
+   "silverKey brassLamp"
+  ],
+  "props": "-",
+  "text_file": "tads3_basic.txt",
+  "expected_file": "tads3_basic.expected"
+ },
+ {
+  "lexer": "tads3",
+  "name": "strings",
+  "keywords": [
+   "and break case catch class continue default delete do else enum finally for function goto if in is local method new nil not object operator or property return self switch template throw try while",
+   "thing item room actor",
+   "thing dobj iobj",
+   "silverKey brassLamp"
+  ],
+  "props": "-",
+  "text_file": "tads3_strings.txt",
+  "expected_file": "tads3_strings.expected"
+ },
+ {
+  "lexer": "tads3",
+  "name": "interpolation",
+  "keywords": [
+   "and break case catch class continue default delete do else enum finally for function goto if in is local method new nil not object operator or property return self switch template throw try while",
+   "thing item room actor",
+   "thing dobj iobj",
+   "silverKey brassLamp"
+  ],
+  "props": "-",
+  "text_file": "tads3_interpolation.txt",
+  "expected_file": "tads3_interpolation.expected"
+ },
+ {
+  "lexer": "tads3",
+  "name": "folding",
+  "keywords": [
+   "and break case catch class continue default delete do else enum finally for function goto if in is local method new nil not object operator or property return self switch template throw try while",
+   "thing item room actor",
+   "thing dobj iobj",
+   "silverKey brassLamp"
+  ],
+  "props": "fold=1",
+  "text_file": "tads3_folding.txt",
+  "expected_file": "tads3_folding.expected"
+ },
+ {
+  "lexer": "troff",
+  "name": "basic",
+  "keywords": [
+   "ab ad af aln als am am1 ami ami1 as as1 asciify backtrace bd blm box boxa bp br brp break c2 cc ce cf cflags ch char chop class close color composite continue cp cs cu da de de1 defcolor dei dei1 device devicem di do ds ds1 dt ec ecr ecs el em eo ev evc ex fam fc fchar fcolor fi fl fp fschar fspecial ft ftr fzoom gcolor hc hcode hla hlm hpf hpfa hpfcode hw hy hym hys ie if ig . in it itc kern lc length linetabs linetabs lf lg ll lsm ls lt mc mk mso na ne nf nh nm nn nop nr nroff ns nx open opena os output pc pev pi pl pm pn pnr po ps psbb pso ptr pvs pvs rchar rd return rfschar rj rm rn rnn rr rs rt schar shc shift sizes so sp special spreadwarn ss sty substring sv sy ta tc ti tkf tl tm tm1 tmc tr trf trin trnt troff uf ul unformat vpt vs warn warnscale wh while write writec writem",
+   "if ie while",
+   "el nop",
+   "ig",
+   "am am1 de de1"
+  ],
+  "props": "-",
+  "text_file": "troff_basic.txt",
+  "expected_file": "troff_basic.expected"
+ },
+ {
+  "lexer": "troff",
+  "name": "escapes",
+  "keywords": [
+   "ab ad af aln als am am1 ami ami1 as as1 asciify backtrace bd blm box boxa bp br brp break c2 cc ce cf cflags ch char chop class close color composite continue cp cs cu da de de1 defcolor dei dei1 device devicem di do ds ds1 dt ec ecr ecs el em eo ev evc ex fam fc fchar fcolor fi fl fp fschar fspecial ft ftr fzoom gcolor hc hcode hla hlm hpf hpfa hpfcode hw hy hym hys ie if ig . in it itc kern lc length linetabs linetabs lf lg ll lsm ls lt mc mk mso na ne nf nh nm nn nop nr nroff ns nx open opena os output pc pev pi pl pm pn pnr po ps psbb pso ptr pvs pvs rchar rd return rfschar rj rm rn rnn rr rs rt schar shc shift sizes so sp special spreadwarn ss sty substring sv sy ta tc ti tkf tl tm tm1 tmc tr trf trin trnt troff uf ul unformat vpt vs warn warnscale wh while write writec writem",
+   "if ie while",
+   "el nop",
+   "ig",
+   "am am1 de de1"
+  ],
+  "props": "-",
+  "text_file": "troff_escapes.txt",
+  "expected_file": "troff_escapes.expected"
+ },
+ {
+  "lexer": "troff",
+  "name": "flow_control",
+  "keywords": [
+   "ab ad af aln als am am1 ami ami1 as as1 asciify backtrace bd blm box boxa bp br brp break c2 cc ce cf cflags ch char chop class close color composite continue cp cs cu da de de1 defcolor dei dei1 device devicem di do ds ds1 dt ec ecr ecs el em eo ev evc ex fam fc fchar fcolor fi fl fp fschar fspecial ft ftr fzoom gcolor hc hcode hla hlm hpf hpfa hpfcode hw hy hym hys ie if ig . in it itc kern lc length linetabs linetabs lf lg ll lsm ls lt mc mk mso na ne nf nh nm nn nop nr nroff ns nx open opena os output pc pev pi pl pm pn pnr po ps psbb pso ptr pvs pvs rchar rd return rfschar rj rm rn rnn rr rs rt schar shc shift sizes so sp special spreadwarn ss sty substring sv sy ta tc ti tkf tl tm tm1 tmc tr trf trin trnt troff uf ul unformat vpt vs warn warnscale wh while write writec writem",
+   "if ie while",
+   "el nop",
+   "ig",
+   "am am1 de de1"
+  ],
+  "props": "fold=1",
+  "text_file": "troff_flow_control.txt",
+  "expected_file": "troff_flow_control.expected"
+ },
+ {
+  "lexer": "troff",
+  "name": "ignore_and_endmac",
+  "keywords": [
+   "ab ad af aln als am am1 ami ami1 as as1 asciify backtrace bd blm box boxa bp br brp break c2 cc ce cf cflags ch char chop class close color composite continue cp cs cu da de de1 defcolor dei dei1 device devicem di do ds ds1 dt ec ecr ecs el em eo ev evc ex fam fc fchar fcolor fi fl fp fschar fspecial ft ftr fzoom gcolor hc hcode hla hlm hpf hpfa hpfcode hw hy hym hys ie if ig . in it itc kern lc length linetabs linetabs lf lg ll lsm ls lt mc mk mso na ne nf nh nm nn nop nr nroff ns nx open opena os output pc pev pi pl pm pn pnr po ps psbb pso ptr pvs pvs rchar rd return rfschar rj rm rn rnn rr rs rt schar shc shift sizes so sp special spreadwarn ss sty substring sv sy ta tc ti tkf tl tm tm1 tmc tr trf trin trnt troff uf ul unformat vpt vs warn warnscale wh while write writec writem",
+   "if ie while",
+   "el nop",
+   "ig",
+   "am am1 de de1"
+  ],
+  "props": "fold=1",
+  "text_file": "troff_ignore_and_endmac.txt",
+  "expected_file": "troff_ignore_and_endmac.expected"
  }
 ]
