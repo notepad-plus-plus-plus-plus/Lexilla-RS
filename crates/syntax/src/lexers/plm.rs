@@ -36,6 +36,9 @@ fn make_lower_case_char(ch: u8) -> u8 {
 pub struct LexerPlm {
     keywords: Vec<WordList>,
     props: crate::prop_set::PropSet,
+    /// Refined mode: the reference's `char word[1024]` classification cap
+    /// is removed (the classic mode keeps the exact truncation).
+    refined: bool,
 }
 
 impl Default for LexerPlm {
@@ -49,7 +52,22 @@ impl LexerPlm {
         Self {
             keywords: vec![WordList::new(false)],
             props: crate::prop_set::PropSet::new(),
+            refined: false,
         }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
+        }
+    }
+
+    /// The reference's `char word[1024]` cap (`sizeof(word)`), removed in
+    /// refined mode.
+    fn word_cap(&self) -> usize {
+        if self.refined { usize::MAX } else { 1024 }
     }
 
     /// `ColourisePlmDoc`.
@@ -131,7 +149,7 @@ impl LexerPlm {
                 {
                     // Get the entire identifier.
                     let segment_start = styler.get_start_segment() as isize;
-                    let word = get_range(&mut styler, segment_start, i - 1, 1024);
+                    let word = get_range(&mut styler, segment_start, i - 1, self.word_cap());
 
                     i -= 1;
                     if self.keywords[0].in_list_str(&word) {
@@ -197,7 +215,7 @@ impl LexerPlm {
             }
 
             if style == SCE_PLM_KEYWORD && style_next != SCE_PLM_KEYWORD {
-                let word = get_range(&mut styler, start_keyword, i, 1024);
+                let word = get_range(&mut styler, start_keyword, i, self.word_cap());
 
                 if word == "procedure" || word == "do" {
                     level_current += 1;

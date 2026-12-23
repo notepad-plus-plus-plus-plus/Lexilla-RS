@@ -4877,6 +4877,27 @@ FIXTURES = [
      b"            ok\n"
      b"        end\n"
      b"end.\n"),
+    # Pins the reference's `char cur[100]` keyword-classification capacity
+    # (LexErlang.cxx): a 103-byte unquoted atom whose first 99 bytes are a
+    # keyword-list member (the whole atom styles as a keyword through the
+    # truncated match), and a `%% @` doc tag whose classification segment
+    # INCLUDES the `@` (the segment restarts at the `@`, not after it), so
+    # the 99-byte truncated token is "@" + 98 tag bytes — the slot-4 list
+    # word below matches exactly that. The reference truncates the
+    # classification token at 99 bytes on both paths; classic mode
+    # reproduces both byte-for-byte, refined mode does not truncate.
+    ("erlang", "capacity_clamp_cur100",
+     [ERL_KW + " " + "case" + "a" * 95,
+      ERL_BIFS, ERL_PREPROC, ERL_MODATT,
+      ("@copyright @deprecated @doc @end @equiv @private @see @since @spec "
+       "@throws @type @version")
+      + " @"
+      + "d" * 98], "-",
+     b"-module(longwords).\n"
+     b"\n"
+     b"%% @" + b"d" * 120 + b"\n"
+     b"case" + b"a" * 95 + b"tail\n"
+     b"case(1).\n"),
     ("COBOL", "basic",
      [COBOL_A_KW, COBOL_B_KW, COBOL_EXT_KW, "-"], "-",
      b" IDENTIFICATION DIVISION.\n"

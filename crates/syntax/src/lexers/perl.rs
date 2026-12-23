@@ -1657,7 +1657,8 @@ impl LexerPerl {
                         }
                         sc.set_state(pod);
                     }
-                    sc.forward_bytes(fw as SciPosition - sc.current_pos as SciPosition); // commit style
+                    sc.forward_bytes(fw as SciPosition - sc.current_pos as SciPosition);
+                    // commit style
                 }
                 SCE_PL_REGEX | SCE_PL_STRING_QR => {
                     if quote.rep <= 0 {

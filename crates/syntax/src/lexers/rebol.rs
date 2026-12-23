@@ -102,6 +102,10 @@ fn is_a_rebol_binary_start(ch: i32, ch2: i32, ch3: i32, ch4: i32) -> bool {
 pub struct LexerRebol {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char s[100]` word-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerRebol {
@@ -117,6 +121,15 @@ impl LexerRebol {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -217,10 +230,11 @@ impl LexerRebol {
             {
                 // Keywords ?
                 if !is_a_rebol_word_char(sc.ch) || sc.matches_char(b'/') {
-                    let mut s = [0u8; 100];
-                    sc.get_current_lowered(&mut s);
-                    let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-                    let word = String::from_utf8_lossy(&s[..len]).into_owned();
+                    // The reference classifies through a `char s[100]`
+                    // buffer (`GetCurrentLowered`): classic mode keeps that
+                    // capacity byte for byte, refined mode does not truncate.
+                    let s = classified_token!(sc, self.refined, 100, Lower);
+                    let word = String::from_utf8_lossy(&s).into_owned();
                     block_comment = word == "comment";
                     if self.keywords[7].in_list_str(&word) {
                         sc.change_state(SCE_REBOL_WORD8);

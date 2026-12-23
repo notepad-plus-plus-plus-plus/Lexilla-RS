@@ -145,6 +145,10 @@ pub struct LexerZig {
     keywords: [WordList; 4],
     options: OptionsZig,
     option_set: OptionSet<OptionsZig>,
+    /// Refined mode: the reference's `char s[64]` token-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerZig {
@@ -164,6 +168,15 @@ impl LexerZig {
             ],
             options: OptionsZig::default(),
             option_set: make_option_set(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -202,10 +215,12 @@ impl LexerZig {
                 SCE_ZIG_IDENTIFIER | SCE_ZIG_BUILTIN_FUNCTION => {
                     if !is_identifier_char_ex(sc.ch) {
                         if sc.state == SCE_ZIG_IDENTIFIER {
-                            let mut s = [0u8; 64];
-                            sc.get_current(&mut s);
-                            let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-                            let word = &s[..len];
+                            // The reference classifies through a `char s[64]`
+                            // buffer (`GetCurrent`): classic mode keeps that
+                            // capacity byte for byte, refined mode does not
+                            // truncate.
+                            let s = classified_token!(sc, self.refined, 64, None);
+                            let word: &[u8] = &s;
 
                             if kw_type != KeywordType::None {
                                 sc.change_state(kw_type as i32);

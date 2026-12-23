@@ -83,6 +83,10 @@ pub struct LexerAbl {
     keywords: Vec<WordList>,
     options: OptionsAbl,
     option_set: OptionSet<OptionsAbl>,
+    /// Refined mode: the reference's `char s[1000]` word-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerAbl {
@@ -130,6 +134,15 @@ impl LexerAbl {
             keywords: (0..4).map(|_| WordList::new(false)).collect(),
             options: OptionsAbl::new(),
             option_set,
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -301,8 +314,10 @@ impl LexerAbl {
                     || sc.at_line_end
                     || (!self.set_word.contains(sc.ch) && sc.ch != i32::from(b'-'))
                 {
-                    let mut s = [0u8; 1000];
-                    sc.get_current_lowered(&mut s);
+                    // The reference classifies through a `char s[1000]`
+                    // buffer (`GetCurrentLowered`): classic mode keeps that
+                    // capacity byte for byte, refined mode does not truncate.
+                    let s = classified_token!(sc, self.refined, 1000, Lower);
                     // helps to identify "end trigger" phrase
                     let is_last_word_end = s_at(&s, 0) == b'e'
                         && s_at(&s, 1) == b'n'

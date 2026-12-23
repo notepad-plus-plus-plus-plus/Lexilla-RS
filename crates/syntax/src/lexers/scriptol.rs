@@ -21,9 +21,26 @@ use crate::word_list::WordList;
 /// declares no descriptions but the colouriser reads list 0.
 const NUM_SCRIPTOL_WORD_LISTS: usize = 9;
 
+/// `buf[pos] = ch` with the reference's fixed-size buffer semantics: in
+/// classic mode the buffer is pre-sized to the reference's capacity (the
+/// write is in place, bounded by the callers' clamp exactly like the C
+/// array); in refined mode the buffer grows past that capacity instead
+/// of truncating.
+fn sol_put(buf: &mut Vec<u8>, pos: usize, ch: u8) {
+    if pos < buf.len() {
+        buf[pos] = ch;
+    } else {
+        buf.push(ch);
+    }
+}
+
 pub struct LexerScriptol {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's 30-character word scan inside
+    /// `ClassifyWordSol` (`char s[100]`, `i < 30`) is removed (the classic
+    /// mode keeps the exact truncation).
+    refined: bool,
 }
 
 impl Default for LexerScriptol {
@@ -39,6 +56,15 @@ impl LexerScriptol {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -50,13 +76,26 @@ impl LexerScriptol {
         end: SciPosition,
         prev_word: &mut String,
     ) {
-        let mut s = [0u8; 100];
+        // The reference reads the word through `char s[100]` with the
+        // reference's own `i < 30` scan bound: classic mode keeps that
+        // clamp exactly (30 characters); refined mode reads the whole
+        // word into a growing buffer instead.
+        let mut s: Vec<u8> = if self.refined {
+            Vec::new()
+        } else {
+            vec![0u8; 100]
+        };
         let word_is_number = is_a_digit(i32::from(styler.char_at(start)));
-        for i in 0..=(end - start).min(29) {
-            s[i as usize] = styler.char_at(start + i);
-            s[(i + 1) as usize] = 0;
+        let cap = if self.refined {
+            end - start
+        } else {
+            (end - start).min(29)
+        };
+        for i in 0..=cap {
+            sol_put(&mut s, i as usize, styler.char_at(start + i));
+            sol_put(&mut s, (i + 1) as usize, 0);
         }
-        let len = s.iter().position(|&b| b == 0).unwrap_or(100);
+        let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
         let word = &s[..len];
         let mut ch_attr = SCE_SCRIPTOL_IDENTIFIER;
         if prev_word == "class" {

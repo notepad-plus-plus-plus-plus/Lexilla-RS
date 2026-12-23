@@ -58,260 +58,66 @@ const WINDOW_LINES: usize = 5;
 /// representative keyword configuration (self-authored keyword lists of the
 /// language; the corpus properties are configuration, not benchmark input,
 /// and keyword-list size is what shapes lookup cost).
+///
+/// Cases live in `benches/cases.tsv` — the single workload manifest shared
+/// with the compiled-reference driver of the head-to-head harness
+/// (`tools/head_to_head.py`), so both engines always run the exact same
+/// documents with the exact same configuration.
 struct Case {
-    id: &'static str,
-    language: &'static str,
-    file: &'static str,
+    id: String,
+    language: String,
+    file: String,
+    /// Repeat the document on line boundaries to at least this many bytes
+    /// (0 = plain document). Tiled cases are reported as `id@1m`.
+    tile: usize,
     /// Word lists 0..8; empty entries are left unset.
-    keywords: [&'static str; 8],
+    keywords: [String; 8],
     /// Extra lexer properties (`key`, `value`) applied after folding is
     /// enabled, for options a host must set for the folder to run.
-    props: &'static [(&'static str, &'static str)],
+    props: Vec<(String, String)>,
 }
 
-const CASES: &[Case] = &[
-    Case {
-        id: "cpp/AllStyles.cxx",
-        language: "cpp",
-        file: "cpp/AllStyles.cxx",
-        keywords: [
-            "alignas alignof and auto bool break case catch char class const constexpr continue \
-             decltype default delete do double dynamic_cast else enum explicit export extern \
-             false float for friend goto if inline int long mutable namespace new noexcept not \
-             nullptr operator or override private protected public register return short signed \
-             sizeof static static_assert static_cast struct switch template this throw true try \
-             typedef typeid typename union unsigned using virtual void volatile while",
-            "size_t std string vector map set",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "python/AllStyles.py",
-        language: "python",
-        file: "python/AllStyles.py",
-        keywords: [
-            "and as assert async await break class continue def del elif else except False \
-             finally for from global if import in is lambda None nonlocal not or pass raise \
-             return True try while with yield",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "hypertext/mako.html",
-        language: "hypertext",
-        file: "hypertext/mako.html",
-        keywords: [
-            "a abbr address area article aside audio b base bdi bdo blockquote body br button \
-             canvas caption cite code col colgroup data datalist dd del details dfn dialog div \
-             dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head \
-             header hr html i iframe img input ins kbd label legend li link main map mark menu \
-             meta meter nav noscript object ol optgroup option output p param picture pre \
-             progress q rp rt ruby s samp script section select small source span strong style \
-             sub summary sup table tbody td template textarea tfoot th thead time title tr \
-             track u ul var video wbr",
-            "async await break case catch class const continue debugger default delete do else \
-             export extends finally for function if import in instanceof let new return static \
-             super switch this throw try typeof var void while with yield",
-            "dim sub function if then else end while wend for next do loop select case const set \
-             nothing redim preserve",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        // The HTML folder is disabled unless `fold.html` is set, like a host
-        // that turns on tag folding.
-        props: &[("fold.html", "1")],
-    },
-    Case {
-        id: "bash/199Numbers.bsh",
-        language: "bash",
-        file: "bash/199Numbers.bsh",
-        keywords: [
-            "case cat do done echo elif else esac exit export fi find for function if in local \
-             print printf pwd read readonly return set setopt shift source then trap until use \
-             while",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "rust/Issue268.rs",
-        language: "rust",
-        file: "rust/Issue268.rs",
-        keywords: [
-            "as async await break const continue crate dyn else enum extern false fn for if impl \
-             in let loop match mod move mut pub ref return self Self static struct super trait \
-             true type unsafe use where while",
-            "bool char f32 f64 i8 i16 i32 i64 i128 isize str u8 u16 u32 u64 u128 usize String \
-             Vec Option Result Box",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "sql/AllStyles.sql",
-        language: "sql",
-        file: "sql/AllStyles.sql",
-        keywords: [
-            "add all alter and any as asc authorization backup begin between break browse bulk \
-             by cascade case check checkpoint close clustered column commit compute constraint \
-             continue create cross current cursor database deallocate declare default delete \
-             deny desc disk distinct distributed drop dump else end errlvl escape except exec \
-             execute exists exit fetch file for foreign from full function goto grant group \
-             having holdlock identity if in index inner insert intersect into is join key \
-             kill left like load merge nocheck nonclustered not null nullif off offsets on open \
-             option or order outer over percent precision primary print proc procedure public \
-             raiserror read reconfigure references restore restrict return revoke rollback \
-             rowcount rule save schema select session_user set setuser shutdown some statistics \
-             table top tran transaction trigger truncate try union unique unpivot update use \
-             user values varying view waitfor when where while with",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "yaml/x.yaml",
-        language: "yaml",
-        file: "yaml/x.yaml",
-        keywords: ["true false yes no on off null", "", "", "", "", "", "", ""],
-        props: &[],
-    },
-    Case {
-        id: "markdown/AllStyles.md",
-        language: "markdown",
-        file: "markdown/AllStyles.md",
-        keywords: ["", "", "", "", "", "", "", ""],
-        props: &[],
-    },
-    Case {
-        id: "perl/perl-test-sub-prototypes.pl",
-        language: "perl",
-        file: "perl/perl-test-sub-prototypes.pl",
-        keywords: [
-            "and cmp do else elsif eq foreach for ge gt if last le lt my ne next not or our \
-             package redo ref require return sub unless until use while xor",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "fortran/test_fortran_folding.f90",
-        language: "fortran",
-        file: "fortran/test_fortran_folding.f90",
-        keywords: [
-            "allocate assignment backspace call case character close common complex contains \
-             continue cycle data deallocate default dimension do else end enddo endfile endif \
-             entry exit external file for format function goto if implicit include inout \
-             inquire integer intent interface intrinsic logical module none nullify open only \
-             operator optional out parameter pause print private procedure program public real \
-             recursive result return rewind save select stop subroutine target then to type use \
-             where while",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "vb/AllStyles.vb",
-        language: "vb",
-        file: "vb/AllStyles.vb",
-        keywords: [
-            "as boolean byref byval call case const dim do double each else elseif end erase \
-             error event exit false for friend function get global goto if in input integer is \
-             len let lock long loop me mod module new next not nothing object on option or \
-             preserve print private public raiseevent redim resume return select set single \
-             static stop string sub then to true type unlock until variant wend while with",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-    Case {
-        id: "errorlist/AllStyles.err",
-        language: "errorlist",
-        file: "errorlist/AllStyles.err",
-        keywords: ["", "", "", "", "", "", "", ""],
-        props: &[],
-    },
-    Case {
-        id: "raku/x.p6",
-        language: "raku",
-        file: "raku/x.p6",
-        keywords: [
-            "and but cmp default do does done down eq eager elsif else enum for gather ge given \
-             gt has if infix hyper infix if last le leave leg lt loop method mod multi my ne next \
-             no not null only or orelse package post pre proto regex repeat require return \
-             returns rule say self set sink so sub submethod supers take token try unit unless \
-             until use when while where with without xor",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ],
-        props: &[],
-    },
-];
+/// Parse the shared case manifest: tab-separated `id`, `lexer`, `file`,
+/// `tile`, eight keyword lists, then `key=value` property pairs joined by
+/// `;` (empty = none).
+fn load_cases() -> Vec<Case> {
+    const TSV: &str = include_str!("cases.tsv");
+    let mut cases = Vec::new();
+    for line in TSV.lines() {
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let f: Vec<&str> = line.split('\t').collect();
+        assert_eq!(f.len(), 13, "cases.tsv row must have 13 fields: {line:?}");
+        let keywords = std::array::from_fn::<String, 8, _>(|i| f[4 + i].to_string());
+        let props = f[12]
+            .split(';')
+            .filter(|p| !p.is_empty())
+            .map(|p| {
+                let (k, v) = p.split_once('=').expect("cases.tsv prop must be key=value");
+                (k.to_string(), v.to_string())
+            })
+            .collect();
+        cases.push(Case {
+            id: f[0].to_string(),
+            language: f[1].to_string(),
+            file: f[2].to_string(),
+            tile: f[3].parse().expect("cases.tsv tile bytes"),
+            keywords,
+            props,
+        });
+    }
+    cases
+}
 
-/// The same documents tiled to about 1 MiB: whole-document numbers beyond
-/// the CPU caches, and the incremental metric on a large file.
-const TILED_CASES: &[&str] = &[
-    "cpp/AllStyles.cxx",
-    "hypertext/mako.html",
-    "python/AllStyles.py",
-    "bash/199Numbers.bsh",
-];
-const TILED_TARGET: usize = 1024 * 1024;
+/// The id a case is reported under (tiled cases get the `@1m` suffix).
+fn case_id(case: &Case) -> String {
+    if case.tile > 0 {
+        format!("{}@1m", case.id)
+    } else {
+        case.id.clone()
+    }
+}
 
 fn corpus_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -341,7 +147,7 @@ fn tile_to(text: &[u8], target: usize) -> Vec<u8> {
 }
 
 fn setup_lexer(case: &Case) -> Box<dyn Lexer5> {
-    let mut lexer = notepadrust_syntax::create_lexer(case.language)
+    let mut lexer = notepadrust_syntax::create_lexer(&case.language)
         .unwrap_or_else(|| panic!("no lexer {}", case.language));
     for (n, keywords) in case.keywords.iter().enumerate() {
         if !keywords.is_empty() {
@@ -362,7 +168,7 @@ fn setup_lexer(case: &Case) -> Box<dyn Lexer5> {
         "fold rejected for {}: {result}",
         case.id
     );
-    for (key, value) in case.props {
+    for (key, value) in &case.props {
         let result = lexer.property_set(key, value.as_bytes());
         assert!(
             result == 0 || result == -1,
@@ -488,29 +294,15 @@ fn main() {
         .cloned()
         .unwrap_or_default();
 
-    let mut jobs: Vec<(&Case, Option<usize>)> = CASES
-        .iter()
-        .map(|c| (c, None))
-        .chain(TILED_CASES.iter().map(|id| {
-            (
-                CASES
-                    .iter()
-                    .find(|c| c.id == *id)
-                    .unwrap_or_else(|| panic!("tiled case {id} not in CASES")),
-                Some(TILED_TARGET),
-            )
-        }))
-        .filter(|(c, _)| c.id.contains(&filter))
+    let mut jobs: Vec<Case> = load_cases()
+        .into_iter()
+        .filter(|c| c.id.contains(&filter))
         .collect();
-    jobs.sort_by_key(|(c, t)| (t.is_some(), c.id));
+    jobs.sort_by_key(|c| (c.tile > 0, c.id.clone()));
 
     if list {
-        for (c, tiled) in &jobs {
-            if tiled.is_some() {
-                println!("{}@1m ({})", c.id, c.language);
-            } else {
-                println!("{} ({})", c.id, c.language);
-            }
+        for c in &jobs {
+            println!("{} ({})", case_id(c), c.language);
         }
         return;
     }
@@ -527,15 +319,13 @@ fn main() {
     }
 
     let mut results: Vec<(String, String, Metrics)> = Vec::new();
-    for (case, tiled) in &jobs {
-        let text = match tiled {
-            Some(target) => tile_to(&read_corpus(case.file), *target),
-            None => read_corpus(case.file),
+    for case in &jobs {
+        let text = if case.tile > 0 {
+            tile_to(&read_corpus(&case.file), case.tile)
+        } else {
+            read_corpus(&case.file)
         };
-        let id = match tiled {
-            Some(_) => format!("{}@1m", case.id),
-            None => case.id.to_string(),
-        };
+        let id = case_id(case);
         let metrics = run_case(case, &text, quick);
         // A `Fold` call under 100 ns did no work: hypertext folds inline
         // during `lex`, and markdown/errorlist define no folder. Report

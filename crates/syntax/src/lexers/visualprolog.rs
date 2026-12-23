@@ -456,6 +456,10 @@ pub struct LexerVisualProlog {
     doc_keywords: WordList,
     options: OptionsVisualProlog,
     option_set: OptionSet<OptionsVisualProlog>,
+    /// Refined mode: the reference's `char s[1000]` token-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerVisualProlog {
@@ -473,15 +477,23 @@ impl LexerVisualProlog {
             doc_keywords: WordList::new(false),
             options: OptionsVisualProlog::new(),
             option_set: make_option_set(),
+            refined: false,
         }
     }
 
-    /// The current segment as bytes (`sc.GetCurrent`), NUL-trimmed.
-    fn current_segment(sc: &mut StyleContext<'_>) -> Vec<u8> {
-        let mut s = [0u8; 1000];
-        sc.get_current(&mut s);
-        let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-        s[..len].to_vec()
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
+        }
+    }
+
+    /// The current segment as bytes (`sc.GetCurrent`), NUL-trimmed. Classic
+    /// mode keeps the reference's `char s[1000]` capacity clamp; refined
+    /// mode reads the whole segment without truncating.
+    fn current_segment(sc: &mut StyleContext<'_>, refined: bool) -> Vec<u8> {
+        classified_token!(sc, refined, 1000, None)
     }
 
     /// `LexerVisualProlog::Lex`.
@@ -537,7 +549,7 @@ impl LexerVisualProlog {
                 }
                 SCE_VISUALPROLOG_IDENTIFIER => {
                     if !is_id_char_vp(sc.ch) {
-                        let mut s = Self::current_segment(&mut sc);
+                        let mut s = Self::current_segment(&mut sc, self.refined);
                         if s == b"end" {
                             s = end_look_ahead(&mut sc.styler, sc.current_pos as SciPosition);
                         }
@@ -556,7 +568,7 @@ impl LexerVisualProlog {
                 }
                 SCE_VISUALPROLOG_KEY_DIRECTIVE => {
                     if !is_lower_letter(sc.ch) {
-                        let s = Self::current_segment(&mut sc);
+                        let s = Self::current_segment(&mut sc, self.refined);
                         let body = if s.len() > 1 { &s[1..] } else { &[][..] };
                         if !self.directive_keywords.in_list(body) {
                             sc.change_state(SCE_VISUALPROLOG_IDENTIFIER);
@@ -592,7 +604,7 @@ impl LexerVisualProlog {
                 }
                 SCE_VISUALPROLOG_COMMENT_KEY_ERROR => {
                     if !set_doxygen.contains(sc.ch) || sc.match_line_end() {
-                        let s = Self::current_segment(&mut sc);
+                        let s = Self::current_segment(&mut sc, self.refined);
                         let body = if s.len() > 1 { &s[1..] } else { &[][..] };
                         if self.doc_keywords.in_list(body) {
                             sc.change_state(SCE_VISUALPROLOG_COMMENT_KEY);

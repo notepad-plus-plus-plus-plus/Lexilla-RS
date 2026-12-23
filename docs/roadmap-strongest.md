@@ -1242,6 +1242,22 @@ runner-variance band (−7%…+49%, median +33%).
 
 ## Appendix C — Phase log (update at every phase review)
 
+- **2026-12-23 — Phases 2 + 3 complete; Phase 4 machinery + first
+  findings.** The head-to-head is measured and published
+  (`docs/benchmarks.md`): 0 wins / 3 ties / 14 losses on whole-file
+  lexing over the 17 shared cases — the honest Phase-6 target list,
+  nothing smoothed. Refined mode ships (`create_lexer_refined`,
+  `docs/compatibility.md`): 19 dual-tested divergences, every verified
+  capacity clamp removed, Go's digit separator correct, inactive and
+  sub-styles named, strict property diagnostics; classic mode stays
+  byte-exact (erlang's cur[100] truncation even *restored* and
+  fixture-pinned). The Phase 4 property engine ran its first campaign
+  and immediately proved its worth: two host panics and the cpp
+  task-marker runaway found and FIXED; 7 restart instabilities and 3
+  hangs found, probe-verified and pinned; the reference's own
+  instability surface measured for the first time (60+ verified
+  exemptions). Campaign convergence continues next batch.
+
 | Phase | Status | Notes |
 | --- | --- | --- |
 | 0 — Hygiene and baselines | **Complete** (2026-12-23, 0.2.0) | All items landed except the Edit-side property gap (coordinated separately). The `PropertyNames` item resolved by evidence — see §8 Phase 0 |

@@ -1071,17 +1071,39 @@ struct HereDocCls {
     delimiter_length: usize, // strlen(Delimiter)
     delimiter: Vec<u8>,      // the Delimiter
     can_be_indented: bool,
+    /// Refined mode: the reference's `char Delimiter[256]` capacity clamp
+    /// (an `SCE_RB_ERROR` once the delimiter reaches 255 bytes) is removed;
+    /// the classic mode keeps the exact truncation.
+    refined: bool,
 }
 
-impl Default for HereDocCls {
-    fn default() -> Self {
+impl HereDocCls {
+    fn new(refined: bool) -> Self {
         Self {
             state: 0,
             quote: 0,
             quoted: false,
             delimiter_length: 0,
-            delimiter: vec![0u8; HERE_DELIM_MAX],
+            // The reference's `char Delimiter[256]`: classic mode is the
+            // fixed C array; refined mode grows the storage with the
+            // delimiter instead of clamping it.
+            delimiter: if refined {
+                Vec::new()
+            } else {
+                vec![0u8; HERE_DELIM_MAX]
+            },
             can_be_indented: false,
+            refined,
+        }
+    }
+
+    /// `Delimiter[pos] = ch`: the fixed-array write in classic mode, a
+    /// growing write in refined mode.
+    fn put_delimiter(&mut self, pos: usize, ch: u8) {
+        if pos < self.delimiter.len() {
+            self.delimiter[pos] = ch;
+        } else {
+            self.delimiter.push(ch);
         }
     }
 }
@@ -1365,6 +1387,10 @@ pub struct LexerRuby {
     options: OptionsRuby,
     os_ruby: OptionSet<OptionsRuby>,
     sub_styles: SubStyles,
+    /// Refined mode: the reference's `char Delimiter[256]` here-doc
+    /// delimiter capacity clamp is removed (the classic mode keeps the
+    /// exact truncation).
+    refined: bool,
 }
 
 impl Default for LexerRuby {
@@ -1398,6 +1424,15 @@ impl LexerRuby {
                 SUB_STYLES_AVAILABLE,
                 0,
             ),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 }
@@ -1422,7 +1457,7 @@ impl LexerRuby {
         // which characters are being used as quotes, how deeply nested is the
         // start position and what the termination string is for here documents
 
-        let mut here_doc = HereDocCls::default();
+        let mut here_doc = HereDocCls::new(self.refined);
 
         let mut quote = QuoteCls::default();
 
@@ -1619,7 +1654,8 @@ impl LexerRuby {
                     styler.colour_to((i - 1) as usize, state);
                     if ch_next == b'@' {
                         state = SCE_RB_CLASS_VAR;
-                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2); // pass by ref
+                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2);
+                    // pass by ref
                     } else {
                         state = SCE_RB_INSTANCE_VAR;
                     }
@@ -1959,7 +1995,8 @@ impl LexerRuby {
                             after_def = word_style == SCE_RB_DEFNAME;
                         }
                         // And if it's the first
-                        redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state); // pass by ref
+                        redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state);
+                        // pass by ref
                     }
                 }
             } else if state == SCE_RB_NUMBER {
@@ -1978,7 +2015,8 @@ impl LexerRuby {
                         ch_next = styler.safe_get_char_at(i + 1, 0);
                     } else if ch_next == b'c' {
                         // Stay here, \c is a combining sequence
-                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2); // pass by ref
+                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2);
+                    // pass by ref
                     } else {
                         // ?\x, including ?\\ is final.
                         let width =
@@ -1997,7 +2035,8 @@ impl LexerRuby {
                     // Keep going
                 } else if ch == b'.' && ch_next == b'.' {
                     styler.colour_to((i - 1) as usize, state);
-                    redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state); // pass by ref
+                    redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state);
+                // pass by ref
                 } else {
                     styler.colour_to((i - 1) as usize, state);
                     redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state); // pass by ref
@@ -2020,7 +2059,8 @@ impl LexerRuby {
                     here_doc.delimiter_length = 0;
                     if ch == b'-' || ch == b'~' {
                         here_doc.can_be_indented = true;
-                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2); // pass by ref
+                        advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2);
+                    // pass by ref
                     } else {
                         here_doc.can_be_indented = false;
                     }
@@ -2033,11 +2073,11 @@ impl LexerRuby {
 
                         if ch == b'\'' || ch == b'"' || ch == b'`' {
                             here_doc.quoted = true;
-                            here_doc.delimiter[0] = 0;
+                            here_doc.put_delimiter(0, 0);
                         } else {
                             here_doc.quoted = false;
-                            here_doc.delimiter[0] = ch;
-                            here_doc.delimiter[1] = 0;
+                            here_doc.put_delimiter(0, ch);
+                            here_doc.put_delimiter(1, 0);
                             here_doc.delimiter_length = 1;
                         }
                     }
@@ -2060,23 +2100,26 @@ impl LexerRuby {
                             if ch == b'\\' && !is_eol_char(ch_next) {
                                 advance_char(&mut i, &mut ch, &mut ch_next, &mut ch_next2);
                             }
-                            here_doc.delimiter[here_doc.delimiter_length] = ch;
+                            here_doc.put_delimiter(here_doc.delimiter_length, ch);
                             here_doc.delimiter_length += 1;
-                            here_doc.delimiter[here_doc.delimiter_length] = 0;
+                            here_doc.put_delimiter(here_doc.delimiter_length, 0);
                         }
                     } else {
                         // an unquoted here-doc delimiter
                         if is_safe_alnum_or_high(ch) || ch == b'_' {
-                            here_doc.delimiter[here_doc.delimiter_length] = ch;
+                            here_doc.put_delimiter(here_doc.delimiter_length, ch);
                             here_doc.delimiter_length += 1;
-                            here_doc.delimiter[here_doc.delimiter_length] = 0;
+                            here_doc.put_delimiter(here_doc.delimiter_length, 0);
                         } else {
                             styler.colour_to((i - 1) as usize, state);
                             redo_char(&mut i, ch, &mut ch_next, &mut ch_next2, &mut state);
                             prefer_re = false;
                         }
                     }
-                    if here_doc.delimiter_length >= HERE_DELIM_MAX - 1 {
+                    // Classic mode keeps the reference's 255-byte
+                    // delimiter clamp (the heredoc becomes an `SCE_RB_ERROR`);
+                    // refined mode collects the whole delimiter.
+                    if !here_doc.refined && here_doc.delimiter_length >= HERE_DELIM_MAX - 1 {
                         styler.colour_to((i - 1) as usize, state);
                         state = SCE_RB_ERROR;
                         prefer_re = false;

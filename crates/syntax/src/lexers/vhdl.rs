@@ -52,6 +52,10 @@ fn is_a_blank(ch: i32) -> bool {
 pub struct LexerVHDL {
     keywordlists: Vec<WordList>,
     props: crate::prop_set::PropSet,
+    /// Refined mode: the reference's `char s[100]` keyword-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerVHDL {
@@ -65,6 +69,15 @@ impl LexerVHDL {
         Self {
             keywordlists: (0..7).map(|_| WordList::new(false)).collect(),
             props: crate::prop_set::PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -104,10 +117,11 @@ impl LexerVHDL {
                 }
             } else if sc.state == SCE_VHDL_IDENTIFIER {
                 if !is_extended_id && (!is_a_word_char(sc.ch) || sc.ch == i32::from(b'.')) {
-                    let mut buf = [0u8; 100];
-                    sc.get_current_lowered(&mut buf);
-                    let len = buf.iter().position(|&b| b == 0).unwrap_or(buf.len());
-                    let s = String::from_utf8_lossy(&buf[..len]).into_owned();
+                    // The reference classifies through a `char s[100]`
+                    // buffer (`GetCurrentLowered`): classic mode keeps that
+                    // capacity byte for byte, refined mode does not truncate.
+                    let buf = classified_token!(sc, self.refined, 100, Lower);
+                    let s = String::from_utf8_lossy(&buf).into_owned();
                     if self.keywordlists[0].in_list_str(&s) {
                         sc.change_state(SCE_VHDL_KEYWORD);
                     } else if self.keywordlists[1].in_list_str(&s) {

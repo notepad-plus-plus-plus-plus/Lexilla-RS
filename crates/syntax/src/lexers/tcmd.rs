@@ -12,7 +12,8 @@
     clippy::collapsible_if,
     clippy::collapsible_else_if,
     clippy::if_same_then_else,
-    clippy::manual_range_contains
+    clippy::manual_range_contains,
+    clippy::too_many_arguments
 )]
 
 use crate::character_set::{
@@ -65,33 +66,41 @@ fn is_b_separator(ch: u8) -> bool {
 }
 
 /// Read `line_buffer` at `i` with C array semantics (0 outside the buffer,
-/// standing in for the reference NUL terminator).
+/// standing in for the reference NUL terminator). In classic mode the
+/// buffer is pre-sized to `LINE_BUFFER_SIZE` (so the read is exactly the
+/// fixed C array read); in refined mode the buffer grows with the line
+/// and reads past its end stand in for the NUL terminator.
 fn lb(line_buffer: &[u8], i: usize) -> u8 {
-    if i < LINE_BUFFER_SIZE {
-        line_buffer[i]
-    } else {
-        0
-    }
+    line_buffer.get(i).copied().unwrap_or(0)
 }
 
 /// Read `word_buffer` at `i` with C string semantics (the buffer always has
 /// a NUL at `wbl` and reads stop there in the reference).
-fn wb(word_buffer: &[u8; WORD_BUFFER_SIZE], i: usize) -> u8 {
-    if i < WORD_BUFFER_SIZE {
-        word_buffer[i]
+fn wb(word_buffer: &[u8], i: usize) -> u8 {
+    word_buffer.get(i).copied().unwrap_or(0)
+}
+
+/// `buf[pos] = ch` with the reference's fixed-size buffer semantics: in
+/// classic mode the buffer is pre-sized to the reference's capacity (the
+/// write is in place, bounded by the callers' clamp exactly like the C
+/// array); in refined mode the buffer grows past that capacity instead
+/// of truncating.
+fn put(buf: &mut Vec<u8>, pos: usize, ch: u8) {
+    if pos < buf.len() {
+        buf[pos] = ch;
     } else {
-        0
+        buf.push(ch);
     }
 }
 
 /// Find length of CMD FOR variable with modifier (%~...) or return 0
 /// (`GetBatchVarLen`).
-fn get_batch_var_len(word_buffer: &[u8; WORD_BUFFER_SIZE]) -> usize {
+fn get_batch_var_len(word_buffer: &[u8]) -> usize {
     let mut n_length = 0usize;
-    if word_buffer[0] == b'%' {
-        if word_buffer[1] == b'~' {
+    if wb(word_buffer, 0) == b'%' {
+        if wb(word_buffer, 1) == b'~' {
             n_length = 2;
-        } else if (word_buffer[1] == b'%') && (word_buffer[2] == b'~') {
+        } else if (wb(word_buffer, 1) == b'%') && (wb(word_buffer, 2) == b'~') {
             n_length += 1;
         } else {
             return 0;
@@ -127,25 +136,25 @@ fn get_batch_var_len(word_buffer: &[u8; WORD_BUFFER_SIZE]) -> usize {
 /// `sscanf(wordBuffer, "%[^.<>|&=\\/]", sKeywordBuffer)` — copy up to the
 /// first of `.<>|&=\/` or NUL. On an immediate matching failure (the word
 /// starts with a stop character) the destination is left untouched.
-fn sscanf_special_keyword(
-    word_buffer: &[u8; WORD_BUFFER_SIZE],
-    s_keyword_buffer: &mut [u8; WORD_BUFFER_SIZE],
-) {
+/// Classic mode reproduces the reference's effective capacity (the 260-byte
+/// destination array with a source pre-clamped to 259 bytes); refined mode
+/// grows the destination with the source instead of truncating.
+fn sscanf_special_keyword(word_buffer: &[u8], s_keyword_buffer: &mut Vec<u8>, refined: bool) {
     let is_stop = |ch: u8| crate::AnyOf!(ch, b'.', b'<', b'>', b'|', b'&', b'=', b'\\', b'/');
     if is_stop(wb(word_buffer, 0)) {
         // Matching failure: nothing is assigned.
         return;
     }
     let mut i = 0usize;
-    while i < WORD_BUFFER_SIZE - 1 {
-        let ch = word_buffer[i];
+    while refined || i < WORD_BUFFER_SIZE - 1 {
+        let ch = wb(word_buffer, i);
         if ch == 0 || is_stop(ch) {
             break;
         }
-        s_keyword_buffer[i] = ch;
+        put(s_keyword_buffer, i, ch);
         i += 1;
     }
-    s_keyword_buffer[i] = 0;
+    put(s_keyword_buffer, i, 0);
 }
 
 /// NUL-terminated contents of a fixed-size C buffer.
@@ -155,17 +164,26 @@ fn cstr(buffer: &[u8]) -> &[u8] {
 }
 
 /// `ColouriseTCMDLine` — colourise one buffered line.
+///
+/// Classic mode keeps the reference's `char wordBuffer[260]`/
+/// `sKeywordBuffer[260]` clamp byte for byte (259 filled bytes + NUL);
+/// refined mode grows the buffers with the words instead.
 #[allow(clippy::too_many_lines)]
 fn colourise_tcmd_line(
     line_buffer: &[u8],
     length_line: usize,
     start_line: usize,
     end_pos: usize,
+    refined: bool,
     keywords: &WordList,
     styler: &mut LexAccessor<'_>,
 ) {
     let mut offset = 0usize; // Line Buffer Offset
-    let mut word_buffer = [0u8; WORD_BUFFER_SIZE]; // Word Buffer - large to catch long paths
+    let mut word_buffer: Vec<u8> = if refined {
+        Vec::new()
+    } else {
+        vec![0u8; WORD_BUFFER_SIZE]
+    }; // Word Buffer - large to catch long paths
     let mut wbl; // Word Buffer Length
     let mut wbo; // Word Buffer Offset - also Special Keyword Buffer Length
     let is_delayed_expansion = true; // !var!
@@ -174,7 +192,11 @@ fn colourise_tcmd_line(
     // Special Keywords are those that allow certain characters without whitespace after the command
     // Examples are: cd. cd\ echo: echo. path=
     let mut in_string = false; // Used for processing while ""
-    let mut s_keyword_buffer = [0u8; WORD_BUFFER_SIZE]; // Special Keyword Buffer
+    let mut s_keyword_buffer: Vec<u8> = if refined {
+        Vec::new()
+    } else {
+        vec![0u8; WORD_BUFFER_SIZE]
+    }; // Special Keyword Buffer
 
     // Skip leading whitespace
     while (offset < length_line) && isspacechar(i32::from(lb(line_buffer, offset))) {
@@ -242,14 +264,18 @@ fn colourise_tcmd_line(
         // Copy word from Line Buffer into Word Buffer
         wbl = 0;
         while offset < length_line
-            && (wbl < 259)
+            && (refined || wbl < WORD_BUFFER_SIZE - 1)
             && !isspacechar(i32::from(lb(line_buffer, offset)))
         {
-            word_buffer[wbl] = make_lower_case_byte(lb(line_buffer, offset));
+            put(
+                &mut word_buffer,
+                wbl,
+                make_lower_case_byte(lb(line_buffer, offset)),
+            );
             wbl += 1;
             offset += 1;
         }
-        word_buffer[wbl] = 0;
+        put(&mut word_buffer, wbl, 0);
         wbo = 0;
 
         // Check for Separator
@@ -370,7 +396,7 @@ fn colourise_tcmd_line(
             && continue_processing
         {
             // a few commands accept "illegal" syntax -- cd\, echo., etc.
-            sscanf_special_keyword(&word_buffer, &mut s_keyword_buffer);
+            sscanf_special_keyword(&word_buffer, &mut s_keyword_buffer, refined);
             let mut s_keyword_found = false;
 
             let s_kw = cstr(&s_keyword_buffer);
@@ -683,6 +709,10 @@ fn str_upr(s: &mut [u8]) {
 pub struct LexerTcmd {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char lineBuffer[16384]`/
+    /// `wordBuffer[260]` capacity clamps are removed (the classic mode
+    /// keeps the exact truncations).
+    refined: bool,
 }
 
 impl Default for LexerTcmd {
@@ -698,6 +728,15 @@ impl LexerTcmd {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -713,22 +752,31 @@ impl LexerTcmd {
 
         styler.start_at(start_pos);
         styler.start_segment(start_pos);
-        let mut line_buffer = [0u8; LINE_BUFFER_SIZE];
+        // The reference's `char lineBuffer[16384]`: classic mode is the fixed
+        // C array (clamp at 16,383 filled bytes, NUL at the fill index,
+        // zero-initialized, reads 0 past the array); refined mode grows
+        // the buffer with the line instead of clamping it.
+        let mut line_buffer: Vec<u8> = if self.refined {
+            Vec::new()
+        } else {
+            vec![0u8; LINE_BUFFER_SIZE]
+        };
         let mut line_pos = 0usize;
         let mut start_line = start_pos;
         let end = start_pos.wrapping_add(length as usize);
         let mut i = start_pos;
         while i < end {
-            line_buffer[line_pos] = styler.char_at(i as isize);
+            put(&mut line_buffer, line_pos, styler.char_at(i as isize));
             line_pos += 1;
-            if at_eol(&mut styler, i) || (line_pos >= LINE_BUFFER_SIZE - 1) {
+            if at_eol(&mut styler, i) || (!self.refined && line_pos >= LINE_BUFFER_SIZE - 1) {
                 // End of line (or of line buffer) met, colourise it
-                line_buffer[line_pos] = 0;
+                put(&mut line_buffer, line_pos, 0);
                 colourise_tcmd_line(
                     &line_buffer,
                     line_pos,
                     start_line,
                     i,
+                    self.refined,
                     &self.keywords[0],
                     &mut styler,
                 );
@@ -739,12 +787,13 @@ impl LexerTcmd {
         }
         if line_pos > 0 {
             // Last line does not have ending characters
-            line_buffer[line_pos] = 0;
+            put(&mut line_buffer, line_pos, 0);
             colourise_tcmd_line(
                 &line_buffer,
                 line_pos,
                 start_line,
                 end.wrapping_sub(1),
+                self.refined,
                 &self.keywords[0],
                 &mut styler,
             );

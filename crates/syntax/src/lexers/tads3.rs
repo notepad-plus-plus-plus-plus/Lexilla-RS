@@ -296,16 +296,26 @@ fn colourise_tads3_html_tag(sc: &mut StyleContext<'_>, line_state: &mut i32) {
 }
 
 /// `ColouriseTADS3Keyword`.
-fn colourise_tads3_keyword(keywords: &[WordList], sc: &mut StyleContext<'_>, end_pos: SciPosition) {
-    let mut s = [0u8; 250];
+///
+/// Classic mode keeps the reference's `char s[250]` classification clamp
+/// (249 word bytes + NUL); refined mode grows the buffer with the word
+/// instead.
+fn colourise_tads3_keyword(
+    keywords: &[WordList],
+    sc: &mut StyleContext<'_>,
+    end_pos: SciPosition,
+    refined: bool,
+) {
     let init_state = sc.state;
     sc.set_state(SCE_T3_IDENTIFIER);
     while sc.more() && is_a_word_char(sc.ch) {
         sc.forward();
     }
-    sc.get_current(&mut s);
-    let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-    let word = &s[..len];
+    // The reference classifies through a `char s[250]` buffer
+    // (`GetCurrent`): classic mode keeps that capacity byte for byte,
+    // refined mode does not truncate.
+    let s = classified_token!(sc, refined, 250, None);
+    let word = &s[..];
     if word == b"is" || word == b"not" {
         // have to find if "in" is next
         let mut n: SciPosition = 1;
@@ -616,6 +626,10 @@ fn peek_ahead(styler: &mut LexAccessor<'_>, start_pos: SciPosition, end_pos: Sci
 pub struct LexerTads3 {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char s[250]` word-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerTads3 {
@@ -631,6 +645,15 @@ impl LexerTads3 {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -744,7 +767,7 @@ impl LexerTads3 {
                         visible_chars += 1;
                     } else if is_a_word_start(sc.ch) {
                         let keywords = &self.keywords;
-                        colourise_tads3_keyword(keywords, &mut sc, end_pos);
+                        colourise_tads3_keyword(keywords, &mut sc, end_pos, self.refined);
                         visible_chars += 1;
                     } else if sc.matches(b"...") {
                         sc.set_state(SCE_T3_IDENTIFIER);

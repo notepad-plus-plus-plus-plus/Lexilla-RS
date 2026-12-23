@@ -1,0 +1,92 @@
+{
+ "note": "Head-to-head CI baseline: per-case ours/reference ns ratios (medians of interleaved duels). Re-baselining is a deliberate act: run tools/head_to_head.py --write-baseline --write-docs and record the reason in the CHANGELOG and docs/benchmarks.md.",
+ "tie_band": 0.1,
+ "gate_tolerance": 0.2,
+ "ratios": {
+  "bash/199Numbers.bsh": {
+   "lex_ours_over_ref": 1.2370907802320614,
+   "fold_ours_over_ref": 1.3826834417274907,
+   "relex_ours_over_ref": 1.0456788158522998
+  },
+  "cpp/AllStyles.cxx": {
+   "lex_ours_over_ref": 1.1115333224933015,
+   "fold_ours_over_ref": 1.545155073503048,
+   "relex_ours_over_ref": 0.972999349381913
+  },
+  "errorlist/AllStyles.err": {
+   "lex_ours_over_ref": 2.072098608782345,
+   "fold_ours_over_ref": null,
+   "relex_ours_over_ref": 1.5591997376188915
+  },
+  "fortran/test_fortran_folding.f90": {
+   "lex_ours_over_ref": 1.2636763111339384,
+   "fold_ours_over_ref": 1.6358874478036975,
+   "relex_ours_over_ref": 1.3944796213192352
+  },
+  "hypertext/mako.html": {
+   "lex_ours_over_ref": 1.3425584154693797,
+   "fold_ours_over_ref": null,
+   "relex_ours_over_ref": 1.0364820846905536
+  },
+  "markdown/AllStyles.md": {
+   "lex_ours_over_ref": 1.281565888623415,
+   "fold_ours_over_ref": null,
+   "relex_ours_over_ref": 1.2813400576368876
+  },
+  "perl/perl-test-sub-prototypes.pl": {
+   "lex_ours_over_ref": 1.265176513578899,
+   "fold_ours_over_ref": 1.1206992434335163,
+   "relex_ours_over_ref": 0.967705261661989
+  },
+  "python/AllStyles.py": {
+   "lex_ours_over_ref": 1.094492478976667,
+   "fold_ours_over_ref": 1.0127197456050878,
+   "relex_ours_over_ref": 1.2186685962373371
+  },
+  "raku/x.p6": {
+   "lex_ours_over_ref": 0.9789611501086799,
+   "fold_ours_over_ref": 1.4817590558642375,
+   "relex_ours_over_ref": 1.1749943983867355
+  },
+  "rust/Issue268.rs": {
+   "lex_ours_over_ref": 1.1076163862298591,
+   "fold_ours_over_ref": 1.5499119103812784,
+   "relex_ours_over_ref": 1.2946349262746493
+  },
+  "sql/AllStyles.sql": {
+   "lex_ours_over_ref": 1.1397716529706932,
+   "fold_ours_over_ref": 1.178470501282553,
+   "relex_ours_over_ref": 1.3820709491850431
+  },
+  "vb/AllStyles.vb": {
+   "lex_ours_over_ref": 1.15694626474443,
+   "fold_ours_over_ref": 1.8267467066866765,
+   "relex_ours_over_ref": 1.4344998451532982
+  },
+  "yaml/x.yaml": {
+   "lex_ours_over_ref": 1.75047176658441,
+   "fold_ours_over_ref": 1.0922548809268398,
+   "relex_ours_over_ref": 1.9993842364532017
+  },
+  "bash/199Numbers.bsh@1m": {
+   "lex_ours_over_ref": 1.2281827860719743,
+   "fold_ours_over_ref": 1.3942148800438718,
+   "relex_ours_over_ref": 0.8041598904390995
+  },
+  "cpp/AllStyles.cxx@1m": {
+   "lex_ours_over_ref": 1.106583069915082,
+   "fold_ours_over_ref": 1.5032374764697944,
+   "relex_ours_over_ref": 3.464106542125831
+  },
+  "hypertext/mako.html@1m": {
+   "lex_ours_over_ref": 1.2370574405380101,
+   "fold_ours_over_ref": null,
+   "relex_ours_over_ref": 1.0895289822811862
+  },
+  "python/AllStyles.py@1m": {
+   "lex_ours_over_ref": 0.9543352264552782,
+   "fold_ours_over_ref": 0.9355092249150918,
+   "relex_ours_over_ref": 1.2582037129954842
+  }
+ }
+}

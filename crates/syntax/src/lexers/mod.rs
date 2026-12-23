@@ -1,5 +1,27 @@
 //! Language lexers.
 
+/// Current token for keyword classification under the active mode's
+/// capacity semantics (used at the reference's fixed-size word-buffer
+/// sites, e.g. `char cur[100]; sc.GetCurrent(cur, sizeof(cur))`).
+///
+/// Classic mode truncates to `cap - 1` bytes exactly like the reference's
+/// `GetCurrent`/`GetCurrentLowered` with a `cap`-byte buffer (observable
+/// whenever a token is longer than the reference's buffer); refined mode
+/// removes the capacity limit and grows instead. `$transform` is either
+/// `None` or `Lower` ([`crate::style_context::Transform`]).
+macro_rules! classified_token {
+    ($sc:expr, $refined:expr, $cap:literal, $transform:ident) => {{
+        if $refined {
+            $sc.get_current_string($crate::style_context::Transform::$transform)
+        } else {
+            let mut buf = [0u8; $cap];
+            $sc.get_current_typed(&mut buf, $crate::style_context::Transform::$transform);
+            let end = buf.iter().position(|&b| b == 0).unwrap_or(buf.len());
+            buf[..end].to_vec()
+        }
+    }};
+}
+
 pub mod a68k;
 pub mod abaqus;
 pub mod ada;

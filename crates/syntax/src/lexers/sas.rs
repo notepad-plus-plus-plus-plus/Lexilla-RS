@@ -34,6 +34,10 @@ const NUM_SAS_WORD_LISTS: usize = 4;
 pub struct LexerSas {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's two `char s[1000]` word-classification
+    /// capacity clamps are removed (the classic mode keeps the exact
+    /// truncations).
+    refined: bool,
 }
 
 impl Default for LexerSas {
@@ -49,6 +53,15 @@ impl LexerSas {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -94,10 +107,12 @@ impl LexerSas {
                 }
                 SCE_SAS_MACRO => {
                     if !is_word(sc.ch) || sc.ch == i32::from(b'.') {
-                        let mut s = [0u8; 1000];
-                        sc.get_current_lowered(&mut s);
-                        let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-                        let word = String::from_utf8_lossy(&s[..len]).into_owned();
+                        // The reference classifies through a `char s[1000]`
+                        // buffer (`GetCurrentLowered`): classic mode keeps
+                        // that capacity byte for byte, refined mode does not
+                        // truncate.
+                        let s = classified_token!(sc, self.refined, 1000, Lower);
+                        let word = String::from_utf8_lossy(&s).into_owned();
                         if self.keywords[0].in_list_str(&word) {
                             sc.change_state(SCE_SAS_MACRO_KEYWORD);
                         } else if self.keywords[1].in_list_str(&word) {
@@ -110,10 +125,12 @@ impl LexerSas {
                 }
                 SCE_SAS_IDENTIFIER => {
                     if !is_word(sc.ch) || sc.ch == i32::from(b'.') {
-                        let mut s = [0u8; 1000];
-                        sc.get_current_lowered(&mut s);
-                        let len = s.iter().position(|&b| b == 0).unwrap_or(s.len());
-                        let word = String::from_utf8_lossy(&s[..len]).into_owned();
+                        // The reference classifies through a `char s[1000]`
+                        // buffer (`GetCurrentLowered`): classic mode keeps
+                        // that capacity byte for byte, refined mode does not
+                        // truncate.
+                        let s = classified_token!(sc, self.refined, 1000, Lower);
+                        let word = String::from_utf8_lossy(&s).into_owned();
                         if self.keywords[3].in_list_str(&word) {
                             sc.change_state(SCE_SAS_STATEMENT);
                         } else if self.keywords[1].in_list_str(&word) {

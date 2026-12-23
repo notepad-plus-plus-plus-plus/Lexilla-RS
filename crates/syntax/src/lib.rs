@@ -87,6 +87,7 @@ pub mod lexer_module;
 pub mod lexers;
 pub mod option_set;
 pub mod prop_set;
+pub mod refined;
 pub mod sparse_state;
 pub mod style_context;
 pub mod sub_styles;
@@ -257,6 +258,42 @@ pub fn create_lexer(name: &str) -> Option<Box<dyn lexer_module::Lexer5>> {
     let cat = catalogue();
     let index = (0..cat.count()).find(|i| cat.name(*i) == name)?;
     cat.create(index)
+}
+
+/// Create a lexer in **refined mode**: the same implementation as the
+/// classic catalogue entry with the reference's documented bugs and quirks
+/// engineered out (see `docs/compatibility.md` for the divergence ledger —
+/// every entry is dual-tested, and classic mode is byte-identical to the
+/// reference forever).
+///
+/// Refined mode is opt-in and additive: a lexer with no recorded divergence
+/// is exactly its classic self, wrapped in [`refined::RefinedLexer`] for
+/// the strict property-diagnostics surface. It is never exposed through
+/// the frozen classic C ABI.
+pub fn create_lexer_refined(name: &str) -> Option<refined::RefinedLexer> {
+    // The divergent lexers get their refined constructors; everything else
+    // is the shared implementation with no branch to take.
+    let inner: Box<dyn lexer_module::Lexer5> = match name {
+        "cpp" | "cppnocase" => Box::new(lexers::cpp::LexerCPP::new_refined(name == "cpp")),
+        "erlang" => Box::new(lexers::erlang::LexerErlang::new_refined()),
+        "au3" => Box::new(lexers::au3::LexerAu3::new_refined()),
+        "tcmd" => Box::new(lexers::tcmd::LexerTcmd::new_refined()),
+        "PL/M" => Box::new(lexers::plm::LexerPlm::new_refined()),
+        "abl" => Box::new(lexers::progress::LexerAbl::new_refined()),
+        "tex" => Box::new(lexers::tex::LexerTex::new_refined()),
+        "raku" => Box::new(lexers::raku::LexerRaku::new_refined()),
+        "vhdl" => Box::new(lexers::vhdl::LexerVHDL::new_refined()),
+        "tcl" => Box::new(lexers::tcl::LexerTCL::new_refined()),
+        "rebol" => Box::new(lexers::rebol::LexerRebol::new_refined()),
+        "scriptol" => Box::new(lexers::scriptol::LexerScriptol::new_refined()),
+        "sas" => Box::new(lexers::sas::LexerSas::new_refined()),
+        "tads3" => Box::new(lexers::tads3::LexerTads3::new_refined()),
+        "visualprolog" => Box::new(lexers::visualprolog::LexerVisualProlog::new_refined()),
+        "zig" => Box::new(lexers::zig::LexerZig::new_refined()),
+        "ruby" => Box::new(lexers::ruby::LexerRuby::new_refined()),
+        _ => create_lexer(name)?,
+    };
+    Some(refined::RefinedLexer::new(inner))
 }
 
 /// Name of the lexer with `SCLEX_*` identifier `identifier`

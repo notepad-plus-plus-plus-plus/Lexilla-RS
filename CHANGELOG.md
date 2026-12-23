@@ -4,6 +4,71 @@ All notable changes to this project are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the
 versioning scheme is [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-12-23
+
+Phases 2, 3 and the Phase 4 machinery of the mastery roadmap.
+
+### Phase 2 — the measured head-to-head (roadmap gap #5)
+
+- `benches/cases.tsv`: the single shared workload manifest (13 corpus
+  cases + 4 tiled) for both engines.
+- `tools/reference_bench.cpp`: the compiled-reference timing driver,
+  same cases, same protocol as `benches/lexing.rs` (median-of-batches,
+  warm-up sizing, BOM/tiling rules, incremental 5-line window).
+- `tools/head_to_head.py`: interleaved-duel harness; publishes
+  `docs/benchmarks.md` and the CI gate baseline
+  (`benches/head-to-head-baseline.json`), `--check` gates on per-case
+  ours/reference ratios with a 20% tolerance.
+- `docs/benchmarks.md`: methodology, machine disclosure, variance
+  discipline and the first measured table. Honest result: 0 wins /
+  3 ties / 14 losses on whole-file lexing — every loss is a named
+  Phase-6 optimization target.
+
+### Phase 3 — refined mode (roadmap gaps #6, #12)
+
+- `create_lexer_refined` + `refined::RefinedLexer`: opt-in refined
+  mode, never the default, not exposed through the frozen C ABI.
+- Divergences (each dual-tested in `tests/refined.rs`, classic pinned
+  by the fixture/corpus/metadata suites): cpp digit separator also
+  recognises `_` at the default (upstream issue #401, Go); cpp
+  inactive/sub-styles named and described (the reference's own TODO);
+  strict property diagnostics; every verified capacity clamp removed
+  (tcmd 16,384/260, au3, plm 1024, progress 1000, tex, raku, vhdl,
+  tcl, rebol, scriptol, sas, tads3, visualprolog, zig, ruby heredoc,
+  erlang cur[100] — see the ledger).
+- `docs/compatibility.md`: the divergence ledger, 19 rows + audit
+  notes.
+- Classic parity fix, fixture-pinned: erlang's `char cur[100]`
+  truncation restored byte-exactly (new
+  `erlang_capacity_clamp_cur100` differential fixture, both the atom
+  and the doc-comment paths; the doc segment restarts *at* the `@`).
+
+### Phase 4 — the property engine (machinery + first findings)
+
+- `tests/property_engine.rs`: deterministic seeded campaign over all
+  139 lexers (byte soup, language soup, EOF-edge truncations, CRLF
+  twins) with the no-panic/hang watchdog, byte-determinism,
+  whole-vs-per-line restart, sliding-window and CR/LF invariants.
+- `tools/probe_per_line.cxx`, `tools/probe_window.cxx`,
+  `tools/classify_crlf.py`, `tools/reference_stability_survey.py`:
+  the reference-verification probes behind every exemption decision.
+- Found and fixed during the first campaign: two host panics
+  (partial-UTF-8 reads, lone-CR line-state desync — both
+  never-reproduce clamps in `test_support`), the cpp task-marker
+  EOF runaway (the reference hangs identically; we bound it), and an
+  over-strict `debug_assert` in `LexAccessor::colour_to` (assert-off
+  parity, edifact).
+- Found and pinned (all probe-verified against the compiled
+  reference): 7 port-bug restart instabilities (coffeescript, DMIS,
+  ecl, eiffelkw, escript, f77, fortran), 3 hangs (dart window re-lex,
+  diff CRLF twin, escseq whole-file) — each with a repro; 60+
+  reference-verified stability exemptions documenting the reference's
+  own measured instability surface (36+ lexers style `\r`\`\n`
+  pairs differently, 34+ are restart-unstable on adversarial input).
+  The campaign test ships `#[ignore]`d (CONVERGENCE IN PROGRESS) until
+  the remaining catalogue findings are classified — the machinery,
+  probes and findings ledger are all in place.
+
 ## [0.2.0] — 2026-12-23
 
 Roadmap Phase 0 (hygiene and baselines) and Phase 1 (catalogue

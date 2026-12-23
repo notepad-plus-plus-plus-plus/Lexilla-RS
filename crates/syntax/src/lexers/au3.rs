@@ -55,6 +55,19 @@ fn c_str(buf: &[u8]) -> &[u8] {
     &buf[..end]
 }
 
+/// `buf[pos] = ch` with the reference's fixed-size buffer semantics: in
+/// classic mode the buffer is pre-sized to the reference's capacity (the
+/// write is in place, bounded by the callers' clamp exactly like the C
+/// array); in refined mode the buffer grows past that capacity instead
+/// of truncating.
+fn put(buf: &mut Vec<u8>, pos: usize, ch: u8) {
+    if pos < buf.len() {
+        buf[pos] = ch;
+    } else {
+        buf.push(ch);
+    }
+}
+
 /// `IsTypeCharacter`.
 fn is_type_character(ch: i32) -> bool {
     ch == i32::from(b'$')
@@ -103,13 +116,18 @@ fn is_an_au3_operator(ch: i32) -> bool {
 /// `GetSendKey`: splits the portion before and after the space(s) of a
 /// send key, returns `{key}` in `sz_key` and reports whether the second
 /// portion is invalid (the C++ return value, 1 = bad).
-fn get_send_key(sz_line: &[u8], sz_key: &mut [u8; 100]) -> i32 {
+///
+/// The reference writes `szKey`/`szSpecial` unconditionally, bounded in
+/// practice by its callers' pre-clamped 99-byte sources. Classic mode
+/// reproduces exactly that effective 100-byte capacity; refined mode
+/// grows the buffers with the input instead of truncating.
+fn get_send_key(sz_line: &[u8], sz_key: &mut Vec<u8>, refined: bool) -> i32 {
     let mut n_flag = 0;
     let mut n_start_found = 0;
     let mut n_key_pos = 0usize;
     let mut n_spec_pos = 0usize;
     let mut n_spec_num = 1;
-    let mut sz_special = [0u8; 100];
+    let mut sz_special: Vec<u8> = if refined { Vec::new() } else { vec![0u8; 100] };
 
     for &c_temp in sz_line {
         if c_temp == 0 {
@@ -124,22 +142,22 @@ fn get_send_key(sz_line: &[u8], sz_key: &mut [u8; 100]) -> i32 {
                 // get the stuff till first space
                 n_flag = 1;
                 // Add } to the end of the first bit for table lookup later.
-                if n_key_pos < sz_key.len() {
-                    sz_key[n_key_pos] = b'}';
+                if refined || n_key_pos < sz_key.len() {
+                    put(sz_key, n_key_pos, b'}');
                     n_key_pos += 1;
                 }
             } else if c_temp == b' ' {
                 // skip other spaces
             } else if n_flag == 0 {
                 // save first portion into var till space or } is hit
-                if n_key_pos < sz_key.len() {
-                    sz_key[n_key_pos] = c_temp;
+                if refined || n_key_pos < sz_key.len() {
+                    put(sz_key, n_key_pos, c_temp);
                     n_key_pos += 1;
                 }
             } else if n_flag == 1 && c_temp != b'}' {
                 // Save second portion into var...
-                if n_spec_pos < sz_special.len() {
-                    sz_special[n_spec_pos] = c_temp;
+                if refined || n_spec_pos < sz_special.len() {
+                    put(&mut sz_special, n_spec_pos, c_temp);
                     n_spec_pos += 1;
                 }
                 // check if Second portion is all numbers for repeat function
@@ -150,11 +168,11 @@ fn get_send_key(sz_line: &[u8], sz_key: &mut [u8; 100]) -> i32 {
         }
     }
 
-    if n_key_pos < sz_key.len() {
-        sz_key[n_key_pos] = 0;
+    if refined || n_key_pos < sz_key.len() {
+        put(sz_key, n_key_pos, 0);
     }
-    if n_spec_pos < sz_special.len() {
-        sz_special[n_spec_pos] = 0;
+    if refined || n_spec_pos < sz_special.len() {
+        put(&mut sz_special, n_spec_pos, 0);
     }
 
     // Check if the second portion is either a number or one of these keywords
@@ -228,6 +246,10 @@ fn send_key_start_scan(s: &[u8]) -> i32 {
 pub struct LexerAu3 {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char s[100]`/`s_save[100]`/`sk[100]`
+    /// send-key and word-classification capacity clamps are removed (the
+    /// classic mode keeps the exact truncations).
+    refined: bool,
 }
 
 impl Default for LexerAu3 {
@@ -243,6 +265,15 @@ impl LexerAu3 {
                 .map(|_| WordList::new(false))
                 .collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -281,22 +312,36 @@ impl LexerAu3 {
         let mut ni: i32 = 0;
         // comment indicator 0=not linecomment(;)
         let mut ci: i32 = 0;
-        let mut s_save = [0u8; 100];
+        // The reference's `char s_save[100]`: classic mode keeps the exact
+        // 99-byte accumulation clamp; refined mode grows with the word.
+        let mut s_save: Vec<u8> = if self.refined {
+            Vec::new()
+        } else {
+            vec![0u8; 100]
+        };
 
         while sc.more() {
-            let mut s = [0u8; 100];
-            sc.get_current_lowered(&mut s);
-            let s_view = c_str(&s);
+            // The reference reads the current word through `char s[100]`
+            // (`GetCurrentLowered`): classic mode keeps that capacity
+            // byte for byte, refined mode classifies the whole word.
+            let s = classified_token!(sc, self.refined, 100, Lower);
+            let s_view: &[u8] = &s;
             // save the total current word for eof processing
             if is_a_word_char_au3(sc.ch) || sc.ch == i32::from(b'}') {
-                if s_view.len() < s_save.len() {
-                    s_save[..s_view.len()].copy_from_slice(s_view);
-                    s_save[s_view.len()] = 0;
-                }
-                let tp = c_str(&s_save).len();
-                if tp < 99 {
-                    s_save[tp] = make_lower_case(sc.ch) as u8;
-                    s_save[tp + 1] = 0;
+                if self.refined {
+                    s_save.clear();
+                    s_save.extend_from_slice(s_view);
+                    s_save.push(make_lower_case(sc.ch) as u8);
+                } else {
+                    if s_view.len() < s_save.len() {
+                        s_save[..s_view.len()].copy_from_slice(s_view);
+                        s_save[s_view.len()] = 0;
+                    }
+                    let tp = c_str(&s_save).len();
+                    if tp < 99 {
+                        s_save[tp] = make_lower_case(sc.ch) as u8;
+                        s_save[tp + 1] = 0;
+                    }
                 }
             }
 
@@ -524,10 +569,14 @@ impl LexerAu3 {
                     // Send key string ended
                     if sc.ch_prev == i32::from(b'}') && sc.ch != i32::from(b'}') {
                         // set color to SENDKEY when valid sendkey .. else set back to regular string
-                        let mut sk = [0u8; 100];
+                        let mut sk = if self.refined {
+                            Vec::new()
+                        } else {
+                            vec![0u8; 100]
+                        };
                         // split {111 222} and return {111} and check if 222 is valid.
                         // if return code = 1 then invalid 222 so must be string
-                        if get_send_key(s_view, &mut sk) != 0 {
+                        if get_send_key(s_view, &mut sk, self.refined) != 0 {
                             sc.change_state(SCE_AU3_STRING);
                         } else if c_str(&sk).len() == 3 {
                             // if single char between {?} then its ok as sendkey for a single character
@@ -665,10 +714,14 @@ impl LexerAu3 {
             // Send key string ended
             if sc.ch_prev == i32::from(b'}') && sc.ch != i32::from(b'}') {
                 // set color to SENDKEY when valid sendkey .. else set back to regular string
-                let mut sk = [0u8; 100];
+                let mut sk = if self.refined {
+                    Vec::new()
+                } else {
+                    vec![0u8; 100]
+                };
                 // split {111 222} and return {111} and check if 222 is valid.
                 // if return code = 1 then invalid 222 so must be string
-                if get_send_key(s_save_view, &mut sk) != 0 {
+                if get_send_key(s_save_view, &mut sk, self.refined) != 0 {
                     sc.change_state(SCE_AU3_STRING);
                 } else if c_str(&sk).len() == 3 {
                     // if single char between {?} then its ok as sendkey for a single character

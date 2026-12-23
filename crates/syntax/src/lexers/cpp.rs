@@ -464,6 +464,10 @@ struct OptionsCPP {
     escape_sequence: bool,
     continuation_only_strings: bool,
     digit_separator: Vec<u8>,
+    /// Whether the host explicitly set `lexer.cpp.digit.separator` (it is
+    /// then honoured exactly; the refined-mode Go correction applies only
+    /// while the option is at its default).
+    digit_separator_explicit: bool,
     fold: bool,
     fold_syntax_based: bool,
     fold_comment: bool,
@@ -494,6 +498,7 @@ impl OptionsCPP {
             escape_sequence: false,
             continuation_only_strings: false,
             digit_separator: b"'".to_vec(),
+            digit_separator_explicit: false,
             fold: false,
             fold_syntax_based: true,
             fold_comment: false,
@@ -588,7 +593,11 @@ fn make_option_set() -> OptionSet<OptionsCPP> {
     );
     os.define_property_string(
         "lexer.cpp.digit.separator",
-        |o: &mut OptionsCPP, v| set_option_value_bytes(&mut o.digit_separator, v),
+        |o: &mut OptionsCPP, v| {
+            let changed = set_option_value_bytes(&mut o.digit_separator, v);
+            o.digit_separator_explicit = true;
+            changed
+        },
         "Set which character may separate digits in numeric literals. \
          \"'\" (the default) allows separation with single quotes. \
          \"_\" allows separation with underscores. \
@@ -884,6 +893,9 @@ pub struct LexerCPP {
     escape_seq: EscapeSequence,
     raw_string_terminators: SparseState<String>,
     sub_styles: SubStyles,
+    /// Refined mode: the reference's digit-separator default and its
+    /// unnamed inactive/sub-styles are fixed (docs/compatibility.md).
+    refined: bool,
 }
 
 impl LexerCPP {
@@ -919,11 +931,52 @@ impl LexerCPP {
                 SUB_STYLES_AVAILABLE,
                 INACTIVE_FLAG,
             ),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`): the same
+    /// implementation with the reference's documented quirks engineered
+    /// out.
+    #[must_use]
+    pub fn new_refined(case_sensitive: bool) -> Self {
+        Self {
+            refined: true,
+            ..Self::new(case_sensitive)
         }
     }
 
     fn mask_active(style: i32) -> i32 {
         style & !INACTIVE_FLAG
+    }
+
+    /// Resolve a style in the inactive / sub-style ranges for refined
+    /// `name_of_style`/`description_of_style`, mirroring the structure of
+    /// `tags_of_style` (which the reference implements fully). Returns
+    /// ("inactive " prefix, primary style, 1-based sub-style ordinal;
+    /// ordinal 0 = the primary style itself).
+    fn refined_style_parts(&mut self, style: i32) -> (String, i32, i32) {
+        let first_sub_style = self.sub_styles.first_allocated();
+        if first_sub_style >= 0 {
+            let last_sub_style = self.sub_styles.last_allocated();
+            if ((style >= first_sub_style) && (style <= last_sub_style))
+                || ((style >= first_sub_style + INACTIVE_FLAG)
+                    && (style <= last_sub_style + INACTIVE_FLAG))
+            {
+                let mut style_active = style;
+                let mut prefix = String::new();
+                if style > last_sub_style {
+                    prefix = "inactive ".to_string();
+                    style_active -= INACTIVE_FLAG;
+                }
+                let style_main = self.style_from_sub_style(style_active);
+                let ordinal = style_active - self.sub_styles.start(style_main) + 1;
+                return (prefix, style_main, ordinal);
+            }
+        }
+        // An inactive primary style.
+        let style_active = style - INACTIVE_FLAG;
+        ("inactive ".to_string(), style_active, 0)
     }
 
     fn set_word_start(&self) -> CharacterSet {
@@ -1314,6 +1367,18 @@ impl Lexer5 for LexerCPP {
         } else {
             self.options.digit_separator[0]
         };
+        // Refined mode: the reference's digit-separator default (`'`) is
+        // wrong for Go sources lexed through this module (upstream issue
+        // #401); refined mode also recognises `_` while the option is at
+        // its default. Valid C++ is unaffected: `1_000` is invalid C++
+        // (where `'` is the separator), and in Go it is a valid number.
+        let digit_sep_go = self.refined
+            && !self.options.digit_separator_explicit
+            && digit_sep != 0
+            && digit_sep != b'_';
+        // Whether `_` acts as a digit separator here (set explicitly, or
+        // the refined default above).
+        let sep_is_underscore = digit_sep == b'_' || digit_sep_go;
 
         let mut ch_prev_non_white = i32::from(b' ');
         let mut visible_chars = 0;
@@ -1515,10 +1580,11 @@ impl Lexer5 for LexerCPP {
                 }
                 SCE_C_NUMBER => {
                     // We accept almost anything because of hex. and number suffixes
-                    if sc.ch == i32::from(b'_') && digit_sep != b'_' {
+                    if sc.ch == i32::from(b'_') && !sep_is_underscore {
                         sc.change_state(SCE_C_USERLITERAL | activity_set);
                     } else if !((self.set_word.contains(sc.ch) && sc.ch != i32::from(b'_'))
                         || (sc.ch == i32::from(digit_sep))
+                        || (digit_sep_go && sc.ch == i32::from(b'_'))
                         || (in_list_i32(
                             sc.ch_prev,
                             &[
@@ -1797,7 +1863,7 @@ impl Lexer5 for LexerCPP {
                         }
                         sc.forward(); // Skip all characters after the backslash
                     } else if sc.ch == i32::from(b'"') {
-                        if sc.ch_next == i32::from(b'_') && digit_sep != b'_' {
+                        if sc.ch_next == i32::from(b'_') && !sep_is_underscore {
                             sc.change_state(SCE_C_USERLITERAL | activity_set);
                         } else {
                             sc.forward_set_state(SCE_C_DEFAULT | activity_set);
@@ -1862,7 +1928,7 @@ impl Lexer5 for LexerCPP {
                             sc.forward();
                         }
                     } else if sc.ch == i32::from(b'\'') {
-                        if sc.ch_next == i32::from(b'_') && digit_sep != b'_' {
+                        if sc.ch_next == i32::from(b'_') && !sep_is_underscore {
                             sc.change_state(SCE_C_USERLITERAL | activity_set);
                         } else {
                             sc.forward_set_state(SCE_C_DEFAULT | activity_set);
@@ -2417,8 +2483,18 @@ impl Lexer5 for LexerCPP {
         if style < SIZE_LEXICAL_CLASSES {
             return LEXICAL_CLASSES[style as usize].name.to_string();
         }
-        // TODO: inactive and substyles (as in the reference)
-        String::new()
+        // The reference leaves inactive and sub-styles unnamed (its own
+        // `TODO: inactive and substyles`); refined mode names them
+        // (docs/compatibility.md).
+        if !self.refined {
+            return String::new();
+        }
+        let (prefix, main, ordinal) = self.refined_style_parts(style);
+        let mut name = LEXICAL_CLASSES[main as usize].name.to_string();
+        if ordinal > 0 {
+            name.push_str(&format!(" {ordinal}"));
+        }
+        prefix + &name
     }
 
     fn tags_of_style(&mut self, style: i32) -> String {
@@ -2466,8 +2542,21 @@ impl Lexer5 for LexerCPP {
         if style < SIZE_LEXICAL_CLASSES {
             return LEXICAL_CLASSES[style as usize].description.to_string();
         }
-        // TODO: inactive and substyles (as in the reference)
-        String::new()
+        // The reference leaves inactive and sub-styles undescribed (its
+        // own `TODO: inactive and substyles`); refined mode describes
+        // them (docs/compatibility.md).
+        if !self.refined {
+            return String::new();
+        }
+        let (prefix, main, ordinal) = self.refined_style_parts(style);
+        let mut description = LEXICAL_CLASSES[main as usize].description.to_string();
+        if ordinal > 0 {
+            description.push_str(&format!(", sub-style {ordinal}"));
+        }
+        if !prefix.is_empty() {
+            description.push_str(", inactive region");
+        }
+        description
     }
 
     fn get_name(&mut self) -> String {
@@ -2499,6 +2588,17 @@ fn highlight_task_marker(
         let mut marker: Vec<u8> = Vec::new();
         let mut curr_pos = sc.current_pos as isize;
         loop {
+            // Bounded at the document end: the reference scan relies on
+            // `SafeGetCharAt` returning NUL past EOF, but NUL is neither
+            // an operator nor a space, so a document that ends inside a
+            // word of a line comment makes the reference loop (and grow
+            // the marker buffer) without bound — the same never-reproduce
+            // class as its 2024–26 endless-loop fixes. We stop at the
+            // document end instead; inputs that terminate before EOF are
+            // byte-identical.
+            if curr_pos >= sc.styler.length() {
+                break;
+            }
             let ch = sc.styler.safe_get_char_at(curr_pos, b'\0');
             if is_operator_or_space(i32::from(ch)) {
                 break;

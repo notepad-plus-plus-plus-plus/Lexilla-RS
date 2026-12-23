@@ -86,6 +86,10 @@ const LS_BRACE_ONLY: i32 = 32;
 pub struct LexerTCL {
     keywordlists: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char w[100]` word-classification
+    /// capacity clamp is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerTCL {
@@ -99,6 +103,15 @@ impl LexerTCL {
         Self {
             keywordlists: (0..9).map(|_| WordList::new(false)).collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -264,13 +277,16 @@ impl LexerTCL {
                 // keep the comment state
             } else if !is_a_word_char(sc.ch) {
                 if (sc.state == SCE_TCL_IDENTIFIER && expected) || sc.state == SCE_TCL_MODIFIER {
-                    let mut buf = [0u8; 100];
-                    sc.get_current(&mut buf);
-                    let mut len = buf.iter().position(|&b| b == 0).unwrap_or(buf.len());
-                    if len > 0 && buf[len - 1] == b'\r' {
-                        len -= 1;
+                    // The reference classifies through a `char w[100]`
+                    // buffer (`GetCurrent`): classic mode keeps that
+                    // capacity byte for byte, refined mode does not truncate.
+                    let mut buf = classified_token!(sc, self.refined, 100, None);
+                    // The reference strips a trailing `\r` left by a CRLF
+                    // line end inside the token.
+                    if buf.last() == Some(&b'\r') {
+                        buf.pop();
                     }
-                    let mut s = String::from_utf8_lossy(&buf[..len]).into_owned();
+                    let mut s = String::from_utf8_lossy(&buf).into_owned();
                     let mut view = s.as_str();
                     while view.starts_with(':') {
                         // ignore leading : like in ::set a 10

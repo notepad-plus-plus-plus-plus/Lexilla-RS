@@ -144,13 +144,18 @@ fn is_tex_seven(ch: i32) -> bool {
 }
 
 /// `CheckTeXInterface`: scan the document head for `interface=...`.
+///
+/// Classic mode keeps the reference's `char lineBuffer[1024]` clamp
+/// (only the first 1,023 bytes of the head line are searched); refined
+/// mode reads the whole head line instead.
 fn check_tex_interface(
     start_pos: usize,
     length: isize,
     styler: &mut LexAccessor<'_>,
     default_interface: i32,
+    refined: bool,
 ) -> i32 {
-    let mut line_buffer = [0u8; 1024];
+    let mut line_buffer: Vec<u8> = if refined { Vec::new() } else { vec![0u8; 1024] };
     let mut line_pos = 0usize;
 
     // some day we can make something lexer.tex.mapping=(all,0)(nl,1)(en,2)...
@@ -159,10 +164,19 @@ fn check_tex_interface(
         let mut i = 0isize;
         let bound = start_pos as isize + length;
         while i < bound {
-            line_buffer[line_pos] = styler.safe_get_char_at(i, b' ');
+            let ch = styler.safe_get_char_at(i, b' ');
+            if line_pos < line_buffer.len() {
+                line_buffer[line_pos] = ch;
+            } else {
+                line_buffer.push(ch);
+            }
             line_pos += 1;
-            if end_of_line(styler, i) || line_pos >= line_buffer.len() - 1 {
-                line_buffer[line_pos] = 0;
+            if end_of_line(styler, i) || (!refined && line_pos >= line_buffer.len() - 1) {
+                if line_pos < line_buffer.len() {
+                    line_buffer[line_pos] = 0;
+                } else {
+                    line_buffer.push(0);
+                }
                 let text = &line_buffer[..line_pos + 1];
                 if find_substring(text, b"interface=all") {
                     return 0;
@@ -213,6 +227,10 @@ fn find_substring(text: &[u8], needle: &[u8]) -> bool {
 pub struct LexerTex {
     keywords: Vec<WordList>,
     props: PropSet,
+    /// Refined mode: the reference's `char lineBuffer[1024]` interface-scan
+    /// and `char key[100]` command-classification capacity clamps are
+    /// removed (the classic mode keeps the exact truncations).
+    refined: bool,
 }
 
 impl Default for LexerTex {
@@ -229,6 +247,15 @@ impl LexerTex {
             // lists, which is an empty list there.
             keywords: (0..38).map(|_| WordList::new(false)).collect(),
             props: PropSet::new(),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
         }
     }
 
@@ -249,8 +276,13 @@ impl LexerTex {
         let mut newif_done = false;
         let mut in_comment = false;
 
-        let mut current_interface =
-            check_tex_interface(start_pos, length, &mut styler, default_interface);
+        let mut current_interface = check_tex_interface(
+            start_pos,
+            length,
+            &mut styler,
+            default_interface,
+            self.refined,
+        );
 
         if current_interface == 0 {
             use_keywords = false;
@@ -283,9 +315,12 @@ impl LexerTex {
                         }
                         sc.forward_set_state(SCE_TEX_TEXT);
                     } else {
-                        let mut key = [0u8; 100];
-                        sc.get_current(&mut key);
-                        let seg_len = key.iter().position(|&b| b == 0).unwrap_or(key.len());
+                        // The reference classifies through a `char key[100]`
+                        // buffer (`GetCurrent`): classic mode keeps that
+                        // capacity byte for byte, refined mode does not
+                        // truncate.
+                        let key = classified_token!(sc, self.refined, 100, None);
+                        let seg_len = key.len();
                         // shift left over escape token
                         let k = seg_len.saturating_sub(1);
                         let command = String::from_utf8_lossy(&key[1..1 + k]).into_owned();

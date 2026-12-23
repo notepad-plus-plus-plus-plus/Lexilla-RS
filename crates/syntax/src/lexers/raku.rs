@@ -633,6 +633,19 @@ fn get_relative_string(
     str
 }
 
+/// `buf[pos] = ch` with the reference's fixed-size buffer semantics: in
+/// classic mode the buffer is pre-sized to the reference's capacity (the
+/// write is in place, bounded by the callers' clamp exactly like the C
+/// array); in refined mode the buffer grows past that capacity instead
+/// of truncating.
+fn c_put(buf: &mut Vec<u8>, pos: usize, ch: u8) {
+    if pos < buf.len() {
+        buf[pos] = ch;
+    } else {
+        buf.push(ch);
+    }
+}
+
 /// The Raku lexer (`LexerRaku`).
 pub struct LexerRaku {
     set_word: CharacterSet,
@@ -651,6 +664,10 @@ pub struct LexerRaku {
     types_domain_specific: WordList,
     types_exceptions: WordList,
     adverbs: WordList,
+    /// Refined mode: the reference's 100-byte `char s[100]` word buffer in
+    /// `LengthToNonWordChar` is removed (the classic mode keeps the exact
+    /// truncation).
+    refined: bool,
 }
 
 impl Default for LexerRaku {
@@ -679,6 +696,25 @@ impl LexerRaku {
             types_domain_specific: WordList::new(false),
             types_exceptions: WordList::new(false),
             adverbs: WordList::new(false),
+            refined: false,
+        }
+    }
+
+    /// The refined-mode constructor (`docs/compatibility.md`).
+    pub fn new_refined() -> Self {
+        Self {
+            refined: true,
+            ..Self::new()
+        }
+    }
+
+    /// The reference's `char s[100]` word buffer: the fixed C array in
+    /// classic mode, a growing buffer in refined mode.
+    fn word_buffer(&self) -> Vec<u8> {
+        if self.refined {
+            Vec::new()
+        } else {
+            vec![0u8; 100]
         }
     }
 
@@ -933,15 +969,20 @@ impl LexerRaku {
     /// `LexerRaku::LengthToNonWordChar`
     /// - returns the length until the next non "word" character: AlphaNum + '_'
     ///   - also sets all the parsed chars in `s`
+    ///
+    /// Classic mode keeps the reference's `char s[100]` clamp (99 word
+    /// bytes + NUL); refined mode grows `s` with the whole word instead.
     fn length_to_non_word_char(
         &self,
         sc: &mut StyleContext<'_>,
         length: SciPosition,
-        s: &mut [u8; 100],
+        s: &mut Vec<u8>,
         offset: SciPosition,
     ) -> SciPosition {
         let mut len: SciPosition = 0;
-        let max_length = if (s.len() as SciPosition - 1) < length {
+        let max_length = if self.refined {
+            length
+        } else if (s.len() as SciPosition - 1) < length {
             s.len() as SciPosition - 1
         } else {
             length
@@ -949,13 +990,13 @@ impl LexerRaku {
         while len < max_length {
             let ch = sc.get_relative_character(len + offset);
             if !self.is_word_char(ch, true) {
-                s[len as usize] = 0;
+                c_put(s, len as usize, 0);
                 break;
             }
-            s[len as usize] = ch as u8;
+            c_put(s, len as usize, ch as u8);
             len += 1;
         }
-        s[len as usize] = 0;
+        c_put(s, len as usize, 0);
         len
     }
 
@@ -1352,7 +1393,7 @@ impl LexerRaku {
                     || is_valid_ident_precede(sc.ch_prev))
                     && self.is_word_start_char(sc.ch)
                 {
-                    let mut s = [0u8; 100];
+                    let mut s = self.word_buffer();
                     let len = self.length_to_non_word_char(&mut sc, length_to_end, &mut s, 0);
                     let word = &s[..len as usize];
                     if self.keywords.in_list(word) {
@@ -1389,7 +1430,7 @@ impl LexerRaku {
                 }
                 // --- Adverbs ----------------------------------------------------
                 else if sc.ch == i32::from(b':') && self.is_word_start_char(sc.ch_next) {
-                    let mut s = [0u8; 100];
+                    let mut s = self.word_buffer();
                     let len = self.length_to_non_word_char(&mut sc, length_to_end, &mut s, 1);
                     let word = &s[..len as usize];
                     if self.adverbs.in_list(word) {
@@ -1431,7 +1472,7 @@ impl LexerRaku {
 
                     // Process (any) identifier
                     if ch_delim >= 0 {
-                        let mut s = [0u8; 100];
+                        let mut s = self.word_buffer();
                         let len = self.length_to_non_word_char(&mut sc, length_to_end, &mut s, 0);
                         sc.forward_by(len - 1);
                         if ch_delim > 0 && sc.ch_next == ch_delim {
